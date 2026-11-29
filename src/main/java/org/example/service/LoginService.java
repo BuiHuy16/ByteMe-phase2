@@ -1,9 +1,11 @@
 package org.example.service;
 
+import java.util.Optional;
 import java.util.UUID;
 import org.example.dto.*;
 import org.example.entity.AccountStatus;
 import org.example.repository.AccountRepository;
+import org.example.repository.AccountRepositoryException;
 import org.example.shared.api.AuthenticatedUser;
 import org.springframework.stereotype.Service;
 
@@ -24,7 +26,12 @@ public class LoginService {
     public LoginResult login(LoginCommand command) {
         String email = AuthValidation.email(command.email());
         AuthValidation.password(command.password(), "password", 1);
-        var found = repository.findCredentialByEmail(email);
+        Optional<AccountCredential> found;
+        try {
+            found = repository.findCredentialByEmail(email);
+        } catch (AccountRepositoryException e) {
+            throw new AccountPersistenceException(e);
+        }
         boolean matched = passwords.matches(command.password(), found.map(AccountCredential::passwordHash).orElse(dummyHash));
         if (found.isEmpty() || !matched) throw new AuthFailure("INVALID_CREDENTIALS", "Email hoặc mật khẩu không chính xác.");
         AccountRecord user = found.get().account();
