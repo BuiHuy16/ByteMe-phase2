@@ -89,6 +89,7 @@ Local dependency gate chỉ cho phép triển khai tuần tự các task G4-B tr
 Local dependency gate chỉ cho phép triển khai tuần tự các task G4-C trên cùng branch trước khi push; đây không phải status mới và không làm thay đổi progress summary. Predecessor đủ local gate khi có commit gắn Task ID và acceptance kỹ thuật đã được kiểm tra. Status chỉ chuyển theo Update rules và Git workflow hiện hành; review trước merge cùng thứ tự A → B → C → D giữ nguyên.
 
 - G4-C-01: local commit `be286ed`; targeted `ArchitectureTest` chạy 7 tests với đúng 2 failure BEFORE, chứng minh một cycle `repository → service → repository` và hai reverse imports từ `MySqlAccountRepository` tới service exceptions, không exclude production package. G4-C-02 được mở local dependency gate; G4-C-01 vẫn `TODO` cho đến khi đủ điều kiện push/evidence/review của Git workflow.
+- G4-C-02: local commit `098a757`; targeted `RepositoryExceptionTest` pass 2/2, chứng minh repository exceptions là unchecked, giữ cause, không import service/controller và không chứa HTTP concern. G4-C-03 được mở local dependency gate; G4-C-02 vẫn `TODO` cho đến khi đủ điều kiện push/evidence/review của Git workflow.
 
 ## 5. G4-D — Fail-closed authorization boundary
 

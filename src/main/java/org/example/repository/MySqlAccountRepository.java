@@ -7,8 +7,6 @@ import org.springframework.transaction.annotation.Transactional;
 import org.example.dto.*;
 import org.example.entity.AccountStatus;
 import org.example.entity.User;
-import org.example.service.AccountPersistenceException;
-import org.example.service.DuplicateAccountException;
 import org.example.shared.api.Role;
 
 @Repository
@@ -25,7 +23,7 @@ public class MySqlAccountRepository implements AccountRepository {
         try {
             return userRepository.existsByEmailOrPhone(email, phone);
         } catch (RuntimeException e) {
-            throw new AccountPersistenceException(e);
+            throw new AccountRepositoryException(e);
         }
     }
 
@@ -45,9 +43,9 @@ public class MySqlAccountRepository implements AccountRepository {
             for (Throwable cause = e; cause != null; cause = cause.getCause()) {
                 if (cause instanceof SQLException sql && sql.getErrorCode() == 1062
                     && (sql.getMessage().contains("uq_users_email") || sql.getMessage().contains("uq_users_phone")))
-                    throw new DuplicateAccountException();
+                    throw new DuplicateAccountRecordException(e);
             }
-            throw new AccountPersistenceException(e);
+            throw new AccountRepositoryException(e);
         }
     }
 
@@ -57,7 +55,7 @@ public class MySqlAccountRepository implements AccountRepository {
         try {
             return userRepository.findByEmail(email).map(row -> new AccountCredential(map(row), row.getPasswordHash()));
         } catch (RuntimeException e) {
-            throw new AccountPersistenceException(e);
+            throw new AccountRepositoryException(e);
         }
     }
 
