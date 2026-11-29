@@ -1,5 +1,6 @@
 package org.example;
 
+import java.util.Locale;
 import java.util.Optional;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
@@ -16,6 +17,8 @@ import org.example.controller.AuthController;
 import org.example.dto.*;
 import org.example.entity.AccountStatus;
 import org.example.repository.AccountRepository;
+import org.example.repository.AccountRepositoryException;
+import org.example.repository.DuplicateAccountRecordException;
 import org.example.service.*;
 import org.example.config.SecurityConfiguration;
 import org.example.platform.security.LoginRateLimiter;
@@ -84,6 +87,48 @@ class AuthWebAndServiceTest {
         assertThrows(DuplicateAccountException.class, () ->
             realRegisterService.register(new RegisterCommand("Nguyen Van A", "dup@example.com", "0900000002", "Secret123!", "Secret123!"))
         );
+    }
+
+    @Test
+    void webDuplicateAccountKeepsConflictContractWithoutLeakingDatabaseCause() throws Exception {
+        var repositoryFailure = new DuplicateAccountRecordException(
+                new RuntimeException("Duplicate entry for users.uq_users_email"));
+        var serviceFailure = new DuplicateAccountException();
+        serviceFailure.initCause(repositoryFailure);
+        when(registerService.register(any())).thenThrow(serviceFailure);
+
+        var response = http.perform(post("/api/auth/register")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(registrationJson()))
+                .andExpect(status().isConflict())
+                .andExpect(header().string("Cache-Control", "no-store"))
+                .andExpect(jsonPath("$.code").value("ACCOUNT_CONFLICT"))
+                .andReturn().getResponse();
+
+        String body = response.getContentAsString().toLowerCase(Locale.ROOT);
+        assertFalse(body.contains("duplicate entry"));
+        assertFalse(body.contains("uq_users_email"));
+        assertFalse(body.contains("sql"));
+    }
+
+    @Test
+    void webPersistenceFailureKeepsGenericContractWithoutLeakingDatabaseCause() throws Exception {
+        var repositoryFailure = new AccountRepositoryException(
+                new RuntimeException("SQL connection failed for jdbc:mysql://database"));
+        when(registerService.register(any())).thenThrow(new AccountPersistenceException(repositoryFailure));
+
+        var response = http.perform(post("/api/auth/register")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(registrationJson()))
+                .andExpect(status().isInternalServerError())
+                .andExpect(header().string("Cache-Control", "no-store"))
+                .andExpect(jsonPath("$.code").value("INTERNAL_ERROR"))
+                .andReturn().getResponse();
+
+        String body = response.getContentAsString().toLowerCase(Locale.ROOT);
+        assertFalse(body.contains("connection failed"));
+        assertFalse(body.contains("jdbc:mysql"));
+        assertFalse(body.contains("sql"));
     }
 
     @Test
@@ -163,5 +208,17 @@ class AuthWebAndServiceTest {
                 .andExpect(jsonPath("$.tokenType").value("Bearer"))
                 .andExpect(jsonPath("$.expiresIn").value(5400))
                 .andExpect(jsonPath("$.user.id").value("1"));
+    }
+
+    private static String registrationJson() {
+        return """
+                {
+                    "fullName": "Nguyen Van A",
+                    "email": "a@example.com",
+                    "phone": "0900000001",
+                    "password": "Password123!",
+                    "confirmPassword": "Password123!"
+                }
+                """;
     }
 }
