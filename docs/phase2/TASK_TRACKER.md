@@ -84,6 +84,12 @@ Local dependency gate chỉ cho phép triển khai tuần tự các task G4-B tr
 | G4-C-06 | G4-C | Architecture and combined gate | Chạy ArchUnit AFTER, Auth regression và impacted targeted gates trên branch đã cập nhật | Bùi Công Huy | Nguyễn Văn Huy Hoàng | 2026-12-01 | 2026-12-01 | P0 | G4-C-01, G4-C-05 | Architecture/Auth gate report | 0 `repository → service`, 0 cycle; Auth tests pass; không chạm file/method A/B/D | TODO |
 | G4-C-07 | G4-C | Rebase, PR review and merge | Sau B merge, rebase C lên integrated A+B, rerun gates, review và merge trước D | Bùi Công Huy | Nguyễn Văn Huy Hoàng | 2026-12-02 | 2026-12-02 | P0 | G4-C-06, G4-B-09 | Merged G4-C PR | Reviewer approves; A/B behavior preserved; merge SHA và architecture evidence recorded để D rebase | TODO |
 
+### Local dependency evidence G4-C
+
+Local dependency gate chỉ cho phép triển khai tuần tự các task G4-C trên cùng branch trước khi push; đây không phải status mới và không làm thay đổi progress summary. Predecessor đủ local gate khi có commit gắn Task ID và acceptance kỹ thuật đã được kiểm tra. Status chỉ chuyển theo Update rules và Git workflow hiện hành; review trước merge cùng thứ tự A → B → C → D giữ nguyên.
+
+- G4-C-01: local commit `be286ed`; targeted `ArchitectureTest` chạy 7 tests với đúng 2 failure BEFORE, chứng minh một cycle `repository → service → repository` và hai reverse imports từ `MySqlAccountRepository` tới service exceptions, không exclude production package. G4-C-02 được mở local dependency gate; G4-C-01 vẫn `TODO` cho đến khi đủ điều kiện push/evidence/review của Git workflow.
+
 ## 5. G4-D — Fail-closed authorization boundary
 
 | Task ID | Phase | Task name | Description | Primary owner | Reviewer | Start | Due | Priority | Dependencies | Deliverable | Acceptance criteria | Status |
@@ -233,6 +239,6 @@ Nominal critical path:
 - Chuyển `TODO → IN_PROGRESS` khi owner thực sự bắt đầu và ghi link branch/work artifact.
 - Chuyển `IN_REVIEW` khi deliverable/evidence sẵn sàng cho reviewer.
 - Chỉ `DONE` khi acceptance của task đạt và evidence link cùng reviewer hoặc decision basis áp dụng được ghi; deadline đến không tự đổi status.
-- Local dependency evidence của G4-B chỉ mở task kế tiếp trên cùng branch; không tự đổi status, progress count hoặc thay thế push/review.
+- Local dependency evidence của G4-B/G4-C chỉ mở task kế tiếp trên cùng branch; không tự đổi status, progress count hoặc thay thế push/review.
 - `BLOCKED` phải ghi blocker, ảnh hưởng milestone, owner xử lý và next review time.
 - Khi status đổi, cập nhật summary counts và milestone/critical-path impact trong cùng change.
