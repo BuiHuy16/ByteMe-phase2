@@ -3,6 +3,7 @@
 - **Tracking window:** 22/11/2026–09/12/2026
 - **Last planning update:** 23/11/2026
 - **Last G3 evidence reconciliation:** 28/11/2026
+- **Last G4-A/B integration evidence reconciliation:** 02/12/2026
 - **Status vocabulary:** `TODO`, `IN_PROGRESS`, `IN_REVIEW`, `BLOCKED`, `DONE`
 - **Roadmap:** [ROADMAP.md](ROADMAP.md)
 
@@ -35,7 +36,13 @@ Người có thẩm quyền quyết định dự án đã chấp thuận nguyên
 | G4-A-06 | G4-A | Integrate mutation transactions | Cập nhật checkout, admin update/delete và Order transitions/cancel | Nguyễn Văn Huy Hoàng | Bùi Công Huy | 2026-11-30 | 2026-11-30 | P0 | G4-A-04, G4-A-05 | End-to-end service implementation | Lock graph đúng; sequential behavior/snapshot/rollback không đổi | TODO |
 | G4-A-07 | G4-A | Conflict handling and API docs | Chuẩn hóa 409 `CONCURRENT_UPDATE`, no-store/no retry; cập nhật spec nếu thiếu | Nguyễn Văn Huy Hoàng | Bùi Công Huy | 2026-12-01 | 2026-12-01 | P1 | G4-A-06 | Error mapping + contract diff | Expected contention không 5xx; success schema không đổi; không lộ DB message | TODO |
 | G4-A-08 | G4-A | Targeted and regression gate | Chạy targeted unit/web/MySQL suites và regression liên quan | Nguyễn Văn Huy Hoàng | Bùi Công Huy | 2026-12-01 | 2026-12-01 | P0 | G4-A-03, G4-A-06, G4-A-07 | Test reports + reviewed result | C1/C2/C4/rollback pass; NO_WAIT proof pass; không unresolved P0 | TODO |
-| G4-A-09 | G4-A | PR review and merge | Mở PR, xử lý review, merge A trước B | Nguyễn Văn Huy Hoàng | Bùi Công Huy | 2026-12-02 | 2026-12-02 | P0 | G4-A-08, G4-B-07 | Merged G4-A PR | Reviewer approves; CI/local required gates pass; merge SHA recorded | TODO |
+| G4-A-09 | G4-A | PR review and merge | Mở PR, xử lý review, merge A trước B | Nguyễn Văn Huy Hoàng | Bùi Công Huy | 2026-12-02 | 2026-12-02 | P0 | G4-A-08, G4-B-07 | Merged G4-A PR | Reviewer approves; CI/local required gates pass; merge SHA recorded | DONE |
+
+### Integration record G4-A
+
+- [PR #6](https://github.com/BuiHuy16/ByteMe-phase2/pull/6) đã merge head `f81378c88a985f8fa85bb874228a2a6a6bc7c774` vào `main` bằng merge SHA `c63ece37afc96606c3d6fd536b6aee68b424eeec` lúc `2026-12-01T16:54:48Z`; hai CI check ghi nhận `SUCCESS`.
+- Cross-review G4-A đã thực hiện trên head `f81378c` và không gửi lên GitHub; GitHub hiện ghi `reviews=[]`. Kết luận `REQUEST CHANGES` liên quan Git workflow nội bộ, phạm vi tài liệu và evidence; technical review không phát hiện lỗi correctness rõ ràng.
+- Ngày 02/12/2026, nhóm chấp nhận ngoại lệ Git Workflow một lần cho riêng PR #6: các finding workflow/tài liệu/evidence được ghi nhận nhưng không là blocker merge. Quyết định này là decision basis để đóng G4-A-09/G4-B-07 sau khi PR #6 đã merge và CI pass; không được diễn giải thành GitHub approval. M2 vẫn `TODO` vì trạng thái chi tiết G4-A-01…08 chưa được reconciliation trong phạm vi này. Chi tiết: [G4-B-08 evidence](evidence/G4-B-08_REBASE_INTEGRATION.md).
 
 ## 3. G4-B — Two-step fetching
 
@@ -47,19 +54,23 @@ Người có thẩm quyền quyết định dự án đã chấp thuận nguyên
 | G4-B-04 | G4-B | Deterministic assembly | Implement validate/reorder, DTO mapping và count trong one read-only transaction | Bùi Công Huy | Nguyễn Văn Huy Hoàng | 2026-11-28 | 2026-11-29 | P0 | G4-B-02, G4-B-03 | Updated `OrderService.list` | Output order/page/count/DTO unchanged; missing/duplicate IDs fail clearly | TODO |
 | G4-B-05 | G4-B | Pagination and contract tests | Cover empty, zero/multi-item, ties, page boundary, filter, ownership, API compatibility | Bùi Công Huy | Nguyễn Văn Huy Hoàng | 2026-11-29 | 2026-11-30 | P0 | G4-B-04 | Unit/MySQL contract tests | Không duplicate/missing; item/root order, total, fields và scopes đúng | TODO |
 | G4-B-06 | G4-B | Query-count acceptance | Prove non-empty page 3 app SELECT/captured total ≤4 và no N+1 | Bùi Công Huy | Nguyễn Văn Huy Hoàng | 2026-11-30 | 2026-12-01 | P0 | G4-B-04, G4-B-05 | Query-count report | Count hằng ở size 1/5/20/50; SQL không lặp `order_id=?` theo N | TODO |
-| G4-B-07 | G4-B | Cross-review G4-A | Review lock graph, conflict semantics và shared-file ownership trước A merge | Bùi Công Huy | Nguyễn Văn Huy Hoàng | 2026-12-01 | 2026-12-02 | P0 | G4-A-08 | G4-A PR review | Blocking findings resolved; approval recorded without editing A-owned methods | TODO |
-| G4-B-08 | G4-B | Rebase and integration tests | Rebase B sau A merge, resolve shared imports/methods và rerun targeted A+B | Bùi Công Huy | Nguyễn Văn Huy Hoàng | 2026-12-02 | 2026-12-02 | P0 | G4-B-06, G4-A-09 | Rebasing/integration evidence | A locks preserved; A+B targeted/impacted regression pass; no scope drift | TODO |
-| G4-B-09 | G4-B | PR review and merge | Mở/finalize PR B, xử lý review và merge | Bùi Công Huy | Nguyễn Văn Huy Hoàng | 2026-12-02 | 2026-12-02 | P0 | G4-B-08 | Merged G4-B PR | Reviewer approves; query/pagination/API gates pass; merge SHA recorded | TODO |
+| G4-B-07 | G4-B | Cross-review G4-A | Review lock graph, conflict semantics và shared-file ownership trước A merge | Bùi Công Huy | Nguyễn Văn Huy Hoàng | 2026-12-01 | 2026-12-02 | P0 | G4-A-08 | G4-A PR review | Blocking findings resolved; approval recorded without editing A-owned methods | DONE |
+| G4-B-08 | G4-B | Rebase and integration tests | Rebase B sau A merge, resolve shared imports/methods và rerun targeted A+B | Bùi Công Huy | Nguyễn Văn Huy Hoàng | 2026-12-02 | 2026-12-02 | P0 | G4-B-06, G4-A-09 | Rebasing/integration evidence | A locks preserved; A+B targeted/impacted regression pass; no scope drift | DONE |
+| G4-B-09 | G4-B | PR review and merge | Mở/finalize PR B, xử lý review và merge | Bùi Công Huy | Nguyễn Văn Huy Hoàng | 2026-12-02 | 2026-12-02 | P0 | G4-B-08 | Merged G4-B PR | Reviewer approves; query/pagination/API gates pass; merge SHA recorded | IN_PROGRESS |
 
 ### Local dependency evidence G4-B
 
 Local dependency gate chỉ cho phép triển khai tuần tự các task G4-B trên cùng branch trước khi push; đây không phải status mới và không làm thay đổi progress summary. Predecessor đủ local gate khi có commit gắn Task ID và acceptance kỹ thuật đã được kiểm tra. Status chỉ chuyển theo Update rules và Git workflow hiện hành; review trước merge cùng thứ tự A → B → C → D giữ nguyên.
 
-- G4-B-01: local commit `5323603`; query-count/pagination test skeleton đạt acceptance kỹ thuật với fixtures page size 1/5/20/50, phát hiện N+1 và bao phủ scope/order. G4-B-02 được mở local dependency gate; G4-B-01 vẫn `TODO` cho đến khi đủ điều kiện push/evidence/review của Git workflow.
-- G4-B-02: local commit `d3f499d`; page-ID query đạt acceptance kỹ thuật với owner/status/type scope, stable sort `createdAt DESC, id DESC`, pagination chỉ trên ID query và không có count ẩn. G4-B-03 được mở local dependency gate; G4-B-02 vẫn `TODO` cho đến khi đủ điều kiện push/evidence/review của Git workflow.
-- G4-B-03: local commit `eeb54ed`; bulk fetch dùng non-paginated `select distinct` + `left join fetch`, giữ zero-item Order, de-duplicate root và không phát sinh lazy item query/order. G4-B-04 được mở local dependency gate; G4-B-03 vẫn `TODO` cho đến khi đủ điều kiện push/evidence/review của Git workflow.
-- G4-B-04: local commit `18e45c7`; `OrderService.list` thực hiện page IDs → bulk fetch → validate/reorder → DTO mapping → count trong read-only transaction, xử lý empty page và giữ scoped filters/API contract; targeted query count là 3 SELECT cho non-empty page. G4-B-05 được mở local dependency gate; G4-B-04 vẫn `TODO` cho đến khi đủ điều kiện push/evidence/review của Git workflow.
-- G4-B-05: local commit `e5fb010`; bốn targeted MySQL/Testcontainers contract tests pass (4/4), xác nhận scope/filter, deterministic page boundaries/totals, zero/multi-item DTO fields và item order. G4-B-06 được mở local dependency gate; G4-B-05 vẫn `TODO` cho đến khi đủ điều kiện push/evidence/review của Git workflow.
+- G4-B-01: rebased local commit `c377e6c` (trước rebase `5323603`); query-count/pagination test skeleton đạt acceptance kỹ thuật với fixtures page size 1/5/20/50, phát hiện N+1 và bao phủ scope/order. G4-B-02 được mở local dependency gate; G4-B-01 vẫn `TODO` cho đến khi đủ điều kiện push/evidence/review của Git workflow.
+- G4-B-02: rebased local commit `b381ff9` (trước rebase `d3f499d`); page-ID query đạt acceptance kỹ thuật với owner/status/type scope, stable sort `createdAt DESC, id DESC`, pagination chỉ trên ID query và không có count ẩn. G4-B-03 được mở local dependency gate; G4-B-02 vẫn `TODO` cho đến khi đủ điều kiện push/evidence/review của Git workflow.
+- G4-B-03: rebased local commit `ad004e3` (trước rebase `eeb54ed`); bulk fetch dùng non-paginated `select distinct` + `left join fetch`, giữ zero-item Order, de-duplicate root và không phát sinh lazy item query/order. G4-B-04 được mở local dependency gate; G4-B-03 vẫn `TODO` cho đến khi đủ điều kiện push/evidence/review của Git workflow.
+- G4-B-04: rebased local commit `03727bb` (trước rebase `18e45c7`); `OrderService.list` thực hiện page IDs → bulk fetch → validate/reorder → DTO mapping → count trong read-only transaction, xử lý empty page và giữ scoped filters/API contract; targeted query count là 3 SELECT cho non-empty page. G4-B-05 được mở local dependency gate; G4-B-04 vẫn `TODO` cho đến khi đủ điều kiện push/evidence/review của Git workflow.
+- G4-B-05: rebased local commit `a172946` (trước rebase `e5fb010`); bốn targeted MySQL/Testcontainers contract tests pass (4/4), xác nhận scope/filter, deterministic page boundaries/totals, zero/multi-item DTO fields và item order. G4-B-06 được mở local dependency gate; G4-B-05 vẫn `TODO` cho đến khi đủ điều kiện push/evidence/review của Git workflow.
+- G4-B-06: rebased local commit `d2fee67` (trước rebase `eaf2597`); MySQL query-count suite pass 8/8 và xác nhận page size 1/5/20/50 đều đúng 3 application SELECT, 3 captured statements, 0 collection fetch. G4-B-07 được mở local dependency gate; G4-B-06 vẫn `TODO` cho đến khi đủ điều kiện push/evidence/review của Git workflow.
+- G4-B-07: cross-review PR #6 đã thực hiện tại head `f81378c`, không sửa A-owned methods và technical review không phát hiện lỗi correctness rõ ràng. Nhóm đã disposition các finding workflow/tài liệu/evidence bằng ngoại lệ một lần cho PR #6; task `DONE` theo decision basis này, không có và không tuyên bố GitHub approval.
+- G4-B-08: branch đã rebase sạch lên merge SHA A `c63ece3`, head mới `ce68896`; targeted A+B pass 135/135, `mvn verify` pass 175/175, A locks/409/concurrency và B query budget/architecture boundaries được giữ. Task `DONE`; evidence tại [G4-B-08 evidence](evidence/G4-B-08_REBASE_INTEGRATION.md).
+- G4-B-09: preparation bắt đầu với [draft PR title/body/checklist](evidence/G4-B-09_PR_PREPARATION.md), status `IN_PROGRESS`. Còn bắt buộc push theo ủy quyền, CI trên PR head thực tế, reviewer approval thật, xử lý finding mới nếu có, merge và ghi merge SHA; ngoại lệ PR #6 không áp dụng cho PR B.
 
 ## 4. G4-C — Dependency boundaries
 
@@ -201,21 +212,21 @@ Nominal critical path:
 | Phase | Total | TODO | IN_PROGRESS | IN_REVIEW | BLOCKED | DONE | Completion |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | G3 | 4 | 0 | 0 | 0 | 0 | 4 | 100% |
-| G4-A | 9 | 9 | 0 | 0 | 0 | 0 | 0% |
-| G4-B | 9 | 9 | 0 | 0 | 0 | 0 | 0% |
+| G4-A | 9 | 8 | 0 | 0 | 0 | 1 | 11.1% |
+| G4-B | 9 | 6 | 1 | 0 | 0 | 2 | 22.2% |
 | G4-C | 7 | 7 | 0 | 0 | 0 | 0 | 0% |
 | G4-D | 7 | 7 | 0 | 0 | 0 | 0 | 0% |
 | G5 | 7 | 7 | 0 | 0 | 0 | 0 | 0% |
 | G6 | 13 | 13 | 0 | 0 | 0 | 0 | 0% |
 | G7 | 13 | 13 | 0 | 0 | 0 | 0 | 0% |
-| **Total** | **69** | **65** | **0** | **0** | **0** | **4** | **5.8%** |
+| **Total** | **69** | **61** | **1** | **0** | **0** | **7** | **10.1%** |
 
 ### By member
 
 | Member | Total | TODO | IN_PROGRESS | IN_REVIEW | BLOCKED | DONE | Completion |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Bùi Công Huy | 39 | 37 | 0 | 0 | 0 | 2 | 5.1% |
-| Nguyễn Văn Huy Hoàng | 30 | 28 | 0 | 0 | 0 | 2 | 6.7% |
+| Bùi Công Huy | 39 | 34 | 1 | 0 | 0 | 4 | 10.3% |
+| Nguyễn Văn Huy Hoàng | 30 | 27 | 0 | 0 | 0 | 3 | 10.0% |
 
 ### Update rules
 
