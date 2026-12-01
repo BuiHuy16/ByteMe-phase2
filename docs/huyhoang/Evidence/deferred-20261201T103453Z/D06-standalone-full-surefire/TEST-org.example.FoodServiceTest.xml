@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="org.example.FoodServiceTest" time="0.501" tests="11" errors="0" skipped="0" failures="0" flakes="0">
+  <testcase name="releaseStockRestoresEvenForInactiveFood" classname="org.example.FoodServiceTest" time="0.005" />
+  <testcase name="reserveStockChecksAndDecrements" classname="org.example.FoodServiceTest" time="0.006" />
+  <testcase name="deleteOnlyStopsSelling" classname="org.example.FoodServiceTest" time="0.002" />
+  <testcase name="cartCanOnlyAddExistingActiveFood" classname="org.example.FoodServiceTest" time="0.002" />
+  <testcase name="findByIdsReturnsDisplayInfoKeyedById" classname="org.example.FoodServiceTest" time="0.002" />
+  <testcase name="createUsesDefaultsAndChecksNameAcrossWholeMenu" classname="org.example.FoodServiceTest" time="0.003" />
+  <testcase name="updateWithoutStockOrStatusKeepsCurrentValues" classname="org.example.FoodServiceTest" time="0.002" />
+  <testcase name="missingCategoryOrFoodIsNotFound" classname="org.example.FoodServiceTest" time="0.004" />
+  <testcase name="searchEscapesLikeWildcardsAndRejectsBadKeywords" classname="org.example.FoodServiceTest" time="0.002" />
+  <testcase name="updateChecksFoodCategoryAndNameOfOtherFoods" classname="org.example.FoodServiceTest" time="0.003" />
+  <testcase name="checkoutErrorsNameTheFood" classname="org.example.FoodServiceTest" time="0.002" />
+</testsuite>

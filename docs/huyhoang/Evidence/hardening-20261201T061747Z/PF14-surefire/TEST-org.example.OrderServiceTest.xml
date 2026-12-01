@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="org.example.OrderServiceTest" time="0.185" tests="10" errors="0" skipped="0" failures="0" flakes="0">
+  <testcase name="confirmIsPendingToConfirmedOnly" classname="org.example.OrderServiceTest" time="0.112" />
+  <testcase name="ownershipIsCheckedBeforeAnyMutation" classname="org.example.OrderServiceTest" time="0.006" />
+  <testcase name="checkoutUsesServerPricesInCartOrderAndClearsCartLast" classname="org.example.OrderServiceTest" time="0.012" />
+  <testcase name="customerListIsAlwaysScopedAndEmployeeDefaultsToActiveOrders" classname="org.example.OrderServiceTest" time="0.011" />
+  <testcase name="emptyCartOrFoodFailureNeverSavesOrClears" classname="org.example.OrderServiceTest" time="0.007" />
+  <testcase name="appliesOrderTypeRulesBeforeCallingCart" classname="org.example.OrderServiceTest" time="0.001" />
+  <testcase name="everyStatusTransitionMatchesServingTypeAndConfirmationMetadata" classname="org.example.OrderServiceTest" time="0.017" />
+  <testcase name="deliveryKeepsTrimmedRecipientAndBlankNoteBecomesNull" classname="org.example.OrderServiceTest" time="0.003" />
+  <testcase name="customerCanOnlyCancelPendingAndStockIsRestoredOnceInItemOrder" classname="org.example.OrderServiceTest" time="0.005" />
+  <testcase name="missingCartIsEmptyCartAndDoesNotTouchFoodsOrOrders" classname="org.example.OrderServiceTest" time="0.002" />
+</testsuite>

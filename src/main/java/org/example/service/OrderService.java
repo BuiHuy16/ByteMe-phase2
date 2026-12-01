@@ -34,9 +34,10 @@ public class OrderService {
     @Transactional
     public OrderDto create(long customerId, CreateOrderRequest request) {
         CreateOrderRequest input = applyOrderTypeRules(request);
-        Map<Long, Integer> cart = cartService.getItemsForCheckout(customerId);
+        Map<Long, Integer> cart = cartService.getItemsForCheckoutLocked(customerId);
         if (cart.isEmpty()) throw BusinessException.invalid("EMPTY_CART", "Giỏ hàng đang rỗng.");
 
+        Map<Long, FoodDto> reserved = foodService.reserveStocks(cart);
         Instant now = now();
         Order order = Order.builder()
                 .userId(customerId)
@@ -53,7 +54,7 @@ public class OrderService {
                 .build();
         // Reserve stock and snapshot each item.
         cart.forEach((foodId, quantity) -> {
-            FoodDto food = foodService.reserveStock(foodId, quantity);
+            FoodDto food = reserved.get(foodId);
             order.getItems().add(OrderItem.builder()
                     .order(order)
                     .foodId(foodId)
@@ -95,7 +96,7 @@ public class OrderService {
 
     @Transactional
     public OrderDto cancel(long customerId, long orderId) {
-        Order order = orders.findById(orderId).orElseThrow(OrderService::orderNotFound);
+        Order order = orders.findByIdForUpdate(orderId).orElseThrow(OrderService::orderNotFound);
         requireOwner(order, customerId);
         // Customers can cancel pending orders only.
         if (order.getStatus() != OrderStatus.PENDING) throw invalidTransition();
@@ -111,7 +112,7 @@ public class OrderService {
     public OrderDto updateStatus(long employeeId, long orderId, OrderStatus next) {
         if (next == OrderStatus.PENDING)
             throw BusinessException.invalid("VALIDATION_ERROR", "Không thể chuyển đơn về PENDING.");
-        Order order = orders.findById(orderId).orElseThrow(OrderService::orderNotFound);
+        Order order = orders.findByIdForUpdate(orderId).orElseThrow(OrderService::orderNotFound);
         if (!canMove(order, next)) throw invalidTransition();
         return OrderDto.fromEntity(moveTo(order, next, employeeId));
     }
@@ -133,7 +134,13 @@ public class OrderService {
         Instant now = now();
         if (next == OrderStatus.CANCELLED) {
             // Restore reserved stock.
-            order.getItems().forEach(item -> foodService.releaseStock(item.getFoodId(), item.getQuantity()));
+            Map<Long, Integer> quantities = new java.util.TreeMap<>();
+            try {
+                order.getItems().forEach(item -> quantities.merge(item.getFoodId(), item.getQuantity(), Math::addExact));
+            } catch (ArithmeticException overflow) {
+                throw BusinessException.invalid("VALIDATION_ERROR", "Số lượng quá lớn.");
+            }
+            foodService.releaseStocks(quantities);
             order.setCancelledAt(now);
         }
         if (next == OrderStatus.CONFIRMED) {

@@ -1,0 +1,15 @@
+{
+  "task" : "G4-D-01",
+  "id" : "UC17",
+  "caller" : "EMPLOYEE",
+  "method" : "PUT",
+  "path" : "/api/orders/1001/status",
+  "expectedStatus" : 200,
+  "actualStatus" : 200,
+  "controllerInvocations" : 1,
+  "cacheControl" : "no-store",
+  "sourceSha" : "b10fbe6c7706f525ee5ef47a4c79fe71b0cbc72c",
+  "patchSha256" : "b13ed478591705f96f39b1f6c3fd81ee316547f923642c34b3e15217585f2c2a",
+  "classification" : "OBSERVED_EXPECTATION_MATCH",
+  "limitations" : "Real production filter chains, mocked JWT decoding/services; not persistence/ownership/integrated acceptance; Huy review pending"
+}

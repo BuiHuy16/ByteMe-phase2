@@ -1,0 +1,9 @@
+{
+  "OrderService.list_body_unchanged": true,
+  "OrderRepository_B_filter_page_count_unchanged": true,
+  "OrderServiceTest_B_list_case_unchanged": true,
+  "D_production_diff": "only authenticated -> denyAll",
+  "official_documents_unchanged": true,
+  "C_source_unchanged_on_feature_branches": true,
+  "compatibility_snapshot_D05_patch": "Only D-owned import/test-only chain; C fixture/persistence tests unchanged"
+}

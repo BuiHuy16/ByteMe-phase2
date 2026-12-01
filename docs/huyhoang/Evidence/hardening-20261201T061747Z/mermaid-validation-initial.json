@@ -1,0 +1,39 @@
+{
+  "command": "node target/hardening-20261201T061747Z/validate_mermaid.mjs",
+  "source_sha": "b10fbe6c7706f525ee5ef47a4c79fe71b0cbc72c",
+  "started_utc": "2026-12-01T06:52:08.558Z",
+  "ended_utc": "2026-12-01T06:52:08.698Z",
+  "mermaid_version": "11.17.2",
+  "results": [
+    {
+      "file": "docs/huyhoang/03_TASK_DEPENDENCY_AND_CRITICAL_PATH.md",
+      "result": "PARSE_OK"
+    },
+    {
+      "file": "docs/huyhoang/G4-A/03_LOCK_ORDER_AND_TRANSACTION_DESIGN.md",
+      "result": "PARSE_OK"
+    },
+    {
+      "file": "docs/huyhoang/G4-A/03_LOCK_ORDER_AND_TRANSACTION_DESIGN.md",
+      "result": "PARSE_OK"
+    },
+    {
+      "file": "docs/huyhoang/G4-D/02_FAIL_CLOSED_SECURITY_DESIGN.md",
+      "result": "PARSE_OK"
+    },
+    {
+      "file": "docs/huyhoang/G7/02_ARCHITECTURE_DIAGRAMS.md",
+      "result": "PARSE_OK"
+    },
+    {
+      "file": "docs/huyhoang/G7/02_ARCHITECTURE_DIAGRAMS.md",
+      "result": "PARSE_OK"
+    },
+    {
+      "file": "docs/huyhoang/G7/02_ARCHITECTURE_DIAGRAMS.md",
+      "result": "PARSE_OK"
+    }
+  ],
+  "exit_code": 0,
+  "limitations": "Syntax parse, not visual render or runtime architecture proof."
+}

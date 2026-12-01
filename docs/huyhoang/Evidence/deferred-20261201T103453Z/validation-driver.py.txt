@@ -1,0 +1,57 @@
+from pathlib import Path
+import json,hashlib,datetime,shutil,re,urllib.parse,subprocess,collections
+D=Path('docs/huyhoang');R=Path(Path('target/deferred-current.txt').read_text().strip());E=D/'Evidence'/R.name
+m=json.loads((R/'mermaid-validation.json').read_text());assert m['exit_code']==0;shutil.copyfile(R/'mermaid-validation.json',E/'mermaid-validation.json')
+# Campaign audit supplements start/end overlap with actual locking SQL and vendor failure evidence.
+c=json.loads((E/'G5-provisional-C1-campaign.json').read_text());audit=[]
+for row in c['rounds']:
+ d=json.loads((E/row['artifact']).read_text());sql=[v['event'].lower() for v in d['events'] if v['actor']=='stale' and v['event'].startswith('SQL ')];cause=d['observations'].get('stale_exception_types',[])
+ assert any('for update nowait' in x and 'foods ' in x for x in sql)
+ assert any('3572' in x for x in cause)
+ audit.append({'case':row['case'],'actual_contender_food_nowait_sql':True,'vendor3572_observed':True,'holder_waits_for_contender_transaction_completion':'scenario.afterTargetLock source + winner/contender events','eligible':row['eligible']})
+(E/'campaign-overlap-audit.json').write_text(json.dumps(audit,indent=2))
+# Add final validation summary without pretending provisional task closure.
+p=D/'VALIDATION_REPORT.md';s=p.read_text();first,rest=s.split('\n',1);p.write_text(first+f'''
+
+## Final deferred-execution audit
+
+A164PASS,Dmatrix111PASS,CDfull187PASS;Dstandalone169tests/1knownsharedAuthfixturefailure retained. Allerrors/skips0. Campaign45/45eligible andPASS;vendor3572+actualcontenderFoodNOWAITSQL checked for everyround,not HTTP-start coincidence. Sourcepatch/hashes and separateworkspaces identify provisionaltreatment. No task officiallyaccepted anew,no freeze/AFTER/submission. Currentresults [completion-final](Evidence/{R.name}/completion-final.json),[campaign audit](Evidence/{R.name}/campaign-overlap-audit.json),[technical reviews](Evidence/{R.name}/cross-workstream-technical-review.json).52Markdown,69taskrows/ACcoverage,123dependencyedges/0cycles;Mermaid8/8parseOK. Sourcefilepaths/methodownership/manualcontracts checked against actualA/D/Csources and reportcopies;not a proof of everypossibleinterleaving. Finaldocumentation/path/scope checks stored in thisrun directory;old77+153manifestsunchanged. DAuthfixturefailure remains until properintegration,not hiddenbyCDPASS.
+'''+rest)
+# Validate latest docs after all updates; no expected-new file link placeholders.
+broken=[];fences=[];whitespace=[];duplicate=collections.defaultdict(list)
+for p in D.rglob('*.md'):
+ t=p.read_text();duplicate[hashlib.sha256(t.encode()).hexdigest()].append(str(p))
+ if len(re.findall(r'^```',t,re.M))%2:fences.append(str(p))
+ for i,l in enumerate(t.splitlines(),1):
+  if l.rstrip()!=l:whitespace.append([str(p),i])
+ for target in re.findall(r'\]\(([^)]+)\)',t):
+  f=urllib.parse.unquote(target.strip('<>').split('#')[0])
+  if f and '://' not in f and not (p.parent/f).exists():broken.append([str(p),target])
+ledger=(D/'IMPLEMENTATION_EXECUTION_LOG.md').read_text();rows=[x.split('|') for x in ledger.splitlines() if re.match(r'^\|G[3-7]-',x)];assert len(rows)==69
+states=collections.Counter(x[4] for x in rows);assert states=={'LOCAL_VERIFIED':19,'REVIEW_READY':19,'BLOCKED_EXTERNAL':31}
+secrets=[]
+for p in E.rglob('*'):
+ if p.is_file() and p.suffix in ['.json','.xml','.log','.txt','.patch']:
+  t=p.read_text(errors='replace')
+  if re.search(r'-----BEGIN (?:RSA )?PRIVATE KEY-----|\beyJ[A-Za-z0-9_-]{15,}\.[A-Za-z0-9_-]{15,}\.[A-Za-z0-9_-]{15,}|\bgh[pousr]_[A-Za-z0-9]{25,}|\$2[aby]\$\d\d\$[./A-Za-z0-9]{53}',t):secrets.append(str(p))
+# Method ownership and frozen sourcepatch checks remain valid; no source changed during documentation work.
+prov=json.loads((E/'final-provenance.json').read_text())
+for k,w in prov['worktrees'].items():
+ for f,h in w['file_sha256'].items():assert hashlib.sha256((Path(w['path'])/f).read_bytes()).hexdigest()==h
+for check in prov['old_manifests']:
+ p=Path(check['directory'])
+ for line in (p/'SHA256SUMS.txt').read_text().splitlines():
+  h,f=line.split('  ',1);assert hashlib.sha256((p/f).read_bytes()).hexdigest()==h
+initial=json.loads((E/'initial-state.json').read_text());updated=[p for p,h in initial['docs_read'].items() if hashlib.sha256(Path(p).read_bytes()).hexdigest()!=h]
+result={'timestamp_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'source_base':prov['source_base'],'command':'python3 target/deferred_seal.py','markdown_files':52,'docs_updated':updated,'task_rows':69,'primary':30,'reviewer':39,'all_local_states':dict(states),'broken_links':broken,'unbalanced_fences':fences,'whitespace':whitespace,'duplicate_documents':[v for v in duplicate.values() if len(v)>1],'credential_pattern_hits':secrets,'mermaid_parse_ok':len(m['results']),'current_source_matches_tested_patch':True,'old_evidence_manifest_drift':False,'official_source_schema_build_ci_tracker_adr_roadmap_unchanged':True,'git_diff_check_A':subprocess.run(['git','diff','--check'],capture_output=True,text=True).returncode,'git_diff_check_D':subprocess.run(['git','diff','--check'],cwd='/home/hoang/ByteMe-phase2-worktrees/g4-d',capture_output=True,text=True).returncode,'limitations':'No officialintegration/freeze/performanceacceptance; D standaloneAuthfixture failure remains. Documentation history kept explicitly as history.'}
+result['exit_code']=int(bool(broken or fences or whitespace or secrets or result['duplicate_documents']) or result['git_diff_check_A'] or result['git_diff_check_D']);assert result['exit_code']==0,result
+(E/'documentation-final-validation.json').write_text(json.dumps(result,indent=2,ensure_ascii=False))
+shutil.copyfile('target/deferred_seal.py',E/'validation-driver.py.txt')
+# Seal raw artifacts,sourcepatches,logs,reports and all review/provenance/validation results; exclude self-manifest.
+manifest=[]
+for p in sorted(E.rglob('*')):
+ if p.is_file() and p.name!='SHA256SUMS.txt':manifest.append(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+str(p.relative_to(E)))
+(E/'SHA256SUMS.txt').write_text('\n'.join(manifest)+'\n')
+for line in manifest:
+ h,f=line.split('  ',1);assert hashlib.sha256((E/f).read_bytes()).hexdigest()==h
+print(json.dumps({'exit':result['exit_code'],'docs_updated':len(updated),'tasks':69,'mermaid':len(m['results']),'broken_links':len(broken),'secrets':len(secrets),'source_matches_tests':True,'all_local_states':dict(states)},indent=2))

@@ -1,0 +1,8 @@
+{
+  "ref": "origin/feature/g4-b-two-step-fetching",
+  "source_sha": "eaf259781062a8ef1be1ce08cf1f7f027bb6e677",
+  "extraction_command": "git archive eaf259781062a8ef1be1ce08cf1f7f027bb6e677 src pom.xml mvnw .mvn",
+  "artifact_sha256": "853e51fd293f3ac6fab82046cb70ed65e94a2e9a4ea165f586139e5ff8160221",
+  "snapshot_root": "target/hardening-20261201T061747Z/snapshot-B",
+  "tracked_source_changes": false
+}

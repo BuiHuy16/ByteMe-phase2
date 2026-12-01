@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="org.example.DatabaseDesignTests" time="30.67" tests="10" errors="0" skipped="0" failures="0" flakes="0">
+  <testcase name="sampleDataCannotBeLoadedTwice" classname="org.example.DatabaseDesignTests" time="0.935">
+    <system-out>2026-12-01T17:45:36.092+07:00  INFO 664994 --- [byteme] [           main] org.testcontainers.images.PullPolicy     : Image pull policy will be performed by: DefaultPullPolicy()
+2026-12-01T17:45:36.101+07:00  INFO 664994 --- [byteme] [           main] o.t.utility.ImageNameSubstitutor         : Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+2026-12-01T17:45:36.130+07:00  INFO 664994 --- [byteme] [           main] org.testcontainers.DockerClientFactory   : Testcontainers version: 1.21.4
+2026-12-01T17:45:36.517+07:00  INFO 664994 --- [byteme] [           main] o.t.d.DockerClientProviderStrategy       : Loaded org.testcontainers.dockerclient.UnixSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+2026-12-01T17:45:37.615+07:00  INFO 664994 --- [byteme] [           main] o.t.d.DockerClientProviderStrategy       : Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+2026-12-01T17:45:37.621+07:00  INFO 664994 --- [byteme] [           main] org.testcontainers.DockerClientFactory   : Docker host IP address is localhost
+2026-12-01T17:45:37.671+07:00  INFO 664994 --- [byteme] [           main] org.testcontainers.DockerClientFactory   : Connected to docker: 
+  Server Version: 29.1.3
+  API Version: 1.52
+  Operating System: Ubuntu 24.04.4 LTS
+  Total Memory: 13862 MB
+2026-12-01T17:45:37.769+07:00  INFO 664994 --- [byteme] [           main] tc.testcontainers/ryuk:0.12.0            : Creating container for image: testcontainers/ryuk:0.12.0
+2026-12-01T17:45:37.783+07:00  INFO 664994 --- [byteme] [           main] o.t.utility.RegistryAuthLocator          : Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: testcontainers/ryuk:0.12.0, configFile: /home/hoang/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /home/hoang/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+2026-12-01T17:45:38.080+07:00  INFO 664994 --- [byteme] [           main] tc.testcontainers/ryuk:0.12.0            : Container testcontainers/ryuk:0.12.0 is starting: 7cd1e0132a8d643b89d3163d9935bf158f6177bd25ea1f9cee13430947e1c1e0
+2026-12-01T17:45:39.016+07:00  INFO 664994 --- [byteme] [           main] tc.testcontainers/ryuk:0.12.0            : Container testcontainers/ryuk:0.12.0 started in PT1.24655911S
+2026-12-01T17:45:39.036+07:00  INFO 664994 --- [byteme] [           main] o.t.utility.RyukResourceReaper           : Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+2026-12-01T17:45:39.037+07:00  INFO 664994 --- [byteme] [           main] org.testcontainers.DockerClientFactory   : Checking the system...
+2026-12-01T17:45:39.038+07:00  INFO 664994 --- [byteme] [           main] org.testcontainers.DockerClientFactory   : ✔︎ Docker server version should be at least 1.6.0
+2026-12-01T17:45:39.048+07:00  INFO 664994 --- [byteme] [           main] tc.mysql:8.4                             : Creating container for image: mysql:8.4
+2026-12-01T17:45:39.218+07:00  INFO 664994 --- [byteme] [           main] tc.mysql:8.4                             : Container mysql:8.4 is starting: cddd3c193904c98dd75c823dd6c0446868b45d10c0fb4b799b456062ed3cf024
+2026-12-01T17:45:39.761+07:00  INFO 664994 --- [byteme] [           main] tc.mysql:8.4                             : Waiting for database connection to become available at jdbc:mysql://localhost:32800/byteme_database_design using query 'SELECT 1'
+2026-12-01T17:45:59.840+07:00  INFO 664994 --- [byteme] [           main] tc.mysql:8.4                             : Container mysql:8.4 started in PT20.792333527S
+2026-12-01T17:45:59.841+07:00  INFO 664994 --- [byteme] [           main] tc.mysql:8.4                             : Container is started (JDBC URL: jdbc:mysql://localhost:32800/byteme_database_design)
+2026-12-01T17:45:59.856+07:00  INFO 664994 --- [byteme] [           main] org.testcontainers.ext.ScriptUtils       : Executing database script from db/schema.sql
+2026-12-01T17:46:00.142+07:00  INFO 664994 --- [byteme] [           main] org.testcontainers.ext.ScriptUtils       : Executed database script from db/schema.sql in 285 ms.
+</system-out>
+  </testcase>
+  <testcase name="cartLinesAndReferencesStayConsistent" classname="org.example.DatabaseDesignTests" time="0.122" />
+  <testcase name="demoPasswordsAreBcryptHashes" classname="org.example.DatabaseDesignTests" time="2.336" />
+  <testcase name="orderTypeIsExplicitAndSupportedPaymentsAreAccepted" classname="org.example.DatabaseDesignTests" time="0.075" />
+  <testcase name="namesAndAccountIdentifiersCannotBeDuplicated" classname="org.example.DatabaseDesignTests" time="0.067" />
+  <testcase name="changingTheMenuPreservesOrderSnapshotsAndTotals" classname="org.example.DatabaseDesignTests" time="0.077" />
+  <testcase name="sampleDataHasExpectedCountsAndHistoricalTotals" classname="org.example.DatabaseDesignTests" time="0.782" />
+  <testcase name="schemaCanBeRerunWithoutChangingData" classname="org.example.DatabaseDesignTests" time="0.533" />
+  <testcase name="totalsFollowItemChangesWithoutUpdatingTheHeader" classname="org.example.DatabaseDesignTests" time="0.101" />
+  <testcase name="invalidUserEnumsAndMissingOrderTypeAreRejected" classname="org.example.DatabaseDesignTests" time="0.077" />
+</testsuite>

@@ -1,0 +1,55 @@
+{
+  "id": "D05-CD-compatibility",
+  "source_sha": "8d4dc396650f660e146fa557a70c9606e6368292",
+  "branch": "",
+  "workspace": "/home/hoang/ByteMe-phase2/target/deferred-20261201T103453Z/compatibility-CD",
+  "working_tree": " M src/main/java/org/example/config/SecurityConfiguration.java\n M src/test/java/org/example/AuthIntegrationTest.java\n?? src/test/java/org/example/FailClosedAuthorizationTest.java\n",
+  "patch_sha256": "468c8588eb6ba805a65217a590a5d3a0c5e5af879920f730d784bef8ca9f33bb",
+  "java_home": "/home/hoang/ByteMe-phase2/target/hardening-20261201T061747Z/jdk21",
+  "command": [
+    "./mvnw",
+    "--batch-mode",
+    "--no-transfer-progress",
+    "-Dstyle.color=never",
+    "-Dbyteme.evidence.dir=/home/hoang/ByteMe-phase2/docs/huyhoang/Evidence/deferred-20261201T103453Z/D05-CD-compatibility-cases",
+    "-Dbyteme.source.sha=8d4dc396650f660e146fa557a70c9606e6368292",
+    "-Dbyteme.patch.sha256=468c8588eb6ba805a65217a590a5d3a0c5e5af879920f730d784bef8ca9f33bb",
+    "-Dtest=AuthIntegrationTest,AuthWebAndServiceTest,ArchitectureTest,FailClosedAuthorizationTest",
+    "test"
+  ],
+  "start_utc": "2026-12-01T10:38:11.528194+00:00",
+  "end_utc": "2026-12-01T10:39:33.265411+00:00",
+  "exit_code": 0,
+  "tests": [
+    {
+      "name": "org.example.ArchitectureTest",
+      "tests": "7",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "org.example.AuthIntegrationTest",
+      "tests": "8",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "org.example.FailClosedAuthorizationTest",
+      "tests": "79",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "org.example.AuthWebAndServiceTest",
+      "tests": "10",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    }
+  ],
+  "official_acceptance": "REVIEW_DEFERRED",
+  "provisional": true
+}

@@ -1,0 +1,111 @@
+# Bộ tài liệu thực thi Phase2 — Nguyễn Văn Huy Hoàng
+
+> **Current deferred-review execution 01/12/2026:** [ledger](IMPLEMENTATION_EXECUTION_LOG.md) và [actual results](Evidence/deferred-20261201T103453Z/completion-final.json) supersede historical planning/readiness bên dưới. A full 164PASS; C+D snapshot 187PASS. D standalone 169 tests/1 failure do shared Auth fixture chưa nhận D-owned test-only policy. Không official acceptance/merge/freeze/benchmark. Human review hoãn theo yêu cầu người dùng; technical gates vẫn bắt buộc.
+
+> **Implementation 01/12/2026:** A-01 và D-01 đã có test code và runtime BEFORE evidence; cả hai **REVIEW_READY**, chưa ACCEPTED. Xem [execution ledger](IMPLEMENTATION_EXECUTION_LOG.md) để tiếp tục. A workspace là `feature/g4-a-pessimistic-locking`; D nằm ở worktree riêng `/home/hoang/ByteMe-phase2-worktrees/g4-d`. Không có production change, commit hoặc merge. Các snapshot hardening bên dưới được giữ như lịch sử.
+
+Bổ sung duy nhất một tài liệu điều phối: `IMPLEMENTATION_EXECUTION_LOG.md`, ghi cả 69 task, kết quả thật, reviewer handoff và resume. Raw evidence mới nằm trong `Evidence/implementation-20261201T080424Z/`; không thay evidence cũ.
+
+> **Hardening01/12/2026:** source SHA main không đổi; [readiness hiện hành](05_IMPLEMENTATION_READINESS_GATE.md), [runtime/preflight mới](Evidence/PREFLIGHT_EXECUTION_REPORT.md). Metadata30/11 và nhận định “khảo sát30/11” là lịch sử; không dùng chúng thay kết quả hardening hoặc official tracker.
+
+> Khảo sát30/11/2026 (Asia/Ho_Chi_Minh), branch `main`, SHA `b10fbe6c7706f525ee5ef47a4c79fe71b0cbc72c`.
+> Hardening01/12: audit/update docs, preflight compile/tests và isolated capability checks; generated artifacts trong ignored `target/`, tài liệu/evidence trong `docs/huyhoang/`.
+> Không sửa production/test/schema/POM/CI/official docs; có chạy baseline/snapshot tests cô lập; không official benchmark, commit/push/PR/merge/rebase/checkout hoặc đổi tracker/roadmap/ADRs.
+
+## Cách sử dụng
+
+Bắt đầu với [master plan](00_MASTER_EXECUTION_PLAN.md), [ownership](01_TASK_OWNERSHIP_MATRIX.md), [gap analysis](02_CURRENT_STATE_AND_GAP_ANALYSIS.md), [dependencies](03_TASK_DEPENDENCY_AND_CRITICAL_PATH.md), [risk/blockers](04_RISK_AND_BLOCKER_REGISTER.md). Sau đó đọc runbook A/D trước application change, review B/C trước integration, G5 trước freeze, G6 trước kết luận, G7 trước demo/nghiệm thu. [Discovery](DISCOVERY_SNAPSHOT.md) định danh source/branch; [evidence index](Evidence/EVIDENCE_INDEX.md) chỉ artifact thật; [RTM](G7/03_REQUIREMENTS_TRACEABILITY_MATRIX.md) nối requirement→task→ADR→design→source→test→evidence→result.
+
+Nguồn chính thức vẫn [TASK_TRACKER](../phase2/TASK_TRACKER.md), [workflow](../phase2/GIT_WORKFLOW.md), [ADRs](../phase2/03_ARCHITECTURE_DECISIONS.md) và approved plans. Bộ này bổ sung phân tích/cách thực thi, không nhân bản hay thay thế decision. Acceptance từng hàng được giữ trong gap cards/RTM để kiểm đủ điều kiện, không đánh dấu task hoàn thành theo số tài liệu.
+
+## Kết quả hardening hiện hành — 01/12/2026
+
+- [Readiness gate](05_IMPLEMENTATION_READINESS_GATE.md): **G4-A-01 và G4-D-01 READY cho test-only**; không mở A-02/A-03 hoặc G5–G7 bằng templates. Hai task B01/C01 có thể review-only với conditions; official ownership/status giữ nguyên.
+- Java mặc định17, process baseline dùng task-local Temurin21.0.12.1 từ image sẵn có. Compile/test-compile exit0; **main:90/90 tests pass**, gồm ba MySQL Testcontainers suites. Không cài package hệ thống/đổi global config.
+- Snapshot B **26 tests/1 ArchUnit failure**, xác nhận B-R01 PageRequest.of trong OrderService.list; query8/service13 pass. Snapshot C **39/39 selected tests pass**. BEFOREB01(8/3RED) và C01(7/2RED) có raw evidence độc lập, không checkout branch.
+- MySQL8.4.13 NOWAIT JDBC capability: vendor3572 khi holder giữ khóa, independent connections/rollback/timeline verified; **không là app G4-A-03 proof**. Budget<1s/holder>3s vẫn NEEDS_APPROVAL của Huy/team.
+- 30 primary/39 reviewer/69 task coverage giữ; task-specific acceptance mới vẫn PENDING theo dependency. B/C chưa merge main, A/D chưa production implementation, chưa integrated freeze/official AFTER.
+- Deadline merge02/12 là ngày mai so với current01/12; forecast55,5–90h Hoàng + waits không có cơ sở cam kết trong1–2ngày. [OD06](06_OPEN_DECISION_REGISTER.md) yêu cầu điều phối, không tự đổi dates/cắt criteria.
+
+[Actual preflight report](Evidence/PREFLIGHT_EXECUTION_REPORT.md) có commands/timestamps/exits/source/rawXML; [hardening report](DOCUMENTATION_HARDENING_REPORT.md) có19 findings,16 preparation gaps resolved,3 approval/owner/coordination actions còn mở. Documentation coverage không đồng nghĩa implementation acceptance.
+
+## Quy ước trạng thái
+
+| Nhãn nội dung | Ý nghĩa |
+|---|---|
+|VERIFIED |Có bằng chứng đúng phạm vi phép kiểm đã nêu; ví dụ checksum hoặc ancestry, không tự mở rộng sang runtime |
+|OBSERVED |Đọc trực tiếp source/artifact; branch-only luôn ghi ref/SHA |
+|PLANNED |Thiết kế/command/test-case/artifact đề xuất chưa implement/execute |
+|PENDING |Chờ implementation/evidence/decision; placeholder không là file đã tồn tại |
+|BLOCKED |Prerequisite cụ thể chưa đủ, không tự sửa tracker status |
+|INCONCLUSIVE |Evidence thiếu/khác protocol, chưa đủ kết luận; không bằng PASS |
+
+Assessment task dùng NOT_STARTED/PARTIALLY_IMPLEMENTED/IMPLEMENTED_UNVERIFIED/VERIFIED/BLOCKED/NEEDS_REVIEW/NOT_APPLICABLE; glossary không có nghĩa mọi trạng thái đều phải có task. NEEDS_REVIEW dùng B/C code đã thấy nhưng chưa xác minh/gates sau integration. Acceptance PASS/FAIL chỉ khi đủ evidence; hiện mọi AFTER criterion PENDING/INCONCLUSIVE.
+
+## Cấu trúc và mục đích từng file
+
+Giữ46 tài liệu ban đầu, chỉ thêm5 tài liệu tổng hợp cho hardening. Hardening có51 Markdown; execution thêm ledger thành52 Markdown. Raw logs/XML/JSON là evidence, không tài liệu để tăng số lượng. Danh mục dưới chỉ điều hướng; readiness và acceptance xem gate/RTM, không suy từ file tồn tại.
+
+| File | Mục đích | Task/phạm vi |
+|---|---|---|
+| [00_MASTER_EXECUTION_PLAN.md](00_MASTER_EXECUTION_PLAN.md) | Kế hoạch thực thi tổng thể | 30 primary +39 reviewer; critical path |
+| [01_TASK_OWNERSHIP_MATRIX.md](01_TASK_OWNERSHIP_MATRIX.md) | Ownership matrix — 30 primary và 39 reviewer | 69 task ownership |
+| [02_CURRENT_STATE_AND_GAP_ANALYSIS.md](02_CURRENT_STATE_AND_GAP_ANALYSIS.md) | Current state và gap analysis | 30 primary cards và reviewer gaps |
+| [03_TASK_DEPENDENCY_AND_CRITICAL_PATH.md](03_TASK_DEPENDENCY_AND_CRITICAL_PATH.md) | Dependency và critical path | 69 tasks/123 dependencies |
+| [04_RISK_AND_BLOCKER_REGISTER.md](04_RISK_AND_BLOCKER_REGISTER.md) | Risk, blocker và discrepancy register | Risks/blockers/discrepancies |
+| [05_IMPLEMENTATION_READINESS_GATE.md](05_IMPLEMENTATION_READINESS_GATE.md) | Implementation Readiness Gate — per task | 69 task GO/NO-GO |
+| [06_OPEN_DECISION_REGISTER.md](06_OPEN_DECISION_REGISTER.md) | Open Decision Register — hardening01/12/2026 | OD01…08 |
+| [07_CODING_EXECUTION_PLAYBOOK.md](07_CODING_EXECUTION_PLAYBOOK.md) | Coding Execution Playbook — prompts sẵn dùng khi gate mở | 8 checkpoints A/D/G5 +G5–G7 contracts |
+| [DISCOVERY_SNAPSHOT.md](DISCOVERY_SNAPSHOT.md) | Repository discovery snapshot | Repository/source/test/Git snapshot |
+| [DOCUMENTATION_HARDENING_REPORT.md](DOCUMENTATION_HARDENING_REPORT.md) | Documentation Hardening Report | 46-document audit/19 findings |
+| [Evidence/EVIDENCE_COLLECTION_GUIDE.md](Evidence/EVIDENCE_COLLECTION_GUIDE.md) | Hướng dẫn thu thập evidence | Reproducible evidence procedure |
+| [Evidence/EVIDENCE_GAP_REGISTER.md](Evidence/EVIDENCE_GAP_REGISTER.md) | Evidence gap register | Evidence gaps/closure |
+| [Evidence/EVIDENCE_INDEX.md](Evidence/EVIDENCE_INDEX.md) | Evidence index và provenance | Historical/static/preflight/runtime evidence |
+| [Evidence/PREFLIGHT_EXECUTION_REPORT.md](Evidence/PREFLIGHT_EXECUTION_REPORT.md) | Preflight execution report — actual results | Actual environment/build/tests/capability |
+| [G3/ARCHITECTURE_DECISION_REVIEW.md](G3/ARCHITECTURE_DECISION_REVIEW.md) | G3 — đối chiếu quyết định và publication | G3 |
+| [G4-A/01_CONCURRENCY_PROBLEM_ANALYSIS.md](G4-A/01_CONCURRENCY_PROBLEM_ANALYSIS.md) | Phân tích race và invariants | G4-A-01, G4-A-04, G4-A-05, G5-03 |
+| [G4-A/02_PESSIMISTIC_LOCKING_DESIGN.md](G4-A/02_PESSIMISTIC_LOCKING_DESIGN.md) | Thiết kế pessimistic locking | G4-A-02, G4-A-03, G4-A-04, G4-A-05 |
+| [G4-A/03_LOCK_ORDER_AND_TRANSACTION_DESIGN.md](G4-A/03_LOCK_ORDER_AND_TRANSACTION_DESIGN.md) | Lock graph và transaction design | G4-A-04, G4-A-05, G4-A-06 |
+| [G4-A/04_IMPLEMENTATION_PLAN.md](G4-A/04_IMPLEMENTATION_PLAN.md) | Kế hoạch triển khai A theo task | G4-A-01, G4-A-02, G4-A-03, G4-A-04, G4-A-05, G4-A-06, G4-A-07, G4-A-08, G4-A-09 |
+| [G4-A/05_CONCURRENCY_TEST_SPECIFICATION.md](G4-A/05_CONCURRENCY_TEST_SPECIFICATION.md) | Đặc tả kiểm thử concurrency | G4-A-01, G4-A-03, G4-A-08, G5-03 |
+| [G4-A/06_MYSQL_NO_WAIT_VERIFICATION.md](G4-A/06_MYSQL_NO_WAIT_VERIFICATION.md) | MySQL NO_WAIT runtime proof | G4-A-03; prerequisite G4-A-04/G4-A-05 |
+| [G4-A/07_CONFLICT_HANDLING_API_CONTRACT.md](G4-A/07_CONFLICT_HANDLING_API_CONTRACT.md) | Conflict handling và API contract | G4-A-07; G4-A-03/G4-A-08 |
+| [G4-A/08_REGRESSION_AND_ACCEPTANCE_PLAN.md](G4-A/08_REGRESSION_AND_ACCEPTANCE_PLAN.md) | Regression và acceptance A | G4-A-08; G5-01/G5-03; G6-12 |
+| [G4-A/09_PR_REVIEW_CHECKLIST.md](G4-A/09_PR_REVIEW_CHECKLIST.md) | Checklist review và handoff A | G4-A-09; Huy G4-B-07 |
+| [G4-D/01_AUTHORIZATION_BASELINE.md](G4-D/01_AUTHORIZATION_BASELINE.md) | Authorization baseline | G4-D-01 |
+| [G4-D/02_FAIL_CLOSED_SECURITY_DESIGN.md](G4-D/02_FAIL_CLOSED_SECURITY_DESIGN.md) | Thiết kế default-deny | G4-D-02, G4-D-04 |
+| [G4-D/03_ENDPOINT_ROLE_MATRIX.md](G4-D/03_ENDPOINT_ROLE_MATRIX.md) | Ma trận phân quyền 18 endpoint | G4-D-01, G4-D-03; G5-02 |
+| [G4-D/04_IMPLEMENTATION_PLAN.md](G4-D/04_IMPLEMENTATION_PLAN.md) | Kế hoạch triển khai D | G4-D-01, G4-D-02, G4-D-03, G4-D-04, G4-D-05, G4-D-06, G4-D-07 |
+| [G4-D/05_SECURITY_TEST_SPECIFICATION.md](G4-D/05_SECURITY_TEST_SPECIFICATION.md) | Đặc tả security tests | G4-D-01, G4-D-03, G4-D-04, G4-D-06 |
+| [G4-D/06_AUTH_REGRESSION_AND_INTEGRATION.md](G4-D/06_AUTH_REGRESSION_AND_INTEGRATION.md) | Auth regression và tích hợp C/D | G4-D-05, G4-D-06, G4-D-07; review G4-C-05/G4-C-06/G4-C-07 |
+| [G4-D/07_PR_REVIEW_CHECKLIST.md](G4-D/07_PR_REVIEW_CHECKLIST.md) | PR review D | G4-D-07; G4-D-06 |
+| [G5/01_FULL_REGRESSION_PLAN.md](G5/01_FULL_REGRESSION_PLAN.md) | Full regression trên integrated SHA | G5-01; review G5-02/G5-04/G5-05 |
+| [G5/02_CONCURRENCY_VERIFICATION_PLAN.md](G5/02_CONCURRENCY_VERIFICATION_PLAN.md) | Concurrency verification tích hợp | G5-03; G4-A-08; G6-12 |
+| [G5/03_FIX_AND_RETEST_PROCEDURE.md](G5/03_FIX_AND_RETEST_PROCEDURE.md) | Fix và focused retest | G5-06 |
+| [G5/04_CODE_FREEZE_REVIEW_CHECKLIST.md](G5/04_CODE_FREEZE_REVIEW_CHECKLIST.md) | Code Freeze review | Reviewer G5-07; G5-01/G5-03/G5-06 |
+| [G6/01_BENCHMARK_INCIDENT_PROCEDURE.md](G6/01_BENCHMARK_INCIDENT_PROCEDURE.md) | Benchmark incident support | G6-08; reviewer G6-01…07/G6-09/G6-10/G6-11/G6-13 |
+| [G6/02_CORRECTNESS_EVALUATION.md](G6/02_CORRECTNESS_EVALUATION.md) | Phương pháp đánh giá correctness và comparability | G6-12; G6-08; reviewer G6-10/G6-11/G6-13 |
+| [G6/03_ADR_ACCEPTANCE_MATRIX.md](G6/03_ADR_ACCEPTANCE_MATRIX.md) | Bốn ADR — acceptance ledger | G6-12; G7-03/G7-05 |
+| [G7/01_ARCHITECTURE_IMPROVEMENT_REPORT.md](G7/01_ARCHITECTURE_IMPROVEMENT_REPORT.md) | Báo cáo cải tiến kiến trúc | G7-01, G7-03; G6-12 |
+| [G7/02_ARCHITECTURE_DIAGRAMS.md](G7/02_ARCHITECTURE_DIAGRAMS.md) | Sơ đồ As-Is và To-Be | G7-02; G7-01/G7-03 |
+| [G7/03_REQUIREMENTS_TRACEABILITY_MATRIX.md](G7/03_REQUIREMENTS_TRACEABILITY_MATRIX.md) | Requirements Traceability Matrix | G7 |
+| [G7/04_QUALITY_ATTRIBUTE_ASSESSMENT.md](G7/04_QUALITY_ATTRIBUTE_ASSESSMENT.md) | Quality attributes — assessment có giới hạn | G7-05; G6-12 |
+| [G7/05_DEMO_SCRIPT.md](G7/05_DEMO_SCRIPT.md) | Kịch bản demo và fallback | G7-08; reviewer G7-10 |
+| [G7/06_DEFENSE_QA.md](G7/06_DEFENSE_QA.md) | Câu hỏi vấn đáp và câu trả lời có căn cứ | G7-08; reviewer G7-10 |
+| [G7/07_FINAL_ACCEPTANCE_CHECKLIST.md](G7/07_FINAL_ACCEPTANCE_CHECKLIST.md) | Final acceptance và requirements audit | G7-09; reviewer G7-11/G7-12 |
+| [G7/08_EMERGENCY_SUBMISSION_PROCEDURE.md](G7/08_EMERGENCY_SUBMISSION_PROCEDURE.md) | Emergency submission support | G7-13; reviewer G7-12 |
+| [README.md](README.md) | Bộ tài liệu thực thi Phase2 — Nguyễn Văn Huy Hoàng | Điều hướng toàn bộ tài liệu |
+| [Reviews/CROSS_PHASE_REVIEW_CHECKLIST.md](Reviews/CROSS_PHASE_REVIEW_CHECKLIST.md) | Cross-phase review checklist | Reviews |
+| [Reviews/G4-B_TWO_STEP_FETCHING_REVIEW.md](Reviews/G4-B_TWO_STEP_FETCHING_REVIEW.md) | Review G4-B — two-step fetching | Reviews |
+| [Reviews/G4-C_DEPENDENCY_BOUNDARIES_REVIEW.md](Reviews/G4-C_DEPENDENCY_BOUNDARIES_REVIEW.md) | Review G4-C — dependency boundaries | Reviews |
+| [IMPLEMENTATION_EXECUTION_LOG.md](IMPLEMENTATION_EXECUTION_LOG.md) | Local state, test results, review handoff, resume |69 Task IDs; A01/D01 executed |
+| [VALIDATION_REPORT.md](VALIDATION_REPORT.md) | Documentation self-review và validation | Hardening + execution validation |
+
+## Việc tiếp theo
+
+1. Hoàng bắt đầu A-01 và D-01 khi application work được yêu cầu; ưu tiên A-02→A-03 NO_WAIT proof trước A-04/A-05.
+2. Huy xử lý B-R01 và cung cấp integrated B/C reports sau rebase, tiếp tục đúng ownership; Hoàng review, không tiếp quản code.
+3. A integration/gate/cross-review/merge → B rebase/gate/merge → C rebase/gate/merge → D shared integration/gate/merge.
+4. G5 full/concurrency/API/query/security/Docker/fix/freeze → Huy official AFTER → Hoàng bốn-ADR evaluation → G7 finalization/rehearsal/acceptance/package/submission.
+
+Nếu hint0 không đúng MySQL hoặc cần đổi policy/ownership, ghi failure và mở architecture/coordination review; không tự đổi approved architecture. Nếu minimum AFTER thiếu, final report ghi NOT_MET/INCONCLUSIVE và vẫn hoàn thành nghĩa vụ báo cáo/nộp đúng hạn. [Validation report](VALIDATION_REPORT.md) phân biệt documentation coverage với task completion.

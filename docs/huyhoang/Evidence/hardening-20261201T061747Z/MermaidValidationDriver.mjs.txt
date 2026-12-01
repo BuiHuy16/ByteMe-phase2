@@ -1,0 +1,10 @@
+import fs from 'node:fs';import path from 'node:path';import {pathToFileURL} from 'node:url';
+const run=fs.readFileSync('target/hardening-current.txt','utf8').trim();
+const {JSDOM}=await import(pathToFileURL(path.resolve(run,'validator/node_modules/jsdom/lib/api.js')).href);
+const dom=new JSDOM('<!DOCTYPE html><html><body></body></html>');globalThis.window=dom.window;globalThis.document=dom.window.document;
+const {default:mermaid}=await import(pathToFileURL(path.resolve(run,'validator/node_modules/mermaid/dist/mermaid.esm.mjs')).href);mermaid.initialize({startOnLoad:false});
+function files(d){return fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(path.join(d,e.name)):e.name.endsWith('.md')?[path.join(d,e.name)]:[])}
+const started=new Date().toISOString();let results=[];
+for(const file of files('docs/huyhoang'))for(const m of fs.readFileSync(file,'utf8').matchAll(/```mermaid\n([\s\S]*?)```/g)){try{await mermaid.parse(m[1]);results.push({file,result:'PARSE_OK'});}catch(e){results.push({file,result:'FAIL',error:String(e)});}}
+const output={command:'node '+run+'/validate_mermaid.mjs',source_sha:'b10fbe6c7706f525ee5ef47a4c79fe71b0cbc72c',started_utc:started,ended_utc:new Date().toISOString(),mermaid_version:JSON.parse(fs.readFileSync(path.resolve(run,'validator/node_modules/mermaid/package.json'))).version,results,exit_code:results.some(r=>r.result==='FAIL')?1:0,limitations:'Syntax parse, not visual render or runtime architecture proof.'};
+fs.writeFileSync(run+'/mermaid-validation.json',JSON.stringify(output,null,2));console.log(JSON.stringify(output,null,2));process.exitCode=output.exit_code;

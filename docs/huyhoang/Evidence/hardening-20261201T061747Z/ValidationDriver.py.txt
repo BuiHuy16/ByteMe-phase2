@@ -1,0 +1,53 @@
+from pathlib import Path
+import re,json,urllib.parse,subprocess,hashlib,collections,datetime
+start=datetime.datetime.now(datetime.timezone.utc).isoformat();b=Path('docs/huyhoang');r=Path(Path('target/hardening-current.txt').read_text().strip());initial=json.loads((r/'initial-state.json').read_text());files=sorted(b.rglob('*.md'))
+broken=[];fences=[];white=[];duplicates=collections.defaultdict(list);secrets=[]
+for p in files:
+ t=p.read_text();duplicates[hashlib.sha256(t.encode()).hexdigest()].append(str(p))
+ if len(re.findall(r'^```',t,re.M))%2:fences.append(str(p))
+ for n,l in enumerate(t.splitlines(),1):
+  if l.rstrip()!=l:white.append([str(p),n])
+ for target in re.findall(r'\]\(([^)]+)\)',t):
+  dest=urllib.parse.unquote(target.strip('<>').split('#')[0])
+  if dest and '://' not in dest and not (p.parent/dest).exists():broken.append([str(p),target])
+rows=[]
+for l in Path('docs/phase2/TASK_TRACKER.md').read_text().splitlines():
+ if re.match(r'^\| G[3-7]-',l):
+  a=[s.strip() for s in l.strip('|').split('|')]
+  if len(a)==13:rows.append(a)
+ids={a[0] for a in rows};rtm=(b/'G7/03_REQUIREMENTS_TRACEABILITY_MATRIX.md').read_text();ready=(b/'05_IMPLEMENTATION_READINESS_GATE.md').read_text();graph={a[0]:re.findall(r'G\d(?:-[A-D])?-\d\d',a[9]) for a in rows}
+unknown=[(k,d) for k,ds in graph.items() for d in ds if d not in ids];active=set();visited=set();cycles=[]
+def visit(k):
+ if k in active:cycles.append(k);return
+ if k in visited:return
+ active.add(k)
+ for d in graph[k]:visit(d)
+ active.remove(k);visited.add(k)
+for k in graph:visit(k)
+missingrtm=[k for k in ids if len(re.findall(r'\| '+re.escape(k)+r' \(',rtm))!=1];missingready=[k for k in ids if len(re.findall(r'\| '+re.escape(k)+r' — ',ready))!=1];missingac=[a[0] for a in rows if a[11] not in rtm]
+classes={}
+for p in Path('src').rglob('*.java'):classes.setdefault(p.stem,[]).append(p.read_text())
+for snap in ['snapshot-B','snapshot-C']:
+ for p in (r/snap/'src').rglob('*.java'):classes.setdefault(p.stem,[]).append(p.read_text())
+inherited={'OrderRepository.save','FoodRepository.findById'}
+planned={'CartService.getItemsForCheckoutLocked','FoodService.reserveStocks','FoodService.releaseStocks','CartRepository.findByUserIdForUpdate','FoodRepository.findAllByIdForUpdate','FoodRepository.findByIdForUpdate','OrderRepository.findByIdForUpdate'}
+checked=set();proposed=set();unresolved=[]
+for p in files:
+ for cl,method in re.findall(r'\b([A-Z]\w+)\.([a-z]\w+)\b',p.read_text()):
+  key=cl+'.'+method
+  if method in ['java','class'] or cl not in classes:continue
+  if key in planned:proposed.add(key);continue
+  if key in inherited:checked.add(key);continue
+  checked.add(key)
+  if not any(re.search(r'\b'+re.escape(method)+r'\b',text) for text in classes[cl]):unresolved.append([str(p),key])
+acases=['A-C1','A-C2','A-C4','A-RB1','A-RB2','A-VALIDATE','A-ORDER','A-ASC','A-ADMIN','A-NW','A-TX'];missingcases=[k for k in acases if k not in rtm]
+tracked=[f for f,h in initial['tracked_hashes'].items() if not Path(f).is_file() or hashlib.sha256(Path(f).read_bytes()).hexdigest()!=h];archive=[f for f,h in initial['user_archives'].items() if hashlib.sha256(Path(f).read_bytes()).hexdigest()!=h]
+for p in b.rglob('*'):
+ if p.is_file() and p.suffix in ['.md','.log','.xml','.json','.txt']:
+  text=p.read_text(errors='replace')
+  if re.search(r'-----BEGIN (?:RSA )?PRIVATE KEY-----|\beyJ[A-Za-z0-9_-]{15,}\.[A-Za-z0-9_-]{15,}\.[A-Za-z0-9_-]{15,}|\bgh[pousr]_[A-Za-z0-9]{25,}|\$2[aby]\$\d\d\$[./A-Za-z0-9]{53}',text):secrets.append(str(p))
+changed=[f for f,h in initial['initial_doc_hashes'].items() if hashlib.sha256(Path(f).read_bytes()).hexdigest()!=h];newmd=[str(p) for p in files if str(p) not in initial['initial_doc_hashes']]
+counts=collections.Counter(re.findall(r'\| \*\*(READY_WITH_CONDITIONS|READY|BLOCKED|NEEDS_APPROVAL|PENDING_IMPLEMENTATION|PENDING_EVIDENCE|NOT_APPLICABLE)\*\* \|',ready))
+result={'source_sha':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'started_utc':start,'ended_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'command':'python3 '+str(r/'validate_docs.py'),'markdown_files':len(files),'original_updated':len(changed),'new_markdown':newmd,'primary_tasks':sum(a[4]=='Nguyễn Văn Huy Hoàng' for a in rows),'reviewer_tasks':sum(a[5]=='Nguyễn Văn Huy Hoàng' for a in rows),'rtm_task_count':len(ids),'dependency_nodes':len(graph),'dependency_edges':sum(len(x) for x in graph.values()),'unknown_dependencies':unknown,'cycles':cycles,'missing_rtm':missingrtm,'missing_readiness':missingready,'missing_exact_ac':missingac,'missing_A_case_mapping':missingcases,'readiness_counts':dict(counts),'broken_links':broken,'unbalanced_fences':fences,'whitespace':white,'duplicate_exact_documents':[v for v in duplicates.values() if len(v)>1],'existing_Class_member_refs_checked':len(checked),'planned_Class_member_refs_separate':sorted(proposed),'inherited_repository_symbols_verified':sorted(inherited),'unresolved_existing_symbols':unresolved,'credential_pattern_hits':secrets,'tracked_source_hash_drift':tracked,'user_archive_hash_drift':archive,'git_diff_head_names':subprocess.check_output(['git','diff','--name-only','HEAD'],text=True).splitlines(),'git_status':subprocess.check_output(['git','status','--short'],text=True)}
+failfields=['unknown_dependencies','cycles','missing_rtm','missing_readiness','missing_exact_ac','missing_A_case_mapping','broken_links','unbalanced_fences','whitespace','duplicate_exact_documents','unresolved_existing_symbols','credential_pattern_hits','tracked_source_hash_drift','user_archive_hash_drift','git_diff_head_names'];result['exit_code']=int(any(result[k] for k in failfields) or len(files)!=51 or len(newmd)!=5)
+(r/'documentation-validation.json').write_text(json.dumps(result,indent=2,ensure_ascii=False));print(json.dumps(result,indent=2,ensure_ascii=False));raise SystemExit(result['exit_code'])

@@ -1,0 +1,18 @@
+{
+  "response_status" : 409,
+  "response_body" : "{\"status\":409,\"code\":\"CONCURRENT_UPDATE\",\"message\":\"Dữ liệu đang được cập nhật đồng thời, vui lòng thử lại.\",\"path\":\"/repository-probe/FOOD\",\"fieldErrors\":[]}",
+  "cache_control" : "no-store",
+  "result" : "LOCAL_VERIFIED_PROVISIONAL_TARGET",
+  "kind" : "FOOD",
+  "source_sha" : "b10fbe6c7706f525ee5ef47a4c79fe71b0cbc72c",
+  "patch_sha256" : "2cb9ccf355d5955aa03c3481c3393afcd6c413c3f74cffe111dd093c1af2b3cd",
+  "holder_connection" : 10,
+  "contender_connection" : 11,
+  "contender_elapsed_ns" : 9678674,
+  "holder_lock_held_ns" : 3200311209,
+  "cause_chain" : [ "org.springframework.dao.PessimisticLockingFailureException", "org.hibernate.PessimisticLockException", "java.sql.SQLException vendor=3572 state=HY000" ],
+  "sql" : [ "select f1_0.id,f1_0.category_id,f1_0.description,f1_0.image_url,f1_0.name,f1_0.price,f1_0.status,f1_0.stock_quantity from foods f1_0 where f1_0.id in (?) order by f1_0.id for update nowait", "select f1_0.id,f1_0.category_id,f1_0.description,f1_0.image_url,f1_0.name,f1_0.price,f1_0.status,f1_0.stock_quantity from foods f1_0 where f1_0.id in (?) order by f1_0.id for update nowait", "select f1_0.id,f1_0.category_id,f1_0.description,f1_0.image_url,f1_0.name,f1_0.price,f1_0.status,f1_0.stock_quantity from foods f1_0 where f1_0.id in (?) order by f1_0.id for update nowait" ],
+  "target" : "PROVISIONAL_TECHNICAL_TARGET — HUMAN_APPROVAL_PENDING",
+  "scope" : "Actual ORM repositories -> transactional gateway -> real GlobalErrors; test-only route, production mutation proof still required",
+  "total_ns" : 3269987814
+}

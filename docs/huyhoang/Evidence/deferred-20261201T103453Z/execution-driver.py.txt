@@ -1,0 +1,32 @@
+from pathlib import Path
+import os,sys,subprocess,json,hashlib,datetime,re,xml.etree.ElementTree as ET
+ROOT=Path('/home/hoang/ByteMe-phase2');RUN=Path((ROOT/'target/deferred-current.txt').read_text());E=ROOT/'docs/huyhoang/Evidence'/RUN.name
+kind,eid,suites=sys.argv[1:4];cwd=ROOT if kind=='A' else Path('/home/hoang/ByteMe-phase2-worktrees/g4-d') if kind=='D' else Path(kind)
+jdk=ROOT/'target/hardening-20261201T061747Z/jdk21';env=os.environ.copy();env['JAVA_HOME']=str(jdk);env['PATH']=str(jdk/'bin')+os.pathsep+env['PATH']
+def safe(s):
+ s=re.sub(r'\x1b\[[0-9;]*[A-Za-z]','',s);s=re.sub(r'\beyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+','[REDACTED JWT]',s)
+ s=re.sub(r'-----BEGIN [^-]*PRIVATE KEY-----.*?-----END [^-]*PRIVATE KEY-----','[REDACTED PRIVATE KEY]',s,flags=re.S)
+ s=re.sub(r'(?i)(["\']?(?:password|confirmPassword|accessToken|passwordHash)["\']?\s*[:=]\s*["\']?)[^"\'\s,;}]+',r'\1[REDACTED]',s)
+ return re.sub(r'\$2[aby]\$\d{2}\$[./A-Za-z0-9]{53}','[REDACTED BCRYPT]',s)
+patch=subprocess.check_output(['git','diff','--binary','HEAD'],cwd=cwd,text=True)
+for p in subprocess.check_output(['git','ls-files','--others','--exclude-standard','src'],cwd=cwd,text=True).splitlines():
+ patch+=subprocess.run(['git','diff','--no-index','--','/dev/null',p],cwd=cwd,capture_output=True,text=True).stdout
+(E/(eid+'.patch')).write_text(patch);digest=hashlib.sha256(patch.encode()).hexdigest();sha=subprocess.check_output(['git','rev-parse','HEAD'],cwd=cwd,text=True).strip()
+args=['./mvnw','--batch-mode','--no-transfer-progress','-Dstyle.color=never','-Dbyteme.evidence.dir='+str(E/(eid+'-cases')),'-Dbyteme.source.sha='+sha,'-Dbyteme.patch.sha256='+digest]
+if suites!='ALL':args+=['-Dtest='+suites]
+args+=sys.argv[4:] or ['test']
+start=datetime.datetime.now(datetime.timezone.utc);print('START',eid,flush=True)
+try:
+ p=subprocess.run(args,cwd=cwd,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=1100);code=p.returncode;out=p.stdout
+except subprocess.TimeoutExpired as err:code=124;out=(err.stdout or b'').decode(errors='replace') if isinstance(err.stdout,bytes) else (err.stdout or '')
+end=datetime.datetime.now(datetime.timezone.utc);(E/(eid+'.log')).write_text(safe(out));dest=E/(eid+'-surefire');dest.mkdir();counts=[]
+for f in (cwd/'target/surefire-reports').glob('TEST-*.xml'):
+ # Capture only reports modified by this invocation, avoiding old inventory.
+ if f.stat().st_mtime < start.timestamp()-1:continue
+ t=ET.parse(f);n=t.getroot();props=n.find('properties')
+ if props is not None:n.remove(props)
+ for node in n.iter():
+  if node.text:node.text=safe(node.text)
+ t.write(dest/f.name,encoding='utf-8',xml_declaration=True);counts.append({k:n.attrib.get(k,'0') for k in ['name','tests','failures','errors','skipped']})
+record={'id':eid,'source_sha':sha,'branch':subprocess.check_output(['git','branch','--show-current'],cwd=cwd,text=True).strip(),'workspace':str(cwd),'working_tree':subprocess.check_output(['git','status','--short'],cwd=cwd,text=True),'patch_sha256':digest,'java_home':str(jdk),'command':args,'start_utc':start.isoformat(),'end_utc':end.isoformat(),'exit_code':code,'tests':counts,'official_acceptance':'REVIEW_DEFERRED','provisional':True}
+(E/(eid+'.json')).write_text(json.dumps(record,ensure_ascii=False,indent=2));print('END',eid,'exit',code,json.dumps(counts),flush=True)

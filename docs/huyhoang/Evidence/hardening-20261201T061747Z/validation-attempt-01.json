@@ -1,0 +1,58 @@
+{
+  "source_sha": "b10fbe6c7706f525ee5ef47a4c79fe71b0cbc72c",
+  "started_utc": "2026-12-01T06:56:22.848051+00:00",
+  "ended_utc": "2026-12-01T06:56:24.415075+00:00",
+  "command": "python3 target/hardening-20261201T061747Z/validate_docs.py",
+  "markdown_files": 51,
+  "original_updated": 46,
+  "new_markdown": [
+    "docs/huyhoang/05_IMPLEMENTATION_READINESS_GATE.md",
+    "docs/huyhoang/06_OPEN_DECISION_REGISTER.md",
+    "docs/huyhoang/07_CODING_EXECUTION_PLAYBOOK.md",
+    "docs/huyhoang/DOCUMENTATION_HARDENING_REPORT.md",
+    "docs/huyhoang/Evidence/PREFLIGHT_EXECUTION_REPORT.md"
+  ],
+  "primary_tasks": 30,
+  "reviewer_tasks": 39,
+  "rtm_task_count": 69,
+  "dependency_nodes": 69,
+  "dependency_edges": 123,
+  "unknown_dependencies": [],
+  "cycles": [],
+  "missing_rtm": [],
+  "missing_readiness": [],
+  "missing_exact_ac": [],
+  "missing_A_case_mapping": [],
+  "readiness_counts": {
+    "NOT_APPLICABLE": 4,
+    "READY": 2,
+    "BLOCKED": 61,
+    "READY_WITH_CONDITIONS": 2
+  },
+  "broken_links": [],
+  "unbalanced_fences": [],
+  "whitespace": [],
+  "duplicate_exact_documents": [],
+  "existing_Class_member_refs_checked": 25,
+  "planned_Class_member_refs_separate": [],
+  "unresolved_existing_symbols": [
+    [
+      "docs/huyhoang/DOCUMENTATION_HARDENING_REPORT.md",
+      "Food.idASC"
+    ],
+    [
+      "docs/huyhoang/G4-A/03_LOCK_ORDER_AND_TRANSACTION_DESIGN.md",
+      "OrderRepository.save"
+    ],
+    [
+      "docs/huyhoang/G4-A/05_CONCURRENCY_TEST_SPECIFICATION.md",
+      "FoodRepository.findById"
+    ]
+  ],
+  "credential_pattern_hits": [],
+  "tracked_source_hash_drift": [],
+  "user_archive_hash_drift": [],
+  "git_diff_head_names": [],
+  "git_status": "?? docs.zip\n?? docs/huyhoang.zip\n?? docs/huyhoang/\n",
+  "exit_code": 1
+}

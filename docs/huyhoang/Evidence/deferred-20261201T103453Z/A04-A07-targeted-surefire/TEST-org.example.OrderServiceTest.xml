@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="org.example.OrderServiceTest" time="1.323" tests="10" errors="0" skipped="0" failures="1" flakes="0">
+  <testcase name="confirmIsPendingToConfirmedOnly" classname="org.example.OrderServiceTest" time="0.872" />
+  <testcase name="ownershipIsCheckedBeforeAnyMutation" classname="org.example.OrderServiceTest" time="0.048" />
+  <testcase name="customerCanOnlyCancelPendingAndStockIsRestoredOnceInSortedBatch" classname="org.example.OrderServiceTest" time="0.141">
+    <failure message="&#10;Wanted but not invoked:&#10;foodService.releaseStocks({1L = 2});&#10;-&gt; at org.example.service.FoodService.releaseStocks(FoodService.java:148)&#10;&#10;However, there was exactly 1 interaction with this mock:&#10;foodService.releaseStocks(&#10;    {1L = 2, 3L = 1, 7L = 4}&#10;);&#10;-&gt; at org.example.service.OrderService.moveTo(OrderService.java:143)&#10;&#10;" type="Wanted but not invoked">Wanted but not invoked:
+foodService.releaseStocks({1L = 2});
+-&gt; at org.example.service.FoodService.releaseStocks(FoodService.java:148)
+
+However, there was exactly 1 interaction with this mock:
+foodService.releaseStocks(
+    {1L = 2, 3L = 1, 7L = 4}
+);
+-&gt; at org.example.service.OrderService.moveTo(OrderService.java:143)
+
+
+	at org.example.service.FoodService.releaseStocks(FoodService.java:148)
+	at org.example.OrderServiceTest.customerCanOnlyCancelPendingAndStockIsRestoredOnceInSortedBatch(OrderServiceTest.java:257)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+</failure>
+  </testcase>
+  <testcase name="checkoutUsesServerPricesInCartOrderAndClearsCartLast" classname="org.example.OrderServiceTest" time="0.03" />
+  <testcase name="customerListIsAlwaysScopedAndEmployeeDefaultsToActiveOrders" classname="org.example.OrderServiceTest" time="0.054" />
+  <testcase name="emptyCartOrFoodFailureNeverSavesOrClears" classname="org.example.OrderServiceTest" time="0.024" />
+  <testcase name="appliesOrderTypeRulesBeforeCallingCart" classname="org.example.OrderServiceTest" time="0.008" />
+  <testcase name="everyStatusTransitionMatchesServingTypeAndConfirmationMetadata" classname="org.example.OrderServiceTest" time="0.064" />
+  <testcase name="deliveryKeepsTrimmedRecipientAndBlankNoteBecomesNull" classname="org.example.OrderServiceTest" time="0.015" />
+  <testcase name="missingCartIsEmptyCartAndDoesNotTouchFoodsOrOrders" classname="org.example.OrderServiceTest" time="0.011" />
+</testsuite>

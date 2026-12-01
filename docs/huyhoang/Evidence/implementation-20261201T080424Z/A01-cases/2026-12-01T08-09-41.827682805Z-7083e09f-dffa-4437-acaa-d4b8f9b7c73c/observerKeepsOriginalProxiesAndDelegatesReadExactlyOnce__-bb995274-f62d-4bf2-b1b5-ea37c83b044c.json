@@ -1,0 +1,25 @@
+{
+  "task_id" : "G4-A-01",
+  "source_sha" : "b10fbe6c7706f525ee5ef47a4c79fe71b0cbc72c",
+  "working_tree_patch_sha256" : "71c871bee58f0b25930ac4ca4888f81f24046a96dbe3a79646cc2505396d5913",
+  "profile" : "BASELINE_READ_SCHEDULE",
+  "case" : "observerKeepsOriginalProxiesAndDelegatesReadExactlyOnce()",
+  "classification" : "INCONCLUSIVE_NOT_CLASSIFIED",
+  "application_nowait_acceptance" : false,
+  "elapsed_budget_approval" : "PENDING_OD01",
+  "harness_failures" : [ ],
+  "events" : [ {
+    "actor" : "single",
+    "event" : "SQL select f1_0.id,f1_0.category_id,f1_0.description,f1_0.image_url,f1_0.name,f1_0.price,f1_0.status,f1_0.stock_quantity from foods f1_0 where f1_0.id=?",
+    "elapsed_ns" : 33031009,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "single",
+    "event" : "COMMIT",
+    "elapsed_ns" : 36598445,
+    "connection_id" : 10,
+    "transaction_active" : true
+  } ],
+  "observations" : { }
+}

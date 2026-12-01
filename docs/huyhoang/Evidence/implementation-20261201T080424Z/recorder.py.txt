@@ -1,0 +1,30 @@
+from pathlib import Path
+import os,sys,json,datetime,subprocess,re,hashlib,shlex
+ROOT=Path.cwd(); RUN=Path((ROOT/'target/implementation-current.txt').read_text().strip()).resolve(); EVID=ROOT/'docs/huyhoang/Evidence'/RUN.name; EVID.mkdir(exist_ok=True)
+records=json.loads((EVID/'execution.json').read_text()) if (EVID/'execution.json').exists() else []
+def sanitize(s):
+ s=re.sub(r'\x1b\[[0-9;]*[A-Za-z]','',s)
+ s=re.sub(r'-----BEGIN [^-]*PRIVATE KEY-----.*?-----END [^-]*PRIVATE KEY-----','[REDACTED PRIVATE KEY]',s,flags=re.S)
+ s=re.sub(r'\beyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+','[REDACTED JWT]',s)
+ s=re.sub(r'(?i)(Bearer\s+)[A-Za-z0-9_.-]{12,}',r'\1[REDACTED]',s)
+ s=re.sub(r'(?i)(["\']?(?:password|confirmPassword|accessToken|passwordHash|MYSQL_ROOT_PASSWORD|MYSQL_PASSWORD)["\']?\s*[:=]\s*["\']?)[^"\'\s,;}]+',r'\1[REDACTED]',s)
+ s=re.sub(r'\$2[aby]\$\d{2}\$[./A-Za-z0-9]{53}','[REDACTED BCRYPT]',s)
+ for value in ['Sample-Test-Password','ByteMeDemo!2026','local-development-only']:s=s.replace(value,'[REDACTED TEST FIXTURE]')
+ return s
+
+def command(eid,args,env=None,timeout=900,cwd=ROOT):
+ started=datetime.datetime.now(datetime.timezone.utc);print('START',eid,flush=True)
+ try:
+  p=subprocess.run(args,cwd=cwd,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,errors='replace',timeout=timeout)
+  code=p.returncode;out=p.stdout
+ except subprocess.TimeoutExpired as e:
+  code=124;out=(e.stdout or b'').decode(errors='replace') if isinstance(e.stdout,bytes) else (e.stdout or '')
+  out+='\n[COMMAND TIMEOUT]\n'
+ except OSError as e:code=127;out=str(e)
+ ended=datetime.datetime.now(datetime.timezone.utc);safe=sanitize(out)
+ (EVID/(eid+'.log')).write_text(safe)
+ row={'evidence_id':eid,'source_sha':json.loads((RUN/'initial-state.json').read_text())['source_sha'],'command':shlex.join(args),'cwd':str(cwd),'started_utc':started.isoformat(),'ended_utc':ended.isoformat(),'exit_code':code,'elapsed_seconds':(ended-started).total_seconds(),'artifact':str((EVID/(eid+'.log')).relative_to(ROOT)),'environment':('task-local JDK21' if env and env.get('JAVA_HOME','').endswith('jdk21') else 'host default'),'reviewer_status':'PENDING','working_tree':subprocess.check_output(['git','status','--short'],cwd=cwd,text=True),'branch':subprocess.check_output(['git','branch','--show-current'],cwd=cwd,text=True).strip()}
+ records.append(row);(EVID/'execution.json').write_text(json.dumps(records,indent=2,ensure_ascii=False));(RUN/'evidence-path.txt').write_text(str(EVID.relative_to(ROOT)))
+ print('END',eid,'exit',code,'seconds',row['elapsed_seconds'],flush=True)
+ return code,out
+

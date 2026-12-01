@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="org.example.ArchitectureTest" time="5.915" tests="5" errors="0" skipped="0" failures="0" flakes="0">
+  <testcase name="servicesDoNotDependOnControllers" classname="org.example.ArchitectureTest" time="0.306">
+    <system-out>17:48:29.529 [main] INFO com.tngtech.archunit.core.PluginLoader -- Detected Java version 21.0.12.1
+</system-out>
+  </testcase>
+  <testcase name="businessLayerDoesNotUseWebFrameworkOrDatabaseLibraries" classname="org.example.ArchitectureTest" time="0.016" />
+  <testcase name="businessLayerDoesNotCallJpaSpecificRepositoryMethods" classname="org.example.ArchitectureTest" time="0.048" />
+  <testcase name="repositoriesDoNotDependOnControllers" classname="org.example.ArchitectureTest" time="0.016" />
+  <testcase name="controllersGoThroughServices" classname="org.example.ArchitectureTest" time="0.021" />
+</testsuite>

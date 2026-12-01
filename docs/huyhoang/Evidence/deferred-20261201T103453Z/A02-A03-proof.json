@@ -1,0 +1,41 @@
+{
+  "id": "A02-A03-proof",
+  "source_sha": "b10fbe6c7706f525ee5ef47a4c79fe71b0cbc72c",
+  "branch": "feature/g4-a-pessimistic-locking",
+  "workspace": "/home/hoang/ByteMe-phase2",
+  "working_tree": " M src/main/java/org/example/repository/CartRepository.java\n M src/main/java/org/example/repository/FoodRepository.java\n M src/main/java/org/example/repository/OrderRepository.java\n?? docs.zip\n?? docs/huyhoang.zip\n?? docs/huyhoang/\n?? src/test/java/org/example/OrderConcurrencyIntegrationTest.java\n?? src/test/java/org/example/RepositoryNowaitIntegrationTest.java\n",
+  "patch_sha256": "4119135e5a78b8f0aac28f36d021590ab7d13249a09733fdb78e96314e83e304",
+  "java_home": "/home/hoang/ByteMe-phase2/target/hardening-20261201T061747Z/jdk21",
+  "command": [
+    "./mvnw",
+    "--batch-mode",
+    "--no-transfer-progress",
+    "-Dstyle.color=never",
+    "-Dbyteme.evidence.dir=/home/hoang/ByteMe-phase2/docs/huyhoang/Evidence/deferred-20261201T103453Z/A02-A03-proof-cases",
+    "-Dbyteme.source.sha=b10fbe6c7706f525ee5ef47a4c79fe71b0cbc72c",
+    "-Dbyteme.patch.sha256=4119135e5a78b8f0aac28f36d021590ab7d13249a09733fdb78e96314e83e304",
+    "-Dtest=RepositoryNowaitIntegrationTest,ArchitectureTest",
+    "test"
+  ],
+  "start_utc": "2026-12-01T10:36:05.724514+00:00",
+  "end_utc": "2026-12-01T10:37:11.720173+00:00",
+  "exit_code": 0,
+  "tests": [
+    {
+      "name": "org.example.ArchitectureTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "org.example.RepositoryNowaitIntegrationTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    }
+  ],
+  "official_acceptance": "REVIEW_DEFERRED",
+  "provisional": true
+}

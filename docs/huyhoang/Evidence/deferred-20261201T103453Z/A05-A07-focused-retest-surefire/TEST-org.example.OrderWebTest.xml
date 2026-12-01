@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="org.example.OrderWebTest" time="7.326" tests="10" errors="0" skipped="0" failures="0" flakes="0">
+  <testcase name="missingOrTooLongFieldsAre400WithFieldErrors" classname="org.example.OrderWebTest" time="0.632">
+    <system-out>17:43:25.633 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [org.example.OrderWebTest]: OrderWebTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+17:43:26.081 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration org.example.Application for test class org.example.OrderWebTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-01T17:43:27.245+07:00  INFO 660284 --- [byteme] [           main] org.example.OrderWebTest                 : Starting OrderWebTest using Java 21.0.12.1 with PID 660284 (started by hoang in /home/hoang/ByteMe-phase2)
+2026-12-01T17:43:27.249+07:00  INFO 660284 --- [byteme] [           main] org.example.OrderWebTest                 : The following 1 profile is active: "test"
+2026-12-01T17:43:31.383+07:00  INFO 660284 --- [byteme] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-01T17:43:31.384+07:00  INFO 660284 --- [byteme] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-01T17:43:31.388+07:00  INFO 660284 --- [byteme] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+2026-12-01T17:43:31.486+07:00  INFO 660284 --- [byteme] [           main] org.example.OrderWebTest                 : Started OrderWebTest in 5.258 seconds (process running for 18.359)
+</system-out>
+  </testcase>
+  <testcase name="creationReturnsLocationAndServerCalculatedSnapshot" classname="org.example.OrderWebTest" time="0.091" />
+  <testcase name="allThreeStatusEndpointsCallTheCorrectUseCase" classname="org.example.OrderWebTest" time="0.04" />
+  <testcase name="unauthenticatedAndWrongRolesNeverReachService" classname="org.example.OrderWebTest" time="0.043" />
+  <testcase name="lockConflictsAre409RetryableInsteadOf500" classname="org.example.OrderWebTest" time="0.024">
+    <system-out>2026-12-01T17:43:32.335+07:00  WARN 660284 --- [byteme] [           main] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Deadlock found when trying to get lock
+2026-12-01T17:43:32.343+07:00  WARN 660284 --- [byteme] [           main] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Lock wait timeout exceeded
+</system-out>
+  </testcase>
+  <testcase name="listAndDetailReturnPageAndSnapshot" classname="org.example.OrderWebTest" time="0.055" />
+  <testcase name="numericEnumsAre400AndNeverReachService" classname="org.example.OrderWebTest" time="0.07" />
+  <testcase name="subjectThatIsNotADatabaseIdIsForbidden" classname="org.example.OrderWebTest" time="0.022" />
+  <testcase name="businessFailuresHaveExplicitJsonStatus" classname="org.example.OrderWebTest" time="0.055" />
+  <testcase name="malformedBodiesIdsAndEnumsAre400" classname="org.example.OrderWebTest" time="0.05" />
+</testsuite>

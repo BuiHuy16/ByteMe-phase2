@@ -1,0 +1,40 @@
+# Emergency submission support
+
+## Preparation after local implementation
+
+G7-13 remains externally blocked: no approvedfinalpackage,officialfreeze/benchmarkfinalization or actualsubmissionincident. Do not fabricate receipt/no-incidentclosure. Preserve A/D featurepatches,source/evidence hashes,run manifests and knownlimitations from [current ledger](../IMPLEMENTATION_EXECUTION_LOG.md). Before emergency action,verify approvedpackageSHA/checksum and ownerpermission; read-only `sha256sum <approved-package>` placeholder is a futurecheck,not currentevidence. If approval absent,preservepackage/evidence and notify responsibleowner through authorizedchannel; no automatic sending/submission. Emergency fallback must keep actual acceptance limitations and same approvedpackage; never silently swap localA/D source for finalintegratedartifact.
+
+
+> **Hardening01/12/2026:** source SHA main không đổi; [readiness hiện hành](../05_IMPLEMENTATION_READINESS_GATE.md), [runtime/preflight mới](../Evidence/PREFLIGHT_EXECUTION_REPORT.md). Metadata30/11 và nhận định “khảo sát30/11” là lịch sử; không dùng chúng thay kết quả hardening hoặc official tracker.
+
+> Pre-draft thực chất, ngày30/11/2026 · main `b10fbe6c7706f525ee5ef47a4c79fe71b0cbc72c`.
+> Task: G7-13; reviewer G7-12. OBSERVED/PLANNED được tách; kết quả AFTER PENDING. Không có sign-off giả.
+> Nguồn: [requirements](../../phase2/00_REQUIREMENTS_AND_BASELINE.md), [ADRs](../../phase2/03_ARCHITECTURE_DECISIONS.md), [tracker](../../phase2/TASK_TRACKER.md).
+
+## Entry và scope
+
+Chờ approved package G7-11. Huy primary official submission; Hoàng hỗ trợ upload/access incident và review receipt. Hạn09/12/2026; không tạo giờ cutoff chính thức nếu chưa có quy định. Hiện chưa package/incident, status PENDING, không tự NOT_APPLICABLE.
+
+## Runbook
+
+1. Trước submission, lưu approved package filename/size/SHA256, evidence index và authorized destination do dự án cung cấp; xác minh cả hai truy cập được. Không archive login credentials/token.
+2. Nếu upload lỗi, ghi UTC/local time,error/redacted screenshot/log,operator,destination,package checksum,attempt result. Kiểm mạng/quota/access bằng thao tác không đổi nội dung accepted.
+3. Huy chọn kênh nộp dự phòng theo quy định đã có; nếu chưa có kênh, liên hệ người có thẩm quyền theo quy trình người dùng, không tự gửi email/tin nhắn hoặc publish dữ liệu. Hoàng không đổi nội dung report/code để lách giới hạn upload.
+4. Retry chỉ là upload lại cùng checksum sau lỗi truyền tải; tránh duplicate submissions ngoài quy định. Nếu cần repack hợp lệ, Huy/reviewer kiểm exact content và checksum manifest mới, giữ old package, không sửa acceptance claims hoặc app code.
+5. Xác minh receipt/link đọc được, đúng package/time và checksum nếu hệ thống hỗ trợ; cả hai ghi verification. Huy ghi official task record khi được phép. Hoàng đóng incident log; không có incident thì no-incident closure gắn receipt thật.
+
+## Acceptance / open issues
+
+Không có unauthorized content change, mọi action có log/review và submission continuity bảo vệ. Destination/upload cutoff/account access/recovery contact chưa có trong source đang đọc → PENDING điều phối, không bịa. Receipt chỉ tồn tại sau submit, không coi docs preparation là submit DONE.
+
+## Completion checklist
+
+- [ ] Cập nhật đúng integrated/frozen source và evidence thật sau entry dependencies.
+- [ ] Mỗi kết luận gắn criterion/result/limitation, reviewer kiểm tra độc lập.
+- [ ] Không dùng pre-draft này để đánh task DONE hoặc thay approval chính thức.
+
+## Hardening 01/12 — actual observations và finalization boundary
+
+Pre-draft được cập nhật với [preflight](../Evidence/PREFLIGHT_EXECUTION_REPORT.md):main 90/90baselinepass;B latest26 tests/1architecturefailure (PageRequest source boundary);C selected39/39 pass;NOWAITJDBCcapability/errorconversion/rollback trênMySQL8.4.13. Đây là observations có source/provenance,không fourmergedADRs hoặc officialAFTER. Không ghi cảbốn cải tiếnPASS,tăngsecurity/performance tổng thể hoặc approvedreview cá nhân từ dữ liệu này.
+
+G7 primary dependencies giữ [taskcards](../02_CURRENT_STATE_AND_GAP_ANALYSIS.md)/[per-taskgate](../05_IMPLEMENTATION_READINESS_GATE.md). Input/output/recovery contracts ở [playbook](../07_CODING_EXECUTION_PLAYBOOK.md);đổi PLANNED refs thành existingartifacts chỉ khi thực sự có. Final claims phải linkrequirement→task→ADR→design→actualsource/test→rawapplicableevidence→criterionresult. Demo/rehearsal/submission task cần actualexecution/receipt hoặc no-incidentclosure,không templates/sign-off giả. Knownlimitations:context/testharness applicationwiring chưaverify,newlocks/denyAll chưaimplement,B-R01 chưafix,integrated/freeze/AFTER chưa có;rolepolicy/ownership không bị sửa tronghardening.

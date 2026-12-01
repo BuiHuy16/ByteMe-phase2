@@ -1,0 +1,317 @@
+[
+  {
+    "case": "repetition 10 of 45",
+    "actual_contender_food_nowait_sql": true,
+    "vendor3572_observed": true,
+    "holder_waits_for_contender_transaction_completion": "scenario.afterTargetLock source + winner/contender events",
+    "eligible": true
+  },
+  {
+    "case": "repetition 11 of 45",
+    "actual_contender_food_nowait_sql": true,
+    "vendor3572_observed": true,
+    "holder_waits_for_contender_transaction_completion": "scenario.afterTargetLock source + winner/contender events",
+    "eligible": true
+  },
+  {
+    "case": "repetition 12 of 45",
+    "actual_contender_food_nowait_sql": true,
+    "vendor3572_observed": true,
+    "holder_waits_for_contender_transaction_completion": "scenario.afterTargetLock source + winner/contender events",
+    "eligible": true
+  },
+  {
+    "case": "repetition 13 of 45",
+    "actual_contender_food_nowait_sql": true,
+    "vendor3572_observed": true,
+    "holder_waits_for_contender_transaction_completion": "scenario.afterTargetLock source + winner/contender events",
+    "eligible": true
+  },
+  {
+    "case": "repetition 14 of 45",
+    "actual_contender_food_nowait_sql": true,
+    "vendor3572_observed": true,
+    "holder_waits_for_contender_transaction_completion": "scenario.afterTargetLock source + winner/contender events",
+    "eligible": true
+  },
+  {
+    "case": "repetition 15 of 45",
+    "actual_contender_food_nowait_sql": true,
+    "vendor3572_observed": true,
+    "holder_waits_for_contender_transaction_completion": "scenario.afterTargetLock source + winner/contender events",
+    "eligible": true
+  },
+  {
+    "case": "repetition 16 of 45",
+    "actual_contender_food_nowait_sql": true,
+    "vendor3572_observed": true,
+    "holder_waits_for_contender_transaction_completion": "scenario.afterTargetLock source + winner/contender events",
+    "eligible": true
+  },
+  {
+    "case": "repetition 17 of 45",
+    "actual_contender_food_nowait_sql": true,
+    "vendor3572_observed": true,
+    "holder_waits_for_contender_transaction_completion": "scenario.afterTargetLock source + winner/contender events",
+    "eligible": true
+  },
+  {
+    "case": "repetition 18 of 45",
+    "actual_contender_food_nowait_sql": true,
+    "vendor3572_observed": true,
+    "holder_waits_for_contender_transaction_completion": "scenario.afterTargetLock source + winner/contender events",
+    "eligible": true
+  },
+  {
+    "case": "repetition 19 of 45",
+    "actual_contender_food_nowait_sql": true,
+    "vendor3572_observed": true,
+    "holder_waits_for_contender_transaction_completion": "scenario.afterTargetLock source + winner/contender events",
+    "eligible": true
+  },
+  {
+    "case": "repetition 1 of 45",
+    "actual_contender_food_nowait_sql": true,
+    "vendor3572_observed": true,
+    "holder_waits_for_contender_transaction_completion": "scenario.afterTargetLock source + winner/contender events",
+    "eligible": true
+  },
+  {
+    "case": "repetition 20 of 45",
+    "actual_contender_food_nowait_sql": true,
+    "vendor3572_observed": true,
+    "holder_waits_for_contender_transaction_completion": "scenario.afterTargetLock source + winner/contender events",
+    "eligible": true
+  },
+  {
+    "case": "repetition 21 of 45",
+    "actual_contender_food_nowait_sql": true,
+    "vendor3572_observed": true,
+    "holder_waits_for_contender_transaction_completion": "scenario.afterTargetLock source + winner/contender events",
+    "eligible": true
+  },
+  {
+    "case": "repetition 22 of 45",
+    "actual_contender_food_nowait_sql": true,
+    "vendor3572_observed": true,
+    "holder_waits_for_contender_transaction_completion": "scenario.afterTargetLock source + winner/contender events",
+    "eligible": true
+  },
+  {
+    "case": "repetition 23 of 45",
+    "actual_contender_food_nowait_sql": true,
+    "vendor3572_observed": true,
+    "holder_waits_for_contender_transaction_completion": "scenario.afterTargetLock source + winner/contender events",
+    "eligible": true
+  },
+  {
+    "case": "repetition 24 of 45",
+    "actual_contender_food_nowait_sql": true,
+    "vendor3572_observed": true,
+    "holder_waits_for_contender_transaction_completion": "scenario.afterTargetLock source + winner/contender events",
+    "eligible": true
+  },
+  {
+    "case": "repetition 25 of 45",
+    "actual_contender_food_nowait_sql": true,
+    "vendor3572_observed": true,
+    "holder_waits_for_contender_transaction_completion": "scenario.afterTargetLock source + winner/contender events",
+    "eligible": true
+  },
+  {
+    "case": "repetition 26 of 45",
+    "actual_contender_food_nowait_sql": true,
+    "vendor3572_observed": true,
+    "holder_waits_for_contender_transaction_completion": "scenario.afterTargetLock source + winner/contender events",
+    "eligible": true
+  },
+  {
+    "case": "repetition 27 of 45",
+    "actual_contender_food_nowait_sql": true,
+    "vendor3572_observed": true,
+    "holder_waits_for_contender_transaction_completion": "scenario.afterTargetLock source + winner/contender events",
+    "eligible": true
+  },
+  {
+    "case": "repetition 28 of 45",
+    "actual_contender_food_nowait_sql": true,
+    "vendor3572_observed": true,
+    "holder_waits_for_contender_transaction_completion": "scenario.afterTargetLock source + winner/contender events",
+    "eligible": true
+  },
+  {
+    "case": "repetition 29 of 45",
+    "actual_contender_food_nowait_sql": true,
+    "vendor3572_observed": true,
+    "holder_waits_for_contender_transaction_completion": "scenario.afterTargetLock source + winner/contender events",
+    "eligible": true
+  },
+  {
+    "case": "repetition 2 of 45",
+    "actual_contender_food_nowait_sql": true,
+    "vendor3572_observed": true,
+    "holder_waits_for_contender_transaction_completion": "scenario.afterTargetLock source + winner/contender events",
+    "eligible": true
+  },
+  {
+    "case": "repetition 30 of 45",
+    "actual_contender_food_nowait_sql": true,
+    "vendor3572_observed": true,
+    "holder_waits_for_contender_transaction_completion": "scenario.afterTargetLock source + winner/contender events",
+    "eligible": true
+  },
+  {
+    "case": "repetition 31 of 45",
+    "actual_contender_food_nowait_sql": true,
+    "vendor3572_observed": true,
+    "holder_waits_for_contender_transaction_completion": "scenario.afterTargetLock source + winner/contender events",
+    "eligible": true
+  },
+  {
+    "case": "repetition 32 of 45",
+    "actual_contender_food_nowait_sql": true,
+    "vendor3572_observed": true,
+    "holder_waits_for_contender_transaction_completion": "scenario.afterTargetLock source + winner/contender events",
+    "eligible": true
+  },
+  {
+    "case": "repetition 33 of 45",
+    "actual_contender_food_nowait_sql": true,
+    "vendor3572_observed": true,
+    "holder_waits_for_contender_transaction_completion": "scenario.afterTargetLock source + winner/contender events",
+    "eligible": true
+  },
+  {
+    "case": "repetition 34 of 45",
+    "actual_contender_food_nowait_sql": true,
+    "vendor3572_observed": true,
+    "holder_waits_for_contender_transaction_completion": "scenario.afterTargetLock source + winner/contender events",
+    "eligible": true
+  },
+  {
+    "case": "repetition 35 of 45",
+    "actual_contender_food_nowait_sql": true,
+    "vendor3572_observed": true,
+    "holder_waits_for_contender_transaction_completion": "scenario.afterTargetLock source + winner/contender events",
+    "eligible": true
+  },
+  {
+    "case": "repetition 36 of 45",
+    "actual_contender_food_nowait_sql": true,
+    "vendor3572_observed": true,
+    "holder_waits_for_contender_transaction_completion": "scenario.afterTargetLock source + winner/contender events",
+    "eligible": true
+  },
+  {
+    "case": "repetition 37 of 45",
+    "actual_contender_food_nowait_sql": true,
+    "vendor3572_observed": true,
+    "holder_waits_for_contender_transaction_completion": "scenario.afterTargetLock source + winner/contender events",
+    "eligible": true
+  },
+  {
+    "case": "repetition 38 of 45",
+    "actual_contender_food_nowait_sql": true,
+    "vendor3572_observed": true,
+    "holder_waits_for_contender_transaction_completion": "scenario.afterTargetLock source + winner/contender events",
+    "eligible": true
+  },
+  {
+    "case": "repetition 39 of 45",
+    "actual_contender_food_nowait_sql": true,
+    "vendor3572_observed": true,
+    "holder_waits_for_contender_transaction_completion": "scenario.afterTargetLock source + winner/contender events",
+    "eligible": true
+  },
+  {
+    "case": "repetition 3 of 45",
+    "actual_contender_food_nowait_sql": true,
+    "vendor3572_observed": true,
+    "holder_waits_for_contender_transaction_completion": "scenario.afterTargetLock source + winner/contender events",
+    "eligible": true
+  },
+  {
+    "case": "repetition 40 of 45",
+    "actual_contender_food_nowait_sql": true,
+    "vendor3572_observed": true,
+    "holder_waits_for_contender_transaction_completion": "scenario.afterTargetLock source + winner/contender events",
+    "eligible": true
+  },
+  {
+    "case": "repetition 41 of 45",
+    "actual_contender_food_nowait_sql": true,
+    "vendor3572_observed": true,
+    "holder_waits_for_contender_transaction_completion": "scenario.afterTargetLock source + winner/contender events",
+    "eligible": true
+  },
+  {
+    "case": "repetition 42 of 45",
+    "actual_contender_food_nowait_sql": true,
+    "vendor3572_observed": true,
+    "holder_waits_for_contender_transaction_completion": "scenario.afterTargetLock source + winner/contender events",
+    "eligible": true
+  },
+  {
+    "case": "repetition 43 of 45",
+    "actual_contender_food_nowait_sql": true,
+    "vendor3572_observed": true,
+    "holder_waits_for_contender_transaction_completion": "scenario.afterTargetLock source + winner/contender events",
+    "eligible": true
+  },
+  {
+    "case": "repetition 44 of 45",
+    "actual_contender_food_nowait_sql": true,
+    "vendor3572_observed": true,
+    "holder_waits_for_contender_transaction_completion": "scenario.afterTargetLock source + winner/contender events",
+    "eligible": true
+  },
+  {
+    "case": "repetition 45 of 45",
+    "actual_contender_food_nowait_sql": true,
+    "vendor3572_observed": true,
+    "holder_waits_for_contender_transaction_completion": "scenario.afterTargetLock source + winner/contender events",
+    "eligible": true
+  },
+  {
+    "case": "repetition 4 of 45",
+    "actual_contender_food_nowait_sql": true,
+    "vendor3572_observed": true,
+    "holder_waits_for_contender_transaction_completion": "scenario.afterTargetLock source + winner/contender events",
+    "eligible": true
+  },
+  {
+    "case": "repetition 5 of 45",
+    "actual_contender_food_nowait_sql": true,
+    "vendor3572_observed": true,
+    "holder_waits_for_contender_transaction_completion": "scenario.afterTargetLock source + winner/contender events",
+    "eligible": true
+  },
+  {
+    "case": "repetition 6 of 45",
+    "actual_contender_food_nowait_sql": true,
+    "vendor3572_observed": true,
+    "holder_waits_for_contender_transaction_completion": "scenario.afterTargetLock source + winner/contender events",
+    "eligible": true
+  },
+  {
+    "case": "repetition 7 of 45",
+    "actual_contender_food_nowait_sql": true,
+    "vendor3572_observed": true,
+    "holder_waits_for_contender_transaction_completion": "scenario.afterTargetLock source + winner/contender events",
+    "eligible": true
+  },
+  {
+    "case": "repetition 8 of 45",
+    "actual_contender_food_nowait_sql": true,
+    "vendor3572_observed": true,
+    "holder_waits_for_contender_transaction_completion": "scenario.afterTargetLock source + winner/contender events",
+    "eligible": true
+  },
+  {
+    "case": "repetition 9 of 45",
+    "actual_contender_food_nowait_sql": true,
+    "vendor3572_observed": true,
+    "holder_waits_for_contender_transaction_completion": "scenario.afterTargetLock source + winner/contender events",
+    "eligible": true
+  }
+]

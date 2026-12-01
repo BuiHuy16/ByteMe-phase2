@@ -1,0 +1,9 @@
+[
+  {
+    "name": "org.example.OrderConcurrencyIntegrationTest",
+    "tests": "8",
+    "failures": "4",
+    "errors": "1",
+    "skipped": "0"
+  }
+]

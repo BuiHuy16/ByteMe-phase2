@@ -1,0 +1,18 @@
+{
+  "response_status" : 409,
+  "response_body" : "{\"status\":409,\"code\":\"CONCURRENT_UPDATE\",\"message\":\"Dữ liệu đang được cập nhật đồng thời, vui lòng thử lại.\",\"path\":\"/repository-probe/CART\",\"fieldErrors\":[]}",
+  "cache_control" : "no-store",
+  "result" : "LOCAL_VERIFIED_PROVISIONAL_TARGET",
+  "kind" : "CART",
+  "source_sha" : "b10fbe6c7706f525ee5ef47a4c79fe71b0cbc72c",
+  "patch_sha256" : "2cb9ccf355d5955aa03c3481c3393afcd6c413c3f74cffe111dd093c1af2b3cd",
+  "holder_connection" : 10,
+  "contender_connection" : 11,
+  "contender_elapsed_ns" : 276104467,
+  "holder_lock_held_ns" : 3201308419,
+  "cause_chain" : [ "org.springframework.dao.PessimisticLockingFailureException", "org.hibernate.PessimisticLockException", "java.sql.SQLException vendor=3572 state=HY000" ],
+  "sql" : [ "select c1_0.id,c1_0.user_id from carts c1_0 where c1_0.user_id=? for update nowait", "select c1_0.id,c1_0.user_id from carts c1_0 where c1_0.user_id=? for update nowait", "select c1_0.id,c1_0.user_id from carts c1_0 where c1_0.user_id=? for update nowait" ],
+  "target" : "PROVISIONAL_TECHNICAL_TARGET — HUMAN_APPROVAL_PENDING",
+  "scope" : "Actual ORM repositories -> transactional gateway -> real GlobalErrors; test-only route, production mutation proof still required",
+  "total_ns" : 3654917280
+}

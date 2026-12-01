@@ -1,0 +1,628 @@
+Compiled from "HibernateJpaDialect.java"
+public class org.springframework.orm.jpa.vendor.HibernateJpaDialect extends org.springframework.orm.jpa.DefaultJpaDialect {
+  boolean prepareConnection;
+
+  private org.springframework.jdbc.support.SQLExceptionTranslator jdbcExceptionTranslator;
+
+  private org.springframework.jdbc.support.SQLExceptionTranslator transactionExceptionTranslator;
+
+  public org.springframework.orm.jpa.vendor.HibernateJpaDialect();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method org/springframework/orm/jpa/DefaultJpaDialect."<init>":()V
+       4: aload_0
+       5: iconst_1
+       6: putfield      #7                  // Field prepareConnection:Z
+       9: aload_0
+      10: new           #13                 // class org/springframework/jdbc/support/SQLExceptionSubclassTranslator
+      13: dup
+      14: invokespecial #15                 // Method org/springframework/jdbc/support/SQLExceptionSubclassTranslator."<init>":()V
+      17: putfield      #16                 // Field transactionExceptionTranslator:Lorg/springframework/jdbc/support/SQLExceptionTranslator;
+      20: return
+
+  public void setPrepareConnection(boolean);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #7                  // Field prepareConnection:Z
+       5: return
+
+  public void setJdbcExceptionTranslator(org.springframework.jdbc.support.SQLExceptionTranslator);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #20                 // Field jdbcExceptionTranslator:Lorg/springframework/jdbc/support/SQLExceptionTranslator;
+       5: aload_0
+       6: aload_1
+       7: putfield      #16                 // Field transactionExceptionTranslator:Lorg/springframework/jdbc/support/SQLExceptionTranslator;
+      10: return
+
+  public java.lang.Object beginTransaction(jakarta.persistence.EntityManager, org.springframework.transaction.TransactionDefinition) throws jakarta.persistence.PersistenceException, java.sql.SQLException, org.springframework.transaction.TransactionException;
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #23                 // Method getSession:(Ljakarta/persistence/EntityManager;)Lorg/hibernate/engine/spi/SessionImplementor;
+       5: astore_3
+       6: aload_2
+       7: invokeinterface #27,  1           // InterfaceMethod org/springframework/transaction/TransactionDefinition.getTimeout:()I
+      12: iconst_m1
+      13: if_icmpeq     33
+      16: aload_3
+      17: invokeinterface #33,  1           // InterfaceMethod org/hibernate/engine/spi/SessionImplementor.getTransaction:()Lorg/hibernate/Transaction;
+      22: aload_2
+      23: invokeinterface #27,  1           // InterfaceMethod org/springframework/transaction/TransactionDefinition.getTimeout:()I
+      28: invokeinterface #39,  2           // InterfaceMethod org/hibernate/Transaction.setTimeout:(I)V
+      33: aload_2
+      34: invokeinterface #45,  1           // InterfaceMethod org/springframework/transaction/TransactionDefinition.getIsolationLevel:()I
+      39: iconst_m1
+      40: if_icmpeq     47
+      43: iconst_1
+      44: goto          48
+      47: iconst_0
+      48: istore        4
+      50: aconst_null
+      51: astore        5
+      53: aconst_null
+      54: astore        6
+      56: iload         4
+      58: ifne          70
+      61: aload_2
+      62: invokeinterface #48,  1           // InterfaceMethod org/springframework/transaction/TransactionDefinition.isReadOnly:()Z
+      67: ifeq          149
+      70: aload_0
+      71: getfield      #7                  // Field prepareConnection:Z
+      74: ifeq          134
+      77: getstatic     #52                 // Field org/hibernate/ConnectionReleaseMode.ON_CLOSE:Lorg/hibernate/ConnectionReleaseMode;
+      80: aload_3
+      81: invokeinterface #58,  1           // InterfaceMethod org/hibernate/engine/spi/SessionImplementor.getJdbcCoordinator:()Lorg/hibernate/engine/jdbc/spi/JdbcCoordinator;
+      86: invokeinterface #62,  1           // InterfaceMethod org/hibernate/engine/jdbc/spi/JdbcCoordinator.getLogicalConnection:()Lorg/hibernate/resource/jdbc/spi/LogicalConnectionImplementor;
+      91: invokeinterface #68,  1           // InterfaceMethod org/hibernate/resource/jdbc/spi/LogicalConnectionImplementor.getConnectionHandlingMode:()Lorg/hibernate/resource/jdbc/spi/PhysicalConnectionHandlingMode;
+      96: invokevirtual #74                 // Method org/hibernate/resource/jdbc/spi/PhysicalConnectionHandlingMode.getReleaseMode:()Lorg/hibernate/ConnectionReleaseMode;
+      99: invokevirtual #80                 // Method org/hibernate/ConnectionReleaseMode.equals:(Ljava/lang/Object;)Z
+     102: ifeq          134
+     105: aload_3
+     106: invokeinterface #58,  1           // InterfaceMethod org/hibernate/engine/spi/SessionImplementor.getJdbcCoordinator:()Lorg/hibernate/engine/jdbc/spi/JdbcCoordinator;
+     111: invokeinterface #62,  1           // InterfaceMethod org/hibernate/engine/jdbc/spi/JdbcCoordinator.getLogicalConnection:()Lorg/hibernate/resource/jdbc/spi/LogicalConnectionImplementor;
+     116: invokeinterface #84,  1           // InterfaceMethod org/hibernate/resource/jdbc/spi/LogicalConnectionImplementor.getPhysicalConnection:()Ljava/sql/Connection;
+     121: astore        6
+     123: aload         6
+     125: aload_2
+     126: invokestatic  #88                 // Method org/springframework/jdbc/datasource/DataSourceUtils.prepareConnectionForTransaction:(Ljava/sql/Connection;Lorg/springframework/transaction/TransactionDefinition;)Ljava/lang/Integer;
+     129: astore        5
+     131: goto          149
+     134: iload         4
+     136: ifeq          149
+     139: new           #94                 // class org/springframework/transaction/InvalidIsolationLevelException
+     142: dup
+     143: ldc           #96                 // String HibernateJpaDialect is not allowed to support custom isolation levels: make sure that its \'prepareConnection\' flag is on (the default) and that the Hibernate connection release mode is set to ON_CLOSE.
+     145: invokespecial #98                 // Method org/springframework/transaction/InvalidIsolationLevelException."<init>":(Ljava/lang/String;)V
+     148: athrow
+     149: aload_1
+     150: invokeinterface #101,  1          // InterfaceMethod jakarta/persistence/EntityManager.getTransaction:()Ljakarta/persistence/EntityTransaction;
+     155: invokeinterface #106,  1          // InterfaceMethod jakarta/persistence/EntityTransaction.begin:()V
+     160: aload_0
+     161: aload_3
+     162: aload_2
+     163: invokeinterface #48,  1           // InterfaceMethod org/springframework/transaction/TransactionDefinition.isReadOnly:()Z
+     168: invokevirtual #111                // Method prepareFlushMode:(Lorg/hibernate/Session;Z)Lorg/hibernate/FlushMode;
+     171: astore        7
+     173: aload_2
+     174: instanceof    #115                // class org/springframework/transaction/support/ResourceTransactionDefinition
+     177: ifeq          215
+     180: aload_2
+     181: checkcast     #115                // class org/springframework/transaction/support/ResourceTransactionDefinition
+     184: astore        8
+     186: aload         8
+     188: invokeinterface #117,  1          // InterfaceMethod org/springframework/transaction/support/ResourceTransactionDefinition.isLocalResource:()Z
+     193: ifeq          215
+     196: aconst_null
+     197: astore        7
+     199: aload_2
+     200: invokeinterface #48,  1           // InterfaceMethod org/springframework/transaction/TransactionDefinition.isReadOnly:()Z
+     205: ifeq          215
+     208: aload_3
+     209: iconst_1
+     210: invokeinterface #120,  2          // InterfaceMethod org/hibernate/engine/spi/SessionImplementor.setDefaultReadOnly:(Z)V
+     215: new           #124                // class org/springframework/orm/jpa/vendor/HibernateJpaDialect$SessionTransactionData
+     218: dup
+     219: aload_3
+     220: aload         7
+     222: aload         6
+     224: ifnull        231
+     227: iconst_1
+     228: goto          232
+     231: iconst_0
+     232: aload         5
+     234: aload_2
+     235: invokeinterface #48,  1           // InterfaceMethod org/springframework/transaction/TransactionDefinition.isReadOnly:()Z
+     240: invokespecial #126                // Method org/springframework/orm/jpa/vendor/HibernateJpaDialect$SessionTransactionData."<init>":(Lorg/hibernate/engine/spi/SessionImplementor;Lorg/hibernate/FlushMode;ZLjava/lang/Integer;Z)V
+     243: areturn
+
+  public java.lang.Object prepareTransaction(jakarta.persistence.EntityManager, boolean, java.lang.String) throws jakarta.persistence.PersistenceException;
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #23                 // Method getSession:(Ljakarta/persistence/EntityManager;)Lorg/hibernate/engine/spi/SessionImplementor;
+       5: astore        4
+       7: aload_0
+       8: aload         4
+      10: iload_2
+      11: invokevirtual #111                // Method prepareFlushMode:(Lorg/hibernate/Session;Z)Lorg/hibernate/FlushMode;
+      14: astore        5
+      16: new           #124                // class org/springframework/orm/jpa/vendor/HibernateJpaDialect$SessionTransactionData
+      19: dup
+      20: aload         4
+      22: aload         5
+      24: iconst_0
+      25: aconst_null
+      26: iload_2
+      27: invokespecial #126                // Method org/springframework/orm/jpa/vendor/HibernateJpaDialect$SessionTransactionData."<init>":(Lorg/hibernate/engine/spi/SessionImplementor;Lorg/hibernate/FlushMode;ZLjava/lang/Integer;Z)V
+      30: areturn
+
+  protected org.hibernate.FlushMode prepareFlushMode(org.hibernate.Session, boolean) throws jakarta.persistence.PersistenceException;
+    Code:
+       0: aload_1
+       1: invokeinterface #129,  1          // InterfaceMethod org/hibernate/Session.getHibernateFlushMode:()Lorg/hibernate/FlushMode;
+       6: astore_3
+       7: iload_2
+       8: ifeq          32
+      11: aload_3
+      12: getstatic     #135                // Field org/hibernate/FlushMode.MANUAL:Lorg/hibernate/FlushMode;
+      15: invokevirtual #141                // Method org/hibernate/FlushMode.equals:(Ljava/lang/Object;)Z
+      18: ifne          53
+      21: aload_1
+      22: getstatic     #135                // Field org/hibernate/FlushMode.MANUAL:Lorg/hibernate/FlushMode;
+      25: invokeinterface #142,  2          // InterfaceMethod org/hibernate/Session.setHibernateFlushMode:(Lorg/hibernate/FlushMode;)V
+      30: aload_3
+      31: areturn
+      32: aload_3
+      33: getstatic     #146                // Field org/hibernate/FlushMode.COMMIT:Lorg/hibernate/FlushMode;
+      36: invokevirtual #149                // Method org/hibernate/FlushMode.lessThan:(Lorg/hibernate/FlushMode;)Z
+      39: ifeq          53
+      42: aload_1
+      43: getstatic     #153                // Field org/hibernate/FlushMode.AUTO:Lorg/hibernate/FlushMode;
+      46: invokeinterface #142,  2          // InterfaceMethod org/hibernate/Session.setHibernateFlushMode:(Lorg/hibernate/FlushMode;)V
+      51: aload_3
+      52: areturn
+      53: aconst_null
+      54: areturn
+
+  public void cleanupTransaction(java.lang.Object);
+    Code:
+       0: aload_1
+       1: instanceof    #124                // class org/springframework/orm/jpa/vendor/HibernateJpaDialect$SessionTransactionData
+       4: ifeq          16
+       7: aload_1
+       8: checkcast     #124                // class org/springframework/orm/jpa/vendor/HibernateJpaDialect$SessionTransactionData
+      11: astore_2
+      12: aload_2
+      13: invokevirtual #156                // Method org/springframework/orm/jpa/vendor/HibernateJpaDialect$SessionTransactionData.resetSessionState:()V
+      16: return
+
+  public org.springframework.jdbc.datasource.ConnectionHandle getJdbcConnection(jakarta.persistence.EntityManager, boolean) throws jakarta.persistence.PersistenceException, java.sql.SQLException;
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #23                 // Method getSession:(Ljakarta/persistence/EntityManager;)Lorg/hibernate/engine/spi/SessionImplementor;
+       5: astore_3
+       6: new           #159                // class org/springframework/orm/jpa/vendor/HibernateJpaDialect$HibernateConnectionHandle
+       9: dup
+      10: aload_3
+      11: invokespecial #161                // Method org/springframework/orm/jpa/vendor/HibernateJpaDialect$HibernateConnectionHandle."<init>":(Lorg/hibernate/engine/spi/SessionImplementor;)V
+      14: areturn
+
+  public org.springframework.dao.DataAccessException translateExceptionIfPossible(java.lang.RuntimeException);
+    Code:
+       0: aload_1
+       1: instanceof    #164                // class org/hibernate/HibernateException
+       4: ifeq          18
+       7: aload_1
+       8: checkcast     #164                // class org/hibernate/HibernateException
+      11: astore_2
+      12: aload_0
+      13: aload_2
+      14: invokevirtual #166                // Method convertHibernateAccessException:(Lorg/hibernate/HibernateException;)Lorg/springframework/dao/DataAccessException;
+      17: areturn
+      18: aload_1
+      19: instanceof    #170                // class jakarta/persistence/PersistenceException
+      22: ifeq          48
+      25: aload_1
+      26: invokevirtual #172                // Method java/lang/RuntimeException.getCause:()Ljava/lang/Throwable;
+      29: astore_3
+      30: aload_3
+      31: instanceof    #164                // class org/hibernate/HibernateException
+      34: ifeq          48
+      37: aload_3
+      38: checkcast     #164                // class org/hibernate/HibernateException
+      41: astore_2
+      42: aload_0
+      43: aload_2
+      44: invokevirtual #166                // Method convertHibernateAccessException:(Lorg/hibernate/HibernateException;)Lorg/springframework/dao/DataAccessException;
+      47: areturn
+      48: aload_1
+      49: invokestatic  #178                // Method org/springframework/orm/jpa/EntityManagerFactoryUtils.convertJpaAccessExceptionIfPossible:(Ljava/lang/RuntimeException;)Lorg/springframework/dao/DataAccessException;
+      52: areturn
+
+  protected org.springframework.dao.DataAccessException convertHibernateAccessException(org.hibernate.HibernateException);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_1
+       3: invokevirtual #184                // Method convertHibernateAccessException:(Lorg/hibernate/HibernateException;Lorg/hibernate/HibernateException;)Lorg/springframework/dao/DataAccessException;
+       6: areturn
+
+  private org.springframework.dao.DataAccessException convertHibernateAccessException(org.hibernate.HibernateException, org.hibernate.HibernateException);
+    Code:
+       0: aload_0
+       1: getfield      #20                 // Field jdbcExceptionTranslator:Lorg/springframework/jdbc/support/SQLExceptionTranslator;
+       4: ifnull        55
+       7: aload_2
+       8: instanceof    #187                // class org/hibernate/JDBCException
+      11: ifeq          55
+      14: aload_2
+      15: checkcast     #187                // class org/hibernate/JDBCException
+      18: astore_3
+      19: aload_0
+      20: getfield      #20                 // Field jdbcExceptionTranslator:Lorg/springframework/jdbc/support/SQLExceptionTranslator;
+      23: aload_3
+      24: invokevirtual #189                // Method org/hibernate/JDBCException.getMessage:()Ljava/lang/String;
+      27: invokedynamic #193,  0            // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      32: aload_3
+      33: invokevirtual #197                // Method org/hibernate/JDBCException.getSQL:()Ljava/lang/String;
+      36: aload_3
+      37: invokevirtual #200                // Method org/hibernate/JDBCException.getSQLException:()Ljava/sql/SQLException;
+      40: invokeinterface #204,  4          // InterfaceMethod org/springframework/jdbc/support/SQLExceptionTranslator.translate:(Ljava/lang/String;Ljava/lang/String;Ljava/sql/SQLException;)Lorg/springframework/dao/DataAccessException;
+      45: astore        4
+      47: aload         4
+      49: ifnull        55
+      52: aload         4
+      54: areturn
+      55: aload_0
+      56: getfield      #16                 // Field transactionExceptionTranslator:Lorg/springframework/jdbc/support/SQLExceptionTranslator;
+      59: ifnull        119
+      62: aload_2
+      63: instanceof    #210                // class org/hibernate/TransactionException
+      66: ifeq          119
+      69: aload_1
+      70: invokevirtual #212                // Method org/hibernate/HibernateException.getCause:()Ljava/lang/Throwable;
+      73: astore        4
+      75: aload         4
+      77: instanceof    #213                // class java/sql/SQLException
+      80: ifeq          119
+      83: aload         4
+      85: checkcast     #213                // class java/sql/SQLException
+      88: astore_3
+      89: aload_0
+      90: getfield      #16                 // Field transactionExceptionTranslator:Lorg/springframework/jdbc/support/SQLExceptionTranslator;
+      93: aload_1
+      94: invokevirtual #215                // Method org/hibernate/HibernateException.getMessage:()Ljava/lang/String;
+      97: invokedynamic #216,  0            // InvokeDynamic #1:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+     102: aconst_null
+     103: aload_3
+     104: invokeinterface #204,  4          // InterfaceMethod org/springframework/jdbc/support/SQLExceptionTranslator.translate:(Ljava/lang/String;Ljava/lang/String;Ljava/sql/SQLException;)Lorg/springframework/dao/DataAccessException;
+     109: astore        4
+     111: aload         4
+     113: ifnull        119
+     116: aload         4
+     118: areturn
+     119: aload_2
+     120: instanceof    #217                // class org/hibernate/exception/JDBCConnectionException
+     123: ifeq          139
+     126: new           #219                // class org/springframework/dao/DataAccessResourceFailureException
+     129: dup
+     130: aload_1
+     131: invokevirtual #215                // Method org/hibernate/HibernateException.getMessage:()Ljava/lang/String;
+     134: aload_1
+     135: invokespecial #221                // Method org/springframework/dao/DataAccessResourceFailureException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+     138: areturn
+     139: aload_2
+     140: instanceof    #224                // class org/hibernate/exception/SQLGrammarException
+     143: ifeq          173
+     146: aload_2
+     147: checkcast     #224                // class org/hibernate/exception/SQLGrammarException
+     150: astore_3
+     151: new           #226                // class org/springframework/dao/InvalidDataAccessResourceUsageException
+     154: dup
+     155: aload_1
+     156: invokevirtual #215                // Method org/hibernate/HibernateException.getMessage:()Ljava/lang/String;
+     159: aload_3
+     160: invokevirtual #228                // Method org/hibernate/exception/SQLGrammarException.getSQL:()Ljava/lang/String;
+     163: invokedynamic #229,  0            // InvokeDynamic #2:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+     168: aload_1
+     169: invokespecial #232                // Method org/springframework/dao/InvalidDataAccessResourceUsageException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+     172: areturn
+     173: aload_2
+     174: instanceof    #233                // class org/hibernate/QueryTimeoutException
+     177: ifeq          207
+     180: aload_2
+     181: checkcast     #233                // class org/hibernate/QueryTimeoutException
+     184: astore_3
+     185: new           #235                // class org/springframework/dao/QueryTimeoutException
+     188: dup
+     189: aload_1
+     190: invokevirtual #215                // Method org/hibernate/HibernateException.getMessage:()Ljava/lang/String;
+     193: aload_3
+     194: invokevirtual #237                // Method org/hibernate/QueryTimeoutException.getSQL:()Ljava/lang/String;
+     197: invokedynamic #229,  0            // InvokeDynamic #2:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+     202: aload_1
+     203: invokespecial #238                // Method org/springframework/dao/QueryTimeoutException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+     206: areturn
+     207: aload_2
+     208: instanceof    #239                // class org/hibernate/exception/LockAcquisitionException
+     211: ifeq          241
+     214: aload_2
+     215: checkcast     #239                // class org/hibernate/exception/LockAcquisitionException
+     218: astore_3
+     219: new           #241                // class org/springframework/dao/CannotAcquireLockException
+     222: dup
+     223: aload_1
+     224: invokevirtual #215                // Method org/hibernate/HibernateException.getMessage:()Ljava/lang/String;
+     227: aload_3
+     228: invokevirtual #243                // Method org/hibernate/exception/LockAcquisitionException.getSQL:()Ljava/lang/String;
+     231: invokedynamic #229,  0            // InvokeDynamic #2:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+     236: aload_1
+     237: invokespecial #244                // Method org/springframework/dao/CannotAcquireLockException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+     240: areturn
+     241: aload_2
+     242: instanceof    #245                // class org/hibernate/PessimisticLockException
+     245: ifeq          275
+     248: aload_2
+     249: checkcast     #245                // class org/hibernate/PessimisticLockException
+     252: astore_3
+     253: new           #247                // class org/springframework/dao/PessimisticLockingFailureException
+     256: dup
+     257: aload_1
+     258: invokevirtual #215                // Method org/hibernate/HibernateException.getMessage:()Ljava/lang/String;
+     261: aload_3
+     262: invokevirtual #249                // Method org/hibernate/PessimisticLockException.getSQL:()Ljava/lang/String;
+     265: invokedynamic #229,  0            // InvokeDynamic #2:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+     270: aload_1
+     271: invokespecial #250                // Method org/springframework/dao/PessimisticLockingFailureException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+     274: areturn
+     275: aload_2
+     276: instanceof    #251                // class org/hibernate/exception/ConstraintViolationException
+     279: ifeq          313
+     282: aload_2
+     283: checkcast     #251                // class org/hibernate/exception/ConstraintViolationException
+     286: astore_3
+     287: new           #253                // class org/springframework/dao/DataIntegrityViolationException
+     290: dup
+     291: aload_1
+     292: invokevirtual #215                // Method org/hibernate/HibernateException.getMessage:()Ljava/lang/String;
+     295: aload_3
+     296: invokevirtual #255                // Method org/hibernate/exception/ConstraintViolationException.getSQL:()Ljava/lang/String;
+     299: aload_3
+     300: invokevirtual #256                // Method org/hibernate/exception/ConstraintViolationException.getConstraintName:()Ljava/lang/String;
+     303: invokedynamic #259,  0            // InvokeDynamic #3:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+     308: aload_1
+     309: invokespecial #262                // Method org/springframework/dao/DataIntegrityViolationException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+     312: areturn
+     313: aload_2
+     314: instanceof    #263                // class org/hibernate/exception/DataException
+     317: ifeq          347
+     320: aload_2
+     321: checkcast     #263                // class org/hibernate/exception/DataException
+     324: astore_3
+     325: new           #253                // class org/springframework/dao/DataIntegrityViolationException
+     328: dup
+     329: aload_1
+     330: invokevirtual #215                // Method org/hibernate/HibernateException.getMessage:()Ljava/lang/String;
+     333: aload_3
+     334: invokevirtual #265                // Method org/hibernate/exception/DataException.getSQL:()Ljava/lang/String;
+     337: invokedynamic #229,  0            // InvokeDynamic #2:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+     342: aload_1
+     343: invokespecial #262                // Method org/springframework/dao/DataIntegrityViolationException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+     346: areturn
+     347: aload_2
+     348: instanceof    #266                // class org/hibernate/QueryException
+     351: ifeq          367
+     354: new           #226                // class org/springframework/dao/InvalidDataAccessResourceUsageException
+     357: dup
+     358: aload_1
+     359: invokevirtual #215                // Method org/hibernate/HibernateException.getMessage:()Ljava/lang/String;
+     362: aload_1
+     363: invokespecial #232                // Method org/springframework/dao/InvalidDataAccessResourceUsageException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+     366: areturn
+     367: aload_2
+     368: instanceof    #268                // class org/hibernate/NonUniqueResultException
+     371: ifeq          388
+     374: new           #270                // class org/springframework/dao/IncorrectResultSizeDataAccessException
+     377: dup
+     378: aload_1
+     379: invokevirtual #215                // Method org/hibernate/HibernateException.getMessage:()Ljava/lang/String;
+     382: iconst_1
+     383: aload_1
+     384: invokespecial #272                // Method org/springframework/dao/IncorrectResultSizeDataAccessException."<init>":(Ljava/lang/String;ILjava/lang/Throwable;)V
+     387: areturn
+     388: aload_2
+     389: instanceof    #275                // class org/hibernate/NonUniqueObjectException
+     392: ifeq          408
+     395: new           #277                // class org/springframework/dao/DuplicateKeyException
+     398: dup
+     399: aload_1
+     400: invokevirtual #215                // Method org/hibernate/HibernateException.getMessage:()Ljava/lang/String;
+     403: aload_1
+     404: invokespecial #279                // Method org/springframework/dao/DuplicateKeyException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+     407: areturn
+     408: aload_2
+     409: instanceof    #280                // class org/hibernate/PropertyValueException
+     412: ifeq          428
+     415: new           #253                // class org/springframework/dao/DataIntegrityViolationException
+     418: dup
+     419: aload_1
+     420: invokevirtual #215                // Method org/hibernate/HibernateException.getMessage:()Ljava/lang/String;
+     423: aload_1
+     424: invokespecial #262                // Method org/springframework/dao/DataIntegrityViolationException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+     427: areturn
+     428: aload_2
+     429: instanceof    #282                // class org/hibernate/PersistentObjectException
+     432: ifeq          448
+     435: new           #284                // class org/springframework/dao/InvalidDataAccessApiUsageException
+     438: dup
+     439: aload_1
+     440: invokevirtual #215                // Method org/hibernate/HibernateException.getMessage:()Ljava/lang/String;
+     443: aload_1
+     444: invokespecial #286                // Method org/springframework/dao/InvalidDataAccessApiUsageException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+     447: areturn
+     448: aload_2
+     449: instanceof    #287                // class org/hibernate/TransientObjectException
+     452: ifeq          468
+     455: new           #284                // class org/springframework/dao/InvalidDataAccessApiUsageException
+     458: dup
+     459: aload_1
+     460: invokevirtual #215                // Method org/hibernate/HibernateException.getMessage:()Ljava/lang/String;
+     463: aload_1
+     464: invokespecial #286                // Method org/springframework/dao/InvalidDataAccessApiUsageException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+     467: areturn
+     468: aload_2
+     469: instanceof    #289                // class org/hibernate/ObjectDeletedException
+     472: ifeq          488
+     475: new           #284                // class org/springframework/dao/InvalidDataAccessApiUsageException
+     478: dup
+     479: aload_1
+     480: invokevirtual #215                // Method org/hibernate/HibernateException.getMessage:()Ljava/lang/String;
+     483: aload_1
+     484: invokespecial #286                // Method org/springframework/dao/InvalidDataAccessApiUsageException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+     487: areturn
+     488: aload_2
+     489: instanceof    #291                // class org/hibernate/UnresolvableObjectException
+     492: ifeq          522
+     495: aload_2
+     496: checkcast     #291                // class org/hibernate/UnresolvableObjectException
+     499: astore_3
+     500: new           #293                // class org/springframework/orm/ObjectRetrievalFailureException
+     503: dup
+     504: aload_3
+     505: invokevirtual #295                // Method org/hibernate/UnresolvableObjectException.getEntityName:()Ljava/lang/String;
+     508: aload_0
+     509: aload_3
+     510: invokevirtual #298                // Method getIdentifier:(Lorg/hibernate/HibernateException;)Ljava/lang/Object;
+     513: aload_1
+     514: invokevirtual #215                // Method org/hibernate/HibernateException.getMessage:()Ljava/lang/String;
+     517: aload_1
+     518: invokespecial #302                // Method org/springframework/orm/ObjectRetrievalFailureException."<init>":(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Throwable;)V
+     521: areturn
+     522: aload_2
+     523: instanceof    #305                // class org/hibernate/WrongClassException
+     526: ifeq          556
+     529: aload_2
+     530: checkcast     #305                // class org/hibernate/WrongClassException
+     533: astore_3
+     534: new           #293                // class org/springframework/orm/ObjectRetrievalFailureException
+     537: dup
+     538: aload_3
+     539: invokevirtual #307                // Method org/hibernate/WrongClassException.getEntityName:()Ljava/lang/String;
+     542: aload_0
+     543: aload_3
+     544: invokevirtual #298                // Method getIdentifier:(Lorg/hibernate/HibernateException;)Ljava/lang/Object;
+     547: aload_1
+     548: invokevirtual #215                // Method org/hibernate/HibernateException.getMessage:()Ljava/lang/String;
+     551: aload_1
+     552: invokespecial #302                // Method org/springframework/orm/ObjectRetrievalFailureException."<init>":(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Throwable;)V
+     555: areturn
+     556: aload_2
+     557: instanceof    #308                // class org/hibernate/StaleObjectStateException
+     560: ifeq          590
+     563: aload_2
+     564: checkcast     #308                // class org/hibernate/StaleObjectStateException
+     567: astore_3
+     568: new           #310                // class org/springframework/orm/ObjectOptimisticLockingFailureException
+     571: dup
+     572: aload_3
+     573: invokevirtual #312                // Method org/hibernate/StaleObjectStateException.getEntityName:()Ljava/lang/String;
+     576: aload_0
+     577: aload_3
+     578: invokevirtual #298                // Method getIdentifier:(Lorg/hibernate/HibernateException;)Ljava/lang/Object;
+     581: aload_1
+     582: invokevirtual #215                // Method org/hibernate/HibernateException.getMessage:()Ljava/lang/String;
+     585: aload_1
+     586: invokespecial #313                // Method org/springframework/orm/ObjectOptimisticLockingFailureException."<init>":(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Throwable;)V
+     589: areturn
+     590: aload_2
+     591: instanceof    #314                // class org/hibernate/StaleStateException
+     594: ifeq          610
+     597: new           #310                // class org/springframework/orm/ObjectOptimisticLockingFailureException
+     600: dup
+     601: aload_1
+     602: invokevirtual #215                // Method org/hibernate/HibernateException.getMessage:()Ljava/lang/String;
+     605: aload_1
+     606: invokespecial #316                // Method org/springframework/orm/ObjectOptimisticLockingFailureException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+     609: areturn
+     610: aload_2
+     611: instanceof    #317                // class org/hibernate/dialect/lock/OptimisticEntityLockException
+     614: ifeq          630
+     617: new           #310                // class org/springframework/orm/ObjectOptimisticLockingFailureException
+     620: dup
+     621: aload_1
+     622: invokevirtual #215                // Method org/hibernate/HibernateException.getMessage:()Ljava/lang/String;
+     625: aload_1
+     626: invokespecial #316                // Method org/springframework/orm/ObjectOptimisticLockingFailureException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+     629: areturn
+     630: aload_2
+     631: instanceof    #319                // class org/hibernate/dialect/lock/PessimisticEntityLockException
+     634: ifeq          676
+     637: aload_1
+     638: invokevirtual #212                // Method org/hibernate/HibernateException.getCause:()Ljava/lang/Throwable;
+     641: instanceof    #239                // class org/hibernate/exception/LockAcquisitionException
+     644: ifeq          663
+     647: new           #241                // class org/springframework/dao/CannotAcquireLockException
+     650: dup
+     651: aload_1
+     652: invokevirtual #215                // Method org/hibernate/HibernateException.getMessage:()Ljava/lang/String;
+     655: aload_1
+     656: invokevirtual #212                // Method org/hibernate/HibernateException.getCause:()Ljava/lang/Throwable;
+     659: invokespecial #244                // Method org/springframework/dao/CannotAcquireLockException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+     662: areturn
+     663: new           #247                // class org/springframework/dao/PessimisticLockingFailureException
+     666: dup
+     667: aload_1
+     668: invokevirtual #215                // Method org/hibernate/HibernateException.getMessage:()Ljava/lang/String;
+     671: aload_1
+     672: invokespecial #250                // Method org/springframework/dao/PessimisticLockingFailureException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+     675: areturn
+     676: aload_2
+     677: invokevirtual #212                // Method org/hibernate/HibernateException.getCause:()Ljava/lang/Throwable;
+     680: astore        4
+     682: aload         4
+     684: instanceof    #164                // class org/hibernate/HibernateException
+     687: ifeq          703
+     690: aload         4
+     692: checkcast     #164                // class org/hibernate/HibernateException
+     695: astore_3
+     696: aload_0
+     697: aload_1
+     698: aload_3
+     699: invokevirtual #184                // Method convertHibernateAccessException:(Lorg/hibernate/HibernateException;Lorg/hibernate/HibernateException;)Lorg/springframework/dao/DataAccessException;
+     702: areturn
+     703: new           #321                // class org/springframework/orm/jpa/JpaSystemException
+     706: dup
+     707: aload_1
+     708: invokespecial #323                // Method org/springframework/orm/jpa/JpaSystemException."<init>":(Ljava/lang/RuntimeException;)V
+     711: areturn
+
+  protected org.hibernate.engine.spi.SessionImplementor getSession(jakarta.persistence.EntityManager);
+    Code:
+       0: aload_1
+       1: ldc           #34                 // class org/hibernate/engine/spi/SessionImplementor
+       3: invokeinterface #326,  2          // InterfaceMethod jakarta/persistence/EntityManager.unwrap:(Ljava/lang/Class;)Ljava/lang/Object;
+       8: checkcast     #34                 // class org/hibernate/engine/spi/SessionImplementor
+      11: areturn
+
+  protected java.lang.Object getIdentifier(org.hibernate.HibernateException);
+    Code:
+       0: aload_1
+       1: invokevirtual #330                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+       4: ldc_w         #336                // String getIdentifier
+       7: iconst_0
+       8: anewarray     #337                // class java/lang/Class
+      11: invokevirtual #339                // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+      14: aload_1
+      15: invokestatic  #343                // Method org/springframework/util/ReflectionUtils.invokeMethod:(Ljava/lang/reflect/Method;Ljava/lang/Object;)Ljava/lang/Object;
+      18: areturn
+      19: astore_2
+      20: aconst_null
+      21: areturn
+    Exception table:
+       from    to  target type
+           0    18    19   Class java/lang/NoSuchMethodException
+}

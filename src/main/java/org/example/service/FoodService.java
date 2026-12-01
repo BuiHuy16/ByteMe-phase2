@@ -13,6 +13,8 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
+import java.util.LinkedHashMap;
+import java.util.Collections;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -74,7 +76,7 @@ public class FoodService {
 
     @Transactional
     public FoodDto updateFood(Long id, FoodRequest request) {
-        Food food = findFood(id);
+        Food food = findFoodLocked(id);
         requireCategory(request.categoryId());
 
         String name = request.name().trim();
@@ -94,7 +96,7 @@ public class FoodService {
 
     @Transactional
     public void deleteFood(Long id) {
-        findFood(id).setStatus("INACTIVE");
+        findFoodLocked(id).setStatus("INACTIVE");
     }
 
 
@@ -115,19 +117,63 @@ public class FoodService {
 
     @Transactional
     public FoodDto reserveStock(long id, int quantity) {
-        Food food = findFood(id);
-        requireActive(food);
-        if (food.getStockQuantity() < quantity) {
-            throw BusinessException.conflict("INSUFFICIENT_STOCK", "Món \"" + food.getName() + "\" không đủ tồn kho.");
-        }
-        food.setStockQuantity(food.getStockQuantity() - quantity);
-        return FoodDto.fromEntity(food);
+        return reserveStocks(Map.of(id, quantity)).get(id);
     }
 
     @Transactional
     public void releaseStock(long id, int quantity) {
-        Food food = findFood(id);
-        food.setStockQuantity(food.getStockQuantity() + quantity);
+        releaseStocks(Map.of(id, quantity));
+    }
+
+    @Transactional
+    public Map<Long, FoodDto> reserveStocks(Map<Long, Integer> quantities) {
+        Map<Long, Food> locked = lockFoods(quantities);
+        // Validate every managed row before mutating any of them.
+        locked.forEach((id, food) -> {
+            requireActive(food);
+            if (food.getStockQuantity() < quantities.get(id)) {
+                throw BusinessException.conflict("INSUFFICIENT_STOCK", "Món \"" + food.getName() + "\" không đủ tồn kho.");
+            }
+        });
+        Map<Long, FoodDto> snapshots = new LinkedHashMap<>();
+        locked.forEach((id, food) -> {
+            food.setStockQuantity(food.getStockQuantity() - quantities.get(id));
+            snapshots.put(id, FoodDto.fromEntity(food));
+        });
+        return Collections.unmodifiableMap(snapshots);
+    }
+
+    @Transactional
+    public void releaseStocks(Map<Long, Integer> quantities) {
+        Map<Long, Food> locked = lockFoods(quantities);
+        Map<Long, Integer> resultingStock = new LinkedHashMap<>();
+        locked.forEach((id, food) -> {
+            try {
+                resultingStock.put(id, Math.addExact(food.getStockQuantity(), quantities.get(id)));
+            } catch (ArithmeticException overflow) {
+                throw BusinessException.invalid("VALIDATION_ERROR", "Số lượng quá lớn.");
+            }
+        });
+        // Inactive food can still receive a stock release; no partial update on overflow.
+        locked.forEach((id, food) -> food.setStockQuantity(resultingStock.get(id)));
+    }
+
+    private Map<Long, Food> lockFoods(Map<Long, Integer> quantities) {
+        quantities.forEach((id, quantity) -> {
+            if (id == null || id <= 0 || quantity == null || quantity <= 0)
+                throw BusinessException.invalid("VALIDATION_ERROR", "Món và số lượng phải hợp lệ.");
+        });
+        if (quantities.isEmpty()) return Map.of();
+        List<Long> ids = quantities.keySet().stream().sorted().toList();
+        Map<Long, Food> byId = foodRepository.findAllByIdForUpdate(ids).stream()
+                .collect(Collectors.toMap(Food::getId, Function.identity()));
+        Map<Long, Food> ordered = new LinkedHashMap<>();
+        for (Long id : ids) ordered.put(id, java.util.Optional.ofNullable(byId.get(id)).orElseThrow(FoodService::foodNotFound));
+        return ordered;
+    }
+
+    private Food findFoodLocked(long id) {
+        return foodRepository.findAllByIdForUpdate(List.of(id)).stream().findFirst().orElseThrow(FoodService::foodNotFound);
     }
 
     private Food findFood(long id) {

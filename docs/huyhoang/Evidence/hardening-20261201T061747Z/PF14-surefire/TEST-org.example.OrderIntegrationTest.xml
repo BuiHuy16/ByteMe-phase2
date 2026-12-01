@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="org.example.OrderIntegrationTest" time="14.339" tests="14" errors="0" skipped="0" failures="0" flakes="0">
+  <testcase name="checkoutPersistsSnapshotsUpdatesStockAndClearsCart" classname="org.example.OrderIntegrationTest" time="0.209">
+    <system-out>2026-12-01T13:21:56.711+07:00  INFO 123675 --- [byteme] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [org.example.OrderIntegrationTest]: OrderIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-01T13:21:56.715+07:00  INFO 123675 --- [byteme] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration org.example.Application for test class org.example.OrderIntegrationTest
+2026-12-01T13:21:56.718+07:00  INFO 123675 --- [byteme] [           main] tc.mysql:8.4                             : Creating container for image: mysql:8.4
+2026-12-01T13:21:56.787+07:00  INFO 123675 --- [byteme] [           main] tc.mysql:8.4                             : Container mysql:8.4 is starting: b64925d713b716763892e1101a77cad24546fc8b2ca44a986b47f5dfdeeabcd1
+2026-12-01T13:21:57.044+07:00  INFO 123675 --- [byteme] [           main] tc.mysql:8.4                             : Waiting for database connection to become available at jdbc:mysql://localhost:32771/order_integration using query 'SELECT 1'
+2026-12-01T13:22:07.289+07:00  INFO 123675 --- [byteme] [           main] tc.mysql:8.4                             : Container mysql:8.4 started in PT10.57158448S
+2026-12-01T13:22:07.289+07:00  INFO 123675 --- [byteme] [           main] tc.mysql:8.4                             : Container is started (JDBC URL: jdbc:mysql://localhost:32771/order_integration)
+2026-12-01T13:22:07.290+07:00  INFO 123675 --- [byteme] [           main] org.testcontainers.ext.ScriptUtils       : Executing database script from db/schema.sql
+2026-12-01T13:22:07.442+07:00  INFO 123675 --- [byteme] [           main] org.testcontainers.ext.ScriptUtils       : Executed database script from db/schema.sql in 152 ms.
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-01T13:22:07.478+07:00  INFO 123675 --- [byteme] [           main] org.example.OrderIntegrationTest         : Starting OrderIntegrationTest using Java 21.0.12.1 with PID 123675 (started by hoang in /home/hoang/ByteMe-phase2)
+2026-12-01T13:22:07.478+07:00  INFO 123675 --- [byteme] [           main] org.example.OrderIntegrationTest         : The following 1 profile is active: "test"
+2026-12-01T13:22:07.854+07:00  INFO 123675 --- [byteme] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-01T13:22:07.868+07:00  INFO 123675 --- [byteme] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 13 ms. Found 5 JPA repository interfaces.
+2026-12-01T13:22:07.984+07:00  INFO 123675 --- [byteme] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-01T13:22:07.987+07:00  INFO 123675 --- [byteme] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-01T13:22:08.000+07:00  INFO 123675 --- [byteme] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-01T13:22:08.001+07:00  INFO 123675 --- [byteme] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-01T13:22:08.021+07:00  INFO 123675 --- [byteme] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection com.mysql.cj.jdbc.ConnectionImpl@278ccad6
+2026-12-01T13:22:08.021+07:00  INFO 123675 --- [byteme] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-01T13:22:08.022+07:00  INFO 123675 --- [byteme] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-2)']
+	Database driver: undefined/unknown
+	Database version: 8.4.13
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-01T13:22:08.105+07:00  INFO 123675 --- [byteme] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-01T13:22:08.105+07:00  INFO 123675 --- [byteme] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-01T13:22:08.508+07:00  INFO 123675 --- [byteme] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-01T13:22:08.749+07:00  INFO 123675 --- [byteme] [           main] org.example.OrderIntegrationTest         : Started OrderIntegrationTest in 1.303 seconds (process running for 89.35)
+2026-12-01T13:22:08.751+07:00  WARN 123675 --- [byteme] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-01T13:22:08.751+07:00  WARN 123675 --- [byteme] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+</system-out>
+  </testcase>
+  <testcase name="cancellationRestoresStockOfFoodThatStoppedSelling" classname="org.example.OrderIntegrationTest" time="0.109" />
+  <testcase name="missingOrEmptyCartsDoNotCreateOrders" classname="org.example.OrderIntegrationTest" time="0.079" />
+  <testcase name="cartCrudFeedsDeliveryCheckoutAndProtectsOtherOwners" classname="org.example.OrderIntegrationTest" time="0.261" />
+  <testcase name="customerScopeEmployeeFiltersAndBothServingFlowsUseRealMysql" classname="org.example.OrderIntegrationTest" time="0.297" />
+  <testcase name="cartWriteAndCheckoutRollBackTogether" classname="org.example.OrderIntegrationTest" time="0.149" />
+  <testcase name="cartShowsFoodThatStoppedSellingButCannotAddIt" classname="org.example.OrderIntegrationTest" time="0.079" />
+  <testcase name="cartTimestampsComeFromMysql" classname="org.example.OrderIntegrationTest" time="0.157" />
+  <testcase name="employeeCancellationKeepsConfirmationAndRollsBackIfSavingFails" classname="org.example.OrderIntegrationTest" time="0.083" />
+  <testcase name="userWithoutCartSeesEmptyCartAndReadsDoNotInsertRows" classname="org.example.OrderIntegrationTest" time="0.109" />
+  <testcase name="cartClearFailureRollsBackHeaderItemsStockAndCart" classname="org.example.OrderIntegrationTest" time="0.103" />
+  <testcase name="timestampsAreStoredAsUtcWallClock" classname="org.example.OrderIntegrationTest" time="0.124" />
+  <testcase name="quantityOverflowDoesNotChangeCart" classname="org.example.OrderIntegrationTest" time="0.059" />
+  <testcase name="unavailableOrMissingFoodRollsBackEarlierReservations" classname="org.example.OrderIntegrationTest" time="0.107" />
+</testsuite>

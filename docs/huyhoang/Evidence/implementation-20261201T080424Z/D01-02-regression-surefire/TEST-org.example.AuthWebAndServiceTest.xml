@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="org.example.AuthWebAndServiceTest" time="1.318" tests="8" errors="0" skipped="0" failures="0" flakes="0">
+  <testcase name="registerServiceDuplicateAccount" classname="org.example.AuthWebAndServiceTest" time="0.293">
+    <system-out>2026-12-01T15:16:19.733+07:00  INFO 363208 --- [byteme] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [org.example.AuthWebAndServiceTest]: AuthWebAndServiceTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-01T15:16:19.754+07:00  INFO 363208 --- [byteme] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration org.example.Application for test class org.example.AuthWebAndServiceTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-01T15:16:19.814+07:00  INFO 363208 --- [byteme] [           main] org.example.AuthWebAndServiceTest        : Starting AuthWebAndServiceTest using Java 21.0.12.1 with PID 363208 (started by hoang in /home/hoang/ByteMe-phase2-worktrees/g4-d)
+2026-12-01T15:16:19.814+07:00  INFO 363208 --- [byteme] [           main] org.example.AuthWebAndServiceTest        : The following 1 profile is active: "test"
+2026-12-01T15:16:20.566+07:00  INFO 363208 --- [byteme] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-01T15:16:20.567+07:00  INFO 363208 --- [byteme] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-01T15:16:20.569+07:00  INFO 363208 --- [byteme] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-12-01T15:16:20.593+07:00  INFO 363208 --- [byteme] [           main] org.example.AuthWebAndServiceTest        : Started AuthWebAndServiceTest in 0.833 seconds (process running for 13.765)
+</system-out>
+  </testcase>
+  <testcase name="loginServiceAccountLocked" classname="org.example.AuthWebAndServiceTest" time="0.016" />
+  <testcase name="loginServiceInvalidCredentials" classname="org.example.AuthWebAndServiceTest" time="0.012" />
+  <testcase name="registerServiceSuccess" classname="org.example.AuthWebAndServiceTest" time="0.013" />
+  <testcase name="webLoginEndpoint" classname="org.example.AuthWebAndServiceTest" time="0.036" />
+  <testcase name="webRegisterEndpoint" classname="org.example.AuthWebAndServiceTest" time="0.026" />
+  <testcase name="registerServicePasswordMismatch" classname="org.example.AuthWebAndServiceTest" time="0.013" />
+  <testcase name="loginServiceSuccess" classname="org.example.AuthWebAndServiceTest" time="0.012" />
+</testsuite>

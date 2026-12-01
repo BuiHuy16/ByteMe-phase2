@@ -1,0 +1,76 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="org.example.DatabaseDesignTests" time="45.501" tests="10" errors="0" skipped="0" failures="0" flakes="0">
+  <testcase name="sampleDataCannotBeLoadedTwice" classname="org.example.DatabaseDesignTests" time="0.436">
+    <system-out>2026-12-01T13:20:48.535+07:00  INFO 123675 --- [byteme] [           main] org.testcontainers.images.PullPolicy     : Image pull policy will be performed by: DefaultPullPolicy()
+2026-12-01T13:20:48.541+07:00  INFO 123675 --- [byteme] [           main] o.t.utility.ImageNameSubstitutor         : Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+2026-12-01T13:20:48.552+07:00  INFO 123675 --- [byteme] [           main] org.testcontainers.DockerClientFactory   : Testcontainers version: 1.21.4
+2026-12-01T13:20:48.730+07:00  INFO 123675 --- [byteme] [           main] o.t.d.DockerClientProviderStrategy       : Loaded org.testcontainers.dockerclient.UnixSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+2026-12-01T13:20:49.229+07:00  INFO 123675 --- [byteme] [           main] o.t.d.DockerClientProviderStrategy       : Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+2026-12-01T13:20:49.232+07:00  INFO 123675 --- [byteme] [           main] org.testcontainers.DockerClientFactory   : Docker host IP address is localhost
+2026-12-01T13:20:49.257+07:00  INFO 123675 --- [byteme] [           main] org.testcontainers.DockerClientFactory   : Connected to docker: 
+  Server Version: 29.1.3
+  API Version: 1.52
+  Operating System: Ubuntu 24.04.4 LTS
+  Total Memory: 13862 MB
+2026-12-01T13:20:49.331+07:00  INFO 123675 --- [byteme] [           main] tc.testcontainers/ryuk:0.12.0            : Pulling docker image: testcontainers/ryuk:0.12.0. Please be patient; this may take some time but only needs to be done once.
+2026-12-01T13:20:49.337+07:00  INFO 123675 --- [byteme] [           main] o.t.utility.RegistryAuthLocator          : Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: testcontainers/ryuk:latest, configFile: /home/hoang/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /home/hoang/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+2026-12-01T13:20:52.702+07:00  INFO 123675 --- [byteme] [eam--1931961954] tc.testcontainers/ryuk:0.12.0            : Starting to pull image
+2026-12-01T13:20:52.727+07:00  INFO 123675 --- [byteme] [eam--1931961954] tc.testcontainers/ryuk:0.12.0            : Pulling image layers:  0 pending,  0 downloaded,  0 extracted, (0 bytes/0 bytes)
+2026-12-01T13:20:54.694+07:00  INFO 123675 --- [byteme] [eam--1931961954] tc.testcontainers/ryuk:0.12.0            : Pulling image layers:  2 pending,  1 downloaded,  0 extracted, (906 KB/? MB)
+2026-12-01T13:20:54.900+07:00  INFO 123675 --- [byteme] [eam--1931961954] tc.testcontainers/ryuk:0.12.0            : Pulling image layers:  1 pending,  2 downloaded,  0 extracted, (5 MB/? MB)
+2026-12-01T13:20:55.057+07:00  INFO 123675 --- [byteme] [eam--1931961954] tc.testcontainers/ryuk:0.12.0            : Pulling image layers:  0 pending,  3 downloaded,  0 extracted, (10 MB/11 MB)
+2026-12-01T13:20:55.074+07:00  INFO 123675 --- [byteme] [eam--1931961954] tc.testcontainers/ryuk:0.12.0            : Pulling image layers:  0 pending,  3 downloaded,  1 extracted, (10 MB/11 MB)
+2026-12-01T13:20:55.224+07:00  INFO 123675 --- [byteme] [eam--1931961954] tc.testcontainers/ryuk:0.12.0            : Pulling image layers:  0 pending,  3 downloaded,  2 extracted, (10 MB/11 MB)
+2026-12-01T13:20:55.270+07:00  INFO 123675 --- [byteme] [eam--1931961954] tc.testcontainers/ryuk:0.12.0            : Pulling image layers:  0 pending,  3 downloaded,  3 extracted, (11 MB/11 MB)
+2026-12-01T13:20:55.287+07:00  INFO 123675 --- [byteme] [           main] tc.testcontainers/ryuk:0.12.0            : Image testcontainers/ryuk:0.12.0 pull took PT5.956279823S
+2026-12-01T13:20:55.287+07:00  INFO 123675 --- [byteme] [eam--1931961954] tc.testcontainers/ryuk:0.12.0            : Pull complete. 3 layers, pulled in 2s (downloaded 11 MB at 5 MB/s)
+2026-12-01T13:20:55.316+07:00  INFO 123675 --- [byteme] [           main] tc.testcontainers/ryuk:0.12.0            : Creating container for image: testcontainers/ryuk:0.12.0
+2026-12-01T13:20:55.443+07:00  INFO 123675 --- [byteme] [           main] tc.testcontainers/ryuk:0.12.0            : Container testcontainers/ryuk:0.12.0 is starting: 0674bba1daad468047bd85c1c7cfb7aedb6273bc38ce95f2080bb44e49804988
+2026-12-01T13:20:55.854+07:00  INFO 123675 --- [byteme] [           main] tc.testcontainers/ryuk:0.12.0            : Container testcontainers/ryuk:0.12.0 started in PT0.53721045S
+2026-12-01T13:20:55.861+07:00  INFO 123675 --- [byteme] [           main] o.t.utility.RyukResourceReaper           : Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+2026-12-01T13:20:55.862+07:00  INFO 123675 --- [byteme] [           main] org.testcontainers.DockerClientFactory   : Checking the system...
+2026-12-01T13:20:55.862+07:00  INFO 123675 --- [byteme] [           main] org.testcontainers.DockerClientFactory   : ✔︎ Docker server version should be at least 1.6.0
+2026-12-01T13:20:55.869+07:00  INFO 123675 --- [byteme] [           main] tc.mysql:8.4                             : Pulling docker image: mysql:8.4. Please be patient; this may take some time but only needs to be done once.
+2026-12-01T13:20:58.598+07:00  INFO 123675 --- [byteme] [ream--930036553] tc.mysql:8.4                             : Starting to pull image
+2026-12-01T13:20:58.599+07:00  INFO 123675 --- [byteme] [ream--930036553] tc.mysql:8.4                             : Pulling image layers:  0 pending,  0 downloaded,  0 extracted, (0 bytes/0 bytes)
+2026-12-01T13:21:00.338+07:00  INFO 123675 --- [byteme] [ream--930036553] tc.mysql:8.4                             : Pulling image layers:  9 pending,  1 downloaded,  0 extracted, (885 bytes/? MB)
+2026-12-01T13:21:00.409+07:00  INFO 123675 --- [byteme] [ream--930036553] tc.mysql:8.4                             : Pulling image layers:  8 pending,  2 downloaded,  0 extracted, (1 MB/? MB)
+2026-12-01T13:21:01.348+07:00  INFO 123675 --- [byteme] [ream--930036553] tc.mysql:8.4                             : Pulling image layers:  7 pending,  3 downloaded,  0 extracted, (21 MB/? MB)
+2026-12-01T13:21:01.952+07:00  INFO 123675 --- [byteme] [ream--930036553] tc.mysql:8.4                             : Pulling image layers:  6 pending,  4 downloaded,  0 extracted, (39 MB/? MB)
+2026-12-01T13:21:02.182+07:00  INFO 123675 --- [byteme] [ream--930036553] tc.mysql:8.4                             : Pulling image layers:  5 pending,  5 downloaded,  0 extracted, (39 MB/? MB)
+2026-12-01T13:21:02.363+07:00  INFO 123675 --- [byteme] [ream--930036553] tc.mysql:8.4                             : Pulling image layers:  4 pending,  6 downloaded,  0 extracted, (42 MB/? MB)
+2026-12-01T13:21:02.911+07:00  INFO 123675 --- [byteme] [ream--930036553] tc.mysql:8.4                             : Pulling image layers:  3 pending,  7 downloaded,  0 extracted, (45 MB/? MB)
+2026-12-01T13:21:03.671+07:00  INFO 123675 --- [byteme] [ream--930036553] tc.mysql:8.4                             : Pulling image layers:  2 pending,  8 downloaded,  0 extracted, (47 MB/? MB)
+2026-12-01T13:21:03.684+07:00  INFO 123675 --- [byteme] [ream--930036553] tc.mysql:8.4                             : Pulling image layers:  2 pending,  8 downloaded,  1 extracted, (47 MB/? MB)
+2026-12-01T13:21:03.716+07:00  INFO 123675 --- [byteme] [ream--930036553] tc.mysql:8.4                             : Pulling image layers:  2 pending,  8 downloaded,  2 extracted, (47 MB/? MB)
+2026-12-01T13:21:03.745+07:00  INFO 123675 --- [byteme] [ream--930036553] tc.mysql:8.4                             : Pulling image layers:  2 pending,  8 downloaded,  3 extracted, (47 MB/? MB)
+2026-12-01T13:21:03.951+07:00  INFO 123675 --- [byteme] [ream--930036553] tc.mysql:8.4                             : Pulling image layers:  2 pending,  8 downloaded,  4 extracted, (50 MB/? MB)
+2026-12-01T13:21:03.966+07:00  INFO 123675 --- [byteme] [ream--930036553] tc.mysql:8.4                             : Pulling image layers:  2 pending,  8 downloaded,  5 extracted, (50 MB/? MB)
+2026-12-01T13:21:03.995+07:00  INFO 123675 --- [byteme] [ream--930036553] tc.mysql:8.4                             : Pulling image layers:  2 pending,  8 downloaded,  6 extracted, (50 MB/? MB)
+2026-12-01T13:21:07.140+07:00  INFO 123675 --- [byteme] [ream--930036553] tc.mysql:8.4                             : Pulling image layers:  1 pending,  9 downloaded,  6 extracted, (135 MB/? MB)
+2026-12-01T13:21:08.153+07:00  INFO 123675 --- [byteme] [ream--930036553] tc.mysql:8.4                             : Pulling image layers:  1 pending,  9 downloaded,  7 extracted, (165 MB/? MB)
+2026-12-01T13:21:08.170+07:00  INFO 123675 --- [byteme] [ream--930036553] tc.mysql:8.4                             : Pulling image layers:  1 pending,  9 downloaded,  8 extracted, (165 MB/? MB)
+2026-12-01T13:21:10.068+07:00  INFO 123675 --- [byteme] [ream--930036553] tc.mysql:8.4                             : Pulling image layers:  0 pending, 10 downloaded,  8 extracted, (218 MB/220 MB)
+2026-12-01T13:21:18.347+07:00  INFO 123675 --- [byteme] [ream--930036553] tc.mysql:8.4                             : Pulling image layers:  0 pending, 10 downloaded,  9 extracted, (220 MB/220 MB)
+2026-12-01T13:21:18.382+07:00  INFO 123675 --- [byteme] [ream--930036553] tc.mysql:8.4                             : Pulling image layers:  0 pending, 10 downloaded, 10 extracted, (220 MB/220 MB)
+2026-12-01T13:21:18.415+07:00  INFO 123675 --- [byteme] [ream--930036553] tc.mysql:8.4                             : Pull complete. 10 layers, pulled in 19s (downloaded 220 MB at 11 MB/s)
+2026-12-01T13:21:18.415+07:00  INFO 123675 --- [byteme] [           main] tc.mysql:8.4                             : Image mysql:8.4 pull took PT22.545473505S
+2026-12-01T13:21:18.422+07:00  INFO 123675 --- [byteme] [           main] tc.mysql:8.4                             : Creating container for image: mysql:8.4
+2026-12-01T13:21:19.277+07:00  INFO 123675 --- [byteme] [           main] tc.mysql:8.4                             : Container mysql:8.4 is starting: d5a7a8e5abe0c4cba0fd59b353d9c1b032f4df0078656cfa6495b610913595ac
+2026-12-01T13:21:19.495+07:00  INFO 123675 --- [byteme] [           main] tc.mysql:8.4                             : Waiting for database connection to become available at jdbc:mysql://localhost:32769/byteme_database_design using query 'SELECT 1'
+2026-12-01T13:21:30.613+07:00  INFO 123675 --- [byteme] [           main] tc.mysql:8.4                             : Container mysql:8.4 started in PT12.191091587S
+2026-12-01T13:21:30.614+07:00  INFO 123675 --- [byteme] [           main] tc.mysql:8.4                             : Container is started (JDBC URL: jdbc:mysql://localhost:32769/byteme_database_design)
+2026-12-01T13:21:30.619+07:00  INFO 123675 --- [byteme] [           main] org.testcontainers.ext.ScriptUtils       : Executing database script from db/schema.sql
+2026-12-01T13:21:30.805+07:00  INFO 123675 --- [byteme] [           main] org.testcontainers.ext.ScriptUtils       : Executed database script from db/schema.sql in 185 ms.
+</system-out>
+  </testcase>
+  <testcase name="cartLinesAndReferencesStayConsistent" classname="org.example.DatabaseDesignTests" time="0.075" />
+  <testcase name="demoPasswordsAreBcryptHashes" classname="org.example.DatabaseDesignTests" time="1.285" />
+  <testcase name="orderTypeIsExplicitAndSupportedPaymentsAreAccepted" classname="org.example.DatabaseDesignTests" time="0.068" />
+  <testcase name="namesAndAccountIdentifiersCannotBeDuplicated" classname="org.example.DatabaseDesignTests" time="0.032" />
+  <testcase name="changingTheMenuPreservesOrderSnapshotsAndTotals" classname="org.example.DatabaseDesignTests" time="0.041" />
+  <testcase name="sampleDataHasExpectedCountsAndHistoricalTotals" classname="org.example.DatabaseDesignTests" time="0.33" />
+  <testcase name="schemaCanBeRerunWithoutChangingData" classname="org.example.DatabaseDesignTests" time="0.173" />
+  <testcase name="totalsFollowItemChangesWithoutUpdatingTheHeader" classname="org.example.DatabaseDesignTests" time="0.029" />
+  <testcase name="invalidUserEnumsAndMissingOrderTypeAreRejected" classname="org.example.DatabaseDesignTests" time="0.023" />
+</testsuite>
