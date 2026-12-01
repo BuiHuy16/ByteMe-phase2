@@ -1,0 +1,7 @@
+{
+  "affected_run": "A02-A03-proof",
+  "classification": "TEST_HARNESS_DEFECT_MEASUREMENT",
+  "problem": "Direct field reads on CGLIB proxy returned defaults; initial 0ns/0 connection observations invalid",
+  "resolution": "Public getters dispatch to target; strictly-positive time/connection assertions added; corrected run retained independently",
+  "acceptance": "Use A03-measurement-correction only; provisional budget/scope approval still pending"
+}

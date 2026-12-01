@@ -1,5 +1,15 @@
 package org.example.repository;
 
+import java.util.Optional;
+
+import org.springframework.data.jpa.repository.QueryHints;
+
+import org.springframework.data.jpa.repository.Lock;
+
+import jakarta.persistence.QueryHint;
+
+import jakarta.persistence.LockModeType;
+
 import org.example.entity.OrderStatus;
 import org.example.entity.OrderType;
 import org.example.entity.Order;
@@ -12,6 +22,11 @@ import java.util.Collection;
 import java.util.List;
 
 public interface OrderRepository extends JpaRepository<Order, Long> {
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @QueryHints(@QueryHint(name = "jakarta.persistence.lock.timeout", value = "0"))
+    @Query("select o from Order o where o.id = :id")
+    Optional<Order> findByIdForUpdate(Long id);
+
     // Null owner or type disables that filter.
     String FILTER = """
             from Order o

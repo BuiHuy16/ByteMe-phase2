@@ -1,0 +1,41 @@
+[
+  {
+    "command": [
+      "./mvnw",
+      "-version"
+    ],
+    "java_home": "/home/hoang/ByteMe-phase2/target/hardening-20261201T061747Z/jdk21",
+    "start_utc": "2026-12-01T11:01:28.350945+00:00",
+    "end_utc": "2026-12-01T11:01:28.741095+00:00",
+    "exit_code": 0,
+    "artifact": "environment-selected-wrapper.log"
+  },
+  {
+    "command": [
+      "docker",
+      "version",
+      "--format",
+      "client={{.Client.Version}} server={{.Server.Version}}"
+    ],
+    "java_home": "/home/hoang/ByteMe-phase2/target/hardening-20261201T061747Z/jdk21",
+    "start_utc": "2026-12-01T11:01:28.741129+00:00",
+    "end_utc": "2026-12-01T11:01:28.823929+00:00",
+    "exit_code": 0,
+    "artifact": "environment-docker.log"
+  },
+  {
+    "command": [
+      "docker",
+      "image",
+      "inspect",
+      "mysql:8.4",
+      "--format",
+      "{{.Id}}"
+    ],
+    "java_home": "/home/hoang/ByteMe-phase2/target/hardening-20261201T061747Z/jdk21",
+    "start_utc": "2026-12-01T11:01:28.823956+00:00",
+    "end_utc": "2026-12-01T11:01:28.867944+00:00",
+    "exit_code": 0,
+    "artifact": "environment-mysql-image.log"
+  }
+]

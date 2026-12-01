@@ -1,0 +1,78 @@
+{
+  "reviewer_role": "Nguyễn Văn Huy Hoàng; local technical review package, not fabricated PR sign-off",
+  "new_owner_code_changes": false,
+  "cached_refs_unchanged": true,
+  "records": [
+    {
+      "evidence_id": "PF17-branch-B",
+      "source_sha": "eaf259781062a8ef1be1ce08cf1f7f027bb6e677",
+      "command": "./mvnw --batch-mode --no-transfer-progress -Dstyle.color=never -Dtest=ArchitectureTest,OrderServiceTest,OrderQueryCountIntegrationTest test",
+      "cwd": "/home/hoang/ByteMe-phase2/target/hardening-20261201T061747Z/snapshot-B",
+      "started_utc": "2026-12-01T06:24:27.954575+00:00",
+      "ended_utc": "2026-12-01T06:25:11.130727+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 43.176152,
+      "artifact": "docs/huyhoang/Evidence/hardening-20261201T061747Z/PF17-branch-B.log",
+      "environment": "task-local JDK21",
+      "reviewer_status": "PENDING",
+      "working_tree": "Immutable git archive extraction into ignored target snapshot; main branch untouched"
+    },
+    {
+      "evidence_id": "PF17-branch-C",
+      "source_sha": "8d4dc396650f660e146fa557a70c9606e6368292",
+      "command": "./mvnw --batch-mode --no-transfer-progress -Dstyle.color=never -Dtest=ArchitectureTest,RepositoryExceptionTest,MySqlAccountRepositoryTest,AuthServiceExceptionMappingTest,AuthWebAndServiceTest,AuthIntegrationTest test",
+      "cwd": "/home/hoang/ByteMe-phase2/target/hardening-20261201T061747Z/snapshot-C",
+      "started_utc": "2026-12-01T06:25:11.216935+00:00",
+      "ended_utc": "2026-12-01T06:25:56.843142+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 45.626207,
+      "artifact": "docs/huyhoang/Evidence/hardening-20261201T061747Z/PF17-branch-C.log",
+      "environment": "task-local JDK21",
+      "reviewer_status": "PENDING",
+      "working_tree": "Immutable git archive extraction into ignored target snapshot; main branch untouched"
+    },
+    {
+      "evidence_id": "PF21-before-B01",
+      "source_sha": "53236033061e48d4e233895e65c04e8bc9675591",
+      "command": "./mvnw --batch-mode --no-transfer-progress -Dstyle.color=never -Dtest=OrderQueryCountIntegrationTest test",
+      "cwd": "/home/hoang/ByteMe-phase2/target/hardening-20261201T061747Z/snapshot-B01",
+      "started_utc": "2026-12-01T06:29:31.020689+00:00",
+      "ended_utc": "2026-12-01T06:30:10.206617+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 39.185928,
+      "artifact": "docs/huyhoang/Evidence/hardening-20261201T061747Z/PF21-before-B01.log",
+      "environment": "task-local JDK21",
+      "reviewer_status": "PENDING",
+      "working_tree": "Immutable git archive extraction into ignored target snapshot; main branch untouched"
+    },
+    {
+      "evidence_id": "PF21-before-C01",
+      "source_sha": "be286edba09372261d483f0dbe585d920d976a0a",
+      "command": "./mvnw --batch-mode --no-transfer-progress -Dstyle.color=never -Dtest=ArchitectureTest test",
+      "cwd": "/home/hoang/ByteMe-phase2/target/hardening-20261201T061747Z/snapshot-C01",
+      "started_utc": "2026-12-01T06:30:10.305508+00:00",
+      "ended_utc": "2026-12-01T06:30:25.640979+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 15.335471,
+      "artifact": "docs/huyhoang/Evidence/hardening-20261201T061747Z/PF21-before-C01.log",
+      "environment": "task-local JDK21",
+      "reviewer_status": "PENDING",
+      "working_tree": "Immutable git archive extraction into ignored target snapshot; main branch untouched"
+    }
+  ],
+  "B01": {
+    "state": "REVIEW_READY",
+    "before": "8 invocations; sizes5/20/50 Expected RED, size1 passes (no forced failures)",
+    "current_head": "26 tests/25 pass/1 ArchUnit failure",
+    "blocking_finding": "B-R01: OrderService.list line88 uses PageRequest.of; architecture rule forbids service Spring Data dependency",
+    "owner_action": "Huy moves PageRequest construction to repository-owned wrapper; retain ID-only pagination, bulk fetch and count shape; rerun ArchitectureTest, OrderServiceTest, OrderQueryCountIntegrationTest",
+    "no_successor_gate_opened": true
+  },
+  "C01": {
+    "state": "REVIEW_READY",
+    "before": "7 architecture tests;2 Expected RED (reverse repository→service dependency and package cycle)",
+    "current_head": "39 selected tests PASS including 7 architecture rules",
+    "owner_action": "Supply official task completion/PR provenance; rebase/integrated Auth/architecture gates after A/B as required, no D shared-fixture change until C05",
+    "no_successor_gate_opened": true
+  }
+}

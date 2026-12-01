@@ -417,8 +417,8 @@ paths:
         thiếu kho trả 409 INSUFFICIENT_STOCK. Không có phí giao hàng/thuế trong tổng.
         paymentMethod chỉ ghi nhận phương thức, không thực hiện thanh toán.
         Chưa có idempotency key: gửi lại sau khi giỏ đã dọn trả EMPTY_CART.
-        Phase 1 không khóa hàng; checkout đồng thời có thể bán vượt kho hoặc tạo
-        đơn trùng từ cùng giỏ. Deadlock/hết thời gian chờ khóa trả 409 CONCURRENT_UPDATE;
+        Checkout khóa Cart trước Food theo ID tăng dần trong cùng transaction.
+        Tranh chấp no-wait/deadlock trả 409 CONCURRENT_UPDATE;
         server không tự retry.
       security:
         - bearerAuth: []
@@ -817,7 +817,7 @@ components:
         ACCOUNT_CONFLICT (đăng ký), FOOD_NAME_CONFLICT (tạo/sửa món),
         FOOD_UNAVAILABLE (thêm giỏ/checkout), INSUFFICIENT_STOCK (checkout),
         INVALID_ORDER_TRANSITION (xử lý đơn), CONFLICT (ràng buộc DB, gồm UNIQUE/FK/CHECK),
-        CONCURRENT_UPDATE (deadlock/hết thời gian chờ khóa; transaction rollback,
+        CONCURRENT_UPDATE (no-wait/deadlock/hết thời gian chờ khóa; transaction rollback,
         có thể gửi lại; server không tự retry).
       content:
         application/json:

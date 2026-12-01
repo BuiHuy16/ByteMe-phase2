@@ -90,10 +90,10 @@ public class CartService {
     }
 
 
-    @Transactional(readOnly = true)
-    public Map<Long, Integer> getItemsForCheckout(long userId) {
+    @Transactional
+    public Map<Long, Integer> getItemsForCheckoutLocked(long userId) {
         Map<Long, Integer> items = new LinkedHashMap<>();
-        cartRepository.findByUserId(userId).ifPresent(cart ->
+        cartRepository.findByUserIdForUpdate(userId).ifPresent(cart ->
                 cart.getItems().forEach(item -> items.put(item.getFoodId(), item.getQuantity())));
         return items;
     }

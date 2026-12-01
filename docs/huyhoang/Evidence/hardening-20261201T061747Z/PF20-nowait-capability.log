@@ -1,0 +1,25 @@
+13:28:51.798 [main] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+13:28:51.814 [main] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+13:28:51.850 [main] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 1.21.4
+13:28:52.097 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Loaded org.testcontainers.dockerclient.UnixSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+13:28:52.495 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+13:28:52.496 [main] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
+13:28:52.518 [main] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
+  Server Version: 29.1.3
+  API Version: 1.52
+  Operating System: Ubuntu 24.04.4 LTS
+  Total Memory: 13862 MB
+13:28:52.574 [main] INFO tc.testcontainers/ryuk:0.12.0 -- Creating container for image: testcontainers/ryuk:0.12.0
+13:28:52.580 [main] INFO org.testcontainers.utility.RegistryAuthLocator -- Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: testcontainers/ryuk:0.12.0, configFile: /home/hoang/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /home/hoang/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+13:28:52.735 [main] INFO tc.testcontainers/ryuk:0.12.0 -- Container testcontainers/ryuk:0.12.0 is starting: 2aca1c8c0faa47e31df65b191dd28918a0c3dbdedc0fbe9e7ea8c59f18522d41
+13:28:53.134 [main] INFO tc.testcontainers/ryuk:0.12.0 -- Container testcontainers/ryuk:0.12.0 started in PT0.560521344S
+13:28:53.143 [main] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+13:28:53.143 [main] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+13:28:53.144 [main] INFO org.testcontainers.DockerClientFactory -- ✔︎ Docker server version should be at least 1.6.0
+13:28:53.147 [main] INFO tc.mysql:8.4 -- Creating container for image: mysql:8.4
+13:28:53.217 [main] INFO tc.mysql:8.4 -- Container mysql:8.4 is starting: 9f17283c9aef7eab4af75642cf18510573d68dbfa5632d91d6ce5e9dc9eee8a5
+13:28:53.433 [main] INFO tc.mysql:8.4 -- Waiting for database connection to become available at jdbc:mysql://localhost:32777/hardening_capability using query 'SELECT 1'
+13:29:02.983 [main] INFO tc.mysql:8.4 -- Container mysql:8.4 started in PT9.835420389S
+13:29:02.983 [main] INFO tc.mysql:8.4 -- Container is started (JDBC URL: jdbc:mysql://localhost:32777/hardening_capability)
+13:29:03.487 [main] INFO org.hibernate.Version -- HHH000412: Hibernate ORM core version 6.6.53.Final
+CAPABILITY_RESULT_JSON={"contender_start_ms":12053.769,"vendor_code":3572,"dialect_write_lock_zero":" for update nowait","dialect":"org.hibernate.dialect.MySQLDialect","holder_rollback":true,"sql_state":"HY000","jdbc_exception":"java.sql.SQLException","verified_held_lock_overlap":true,"lock_attempt_elapsed_ms":124.81791,"capability_only":true,"contender_rollback":true,"holder_ready_ms":11999.958337,"contender_end_ms":12178.605661,"supports_no_wait":true,"contender_connection":11,"holder_release_ms":15501.175927,"isolation":"REPEATABLE-READ","global_wait_seconds_observed":50,"hibernate_translation":"org.hibernate.PessimisticLockException","final_values":{"1":10,"2":20},"mysql_version":"8.4.13","jdbc_nowait_supported":true,"fresh_connection":12,"holder_connection":10,"spring_translation":"org.springframework.dao.PessimisticLockingFailureException","application_acceptance":false,"independent_connections":true}

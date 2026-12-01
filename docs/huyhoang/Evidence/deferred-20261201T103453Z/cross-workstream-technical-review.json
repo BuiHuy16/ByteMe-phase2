@@ -1,0 +1,107 @@
+{
+  "timestamp_utc": "2026-12-01T11:01:08.635082+00:00",
+  "new_owner_code_changes": false,
+  "remote_refs": "cached unchanged,not fetched",
+  "reviews": [
+    {
+      "task": "G4-B-02",
+      "local_status": "REVIEW_READY",
+      "official_acceptance": "REVIEW_DEFERRED",
+      "scope": "AI-assisted technical reviewer package; no human PR approval",
+      "source_sha": "eaf259781062a8ef1be1ce08cf1f7f027bb6e677",
+      "review": "ID-only pagination;FILTER scope/status/type;stable createdAt DESC,id DESC;no implicit count in ID query",
+      "evidence": "hardening-20261201T061747Z PF17 branchB 26tests/1Archfailure (same cachedSHA)",
+      "finding": "No new blocking finding in reviewed snapshot scope;official owner provenance/integration/review pending"
+    },
+    {
+      "task": "G4-B-03",
+      "local_status": "REVIEW_READY",
+      "official_acceptance": "REVIEW_DEFERRED",
+      "scope": "AI-assisted technical reviewer package; no human PR approval",
+      "source_sha": "eaf259781062a8ef1be1ce08cf1f7f027bb6e677",
+      "review": "distinct left fetch items by IDs;no Pageable;zero-item roots preserved",
+      "evidence": "hardening-20261201T061747Z PF17 branchB 26tests/1Archfailure (same cachedSHA)",
+      "finding": "No new blocking finding in reviewed snapshot scope;official owner provenance/integration/review pending"
+    },
+    {
+      "task": "G4-B-04",
+      "local_status": "REVIEW_READY",
+      "official_acceptance": "REVIEW_DEFERRED",
+      "scope": "AI-assisted technical reviewer package; no human PR approval",
+      "source_sha": "eaf259781062a8ef1be1ce08cf1f7f027bb6e677",
+      "review": "IDs->bulkfetch->validate duplicate/missing/unexpected->reorder->DTO->explicitcount in readOnlytx; B-R01 PageRequest in service blocks architecture acceptance",
+      "evidence": "hardening-20261201T061747Z PF17 branchB 26tests/1Archfailure (same cachedSHA)",
+      "finding": "B-R01 architecture fix required from Huy;rerun new-head ArchUnit/query/page and integrated A locks"
+    },
+    {
+      "task": "G4-B-05",
+      "local_status": "REVIEW_READY",
+      "official_acceptance": "REVIEW_DEFERRED",
+      "scope": "AI-assisted technical reviewer package; no human PR approval",
+      "source_sha": "eaf259781062a8ef1be1ce08cf1f7f027bb6e677",
+      "review": "Raw branch query/page and unit fixtures cover empty/zero/multi-item/ties/owner/filter/pagination guards",
+      "evidence": "hardening-20261201T061747Z PF17 branchB 26tests/1Archfailure (same cachedSHA)",
+      "finding": "No new blocking finding in reviewed snapshot scope;official owner provenance/integration/review pending"
+    },
+    {
+      "task": "G4-B-06",
+      "local_status": "REVIEW_READY",
+      "official_acceptance": "REVIEW_DEFERRED",
+      "scope": "AI-assisted technical reviewer package; no human PR approval",
+      "source_sha": "eaf259781062a8ef1be1ce08cf1f7f027bb6e677",
+      "review": "Existing raw8query testsPASS budget<=4; architecture remainsFAIL from B-R01 so overall combined acceptance cannot PASS",
+      "evidence": "hardening-20261201T061747Z PF17 branchB 26tests/1Archfailure (same cachedSHA)",
+      "finding": "B-R01 architecture fix required from Huy;rerun new-head ArchUnit/query/page and integrated A locks"
+    },
+    {
+      "task": "G4-C-02",
+      "local_status": "REVIEW_READY",
+      "official_acceptance": "REVIEW_DEFERRED",
+      "scope": "AI-assisted technical reviewer package; no human PR approval",
+      "source_sha": "8d4dc396650f660e146fa557a70c9606e6368292",
+      "review": "Repository-local exceptions preservecause;no service/controller/HTTP imports",
+      "evidence": "D06-CD-full-regression187PASS incl C source/Auth/7ArchUnitrules",
+      "finding": "No new blocking finding in reviewed snapshot scope;official owner provenance/integration/review pending"
+    },
+    {
+      "task": "G4-C-03",
+      "local_status": "REVIEW_READY",
+      "official_acceptance": "REVIEW_DEFERRED",
+      "scope": "AI-assisted technical reviewer package; no human PR approval",
+      "source_sha": "8d4dc396650f660e146fa557a70c9606e6368292",
+      "review": "MySqlAccountRepository wraps failures in repo exceptions;1062 detection restricted to approved email/phone constraints;saveAndFlush keeps duplicate timing",
+      "evidence": "D06-CD-full-regression187PASS incl C source/Auth/7ArchUnitrules",
+      "finding": "No new blocking finding in reviewed snapshot scope;official owner provenance/integration/review pending"
+    },
+    {
+      "task": "G4-C-04",
+      "local_status": "REVIEW_READY",
+      "official_acceptance": "REVIEW_DEFERRED",
+      "scope": "AI-assisted technical reviewer package; no human PR approval",
+      "source_sha": "8d4dc396650f660e146fa557a70c9606e6368292",
+      "review": "RegisterService maps precheck/create failures and duplicatecause;LoginService maps lookupfailure;existing validation/auth retained",
+      "evidence": "D06-CD-full-regression187PASS incl C source/Auth/7ArchUnitrules",
+      "finding": "No new blocking finding in reviewed snapshot scope;official owner provenance/integration/review pending"
+    },
+    {
+      "task": "G4-C-05",
+      "local_status": "REVIEW_READY",
+      "official_acceptance": "REVIEW_DEFERRED",
+      "scope": "AI-assisted technical reviewer package; no human PR approval",
+      "source_sha": "8d4dc396650f660e146fa557a70c9606e6368292",
+      "review": "Actual cachedC unit/web/MySQL Auth tests pass in187fullCD;D-owned testpolicy modifies no Cfixtures/persistence assertions",
+      "evidence": "D06-CD-full-regression187PASS incl C source/Auth/7ArchUnitrules",
+      "finding": "No new blocking finding in reviewed snapshot scope;official owner provenance/integration/review pending"
+    },
+    {
+      "task": "G4-C-06",
+      "local_status": "REVIEW_READY",
+      "official_acceptance": "REVIEW_DEFERRED",
+      "scope": "AI-assisted technical reviewer package; no human PR approval",
+      "source_sha": "8d4dc396650f660e146fa557a70c9606e6368292",
+      "review": "7ArchUnit direction/cycle rules +fullCD Auth/impacted regressionPASS;not official A+B+C+D integrated acceptance",
+      "evidence": "D06-CD-full-regression187PASS incl C source/Auth/7ArchUnitrules",
+      "finding": "No new blocking finding in reviewed snapshot scope;official owner provenance/integration/review pending"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"os": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39", "cpu_count": 8, "memory": ["MemTotal:       14194864 kB", "MemAvailable:    5799940 kB", "SwapFree:         317160 kB"], "disk_free_bytes": 57775214592, "env_presence": {"JAVA_HOME": true, "DB_URL": false, "DB_USERNAME": false, "DB_PASSWORD": [REDACTED], "DOCKER_HOST": false, "MAVEN_OPTS": false, "JAVA_TOOL_OPTIONS": false}}

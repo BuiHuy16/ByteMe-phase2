@@ -1,0 +1,290 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------------< org.example:byteme >-------------------------
+[INFO] Building ByteMe 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ byteme ---
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] Copying 3 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ byteme ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ byteme ---
+[INFO] skip non existing resourceDirectory /home/hoang/ByteMe-phase2-worktrees/g4-d/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ byteme ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ byteme ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.example.ArchitectureTest
+17:48:29.529 [main] INFO com.tngtech.archunit.core.PluginLoader -- Detected Java version 21.0.12.1
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.915 s -- in org.example.ArchitectureTest
+[INFO] Running org.example.FoodCartSecurityTest
+17:48:35.646 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [org.example.FoodCartSecurityTest]: FoodCartSecurityTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+17:48:35.954 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration org.example.Application for test class org.example.FoodCartSecurityTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-01T17:48:36.859+07:00  INFO 675126 --- [byteme] [           main] org.example.FoodCartSecurityTest         : Starting FoodCartSecurityTest using Java 21.0.12.1 with PID 675126 (started by hoang in /home/hoang/ByteMe-phase2-worktrees/g4-d)
+2026-12-01T17:48:36.862+07:00  INFO 675126 --- [byteme] [           main] org.example.FoodCartSecurityTest         : The following 1 profile is active: "test"
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/home/hoang/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.8/byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-01T17:48:43.217+07:00  INFO 675126 --- [byteme] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-01T17:48:43.218+07:00  INFO 675126 --- [byteme] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-01T17:48:43.223+07:00  INFO 675126 --- [byteme] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+2026-12-01T17:48:43.313+07:00  INFO 675126 --- [byteme] [           main] org.example.FoodCartSecurityTest         : Started FoodCartSecurityTest in 7.278 seconds (process running for 15.797)
+2026-12-01T17:48:44.112+07:00  WARN 675126 --- [byteme] [           main] org.example.common.GlobalErrors          : Vi phạm ràng buộc dữ liệu tại /api/cart/items: uq_carts_user
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.415 s -- in org.example.FoodCartSecurityTest
+[INFO] Running org.example.RateLimiterTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.057 s -- in org.example.RateLimiterTest
+[INFO] Running org.example.DatabaseDesignTests
+2026-12-01T17:48:45.073+07:00  INFO 675126 --- [byteme] [           main] org.testcontainers.images.PullPolicy     : Image pull policy will be performed by: DefaultPullPolicy()
+2026-12-01T17:48:45.081+07:00  INFO 675126 --- [byteme] [           main] o.t.utility.ImageNameSubstitutor         : Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+2026-12-01T17:48:45.112+07:00  INFO 675126 --- [byteme] [           main] org.testcontainers.DockerClientFactory   : Testcontainers version: 1.21.4
+2026-12-01T17:48:45.478+07:00  INFO 675126 --- [byteme] [           main] o.t.d.DockerClientProviderStrategy       : Loaded org.testcontainers.dockerclient.UnixSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+2026-12-01T17:48:46.121+07:00  INFO 675126 --- [byteme] [           main] o.t.d.DockerClientProviderStrategy       : Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+2026-12-01T17:48:46.126+07:00  INFO 675126 --- [byteme] [           main] org.testcontainers.DockerClientFactory   : Docker host IP address is localhost
+2026-12-01T17:48:46.176+07:00  INFO 675126 --- [byteme] [           main] org.testcontainers.DockerClientFactory   : Connected to docker: 
+  Server Version: 29.1.3
+  API Version: 1.52
+  Operating System: Ubuntu 24.04.4 LTS
+  Total Memory: 13862 MB
+2026-12-01T17:48:46.288+07:00  INFO 675126 --- [byteme] [           main] tc.testcontainers/ryuk:0.12.0            : Creating container for image: testcontainers/ryuk:0.12.0
+2026-12-01T17:48:46.301+07:00  INFO 675126 --- [byteme] [           main] o.t.utility.RegistryAuthLocator          : Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: testcontainers/ryuk:0.12.0, configFile: /home/hoang/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /home/hoang/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+2026-12-01T17:48:46.572+07:00  INFO 675126 --- [byteme] [           main] tc.testcontainers/ryuk:0.12.0            : Container testcontainers/ryuk:0.12.0 is starting: 4cd27ca2165fd9bc906d9250ecf7700df26facbd9439c749ade198e7ea050042
+2026-12-01T17:48:47.309+07:00  INFO 675126 --- [byteme] [           main] tc.testcontainers/ryuk:0.12.0            : Container testcontainers/ryuk:0.12.0 started in PT1.02105648S
+2026-12-01T17:48:47.318+07:00  INFO 675126 --- [byteme] [           main] o.t.utility.RyukResourceReaper           : Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+2026-12-01T17:48:47.319+07:00  INFO 675126 --- [byteme] [           main] org.testcontainers.DockerClientFactory   : Checking the system...
+2026-12-01T17:48:47.320+07:00  INFO 675126 --- [byteme] [           main] org.testcontainers.DockerClientFactory   : ✔︎ Docker server version should be at least 1.6.0
+2026-12-01T17:48:47.323+07:00  INFO 675126 --- [byteme] [           main] tc.mysql:8.4                             : Creating container for image: mysql:8.4
+2026-12-01T17:48:47.399+07:00  INFO 675126 --- [byteme] [           main] tc.mysql:8.4                             : Container mysql:8.4 is starting: 9ca165582c85dc05bdd2b0a1c91e5e9ff0ef0e8ad3fc98620aa7e3a64500eadd
+2026-12-01T17:48:47.685+07:00  INFO 675126 --- [byteme] [           main] tc.mysql:8.4                             : Waiting for database connection to become available at jdbc:mysql://localhost:32808/byteme_database_design using query 'SELECT 1'
+2026-12-01T17:49:02.209+07:00  INFO 675126 --- [byteme] [           main] tc.mysql:8.4                             : Container mysql:8.4 started in PT14.885716969S
+2026-12-01T17:49:02.210+07:00  INFO 675126 --- [byteme] [           main] tc.mysql:8.4                             : Container is started (JDBC URL: jdbc:mysql://localhost:32808/byteme_database_design)
+2026-12-01T17:49:02.229+07:00  INFO 675126 --- [byteme] [           main] org.testcontainers.ext.ScriptUtils       : Executing database script from db/schema.sql
+2026-12-01T17:49:02.459+07:00  INFO 675126 --- [byteme] [           main] org.testcontainers.ext.ScriptUtils       : Executed database script from db/schema.sql in 229 ms.
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 22.56 s -- in org.example.DatabaseDesignTests
+[INFO] Running org.example.FailClosedAuthorizationTest
+2026-12-01T17:49:07.507+07:00  INFO 675126 --- [byteme] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [org.example.FailClosedAuthorizationTest]: FailClosedAuthorizationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-01T17:49:07.541+07:00  INFO 675126 --- [byteme] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration org.example.Application for test class org.example.FailClosedAuthorizationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-01T17:49:07.710+07:00  INFO 675126 --- [byteme] [           main] o.example.FailClosedAuthorizationTest    : Starting FailClosedAuthorizationTest using Java 21.0.12.1 with PID 675126 (started by hoang in /home/hoang/ByteMe-phase2-worktrees/g4-d)
+2026-12-01T17:49:07.711+07:00  INFO 675126 --- [byteme] [           main] o.example.FailClosedAuthorizationTest    : The following 1 profile is active: "test"
+2026-12-01T17:49:09.510+07:00  INFO 675126 --- [byteme] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-01T17:49:09.511+07:00  INFO 675126 --- [byteme] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-01T17:49:09.518+07:00  INFO 675126 --- [byteme] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 7 ms
+2026-12-01T17:49:09.550+07:00  INFO 675126 --- [byteme] [           main] o.example.FailClosedAuthorizationTest    : Started FailClosedAuthorizationTest in 1.932 seconds (process running for 42.035)
+[INFO] Tests run: 79, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.124 s -- in org.example.FailClosedAuthorizationTest
+[INFO] Running org.example.AdaptersTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.181 s -- in org.example.AdaptersTest
+[INFO] Running org.example.AuthIntegrationTest
+2026-12-01T17:49:12.814+07:00  INFO 675126 --- [byteme] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [org.example.AuthIntegrationTest]: AuthIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-01T17:49:12.821+07:00  INFO 675126 --- [byteme] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration org.example.Application for test class org.example.AuthIntegrationTest
+2026-12-01T17:49:12.828+07:00  INFO 675126 --- [byteme] [           main] tc.mysql:8.4                             : Creating container for image: mysql:8.4
+2026-12-01T17:49:12.915+07:00  INFO 675126 --- [byteme] [           main] tc.mysql:8.4                             : Container mysql:8.4 is starting: 1a80fdc3cfc504124c8619ae93f7230adcc49a246d2f5f890f852ab5ab39b839
+2026-12-01T17:49:13.219+07:00  INFO 675126 --- [byteme] [           main] tc.mysql:8.4                             : Waiting for database connection to become available at jdbc:mysql://localhost:32809/auth_integration using query 'SELECT 1'
+2026-12-01T17:49:34.738+07:00  INFO 675126 --- [byteme] [           main] tc.mysql:8.4                             : Container mysql:8.4 started in PT21.910054137S
+2026-12-01T17:49:34.743+07:00  INFO 675126 --- [byteme] [           main] tc.mysql:8.4                             : Container is started (JDBC URL: jdbc:mysql://localhost:32809/auth_integration)
+2026-12-01T17:49:34.744+07:00  INFO 675126 --- [byteme] [           main] org.testcontainers.ext.ScriptUtils       : Executing database script from db/schema.sql
+2026-12-01T17:49:35.208+07:00  INFO 675126 --- [byteme] [           main] org.testcontainers.ext.ScriptUtils       : Executed database script from db/schema.sql in 463 ms.
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-01T17:49:35.841+07:00  INFO 675126 --- [byteme] [           main] org.example.AuthIntegrationTest          : Starting AuthIntegrationTest using Java 21.0.12.1 with PID 675126 (started by hoang in /home/hoang/ByteMe-phase2-worktrees/g4-d)
+2026-12-01T17:49:35.842+07:00  INFO 675126 --- [byteme] [           main] org.example.AuthIntegrationTest          : The following 1 profile is active: "test"
+2026-12-01T17:49:39.552+07:00  INFO 675126 --- [byteme] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-01T17:49:39.746+07:00  INFO 675126 --- [byteme] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 157 ms. Found 5 JPA repository interfaces.
+2026-12-01T17:49:40.917+07:00  INFO 675126 --- [byteme] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-01T17:49:41.050+07:00  INFO 675126 --- [byteme] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.53.Final
+2026-12-01T17:49:41.129+07:00  INFO 675126 --- [byteme] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-01T17:49:41.420+07:00  INFO 675126 --- [byteme] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-01T17:49:41.482+07:00  INFO 675126 --- [byteme] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-01T17:49:41.531+07:00  INFO 675126 --- [byteme] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@3eb0d1c9
+2026-12-01T17:49:41.535+07:00  INFO 675126 --- [byteme] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-01T17:49:41.805+07:00  INFO 675126 --- [byteme] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 8.4.13
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-01T17:49:44.197+07:00  INFO 675126 --- [byteme] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-01T17:49:44.202+07:00  INFO 675126 --- [byteme] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-01T17:49:45.741+07:00  INFO 675126 --- [byteme] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-01T17:49:49.389+07:00  INFO 675126 --- [byteme] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-01T17:49:50.456+07:00  INFO 675126 --- [byteme] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-01T17:49:50.456+07:00  INFO 675126 --- [byteme] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-01T17:49:50.459+07:00  INFO 675126 --- [byteme] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+2026-12-01T17:49:50.643+07:00  INFO 675126 --- [byteme] [           main] org.example.AuthIntegrationTest          : Started AuthIntegrationTest in 15.428 seconds (process running for 83.127)
+2026-12-01T17:49:50.853+07:00  WARN 675126 --- [byteme] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-01T17:49:50.854+07:00  WARN 675126 --- [byteme] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-01T17:49:51.930+07:00  WARN 675126 --- [byteme] [pool-4-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 1062, SQLState: 23000
+2026-12-01T17:49:51.930+07:00 ERROR 675126 --- [byteme] [pool-4-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Duplicate entry 'race@integration.example' for key 'users.uq_users_email'
+[ERROR] Tests run: 8, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 43.46 s <<< FAILURE! -- in org.example.AuthIntegrationTest
+[ERROR] org.example.AuthIntegrationTest.strictJsonIsLimitedToAuthButErrorBodyIsShared -- Time elapsed: 0.026 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <200> but was: <403>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:145)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:531)
+	at org.example.AuthIntegrationTest.strictJsonIsLimitedToAuthButErrorBodyIsShared(AuthIntegrationTest.java:134)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] Running org.example.FoodServiceTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.501 s -- in org.example.FoodServiceTest
+[INFO] Running org.example.OrderServiceTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.314 s -- in org.example.OrderServiceTest
+[INFO] Running org.example.OrderIntegrationTest
+2026-12-01T17:49:57.100+07:00  INFO 675126 --- [byteme] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [org.example.OrderIntegrationTest]: OrderIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-01T17:49:57.104+07:00  INFO 675126 --- [byteme] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration org.example.Application for test class org.example.OrderIntegrationTest
+2026-12-01T17:49:57.110+07:00  INFO 675126 --- [byteme] [           main] tc.mysql:8.4                             : Creating container for image: mysql:8.4
+2026-12-01T17:49:57.205+07:00  INFO 675126 --- [byteme] [           main] tc.mysql:8.4                             : Container mysql:8.4 is starting: 6094889128c76bbed01e102a7c0f57d05876046c4d9e587350e1664f1d4fad9e
+2026-12-01T17:49:57.550+07:00  INFO 675126 --- [byteme] [           main] tc.mysql:8.4                             : Waiting for database connection to become available at jdbc:mysql://localhost:32810/order_integration using query 'SELECT 1'
+2026-12-01T17:50:11.130+07:00  INFO 675126 --- [byteme] [           main] tc.mysql:8.4                             : Container mysql:8.4 started in PT14.019188743S
+2026-12-01T17:50:11.130+07:00  INFO 675126 --- [byteme] [           main] tc.mysql:8.4                             : Container is started (JDBC URL: jdbc:mysql://localhost:32810/order_integration)
+2026-12-01T17:50:11.130+07:00  INFO 675126 --- [byteme] [           main] org.testcontainers.ext.ScriptUtils       : Executing database script from db/schema.sql
+2026-12-01T17:50:11.287+07:00  INFO 675126 --- [byteme] [           main] org.testcontainers.ext.ScriptUtils       : Executed database script from db/schema.sql in 156 ms.
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-01T17:50:11.344+07:00  INFO 675126 --- [byteme] [           main] org.example.OrderIntegrationTest         : Starting OrderIntegrationTest using Java 21.0.12.1 with PID 675126 (started by hoang in /home/hoang/ByteMe-phase2-worktrees/g4-d)
+2026-12-01T17:50:11.344+07:00  INFO 675126 --- [byteme] [           main] org.example.OrderIntegrationTest         : The following 1 profile is active: "test"
+2026-12-01T17:50:11.868+07:00  INFO 675126 --- [byteme] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-01T17:50:11.893+07:00  INFO 675126 --- [byteme] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 22 ms. Found 5 JPA repository interfaces.
+2026-12-01T17:50:12.062+07:00  INFO 675126 --- [byteme] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-01T17:50:12.067+07:00  INFO 675126 --- [byteme] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-01T17:50:12.080+07:00  INFO 675126 --- [byteme] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-01T17:50:12.081+07:00  INFO 675126 --- [byteme] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-01T17:50:12.122+07:00  INFO 675126 --- [byteme] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection com.mysql.cj.jdbc.ConnectionImpl@5dd41d17
+2026-12-01T17:50:12.123+07:00  INFO 675126 --- [byteme] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-01T17:50:12.126+07:00  INFO 675126 --- [byteme] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-2)']
+	Database driver: undefined/unknown
+	Database version: 8.4.13
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-01T17:50:12.291+07:00  INFO 675126 --- [byteme] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-01T17:50:12.292+07:00  INFO 675126 --- [byteme] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-01T17:50:12.867+07:00  INFO 675126 --- [byteme] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-01T17:50:13.164+07:00  INFO 675126 --- [byteme] [           main] org.example.OrderIntegrationTest         : Started OrderIntegrationTest in 1.873 seconds (process running for 105.649)
+2026-12-01T17:50:13.166+07:00  WARN 675126 --- [byteme] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-01T17:50:13.166+07:00  WARN 675126 --- [byteme] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 19.10 s -- in org.example.OrderIntegrationTest
+[INFO] Running org.example.LoginIpFilterTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in org.example.LoginIpFilterTest
+[INFO] Running org.example.OrderWebTest
+2026-12-01T17:50:16.221+07:00  INFO 675126 --- [byteme] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [org.example.OrderWebTest]: OrderWebTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-01T17:50:16.233+07:00  INFO 675126 --- [byteme] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration org.example.Application for test class org.example.OrderWebTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-01T17:50:16.270+07:00  INFO 675126 --- [byteme] [           main] org.example.OrderWebTest                 : Starting OrderWebTest using Java 21.0.12.1 with PID 675126 (started by hoang in /home/hoang/ByteMe-phase2-worktrees/g4-d)
+2026-12-01T17:50:16.270+07:00  INFO 675126 --- [byteme] [           main] org.example.OrderWebTest                 : The following 1 profile is active: "test"
+2026-12-01T17:50:16.621+07:00  INFO 675126 --- [byteme] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-01T17:50:16.621+07:00  INFO 675126 --- [byteme] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-01T17:50:16.621+07:00  INFO 675126 --- [byteme] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-01T17:50:16.626+07:00  INFO 675126 --- [byteme] [           main] org.example.OrderWebTest                 : Started OrderWebTest in 0.389 seconds (process running for 109.111)
+2026-12-01T17:50:16.788+07:00  WARN 675126 --- [byteme] [           main] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Deadlock found when trying to get lock
+2026-12-01T17:50:16.794+07:00  WARN 675126 --- [byteme] [           main] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Lock wait timeout exceeded
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.702 s -- in org.example.OrderWebTest
+[INFO] Running org.example.AuthWebAndServiceTest
+2026-12-01T17:50:16.925+07:00  INFO 675126 --- [byteme] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [org.example.AuthWebAndServiceTest]: AuthWebAndServiceTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-01T17:50:16.935+07:00  INFO 675126 --- [byteme] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration org.example.Application for test class org.example.AuthWebAndServiceTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-01T17:50:16.965+07:00  INFO 675126 --- [byteme] [           main] org.example.AuthWebAndServiceTest        : Starting AuthWebAndServiceTest using Java 21.0.12.1 with PID 675126 (started by hoang in /home/hoang/ByteMe-phase2-worktrees/g4-d)
+2026-12-01T17:50:16.965+07:00  INFO 675126 --- [byteme] [           main] org.example.AuthWebAndServiceTest        : The following 1 profile is active: "test"
+2026-12-01T17:50:17.281+07:00  INFO 675126 --- [byteme] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-01T17:50:17.282+07:00  INFO 675126 --- [byteme] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-01T17:50:17.283+07:00  INFO 675126 --- [byteme] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-01T17:50:17.291+07:00  INFO 675126 --- [byteme] [           main] org.example.AuthWebAndServiceTest        : Started AuthWebAndServiceTest in 0.353 seconds (process running for 109.776)
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.853 s -- in org.example.AuthWebAndServiceTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   AuthIntegrationTest.strictJsonIsLimitedToAuthButErrorBodyIsShared:134 expected: <200> but was: <403>
+[INFO] 
+[ERROR] Tests run: 169, Failures: 1, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:54 min
+[INFO] Finished at: 2026-12-01T17:50:17+07:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.6:test (default-test) on project byteme: There are test failures.
+[ERROR] 
+[ERROR] See /home/hoang/ByteMe-phase2-worktrees/g4-d/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

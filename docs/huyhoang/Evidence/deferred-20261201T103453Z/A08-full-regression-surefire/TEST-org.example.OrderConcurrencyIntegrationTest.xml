@@ -1,0 +1,566 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="org.example.OrderConcurrencyIntegrationTest" time="60.125" tests="61" errors="0" skipped="0" failures="0" flakes="0">
+  <testcase name="laterFoodRejectionRollsBackEarlierReservation(String)[1]" classname="org.example.OrderConcurrencyIntegrationTest" time="1.892">
+    <system-out>2026-12-01T17:44:51.058+07:00  INFO 663103 --- [byteme] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration org.example.Application for test class org.example.OrderConcurrencyIntegrationTest
+2026-12-01T17:44:51.205+07:00  INFO 663103 --- [byteme] [           main] org.testcontainers.images.PullPolicy     : Image pull policy will be performed by: DefaultPullPolicy()
+2026-12-01T17:44:51.210+07:00  INFO 663103 --- [byteme] [           main] o.t.utility.ImageNameSubstitutor         : Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+2026-12-01T17:44:51.227+07:00  INFO 663103 --- [byteme] [           main] org.testcontainers.DockerClientFactory   : Testcontainers version: 1.21.4
+2026-12-01T17:44:51.573+07:00  INFO 663103 --- [byteme] [           main] o.t.d.DockerClientProviderStrategy       : Loaded org.testcontainers.dockerclient.UnixSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+2026-12-01T17:44:52.327+07:00  INFO 663103 --- [byteme] [           main] o.t.d.DockerClientProviderStrategy       : Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+2026-12-01T17:44:52.331+07:00  INFO 663103 --- [byteme] [           main] org.testcontainers.DockerClientFactory   : Docker host IP address is localhost
+2026-12-01T17:44:52.387+07:00  INFO 663103 --- [byteme] [           main] org.testcontainers.DockerClientFactory   : Connected to docker: 
+  Server Version: 29.1.3
+  API Version: 1.52
+  Operating System: Ubuntu 24.04.4 LTS
+  Total Memory: 13862 MB
+2026-12-01T17:44:52.457+07:00  INFO 663103 --- [byteme] [           main] tc.testcontainers/ryuk:0.12.0            : Creating container for image: testcontainers/ryuk:0.12.0
+2026-12-01T17:44:52.466+07:00  INFO 663103 --- [byteme] [           main] o.t.utility.RegistryAuthLocator          : Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: testcontainers/ryuk:0.12.0, configFile: /home/hoang/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /home/hoang/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+2026-12-01T17:44:52.654+07:00  INFO 663103 --- [byteme] [           main] tc.testcontainers/ryuk:0.12.0            : Container testcontainers/ryuk:0.12.0 is starting: 42ea80ffd220741917bedc62037d8241c9d951ea868ea8043a324d4dc39b55fe
+2026-12-01T17:44:53.180+07:00  INFO 663103 --- [byteme] [           main] tc.testcontainers/ryuk:0.12.0            : Container testcontainers/ryuk:0.12.0 started in PT0.723003314S
+2026-12-01T17:44:53.189+07:00  INFO 663103 --- [byteme] [           main] o.t.utility.RyukResourceReaper           : Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+2026-12-01T17:44:53.190+07:00  INFO 663103 --- [byteme] [           main] org.testcontainers.DockerClientFactory   : Checking the system...
+2026-12-01T17:44:53.191+07:00  INFO 663103 --- [byteme] [           main] org.testcontainers.DockerClientFactory   : ✔︎ Docker server version should be at least 1.6.0
+2026-12-01T17:44:53.196+07:00  INFO 663103 --- [byteme] [           main] tc.mysql:8.4                             : Creating container for image: mysql:8.4
+2026-12-01T17:44:53.296+07:00  INFO 663103 --- [byteme] [           main] tc.mysql:8.4                             : Container mysql:8.4 is starting: e24ac20ee40ec79dc2c63a7821ddf2ed3452e317f834ecca5e5f505648b9cc45
+2026-12-01T17:44:53.686+07:00  INFO 663103 --- [byteme] [           main] tc.mysql:8.4                             : Waiting for database connection to become available at jdbc:mysql://localhost:32798/a01_concurrency using query 'SELECT 1'
+2026-12-01T17:45:10.799+07:00  INFO 663103 --- [byteme] [           main] tc.mysql:8.4                             : Container mysql:8.4 started in PT17.602368439S
+2026-12-01T17:45:10.801+07:00  INFO 663103 --- [byteme] [           main] tc.mysql:8.4                             : Container is started (JDBC URL: jdbc:mysql://localhost:32798/a01_concurrency)
+2026-12-01T17:45:10.849+07:00  INFO 663103 --- [byteme] [           main] org.testcontainers.ext.ScriptUtils       : Executing database script from db/schema.sql
+2026-12-01T17:45:11.234+07:00  INFO 663103 --- [byteme] [           main] org.testcontainers.ext.ScriptUtils       : Executed database script from db/schema.sql in 383 ms.
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-01T17:45:12.487+07:00  INFO 663103 --- [byteme] [           main] o.e.OrderConcurrencyIntegrationTest      : Starting OrderConcurrencyIntegrationTest using Java 21.0.12.1 with PID 663103 (started by hoang in /home/hoang/ByteMe-phase2)
+2026-12-01T17:45:12.487+07:00  INFO 663103 --- [byteme] [           main] o.e.OrderConcurrencyIntegrationTest      : The following 1 profile is active: "test"
+2026-12-01T17:45:14.749+07:00  INFO 663103 --- [byteme] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-01T17:45:15.029+07:00  INFO 663103 --- [byteme] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 253 ms. Found 5 JPA repository interfaces.
+2026-12-01T17:45:16.377+07:00  INFO 663103 --- [byteme] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-01T17:45:16.514+07:00  INFO 663103 --- [byteme] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.53.Final
+2026-12-01T17:45:16.632+07:00  INFO 663103 --- [byteme] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-01T17:45:17.026+07:00  INFO 663103 --- [byteme] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-01T17:45:17.140+07:00  INFO 663103 --- [byteme] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-01T17:45:17.999+07:00  INFO 663103 --- [byteme] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@64e68150
+2026-12-01T17:45:18.003+07:00  INFO 663103 --- [byteme] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-01T17:45:18.223+07:00  INFO 663103 --- [byteme] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 8.4.13
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-01T17:45:21.690+07:00  INFO 663103 --- [byteme] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-01T17:45:21.698+07:00  INFO 663103 --- [byteme] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-01T17:45:23.040+07:00  INFO 663103 --- [byteme] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-01T17:45:27.517+07:00  INFO 663103 --- [byteme] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-01T17:45:29.035+07:00  INFO 663103 --- [byteme] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-01T17:45:29.036+07:00  INFO 663103 --- [byteme] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-01T17:45:29.040+07:00  INFO 663103 --- [byteme] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 4 ms
+2026-12-01T17:45:29.439+07:00  INFO 663103 --- [byteme] [           main] o.e.OrderConcurrencyIntegrationTest      : Started OrderConcurrencyIntegrationTest in 18.118 seconds (process running for 57.025)
+2026-12-01T17:45:29.938+07:00  WARN 663103 --- [byteme] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-01T17:45:29.939+07:00  WARN 663103 --- [byteme] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+</system-out>
+  </testcase>
+  <testcase name="laterFoodRejectionRollsBackEarlierReservation(String)[2]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.336" />
+  <testcase name="observerKeepsOriginalProxiesAndDelegatesReadExactlyOnce" classname="org.example.OrderConcurrencyIntegrationTest" time="0.261" />
+  <testcase name="c1DistinctCartsCannotCommitMoreUnitsThanInitialStock" classname="org.example.OrderConcurrencyIntegrationTest" time="0.785">
+    <system-out>2026-12-01T17:45:32.944+07:00  WARN 663103 --- [byteme] [pool-6-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:32.944+07:00 ERROR 663103 --- [byteme] [pool-6-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:32.955+07:00  WARN 663103 --- [byteme] [pool-6-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="reversedMultiFoodCartsHaveConsistentStockAndNoDeadlock" classname="org.example.OrderConcurrencyIntegrationTest" time="0.36">
+    <system-out>2026-12-01T17:45:33.486+07:00  WARN 663103 --- [byteme] [pool-7-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:33.487+07:00 ERROR 663103 --- [byteme] [pool-7-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:33.491+07:00  WARN 663103 --- [byteme] [pool-7-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="preIntegrationC1CampaignHasEligibleTransactionOverlap()[1]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.321">
+    <system-out>2026-12-01T17:45:33.844+07:00  WARN 663103 --- [byteme] [pool-8-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:33.845+07:00 ERROR 663103 --- [byteme] [pool-8-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:33.849+07:00  WARN 663103 --- [byteme] [pool-8-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="preIntegrationC1CampaignHasEligibleTransactionOverlap()[2]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.323">
+    <system-out>2026-12-01T17:45:34.177+07:00  WARN 663103 --- [byteme] [pool-9-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:34.177+07:00 ERROR 663103 --- [byteme] [pool-9-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:34.181+07:00  WARN 663103 --- [byteme] [pool-9-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="preIntegrationC1CampaignHasEligibleTransactionOverlap()[3]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.364">
+    <system-out>2026-12-01T17:45:34.535+07:00  WARN 663103 --- [byteme] [ool-10-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:34.535+07:00 ERROR 663103 --- [byteme] [ool-10-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:34.539+07:00  WARN 663103 --- [byteme] [ool-10-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="preIntegrationC1CampaignHasEligibleTransactionOverlap()[4]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.357">
+    <system-out>2026-12-01T17:45:34.909+07:00  WARN 663103 --- [byteme] [ool-11-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:34.910+07:00 ERROR 663103 --- [byteme] [ool-11-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:34.915+07:00  WARN 663103 --- [byteme] [ool-11-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="preIntegrationC1CampaignHasEligibleTransactionOverlap()[5]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.354">
+    <system-out>2026-12-01T17:45:35.253+07:00  WARN 663103 --- [byteme] [ool-12-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:35.253+07:00 ERROR 663103 --- [byteme] [ool-12-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:35.257+07:00  WARN 663103 --- [byteme] [ool-12-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="preIntegrationC1CampaignHasEligibleTransactionOverlap()[6]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.336">
+    <system-out>2026-12-01T17:45:35.610+07:00  WARN 663103 --- [byteme] [ool-13-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:35.611+07:00 ERROR 663103 --- [byteme] [ool-13-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:35.615+07:00  WARN 663103 --- [byteme] [ool-13-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="preIntegrationC1CampaignHasEligibleTransactionOverlap()[7]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.35">
+    <system-out>2026-12-01T17:45:35.970+07:00  WARN 663103 --- [byteme] [ool-14-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:35.971+07:00 ERROR 663103 --- [byteme] [ool-14-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:35.975+07:00  WARN 663103 --- [byteme] [ool-14-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="preIntegrationC1CampaignHasEligibleTransactionOverlap()[8]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.309">
+    <system-out>2026-12-01T17:45:36.269+07:00  WARN 663103 --- [byteme] [ool-15-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:36.270+07:00 ERROR 663103 --- [byteme] [ool-15-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:36.273+07:00  WARN 663103 --- [byteme] [ool-15-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="preIntegrationC1CampaignHasEligibleTransactionOverlap()[9]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.341">
+    <system-out>2026-12-01T17:45:36.621+07:00  WARN 663103 --- [byteme] [ool-16-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:36.621+07:00 ERROR 663103 --- [byteme] [ool-16-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:36.628+07:00  WARN 663103 --- [byteme] [ool-16-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="preIntegrationC1CampaignHasEligibleTransactionOverlap()[10]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.328">
+    <system-out>2026-12-01T17:45:36.973+07:00  WARN 663103 --- [byteme] [ool-17-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:36.973+07:00 ERROR 663103 --- [byteme] [ool-17-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:36.979+07:00  WARN 663103 --- [byteme] [ool-17-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="preIntegrationC1CampaignHasEligibleTransactionOverlap()[11]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.327">
+    <system-out>2026-12-01T17:45:37.269+07:00  WARN 663103 --- [byteme] [ool-18-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:37.270+07:00 ERROR 663103 --- [byteme] [ool-18-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:37.273+07:00  WARN 663103 --- [byteme] [ool-18-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="preIntegrationC1CampaignHasEligibleTransactionOverlap()[12]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.322">
+    <system-out>2026-12-01T17:45:37.628+07:00  WARN 663103 --- [byteme] [ool-19-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:37.628+07:00 ERROR 663103 --- [byteme] [ool-19-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:37.634+07:00  WARN 663103 --- [byteme] [ool-19-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="preIntegrationC1CampaignHasEligibleTransactionOverlap()[13]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.306">
+    <system-out>2026-12-01T17:45:37.929+07:00  WARN 663103 --- [byteme] [ool-20-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:37.930+07:00 ERROR 663103 --- [byteme] [ool-20-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:37.934+07:00  WARN 663103 --- [byteme] [ool-20-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="preIntegrationC1CampaignHasEligibleTransactionOverlap()[14]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.357">
+    <system-out>2026-12-01T17:45:38.283+07:00  WARN 663103 --- [byteme] [ool-21-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:38.284+07:00 ERROR 663103 --- [byteme] [ool-21-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:38.288+07:00  WARN 663103 --- [byteme] [ool-21-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="preIntegrationC1CampaignHasEligibleTransactionOverlap()[15]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.336">
+    <system-out>2026-12-01T17:45:38.615+07:00  WARN 663103 --- [byteme] [ool-22-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:38.615+07:00 ERROR 663103 --- [byteme] [ool-22-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:38.619+07:00  WARN 663103 --- [byteme] [ool-22-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="preIntegrationC1CampaignHasEligibleTransactionOverlap()[16]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.335">
+    <system-out>2026-12-01T17:45:38.954+07:00  WARN 663103 --- [byteme] [ool-23-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:38.955+07:00 ERROR 663103 --- [byteme] [ool-23-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:38.959+07:00  WARN 663103 --- [byteme] [ool-23-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="preIntegrationC1CampaignHasEligibleTransactionOverlap()[17]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.576">
+    <system-out>2026-12-01T17:45:39.490+07:00  WARN 663103 --- [byteme] [ool-24-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:39.490+07:00 ERROR 663103 --- [byteme] [ool-24-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:39.501+07:00  WARN 663103 --- [byteme] [ool-24-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="preIntegrationC1CampaignHasEligibleTransactionOverlap()[18]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.335">
+    <system-out>2026-12-01T17:45:39.852+07:00  WARN 663103 --- [byteme] [ool-25-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:39.852+07:00 ERROR 663103 --- [byteme] [ool-25-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:39.857+07:00  WARN 663103 --- [byteme] [ool-25-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="preIntegrationC1CampaignHasEligibleTransactionOverlap()[19]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.352">
+    <system-out>2026-12-01T17:45:40.221+07:00  WARN 663103 --- [byteme] [ool-26-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:40.221+07:00 ERROR 663103 --- [byteme] [ool-26-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:40.227+07:00  WARN 663103 --- [byteme] [ool-26-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="preIntegrationC1CampaignHasEligibleTransactionOverlap()[20]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.469">
+    <system-out>2026-12-01T17:45:40.683+07:00  WARN 663103 --- [byteme] [ool-27-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:40.684+07:00 ERROR 663103 --- [byteme] [ool-27-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:40.691+07:00  WARN 663103 --- [byteme] [ool-27-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="preIntegrationC1CampaignHasEligibleTransactionOverlap()[21]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.434">
+    <system-out>2026-12-01T17:45:41.124+07:00  WARN 663103 --- [byteme] [ool-28-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:41.124+07:00 ERROR 663103 --- [byteme] [ool-28-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:41.127+07:00  WARN 663103 --- [byteme] [ool-28-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="preIntegrationC1CampaignHasEligibleTransactionOverlap()[22]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.229">
+    <system-out>2026-12-01T17:45:41.404+07:00  WARN 663103 --- [byteme] [ool-29-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:41.404+07:00 ERROR 663103 --- [byteme] [ool-29-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:41.408+07:00  WARN 663103 --- [byteme] [ool-29-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="preIntegrationC1CampaignHasEligibleTransactionOverlap()[23]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.269">
+    <system-out>2026-12-01T17:45:41.663+07:00  WARN 663103 --- [byteme] [ool-30-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:41.663+07:00 ERROR 663103 --- [byteme] [ool-30-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:41.668+07:00  WARN 663103 --- [byteme] [ool-30-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="preIntegrationC1CampaignHasEligibleTransactionOverlap()[24]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.301">
+    <system-out>2026-12-01T17:45:41.972+07:00  WARN 663103 --- [byteme] [ool-31-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:41.973+07:00 ERROR 663103 --- [byteme] [ool-31-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:41.976+07:00  WARN 663103 --- [byteme] [ool-31-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="preIntegrationC1CampaignHasEligibleTransactionOverlap()[25]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.283">
+    <system-out>2026-12-01T17:45:42.263+07:00  WARN 663103 --- [byteme] [ool-32-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:42.264+07:00 ERROR 663103 --- [byteme] [ool-32-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:42.267+07:00  WARN 663103 --- [byteme] [ool-32-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="preIntegrationC1CampaignHasEligibleTransactionOverlap()[26]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.258">
+    <system-out>2026-12-01T17:45:42.525+07:00  WARN 663103 --- [byteme] [ool-33-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:42.526+07:00 ERROR 663103 --- [byteme] [ool-33-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:42.528+07:00  WARN 663103 --- [byteme] [ool-33-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="preIntegrationC1CampaignHasEligibleTransactionOverlap()[27]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.274">
+    <system-out>2026-12-01T17:45:42.799+07:00  WARN 663103 --- [byteme] [ool-34-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:42.800+07:00 ERROR 663103 --- [byteme] [ool-34-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:42.803+07:00  WARN 663103 --- [byteme] [ool-34-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="preIntegrationC1CampaignHasEligibleTransactionOverlap()[28]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.266">
+    <system-out>2026-12-01T17:45:43.073+07:00  WARN 663103 --- [byteme] [ool-35-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:43.073+07:00 ERROR 663103 --- [byteme] [ool-35-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:43.076+07:00  WARN 663103 --- [byteme] [ool-35-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="preIntegrationC1CampaignHasEligibleTransactionOverlap()[29]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.25">
+    <system-out>2026-12-01T17:45:43.321+07:00  WARN 663103 --- [byteme] [ool-36-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:43.322+07:00 ERROR 663103 --- [byteme] [ool-36-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:43.325+07:00  WARN 663103 --- [byteme] [ool-36-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="preIntegrationC1CampaignHasEligibleTransactionOverlap()[30]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.238">
+    <system-out>2026-12-01T17:45:43.569+07:00  WARN 663103 --- [byteme] [ool-37-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:43.569+07:00 ERROR 663103 --- [byteme] [ool-37-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:43.572+07:00  WARN 663103 --- [byteme] [ool-37-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="preIntegrationC1CampaignHasEligibleTransactionOverlap()[31]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.213">
+    <system-out>2026-12-01T17:45:43.796+07:00  WARN 663103 --- [byteme] [ool-38-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:43.797+07:00 ERROR 663103 --- [byteme] [ool-38-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:43.799+07:00  WARN 663103 --- [byteme] [ool-38-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="preIntegrationC1CampaignHasEligibleTransactionOverlap()[32]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.22">
+    <system-out>2026-12-01T17:45:44.019+07:00  WARN 663103 --- [byteme] [ool-39-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:44.019+07:00 ERROR 663103 --- [byteme] [ool-39-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:44.022+07:00  WARN 663103 --- [byteme] [ool-39-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="preIntegrationC1CampaignHasEligibleTransactionOverlap()[33]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.246">
+    <system-out>2026-12-01T17:45:44.258+07:00  WARN 663103 --- [byteme] [ool-40-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:44.259+07:00 ERROR 663103 --- [byteme] [ool-40-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:44.262+07:00  WARN 663103 --- [byteme] [ool-40-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="preIntegrationC1CampaignHasEligibleTransactionOverlap()[34]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.269">
+    <system-out>2026-12-01T17:45:44.534+07:00  WARN 663103 --- [byteme] [ool-41-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:44.534+07:00 ERROR 663103 --- [byteme] [ool-41-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:44.537+07:00  WARN 663103 --- [byteme] [ool-41-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="preIntegrationC1CampaignHasEligibleTransactionOverlap()[35]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.278">
+    <system-out>2026-12-01T17:45:44.790+07:00  WARN 663103 --- [byteme] [ool-42-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:44.790+07:00 ERROR 663103 --- [byteme] [ool-42-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:44.794+07:00  WARN 663103 --- [byteme] [ool-42-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="preIntegrationC1CampaignHasEligibleTransactionOverlap()[36]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.396">
+    <system-out>2026-12-01T17:45:45.194+07:00  WARN 663103 --- [byteme] [ool-43-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:45.195+07:00 ERROR 663103 --- [byteme] [ool-43-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:45.201+07:00  WARN 663103 --- [byteme] [ool-43-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="preIntegrationC1CampaignHasEligibleTransactionOverlap()[37]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.269">
+    <system-out>2026-12-01T17:45:45.474+07:00  WARN 663103 --- [byteme] [ool-44-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:45.474+07:00 ERROR 663103 --- [byteme] [ool-44-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:45.477+07:00  WARN 663103 --- [byteme] [ool-44-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="preIntegrationC1CampaignHasEligibleTransactionOverlap()[38]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.267">
+    <system-out>2026-12-01T17:45:45.751+07:00  WARN 663103 --- [byteme] [ool-45-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:45.751+07:00 ERROR 663103 --- [byteme] [ool-45-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:45.755+07:00  WARN 663103 --- [byteme] [ool-45-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="preIntegrationC1CampaignHasEligibleTransactionOverlap()[39]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.303">
+    <system-out>2026-12-01T17:45:46.041+07:00  WARN 663103 --- [byteme] [ool-46-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:46.041+07:00 ERROR 663103 --- [byteme] [ool-46-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:46.044+07:00  WARN 663103 --- [byteme] [ool-46-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="preIntegrationC1CampaignHasEligibleTransactionOverlap()[40]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.275">
+    <system-out>2026-12-01T17:45:46.320+07:00  WARN 663103 --- [byteme] [ool-47-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:46.320+07:00 ERROR 663103 --- [byteme] [ool-47-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:46.323+07:00  WARN 663103 --- [byteme] [ool-47-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="preIntegrationC1CampaignHasEligibleTransactionOverlap()[41]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.255">
+    <system-out>2026-12-01T17:45:46.580+07:00  WARN 663103 --- [byteme] [ool-48-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:46.580+07:00 ERROR 663103 --- [byteme] [ool-48-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:46.583+07:00  WARN 663103 --- [byteme] [ool-48-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="preIntegrationC1CampaignHasEligibleTransactionOverlap()[42]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.253">
+    <system-out>2026-12-01T17:45:46.831+07:00  WARN 663103 --- [byteme] [ool-49-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:46.831+07:00 ERROR 663103 --- [byteme] [ool-49-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:46.834+07:00  WARN 663103 --- [byteme] [ool-49-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="preIntegrationC1CampaignHasEligibleTransactionOverlap()[43]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.26">
+    <system-out>2026-12-01T17:45:47.094+07:00  WARN 663103 --- [byteme] [ool-50-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:47.094+07:00 ERROR 663103 --- [byteme] [ool-50-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:47.098+07:00  WARN 663103 --- [byteme] [ool-50-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="preIntegrationC1CampaignHasEligibleTransactionOverlap()[44]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.271">
+    <system-out>2026-12-01T17:45:47.347+07:00  WARN 663103 --- [byteme] [ool-51-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:47.347+07:00 ERROR 663103 --- [byteme] [ool-51-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:47.350+07:00  WARN 663103 --- [byteme] [ool-51-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="preIntegrationC1CampaignHasEligibleTransactionOverlap()[45]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.241">
+    <system-out>2026-12-01T17:45:47.629+07:00  WARN 663103 --- [byteme] [ool-52-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:47.630+07:00 ERROR 663103 --- [byteme] [ool-52-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:47.634+07:00  WARN 663103 --- [byteme] [ool-52-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="holderContenderSkeletonUsesIndependentConnectionsAndBoundedRelease" classname="org.example.OrderConcurrencyIntegrationTest" time="0.151">
+    <system-out>2026-12-01T17:45:47.817+07:00  WARN 663103 --- [byteme] [ool-53-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:47.818+07:00 ERROR 663103 --- [byteme] [ool-53-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:47.820+07:00  WARN 663103 --- [byteme] [ool-53-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="c4AdminAbsoluteAssignmentAndCheckoutHaveSerializableOutcome" classname="org.example.OrderConcurrencyIntegrationTest" time="0.268">
+    <system-out>2026-12-01T17:45:48.027+07:00  WARN 663103 --- [byteme] [ool-54-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:48.028+07:00 ERROR 663103 --- [byteme] [ool-54-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:48.031+07:00  WARN 663103 --- [byteme] [ool-54-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="realMutationRoutesMapHeldLocksTo409AndRollback(String)[1]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.183">
+    <system-out>2026-12-01T17:45:48.252+07:00  WARN 663103 --- [byteme] [ool-55-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:48.252+07:00 ERROR 663103 --- [byteme] [ool-55-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:48.256+07:00  WARN 663103 --- [byteme] [ool-55-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="realMutationRoutesMapHeldLocksTo409AndRollback(String)[2]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.194">
+    <system-out>2026-12-01T17:45:48.453+07:00  WARN 663103 --- [byteme] [ool-56-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:48.454+07:00 ERROR 663103 --- [byteme] [ool-56-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:48.456+07:00  WARN 663103 --- [byteme] [ool-56-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="realMutationRoutesMapHeldLocksTo409AndRollback(String)[3]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.251">
+    <system-out>2026-12-01T17:45:48.667+07:00  WARN 663103 --- [byteme] [ool-57-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:48.668+07:00 ERROR 663103 --- [byteme] [ool-57-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:48.671+07:00  WARN 663103 --- [byteme] [ool-57-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/foods/1: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="realMutationRoutesMapHeldLocksTo409AndRollback(String)[4]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.184">
+    <system-out>2026-12-01T17:45:48.871+07:00  WARN 663103 --- [byteme] [ool-58-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:48.872+07:00 ERROR 663103 --- [byteme] [ool-58-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:48.877+07:00  WARN 663103 --- [byteme] [ool-58-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/foods/1: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="realMutationRoutesMapHeldLocksTo409AndRollback(String)[5]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.251">
+    <system-out>2026-12-01T17:45:49.104+07:00  WARN 663103 --- [byteme] [ool-59-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:49.104+07:00 ERROR 663103 --- [byteme] [ool-59-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:49.109+07:00  WARN 663103 --- [byteme] [ool-59-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders/1056: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="realMutationRoutesMapHeldLocksTo409AndRollback(String)[6]" classname="org.example.OrderConcurrencyIntegrationTest" time="0.319">
+    <system-out>2026-12-01T17:45:49.426+07:00  WARN 663103 --- [byteme] [ool-60-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:49.427+07:00 ERROR 663103 --- [byteme] [ool-60-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:49.432+07:00  WARN 663103 --- [byteme] [ool-60-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders/1057/confirm: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="c2SameCartCommitsAtMostOnceWithoutServerError" classname="org.example.OrderConcurrencyIntegrationTest" time="0.293">
+    <system-out>2026-12-01T17:45:49.701+07:00  WARN 663103 --- [byteme] [ool-61-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:49.702+07:00 ERROR 663103 --- [byteme] [ool-61-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:49.705+07:00  WARN 663103 --- [byteme] [ool-61-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="concurrentCancellationReleasesStockAtMostOnce" classname="org.example.OrderConcurrencyIntegrationTest" time="0.265">
+    <system-out>2026-12-01T17:45:50.016+07:00  WARN 663103 --- [byteme] [ool-62-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 3572, SQLState: HY000
+2026-12-01T17:45:50.016+07:00 ERROR 663103 --- [byteme] [ool-62-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+2026-12-01T17:45:50.020+07:00  WARN 663103 --- [byteme] [ool-62-thread-2] org.example.common.GlobalErrors          : Tranh chấp khóa tại /api/orders/1059: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+</system-out>
+  </testcase>
+  <testcase name="clearFailureAfterOrderSaveRollsBackAllDatabaseEffects" classname="org.example.OrderConcurrencyIntegrationTest" time="0.303">
+    <system-out>2026-12-01T17:45:50.298+07:00 ERROR 663103 --- [byteme] [ool-63-thread-1] org.example.common.GlobalErrors          : Lỗi không xử lý tại /api/orders
+
+java.lang.IllegalStateException: A01 synthetic failure after clearCart
+	at org.example.OrderConcurrencyIntegrationTest$Observer.lambda$install$0(OrderConcurrencyIntegrationTest.java:586) ~[test-classes/:na]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.2.19.jar:6.2.19]
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728) ~[spring-aop-6.2.19.jar:6.2.19]
+	at org.example.service.CartService$$SpringCGLIB$$0.clearCart(&lt;generated&gt;) ~[classes/:na]
+	at org.example.service.OrderService.create(OrderService.java:68) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360) ~[spring-aop-6.2.19.jar:6.2.19]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196) ~[spring-aop-6.2.19.jar:6.2.19]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163) ~[spring-aop-6.2.19.jar:6.2.19]
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:380) ~[spring-tx-6.2.19.jar:6.2.19]
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:119) ~[spring-tx-6.2.19.jar:6.2.19]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.2.19.jar:6.2.19]
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728) ~[spring-aop-6.2.19.jar:6.2.19]
+	at org.example.service.OrderService$$SpringCGLIB$$0.create(&lt;generated&gt;) ~[classes/:na]
+	at org.example.controller.OrderController.create(OrderController.java:33) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:258) ~[spring-web-6.2.19.jar:6.2.19]
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:191) ~[spring-web-6.2.19.jar:6.2.19]
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118) ~[spring-webmvc-6.2.19.jar:6.2.19]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:991) ~[spring-webmvc-6.2.19.jar:6.2.19]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:896) ~[spring-webmvc-6.2.19.jar:6.2.19]
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87) ~[spring-webmvc-6.2.19.jar:6.2.19]
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089) ~[spring-webmvc-6.2.19.jar:6.2.19]
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979) ~[spring-webmvc-6.2.19.jar:6.2.19]
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014) ~[spring-webmvc-6.2.19.jar:6.2.19]
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914) ~[spring-webmvc-6.2.19.jar:6.2.19]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590) ~[tomcat-embed-core-10.1.55.jar:6.0]
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885) ~[spring-webmvc-6.2.19.jar:6.2.19]
+	at org.springframework.test.web.servlet.TestDispatcherServlet.service(TestDispatcherServlet.java:72) ~[spring-test-6.2.19.jar:6.2.19]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658) ~[tomcat-embed-core-10.1.55.jar:6.0]
+	at org.springframework.mock.web.MockFilterChain$ServletFilterProxy.doFilter(MockFilterChain.java:165) ~[spring-test-6.2.19.jar:6.2.19]
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132) ~[spring-test-6.2.19.jar:6.2.19]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108) ~[spring-web-6.2.19.jar:6.2.19]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108) ~[spring-web-6.2.19.jar:6.2.19]
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.ObservationFilterChainDecorator$FilterObservation$SimpleFilterObservation.lambda$wrap$1(ObservationFilterChainDecorator.java:490) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.ObservationFilterChainDecorator$AroundFilterObservation$SimpleAroundFilterObservation.lambda$wrap$1(ObservationFilterChainDecorator.java:351) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.ObservationFilterChainDecorator.lambda$wrapSecured$0(ObservationFilterChainDecorator.java:83) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:129) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:101) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:125) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:119) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:131) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:85) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.authentication.AuthenticationFilter.doFilterInternal(AuthenticationFilter.java:177) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.2.19.jar:6.2.19]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.oauth2.server.resource.web.authentication.BearerTokenAuthenticationFilter.doFilterInternal(BearerTokenAuthenticationFilter.java:158) ~[spring-security-oauth2-resource-server-6.5.11.jar:6.5.11]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.2.19.jar:6.2.19]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.2.19.jar:6.2.19]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.2.19.jar:6.2.19]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.2.19.jar:6.2.19]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.ObservationFilterChainDecorator$AroundFilterObservation$SimpleAroundFilterObservation.lambda$wrap$0(ObservationFilterChainDecorator.java:334) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:225) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191) ~[spring-security-web-6.5.11.jar:6.5.11]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-6.2.19.jar:6.2.19]
+	at org.springframework.web.filter.ServletRequestPathFilter.doFilter(ServletRequestPathFilter.java:52) ~[spring-web-6.2.19.jar:6.2.19]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-6.2.19.jar:6.2.19]
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74) ~[spring-web-6.2.19.jar:6.2.19]
+	at org.springframework.security.config.annotation.web.configuration.WebSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebSecurityConfiguration.java:319) ~[spring-security-config-6.5.11.jar:6.5.11]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-6.2.19.jar:6.2.19]
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$4(HandlerMappingIntrospector.java:267) ~[spring-webmvc-6.2.19.jar:6.2.19]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-6.2.19.jar:6.2.19]
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74) ~[spring-web-6.2.19.jar:6.2.19]
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:240) ~[spring-security-config-6.5.11.jar:6.5.11]
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:362) ~[spring-web-6.2.19.jar:6.2.19]
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:278) ~[spring-web-6.2.19.jar:6.2.19]
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:162) ~[spring-test-6.2.19.jar:6.2.19]
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132) ~[spring-test-6.2.19.jar:6.2.19]
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-6.2.19.jar:6.2.19]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.2.19.jar:6.2.19]
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:162) ~[spring-test-6.2.19.jar:6.2.19]
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132) ~[spring-test-6.2.19.jar:6.2.19]
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-6.2.19.jar:6.2.19]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.2.19.jar:6.2.19]
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:162) ~[spring-test-6.2.19.jar:6.2.19]
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132) ~[spring-test-6.2.19.jar:6.2.19]
+	at org.springframework.web.filter.ServerHttpObservationFilter.doFilterInternal(ServerHttpObservationFilter.java:110) ~[spring-web-6.2.19.jar:6.2.19]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.2.19.jar:6.2.19]
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:162) ~[spring-test-6.2.19.jar:6.2.19]
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132) ~[spring-test-6.2.19.jar:6.2.19]
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201) ~[spring-web-6.2.19.jar:6.2.19]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.2.19.jar:6.2.19]
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:162) ~[spring-test-6.2.19.jar:6.2.19]
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132) ~[spring-test-6.2.19.jar:6.2.19]
+	at org.springframework.test.web.servlet.MockMvc.perform(MockMvc.java:201) ~[spring-test-6.2.19.jar:6.2.19]
+	at org.example.OrderConcurrencyIntegrationTest.checkout(OrderConcurrencyIntegrationTest.java:463) ~[test-classes/:na]
+	at org.example.OrderConcurrencyIntegrationTest.lambda$clearFailureAfterOrderSaveRollsBackAllDatabaseEffects$15(OrderConcurrencyIntegrationTest.java:264) ~[test-classes/:na]
+	at org.example.OrderConcurrencyIntegrationTest$Scenario.lambda$submit$0(OrderConcurrencyIntegrationTest.java:692) ~[test-classes/:na]
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+
+</system-out>
+  </testcase>
+</testsuite>

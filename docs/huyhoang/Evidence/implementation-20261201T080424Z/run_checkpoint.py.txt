@@ -1,0 +1,24 @@
+from pathlib import Path
+exec((Path(Path('target/implementation-current.txt').read_text().strip())/'recorder.py').read_text())
+import xml.etree.ElementTree as ET
+kind=sys.argv[1]; eid=sys.argv[2]; suites=sys.argv[3]
+cwd=ROOT if kind=='A' else Path('/home/hoang/ByteMe-phase2-worktrees/g4-d')
+jdk=ROOT/'target/hardening-20261201T061747Z/jdk21'
+env=os.environ.copy();env['JAVA_HOME']=str(jdk);env['PATH']=str(jdk/'bin')+os.pathsep+env['PATH']
+source=cwd/'src/test/java/org/example'/('OrderConcurrencyIntegrationTest.java' if kind=='A' else 'FailClosedAuthorizationTest.java')
+patch=subprocess.run(['git','diff','--no-index','/dev/null',str(source.relative_to(cwd))],cwd=cwd,capture_output=True,text=True).stdout
+(EVID/(eid+'-source.patch')).write_text(patch);digest=hashlib.sha256(patch.encode()).hexdigest()
+code,out=command(eid,['./mvnw','--batch-mode','--no-transfer-progress','-Dstyle.color=never','-Dtest='+suites,'-Dbyteme.evidence.dir='+str(EVID/(eid+'-cases')),'-Dbyteme.source.sha='+json.loads((RUN/'initial-state.json').read_text())['source_sha'],'-Dbyteme.patch.sha256='+digest,'test'],env,timeout=600,cwd=cwd)
+records[-1].update(task_id='G4-'+kind+'-01',working_tree_patch_sha256=digest,harness_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),limitations='Test-first branch snapshot; required human review pending; not integrated acceptance')
+(EVID/'execution.json').write_text(json.dumps(records,indent=2,ensure_ascii=False))
+reports=EVID/(eid+'-surefire');reports.mkdir();summary=[]
+for suite in suites.split(','):
+ for f in sorted((cwd/'target/surefire-reports').glob('TEST-org.example.'+suite+'.xml')):
+  tree=ET.parse(f);n=tree.getroot();props=n.find('properties')
+  if props is not None:n.remove(props)
+  for el in n.iter():
+   if el.text:el.text=sanitize(el.text)
+   if el.tail:el.tail=sanitize(el.tail)
+  tree.write(reports/f.name,encoding='utf-8',xml_declaration=True)
+  summary.append({k:n.attrib.get(k) for k in ['name','tests','failures','errors','skipped']})
+(EVID/(eid+'-counts.json')).write_text(json.dumps(summary,indent=2));print('RESULT',json.dumps({'exit':code,'suites':summary}),flush=True)

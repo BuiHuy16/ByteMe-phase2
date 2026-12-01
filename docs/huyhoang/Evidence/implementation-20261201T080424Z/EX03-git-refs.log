@@ -1,0 +1,13 @@
+refs/heads/feature/g4-a-pessimistic-locking b10fbe6c7706f525ee5ef47a4c79fe71b0cbc72c
+refs/heads/feature/g4-d-fail-closed-authorization b10fbe6c7706f525ee5ef47a4c79fe71b0cbc72c
+refs/heads/main b10fbe6c7706f525ee5ef47a4c79fe71b0cbc72c
+refs/remotes/origin/HEAD b10fbe6c7706f525ee5ef47a4c79fe71b0cbc72c
+refs/remotes/origin/chore/setup-github-actions-ci 72d11933276466f2622d34c500afe8f3fe5b0eab
+refs/remotes/origin/docs/complete-g3 17db6ab78cd313f7b8e1f00fee2977621107afa0
+refs/remotes/origin/docs/update-context dac12934f016ce4fa2475c0d9d67ee3bf66d2128
+refs/remotes/origin/feature/g4-b-two-step-fetching eaf259781062a8ef1be1ce08cf1f7f027bb6e677
+refs/remotes/origin/feature/g4-c-dependency-boundaries 8d4dc396650f660e146fa557a70c9606e6368292
+refs/remotes/origin/feature/improve-plan 58cce6867545584b1882beb0e70bb3bcaa9e2ce3
+refs/remotes/origin/feature/test-kaggle-again 5f5e0d03e6815523e65f321c0f00d1f4b89fb042
+refs/remotes/origin/main b10fbe6c7706f525ee5ef47a4c79fe71b0cbc72c
+refs/remotes/origin/master 510f6415b6af535ceec77213f0b0c7d5082123f7

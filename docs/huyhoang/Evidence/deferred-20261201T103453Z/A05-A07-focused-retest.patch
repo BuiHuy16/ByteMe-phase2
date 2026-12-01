@@ -1,0 +1,1425 @@
+diff --git a/src/main/java/org/example/repository/CartRepository.java b/src/main/java/org/example/repository/CartRepository.java
+index 9d17e46..aee9020 100644
+--- a/src/main/java/org/example/repository/CartRepository.java
++++ b/src/main/java/org/example/repository/CartRepository.java
+@@ -5,6 +5,11 @@ import org.springframework.data.jpa.repository.JpaRepository;
+ import java.util.Optional;
+ 
+ public interface CartRepository extends JpaRepository<Cart, Long> {
++    @org.springframework.data.jpa.repository.Lock(jakarta.persistence.LockModeType.PESSIMISTIC_WRITE)
++    @org.springframework.data.jpa.repository.QueryHints(@jakarta.persistence.QueryHint(name = "jakarta.persistence.lock.timeout", value = "0"))
++    @org.springframework.data.jpa.repository.Query("select c from Cart c where c.userId = :userId")
++    java.util.Optional<Cart> findByUserIdForUpdate(Long userId);
++
+     Optional<Cart> findByUserId(Long userId);
+ 
+     default void saveChanges(Cart cart) {
+diff --git a/src/main/java/org/example/repository/FoodRepository.java b/src/main/java/org/example/repository/FoodRepository.java
+index 1273a04..314a78b 100644
+--- a/src/main/java/org/example/repository/FoodRepository.java
++++ b/src/main/java/org/example/repository/FoodRepository.java
+@@ -7,6 +7,11 @@ import org.springframework.data.jpa.repository.Query;
+ import java.util.List;
+ 
+ public interface FoodRepository extends JpaRepository<Food, Long> {
++    @org.springframework.data.jpa.repository.Lock(jakarta.persistence.LockModeType.PESSIMISTIC_WRITE)
++    @org.springframework.data.jpa.repository.QueryHints(@jakarta.persistence.QueryHint(name = "jakarta.persistence.lock.timeout", value = "0"))
++    @org.springframework.data.jpa.repository.Query("select f from Food f where f.id in :ids order by f.id asc")
++    java.util.List<Food> findAllByIdForUpdate(java.util.Collection<Long> ids);
++
+     @Query("""
+             select f from Food f
+             where f.status = 'ACTIVE' and (:categoryId is null or f.categoryId = :categoryId)
+diff --git a/src/main/java/org/example/repository/OrderRepository.java b/src/main/java/org/example/repository/OrderRepository.java
+index 9b5f0e2..cce2a6e 100644
+--- a/src/main/java/org/example/repository/OrderRepository.java
++++ b/src/main/java/org/example/repository/OrderRepository.java
+@@ -12,6 +12,11 @@ import java.util.Collection;
+ import java.util.List;
+ 
+ public interface OrderRepository extends JpaRepository<Order, Long> {
++    @org.springframework.data.jpa.repository.Lock(jakarta.persistence.LockModeType.PESSIMISTIC_WRITE)
++    @org.springframework.data.jpa.repository.QueryHints(@jakarta.persistence.QueryHint(name = "jakarta.persistence.lock.timeout", value = "0"))
++    @org.springframework.data.jpa.repository.Query("select o from Order o where o.id = :id")
++    java.util.Optional<Order> findByIdForUpdate(Long id);
++
+     // Null owner or type disables that filter.
+     String FILTER = """
+             from Order o
+diff --git a/src/main/java/org/example/service/CartService.java b/src/main/java/org/example/service/CartService.java
+index 35d3c00..3bb004e 100644
+--- a/src/main/java/org/example/service/CartService.java
++++ b/src/main/java/org/example/service/CartService.java
+@@ -90,10 +90,10 @@ public class CartService {
+     }
+ 
+ 
+-    @Transactional(readOnly = true)
+-    public Map<Long, Integer> getItemsForCheckout(long userId) {
++    @Transactional
++    public Map<Long, Integer> getItemsForCheckoutLocked(long userId) {
+         Map<Long, Integer> items = new LinkedHashMap<>();
+-        cartRepository.findByUserId(userId).ifPresent(cart ->
++        cartRepository.findByUserIdForUpdate(userId).ifPresent(cart ->
+                 cart.getItems().forEach(item -> items.put(item.getFoodId(), item.getQuantity())));
+         return items;
+     }
+diff --git a/src/main/java/org/example/service/FoodService.java b/src/main/java/org/example/service/FoodService.java
+index cf73516..de7132d 100644
+--- a/src/main/java/org/example/service/FoodService.java
++++ b/src/main/java/org/example/service/FoodService.java
+@@ -13,6 +13,8 @@ import org.springframework.transaction.annotation.Transactional;
+ import java.util.Collection;
+ import java.util.List;
+ import java.util.Map;
++import java.util.LinkedHashMap;
++import java.util.Collections;
+ import java.util.function.Function;
+ import java.util.stream.Collectors;
+ 
+@@ -74,7 +76,7 @@ public class FoodService {
+ 
+     @Transactional
+     public FoodDto updateFood(Long id, FoodRequest request) {
+-        Food food = findFood(id);
++        Food food = findFoodLocked(id);
+         requireCategory(request.categoryId());
+ 
+         String name = request.name().trim();
+@@ -94,7 +96,7 @@ public class FoodService {
+ 
+     @Transactional
+     public void deleteFood(Long id) {
+-        findFood(id).setStatus("INACTIVE");
++        findFoodLocked(id).setStatus("INACTIVE");
+     }
+ 
+ 
+@@ -115,19 +117,63 @@ public class FoodService {
+ 
+     @Transactional
+     public FoodDto reserveStock(long id, int quantity) {
+-        Food food = findFood(id);
+-        requireActive(food);
+-        if (food.getStockQuantity() < quantity) {
+-            throw BusinessException.conflict("INSUFFICIENT_STOCK", "Món \"" + food.getName() + "\" không đủ tồn kho.");
+-        }
+-        food.setStockQuantity(food.getStockQuantity() - quantity);
+-        return FoodDto.fromEntity(food);
++        return reserveStocks(Map.of(id, quantity)).get(id);
+     }
+ 
+     @Transactional
+     public void releaseStock(long id, int quantity) {
+-        Food food = findFood(id);
+-        food.setStockQuantity(food.getStockQuantity() + quantity);
++        releaseStocks(Map.of(id, quantity));
++    }
++
++    @Transactional
++    public Map<Long, FoodDto> reserveStocks(Map<Long, Integer> quantities) {
++        Map<Long, Food> locked = lockFoods(quantities);
++        // Validate every managed row before mutating any of them.
++        locked.forEach((id, food) -> {
++            requireActive(food);
++            if (food.getStockQuantity() < quantities.get(id)) {
++                throw BusinessException.conflict("INSUFFICIENT_STOCK", "Món \"" + food.getName() + "\" không đủ tồn kho.");
++            }
++        });
++        Map<Long, FoodDto> snapshots = new LinkedHashMap<>();
++        locked.forEach((id, food) -> {
++            food.setStockQuantity(food.getStockQuantity() - quantities.get(id));
++            snapshots.put(id, FoodDto.fromEntity(food));
++        });
++        return Collections.unmodifiableMap(snapshots);
++    }
++
++    @Transactional
++    public void releaseStocks(Map<Long, Integer> quantities) {
++        Map<Long, Food> locked = lockFoods(quantities);
++        Map<Long, Integer> resultingStock = new LinkedHashMap<>();
++        locked.forEach((id, food) -> {
++            try {
++                resultingStock.put(id, Math.addExact(food.getStockQuantity(), quantities.get(id)));
++            } catch (ArithmeticException overflow) {
++                throw BusinessException.invalid("VALIDATION_ERROR", "Số lượng quá lớn.");
++            }
++        });
++        // Inactive food can still receive a stock release; no partial update on overflow.
++        locked.forEach((id, food) -> food.setStockQuantity(resultingStock.get(id)));
++    }
++
++    private Map<Long, Food> lockFoods(Map<Long, Integer> quantities) {
++        quantities.forEach((id, quantity) -> {
++            if (id == null || id <= 0 || quantity == null || quantity <= 0)
++                throw BusinessException.invalid("VALIDATION_ERROR", "Món và số lượng phải hợp lệ.");
++        });
++        if (quantities.isEmpty()) return Map.of();
++        List<Long> ids = quantities.keySet().stream().sorted().toList();
++        Map<Long, Food> byId = foodRepository.findAllByIdForUpdate(ids).stream()
++                .collect(Collectors.toMap(Food::getId, Function.identity()));
++        Map<Long, Food> ordered = new LinkedHashMap<>();
++        for (Long id : ids) ordered.put(id, java.util.Optional.ofNullable(byId.get(id)).orElseThrow(FoodService::foodNotFound));
++        return ordered;
++    }
++
++    private Food findFoodLocked(long id) {
++        return foodRepository.findAllByIdForUpdate(List.of(id)).stream().findFirst().orElseThrow(FoodService::foodNotFound);
+     }
+ 
+     private Food findFood(long id) {
+diff --git a/src/main/java/org/example/service/OrderService.java b/src/main/java/org/example/service/OrderService.java
+index 57df4b5..0f43572 100644
+--- a/src/main/java/org/example/service/OrderService.java
++++ b/src/main/java/org/example/service/OrderService.java
+@@ -34,9 +34,10 @@ public class OrderService {
+     @Transactional
+     public OrderDto create(long customerId, CreateOrderRequest request) {
+         CreateOrderRequest input = applyOrderTypeRules(request);
+-        Map<Long, Integer> cart = cartService.getItemsForCheckout(customerId);
++        Map<Long, Integer> cart = cartService.getItemsForCheckoutLocked(customerId);
+         if (cart.isEmpty()) throw BusinessException.invalid("EMPTY_CART", "Giỏ hàng đang rỗng.");
+ 
++        Map<Long, FoodDto> reserved = foodService.reserveStocks(cart);
+         Instant now = now();
+         Order order = Order.builder()
+                 .userId(customerId)
+@@ -53,7 +54,7 @@ public class OrderService {
+                 .build();
+         // Reserve stock and snapshot each item.
+         cart.forEach((foodId, quantity) -> {
+-            FoodDto food = foodService.reserveStock(foodId, quantity);
++            FoodDto food = reserved.get(foodId);
+             order.getItems().add(OrderItem.builder()
+                     .order(order)
+                     .foodId(foodId)
+@@ -95,7 +96,7 @@ public class OrderService {
+ 
+     @Transactional
+     public OrderDto cancel(long customerId, long orderId) {
+-        Order order = orders.findById(orderId).orElseThrow(OrderService::orderNotFound);
++        Order order = orders.findByIdForUpdate(orderId).orElseThrow(OrderService::orderNotFound);
+         requireOwner(order, customerId);
+         // Customers can cancel pending orders only.
+         if (order.getStatus() != OrderStatus.PENDING) throw invalidTransition();
+@@ -111,7 +112,7 @@ public class OrderService {
+     public OrderDto updateStatus(long employeeId, long orderId, OrderStatus next) {
+         if (next == OrderStatus.PENDING)
+             throw BusinessException.invalid("VALIDATION_ERROR", "Không thể chuyển đơn về PENDING.");
+-        Order order = orders.findById(orderId).orElseThrow(OrderService::orderNotFound);
++        Order order = orders.findByIdForUpdate(orderId).orElseThrow(OrderService::orderNotFound);
+         if (!canMove(order, next)) throw invalidTransition();
+         return OrderDto.fromEntity(moveTo(order, next, employeeId));
+     }
+@@ -133,7 +134,13 @@ public class OrderService {
+         Instant now = now();
+         if (next == OrderStatus.CANCELLED) {
+             // Restore reserved stock.
+-            order.getItems().forEach(item -> foodService.releaseStock(item.getFoodId(), item.getQuantity()));
++            Map<Long, Integer> quantities = new java.util.TreeMap<>();
++            try {
++                order.getItems().forEach(item -> quantities.merge(item.getFoodId(), item.getQuantity(), Math::addExact));
++            } catch (ArithmeticException overflow) {
++                throw BusinessException.invalid("VALIDATION_ERROR", "Số lượng quá lớn.");
++            }
++            foodService.releaseStocks(quantities);
+             order.setCancelledAt(now);
+         }
+         if (next == OrderStatus.CONFIRMED) {
+diff --git a/src/main/resources/static/openapi.yaml b/src/main/resources/static/openapi.yaml
+index 9c67547..35fe089 100644
+--- a/src/main/resources/static/openapi.yaml
++++ b/src/main/resources/static/openapi.yaml
+@@ -417,8 +417,8 @@ paths:
+         thiếu kho trả 409 INSUFFICIENT_STOCK. Không có phí giao hàng/thuế trong tổng.
+         paymentMethod chỉ ghi nhận phương thức, không thực hiện thanh toán.
+         Chưa có idempotency key: gửi lại sau khi giỏ đã dọn trả EMPTY_CART.
+-        Phase 1 không khóa hàng; checkout đồng thời có thể bán vượt kho hoặc tạo
+-        đơn trùng từ cùng giỏ. Deadlock/hết thời gian chờ khóa trả 409 CONCURRENT_UPDATE;
++        Checkout khóa Cart trước Food theo ID tăng dần trong cùng transaction.
++        Tranh chấp no-wait/deadlock trả 409 CONCURRENT_UPDATE;
+         server không tự retry.
+       security:
+         - bearerAuth: []
+@@ -817,7 +817,7 @@ components:
+         ACCOUNT_CONFLICT (đăng ký), FOOD_NAME_CONFLICT (tạo/sửa món),
+         FOOD_UNAVAILABLE (thêm giỏ/checkout), INSUFFICIENT_STOCK (checkout),
+         INVALID_ORDER_TRANSITION (xử lý đơn), CONFLICT (ràng buộc DB, gồm UNIQUE/FK/CHECK),
+-        CONCURRENT_UPDATE (deadlock/hết thời gian chờ khóa; transaction rollback,
++        CONCURRENT_UPDATE (no-wait/deadlock/hết thời gian chờ khóa; transaction rollback,
+         có thể gửi lại; server không tự retry).
+       content:
+         application/json:
+diff --git a/src/test/java/org/example/FoodServiceTest.java b/src/test/java/org/example/FoodServiceTest.java
+index d3edd9e..1dd75aa 100644
+--- a/src/test/java/org/example/FoodServiceTest.java
++++ b/src/test/java/org/example/FoodServiceTest.java
+@@ -41,7 +41,7 @@ class FoodServiceTest {
+ 
+     @Test void updateWithoutStockOrStatusKeepsCurrentValues() {
+         var food = food(7, 25, "INACTIVE");
+-        when(foods.findById(7L)).thenReturn(Optional.of(food));
++        when(foods.findAllByIdForUpdate(List.of(7L))).thenReturn(List.of(food));
+         when(categories.existsById(1L)).thenReturn(true);
+ 
+         var result = service.updateFood(7L, request("Phở bò"));
+@@ -54,7 +54,7 @@ class FoodServiceTest {
+ 
+     @Test void updateChecksFoodCategoryAndNameOfOtherFoods() {
+         assertError(BusinessException.Type.NOT_FOUND, "FOOD_NOT_FOUND", () -> service.updateFood(7L, request("Phở")));
+-        when(foods.findById(7L)).thenReturn(Optional.of(food(7, 25, "ACTIVE")));
++        when(foods.findAllByIdForUpdate(List.of(7L))).thenReturn(List.of(food(7, 25, "ACTIVE")));
+         assertError(BusinessException.Type.NOT_FOUND, "CATEGORY_NOT_FOUND", () -> service.updateFood(7L, request(2L, "Phở")));
+         when(categories.existsById(1L)).thenReturn(true);
+         when(foods.existsByNameAndIdNot("Phở Gà", 7L)).thenReturn(true);
+@@ -64,7 +64,7 @@ class FoodServiceTest {
+ 
+     @Test void deleteOnlyStopsSelling() {
+         var food = food(7, 25, "ACTIVE");
+-        when(foods.findById(7L)).thenReturn(Optional.of(food));
++        when(foods.findAllByIdForUpdate(List.of(7L))).thenReturn(List.of(food));
+         service.deleteFood(7L);
+         assertEquals("INACTIVE", food.getStatus());
+         verify(foods, never()).delete(any());
+@@ -118,7 +118,7 @@ class FoodServiceTest {
+ 
+     @Test void reserveStockChecksAndDecrements() {
+         var food = food(1, 5, "ACTIVE");
+-        when(foods.findById(1L)).thenReturn(Optional.of(food));
++        when(foods.findAllByIdForUpdate(List.of(1L))).thenReturn(List.of(food));
+         var snapshot = service.reserveStock(1, 5);
+         assertEquals(0, food.getStockQuantity());
+         assertEquals("Phở", snapshot.name());
+@@ -126,14 +126,14 @@ class FoodServiceTest {
+         assertError(BusinessException.Type.CONFLICT, "INSUFFICIENT_STOCK", () -> service.reserveStock(1, 1));
+         assertEquals(0, food.getStockQuantity());
+ 
+-        when(foods.findById(2L)).thenReturn(Optional.of(food(2, 5, "INACTIVE")));
++        when(foods.findAllByIdForUpdate(List.of(2L))).thenReturn(List.of(food(2, 5, "INACTIVE")));
+         assertError(BusinessException.Type.CONFLICT, "FOOD_UNAVAILABLE", () -> service.reserveStock(2, 1));
+         assertError(BusinessException.Type.NOT_FOUND, "FOOD_NOT_FOUND", () -> service.reserveStock(3, 1));
+     }
+ 
+     @Test void checkoutErrorsNameTheFood() {
+-        when(foods.findById(1L)).thenReturn(Optional.of(food(1, 0, "ACTIVE")));
+-        when(foods.findById(2L)).thenReturn(Optional.of(food(2, 5, "INACTIVE")));
++        when(foods.findAllByIdForUpdate(List.of(1L))).thenReturn(List.of(food(1, 0, "ACTIVE")));
++        when(foods.findAllByIdForUpdate(List.of(2L))).thenReturn(List.of(food(2, 5, "INACTIVE")));
+         assertEquals("Món \"Phở\" không đủ tồn kho.",
+                 assertThrows(BusinessException.class, () -> service.reserveStock(1, 1)).getMessage());
+         assertEquals("Món \"Phở\" đã ngừng bán.",
+@@ -142,7 +142,7 @@ class FoodServiceTest {
+ 
+     @Test void releaseStockRestoresEvenForInactiveFood() {
+         var food = food(2, 1, "INACTIVE");
+-        when(foods.findById(2L)).thenReturn(Optional.of(food));
++        when(foods.findAllByIdForUpdate(List.of(2L))).thenReturn(List.of(food));
+         service.releaseStock(2, 3);
+         assertEquals(4, food.getStockQuantity());
+         assertError(BusinessException.Type.NOT_FOUND, "FOOD_NOT_FOUND", () -> service.releaseStock(3, 1));
+diff --git a/src/test/java/org/example/OrderServiceTest.java b/src/test/java/org/example/OrderServiceTest.java
+index 52ab7c5..79ef563 100644
+--- a/src/test/java/org/example/OrderServiceTest.java
++++ b/src/test/java/org/example/OrderServiceTest.java
+@@ -72,9 +72,8 @@ class OrderServiceTest {
+         var cart = new LinkedHashMap<Long, Integer>();
+         cart.put(5L, 1);
+         cart.put(1L, 2);
+-        when(carts.getItemsForCheckout(4)).thenReturn(cart);
+-        when(foods.reserveStock(1, 2)).thenReturn(food(1, "Phở", "65000.00"));
+-        when(foods.reserveStock(5, 1)).thenReturn(food(5, "Trà", "25000.00"));
++        when(carts.getItemsForCheckoutLocked(4)).thenReturn(cart);
++        when(foods.reserveStocks(cart)).thenReturn(Map.of(1L, food(1, "Phở", "65000.00"), 5L, food(5, "Trà", "25000.00")));
+         when(orders.save(any())).thenAnswer(call -> {
+             Order input = call.getArgument(0);
+             input.setId(1010L);
+@@ -94,15 +93,14 @@ class OrderServiceTest {
+         assertEquals(new BigDecimal("130000.00"), result.items().get(1).lineTotal());
+         assertEquals(new BigDecimal("155000.00"), result.totalAmount());
+         var sequence = inOrder(carts, foods, orders);
+-        sequence.verify(carts).getItemsForCheckout(4);
+-        sequence.verify(foods).reserveStock(5, 1);
+-        sequence.verify(foods).reserveStock(1, 2);
++        sequence.verify(carts).getItemsForCheckoutLocked(4);
++        sequence.verify(foods).reserveStocks(cart);
+         sequence.verify(orders).save(any());
+         sequence.verify(carts).clearCart(4);
+     }
+ 
+     @Test void missingCartIsEmptyCartAndDoesNotTouchFoodsOrOrders() {
+-        when(carts.getItemsForCheckout(4)).thenReturn(Map.of());
++        when(carts.getItemsForCheckoutLocked(4)).thenReturn(Map.of());
+         assertCode("EMPTY_CART", () -> service.create(CUSTOMER, dineIn()));
+         verifyNoInteractions(orders, foods);
+         verify(carts, never()).clearCart(anyLong());
+@@ -124,8 +122,8 @@ class OrderServiceTest {
+     }
+ 
+     @Test void deliveryKeepsTrimmedRecipientAndBlankNoteBecomesNull() {
+-        when(carts.getItemsForCheckout(4)).thenReturn(Map.of(1L, 1));
+-        when(foods.reserveStock(1, 1)).thenReturn(food(1, "Phở", "65000.00"));
++        when(carts.getItemsForCheckoutLocked(4)).thenReturn(Map.of(1L, 1));
++        when(foods.reserveStocks(Map.of(1L, 1))).thenReturn(Map.of(1L, food(1, "Phở", "65000.00")));
+         when(orders.save(any())).thenAnswer(call -> call.getArgument(0));
+         var result = service.create(CUSTOMER, new CreateOrderRequest(OrderType.DELIVERY, null, " Khách ",
+                 " 0900000004 ", " Địa chỉ ", PaymentMethod.BANK_TRANSFER, "  "));
+@@ -137,14 +135,14 @@ class OrderServiceTest {
+     }
+ 
+     @Test void emptyCartOrFoodFailureNeverSavesOrClears() {
+-        when(carts.getItemsForCheckout(4)).thenReturn(new LinkedHashMap<>());
++        when(carts.getItemsForCheckoutLocked(4)).thenReturn(new LinkedHashMap<>());
+         assertCode("EMPTY_CART", () -> service.create(CUSTOMER, dineIn()));
+-        when(carts.getItemsForCheckout(4)).thenReturn(Map.of(1L, 2));
++        when(carts.getItemsForCheckoutLocked(4)).thenReturn(Map.of(1L, 2));
+         for (String code : List.of("INSUFFICIENT_STOCK", "FOOD_UNAVAILABLE")) {
+-            doThrow(BusinessException.conflict(code, code)).when(foods).reserveStock(1, 2);
++            doThrow(BusinessException.conflict(code, code)).when(foods).reserveStocks(Map.of(1L, 2));
+             assertCode(code, () -> service.create(CUSTOMER, dineIn()));
+         }
+-        doThrow(BusinessException.notFound("FOOD_NOT_FOUND", "missing")).when(foods).reserveStock(1, 2);
++        doThrow(BusinessException.notFound("FOOD_NOT_FOUND", "missing")).when(foods).reserveStocks(Map.of(1L, 2));
+         assertCode("FOOD_NOT_FOUND", () -> service.create(CUSTOMER, dineIn()));
+         verifyNoInteractions(orders);
+         verify(carts, never()).clearCart(anyLong());
+@@ -177,6 +175,7 @@ class OrderServiceTest {
+ 
+     @Test void ownershipIsCheckedBeforeAnyMutation() {
+         when(orders.findById(1001L)).thenReturn(Optional.of(order(OrderType.DELIVERY, OrderStatus.PENDING)));
++        when(orders.findByIdForUpdate(1001L)).thenReturn(Optional.of(order(OrderType.DELIVERY, OrderStatus.PENDING)));
+         assertCode("FORBIDDEN", () -> service.get(5, Role.CUSTOMER, 1001));
+         assertCode("FORBIDDEN", () -> service.cancel(5, 1001));
+         assertEquals(1001L, service.get(CUSTOMER, Role.CUSTOMER, 1001).id());
+@@ -201,7 +200,7 @@ class OrderServiceTest {
+                     if (next == OrderStatus.PENDING) continue;
+                     var existing = order(type, current);
+                     Long confirmedBefore = existing.getConfirmedBy();
+-                    when(orders.findById(1001L)).thenReturn(Optional.of(existing));
++                    when(orders.findByIdForUpdate(1001L)).thenReturn(Optional.of(existing));
+                     boolean allowed = (current == OrderStatus.PENDING && (next == OrderStatus.CONFIRMED || next == OrderStatus.CANCELLED))
+                             || (current == OrderStatus.CONFIRMED && (next == OrderStatus.PROCESSING || next == OrderStatus.CANCELLED))
+                             || (current == OrderStatus.PROCESSING && (next == OrderStatus.CANCELLED
+@@ -224,39 +223,37 @@ class OrderServiceTest {
+                 }
+             }
+         }
+-        verify(foods, times(6)).releaseStock(1, 2);
++        verify(foods, times(6)).releaseStocks(Map.of(1L, 2));
+     }
+ 
+     @Test void confirmIsPendingToConfirmedOnly() {
+-        when(orders.findById(1001L)).thenReturn(Optional.of(order(OrderType.DINE_IN, OrderStatus.PENDING)));
++        when(orders.findByIdForUpdate(1001L)).thenReturn(Optional.of(order(OrderType.DINE_IN, OrderStatus.PENDING)));
+         var confirmed = service.confirm(EMPLOYEE, 1001);
+         assertEquals(OrderStatus.CONFIRMED, confirmed.status());
+         assertEquals(2L, confirmed.confirmedBy());
+-        when(orders.findById(1001L)).thenReturn(Optional.of(order(OrderType.DINE_IN, OrderStatus.CONFIRMED)));
++        when(orders.findByIdForUpdate(1001L)).thenReturn(Optional.of(order(OrderType.DINE_IN, OrderStatus.CONFIRMED)));
+         assertCode("INVALID_ORDER_TRANSITION", () -> service.confirm(EMPLOYEE, 1001));
+     }
+ 
+-    @Test void customerCanOnlyCancelPendingAndStockIsRestoredOnceInItemOrder() {
++    @Test void customerCanOnlyCancelPendingAndStockIsRestoredOnceInSortedBatch() {
+         var pending = order(OrderType.DELIVERY, OrderStatus.PENDING);
+         pending.getItems().add(OrderItem.builder().order(pending).foodId(3L).foodName("Trà")
+                 .unitPrice(new BigDecimal("25000.00")).quantity(1).build());
+         pending.getItems().addFirst(OrderItem.builder().order(pending).foodId(7L).foodName("Chè")
+                 .unitPrice(new BigDecimal("30000.00")).quantity(4).build());
+-        when(orders.findById(1001L)).thenReturn(Optional.of(pending));
++        when(orders.findByIdForUpdate(1001L)).thenReturn(Optional.of(pending));
+         var cancelled = service.cancel(CUSTOMER, 1001);
+         assertEquals(OrderStatus.CANCELLED, cancelled.status());
+         assertNull(cancelled.confirmedBy());
+         assertEquals(NOW, cancelled.cancelledAt());
+         var sequence = inOrder(foods);
+-        sequence.verify(foods).releaseStock(7, 4);
+-        sequence.verify(foods).releaseStock(1, 2);
+-        sequence.verify(foods).releaseStock(3, 1);
++        sequence.verify(foods).releaseStocks(Map.of(1L, 2, 3L, 1, 7L, 4));
+ 
+         assertCode("INVALID_ORDER_TRANSITION", () -> service.cancel(CUSTOMER, 1001));
+         for (var status : List.of(OrderStatus.CONFIRMED, OrderStatus.PROCESSING, OrderStatus.SHIPPING, OrderStatus.COMPLETED)) {
+-            when(orders.findById(1001L)).thenReturn(Optional.of(order(OrderType.DELIVERY, status)));
++            when(orders.findByIdForUpdate(1001L)).thenReturn(Optional.of(order(OrderType.DELIVERY, status)));
+             assertCode("INVALID_ORDER_TRANSITION", () -> service.cancel(CUSTOMER, 1001));
+         }
+-        verify(foods, times(1)).releaseStock(1, 2);
++        verify(foods, times(1)).releaseStocks(Map.of(1L, 2, 3L, 1, 7L, 4));
+     }
+ }
+diff --git a/src/test/java/org/example/FoodBatchStockTest.java b/src/test/java/org/example/FoodBatchStockTest.java
+new file mode 100644
+index 0000000..8334660
+--- /dev/null
++++ b/src/test/java/org/example/FoodBatchStockTest.java
+@@ -0,0 +1,49 @@
++package org.example;
++
++import java.math.BigDecimal;
++import java.util.*;
++import org.example.common.BusinessException;
++import org.example.entity.Food;
++import org.example.repository.*;
++import org.example.service.FoodService;
++import org.junit.jupiter.api.Test;
++import org.junit.jupiter.params.ParameterizedTest;
++import org.junit.jupiter.params.provider.ValueSource;
++import static org.junit.jupiter.api.Assertions.*;
++import static org.mockito.Mockito.*;
++
++class FoodBatchStockTest {
++    final FoodRepository repository=mock(FoodRepository.class);
++    final FoodService service=new FoodService(repository,mock(CategoryRepository.class));
++    Food food(long id,int stock,String status) {
++        return Food.builder().id(id).name("food"+id).categoryId(1L).price(BigDecimal.TEN).stockQuantity(stock).status(status).build();
++    }
++    Map<Long,Integer> reversed() {var q=new LinkedHashMap<Long,Integer>();q.put(2L,3);q.put(1L,2);return q;}
++    @ParameterizedTest @ValueSource(strings={"missing","inactive","insufficient"})
++    void laterRowFailureDoesNotMutateEarlierManagedRow(String reason) {
++        var first=food(1,10,"ACTIVE");var second=food(2,reason.equals("insufficient")?0:10,reason.equals("inactive")?"INACTIVE":"ACTIVE");
++        when(repository.findAllByIdForUpdate(List.of(1L,2L))).thenReturn(reason.equals("missing")?List.of(first):List.of(first,second));
++        var error=assertThrows(BusinessException.class,()->service.reserveStocks(reversed()));
++        assertEquals(switch(reason){case "missing"->"FOOD_NOT_FOUND";case "inactive"->"FOOD_UNAVAILABLE";default->"INSUFFICIENT_STOCK";},error.code());
++        assertEquals(10,first.getStockQuantity());assertEquals(reason.equals("insufficient")?0:10,second.getStockQuantity());
++        verify(repository).findAllByIdForUpdate(List.of(1L,2L));verifyNoMoreInteractions(repository);
++    }
++    @Test void reserveLocksSortedIdsOnceAndReturnsImmutableSnapshots() {
++        var first=food(1,10,"ACTIVE");var second=food(2,10,"ACTIVE");
++        when(repository.findAllByIdForUpdate(List.of(1L,2L))).thenReturn(List.of(first,second));
++        var snapshots=service.reserveStocks(reversed());assertEquals(8,first.getStockQuantity());assertEquals(7,second.getStockQuantity());
++        first.setName("changed later");assertEquals("food1",snapshots.get(1L).name());
++        assertThrows(UnsupportedOperationException.class,()->snapshots.clear());verify(repository).findAllByIdForUpdate(List.of(1L,2L));
++    }
++    @Test void releasePermitsInactiveButOverflowDoesNotPartiallyMutate() {
++        var first=food(1,10,"INACTIVE");var second=food(2,Integer.MAX_VALUE,"ACTIVE");
++        when(repository.findAllByIdForUpdate(List.of(1L,2L))).thenReturn(List.of(first,second));
++        assertEquals("VALIDATION_ERROR",assertThrows(BusinessException.class,()->service.releaseStocks(reversed())).code());
++        assertEquals(10,first.getStockQuantity());assertEquals(Integer.MAX_VALUE,second.getStockQuantity());
++        when(repository.findAllByIdForUpdate(List.of(1L))).thenReturn(List.of(first));service.releaseStocks(Map.of(1L,2));assertEquals(12,first.getStockQuantity());
++    }
++    @Test void invalidQuantityRejectedBeforeDatabaseAccessAndEmptyBatchIsNoop() {
++        for(int quantity:new int[]{0,-1})assertEquals("VALIDATION_ERROR",assertThrows(BusinessException.class,()->service.reserveStocks(Map.of(1L,quantity))).code());
++        assertTrue(service.reserveStocks(Map.of()).isEmpty());service.releaseStocks(Map.of());verifyNoInteractions(repository);
++    }
++}
+diff --git a/src/test/java/org/example/OrderConcurrencyIntegrationTest.java b/src/test/java/org/example/OrderConcurrencyIntegrationTest.java
+new file mode 100644
+index 0000000..0cbb2e8
+--- /dev/null
++++ b/src/test/java/org/example/OrderConcurrencyIntegrationTest.java
+@@ -0,0 +1,709 @@
++package org.example;
++
++import com.fasterxml.jackson.databind.ObjectMapper;
++import jakarta.persistence.EntityManagerFactory;
++import org.aopalliance.intercept.MethodInterceptor;
++import org.example.dto.FoodRequest;
++import org.example.entity.Food;
++import org.example.repository.FoodRepository;
++import org.example.repository.CartRepository;
++import org.example.service.CartService;
++import org.example.service.FoodService;
++import org.example.service.TokenIssuer;
++import org.example.shared.api.AuthenticatedUser;
++import org.example.shared.api.Role;
++import org.hibernate.Session;
++import org.hibernate.resource.jdbc.spi.StatementInspector;
++import org.junit.jupiter.api.*;
++import org.junit.jupiter.params.ParameterizedTest;
++import org.junit.jupiter.params.provider.ValueSource;
++import org.springframework.aop.framework.Advised;
++import org.springframework.aop.support.AopUtils;
++import org.springframework.beans.factory.SmartInitializingSingleton;
++import org.springframework.beans.factory.annotation.Autowired;
++import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
++import org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrint;
++import org.springframework.boot.test.context.SpringBootTest;
++import org.springframework.boot.test.context.TestConfiguration;
++import org.springframework.context.annotation.Bean;
++import org.springframework.context.annotation.Import;
++import org.springframework.core.io.ClassPathResource;
++import org.springframework.jdbc.core.JdbcTemplate;
++import org.springframework.jdbc.datasource.init.ResourceDatabasePopulator;
++import org.springframework.orm.jpa.EntityManagerFactoryUtils;
++import org.springframework.test.context.ActiveProfiles;
++import org.springframework.test.context.DynamicPropertyRegistry;
++import org.springframework.test.context.DynamicPropertySource;
++import org.springframework.test.web.servlet.MockMvc;
++import org.springframework.transaction.PlatformTransactionManager;
++import org.springframework.transaction.support.TransactionSynchronization;
++import org.springframework.transaction.support.TransactionSynchronizationManager;
++import org.springframework.transaction.support.TransactionTemplate;
++import org.testcontainers.containers.MySQLContainer;
++import org.testcontainers.junit.jupiter.Container;
++import org.testcontainers.junit.jupiter.Testcontainers;
++
++import java.nio.file.Files;
++import java.nio.file.Path;
++import java.nio.file.StandardOpenOption;
++import java.sql.Connection;
++import java.sql.DriverManager;
++import java.sql.SQLException;
++import java.time.Instant;
++import java.util.*;
++import java.util.concurrent.*;
++import java.util.concurrent.atomic.AtomicInteger;
++import java.util.concurrent.atomic.AtomicReference;
++
++import static org.junit.jupiter.api.Assertions.*;
++import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
++
++/**
++ * G4-A-01: desired invariants, deliberately RED on the unprotected application.
++ * No production hook, repository implementation, retry, or isolation change.
++ * BASELINE_READ_SCHEDULE proves stale-read overlap; TARGET_LOCK_CONTENTION is
++ * scaffolding for later approved tasks, not a claimed NOWAIT acceptance gate.
++ */
++@SpringBootTest
++@ActiveProfiles("test")
++@AutoConfigureMockMvc(print = MockMvcPrint.NONE)
++@Import(OrderConcurrencyIntegrationTest.ObserverConfiguration.class)
++@Testcontainers
++@Timeout(30)
++class OrderConcurrencyIntegrationTest {
++    @Container
++    static final MySQLContainer<?> MYSQL = new MySQLContainer<>("mysql:8.4")
++            .withDatabaseName("a01_concurrency")
++            .withInitScript("db/schema.sql");
++
++    @DynamicPropertySource
++    static void database(DynamicPropertyRegistry properties) {
++        properties.add("spring.datasource.url", MYSQL::getJdbcUrl);
++        properties.add("spring.datasource.username", MYSQL::getUsername);
++        properties.add("spring.datasource.password", MYSQL::getPassword);
++        properties.add("spring.jpa.properties.hibernate.session_factory.statement_inspector",
++                () -> SqlTimeline.class.getName());
++        TestAuthKeys.register(properties);
++    }
++
++    enum Profile { BASELINE_READ_SCHEDULE, TARGET_LOCK_CONTENTION }
++    enum Kind { C1, C2, C4, OBSERVE, ROLLBACK, CLEAR_FAILURE, CONTENTION }
++
++    private static final ThreadLocal<Actor> ACTOR = new ThreadLocal<>();
++    private static final Path RUN_OUTPUT = Path.of(System.getProperty("byteme.evidence.dir",
++            "target/concurrency-evidence"), Instant.now().toString().replace(':', '-') + "-" + UUID.randomUUID());
++
++    @Autowired MockMvc http;
++    @Autowired ObjectMapper json;
++    @Autowired JdbcTemplate db;
++    @Autowired PlatformTransactionManager transactionManager;
++    @Autowired TokenIssuer tokens;
++    @Autowired Observer observer;
++    @Autowired FoodRepository foodRepository;
++    @Autowired CartService cartService;
++    @Autowired FoodService foodService;
++
++    private Scenario scenario;
++    private Map<Long, String> customerTokens;
++    private String adminToken;
++
++    @BeforeEach
++    void committedFixtures(TestInfo info) {
++        assertFalse(TransactionSynchronizationManager.isActualTransactionActive(),
++                "The test must not wrap fixture/workers in a shared transaction");
++        new TransactionTemplate(transactionManager).executeWithoutResult(status -> {
++            for (String table : List.of("order_items", "orders", "cart_items", "carts", "foods", "categories", "users"))
++                db.update("DELETE FROM " + table);
++            new ResourceDatabasePopulator(new ClassPathResource("db/seed.sql"))
++                    .execute(Objects.requireNonNull(db.getDataSource()));
++            for (String table : List.of("order_items", "orders", "cart_items", "carts"))
++                db.update("DELETE FROM " + table);
++            db.update("UPDATE foods SET stock_quantity = 10, status = 'ACTIVE' WHERE id IN (1,2)");
++        });
++        assertEquals("CUSTOMER", db.queryForObject("SELECT role FROM users WHERE id=4", String.class));
++        assertEquals("CUSTOMER", db.queryForObject("SELECT role FROM users WHERE id=5", String.class));
++        customerTokens = Map.of(4L, token(4, Role.CUSTOMER), 5L, token(5, Role.CUSTOMER));
++        adminToken = token(1, Role.ADMIN);
++        scenario = new Scenario(info.getDisplayName(), Profile.valueOf(System.getProperty(
++                "byteme.concurrency.profile", Profile.TARGET_LOCK_CONTENTION.name())), observer);
++        observer.current.set(scenario);
++    }
++
++    @AfterEach
++    void retainEvidenceAndReleaseWorkers() throws Exception {
++        if (scenario == null) return;
++        scenario.close();
++        observer.current.compareAndSet(scenario, null);
++        Files.createDirectories(RUN_OUTPUT);
++        Map<String, Object> evidence = new LinkedHashMap<>();
++        evidence.put("task_id", "G4-A-01");
++        evidence.put("source_sha", System.getProperty("byteme.source.sha", "UNRECORDED"));
++        evidence.put("working_tree_patch_sha256", System.getProperty("byteme.patch.sha256", "UNRECORDED"));
++        evidence.put("profile", scenario.profile.name());
++        evidence.put("case", scenario.name);
++        evidence.put("classification", scenario.classification);
++        evidence.put("application_nowait_acceptance", false);
++        evidence.put("elapsed_budget_approval", "PENDING_OD01");
++        evidence.put("harness_failures", scenario.harnessFailures);
++        evidence.put("events", scenario.events);
++        evidence.put("observations", scenario.observations);
++        String filename = scenario.name.replaceAll("[^a-zA-Z0-9_-]", "_") + "-" + UUID.randomUUID() + ".json";
++        Files.writeString(RUN_OUTPUT.resolve(filename), json.writerWithDefaultPrettyPrinter().writeValueAsString(evidence),
++                StandardOpenOption.CREATE_NEW);
++        assertTrue(scenario.harnessFailures.isEmpty(), () -> "TEST_HARNESS_DEFECT: " + scenario.harnessFailures);
++    }
++
++    @Test
++    void c1DistinctCartsCannotCommitMoreUnitsThanInitialStock() throws Exception {
++        scenario.kind = Kind.C1;
++        cart(4, 1, 7);
++        cart(5, 1, 7);
++        scenario.observations.put("before", freshState());
++        List<Response> responses = runActors(() -> checkout(4), () -> checkout(5));
++        State after = freshState();
++        scenario.observations.put("after", after);
++        assertSchedule(true);
++        List<String> violations = new ArrayList<>();
++        if (responses.stream().noneMatch(r -> r.status == 201)) violations.add("no checkout succeeded");
++        if (after.orders.size() != responses.stream().filter(r -> r.status == 201).count()) violations.add("order count differs from successful responses");
++        if (after.quantity(1) > 10) violations.add("oversell: committed quantity exceeds initial stock 10");
++        if (after.stock(1) != 10 - after.quantity(1)) violations.add("lost update: stock != initial - committed quantity");
++        if (after.stock(1) < 0) violations.add("negative stock");
++        for (int i = 0; i < responses.size(); i++) {
++            Response response = responses.get(i);
++            long user = i == 0 ? 4 : 5;
++            if (response.status == 201 && after.cartQuantity(user) != 0) violations.add("winner cart not cleared");
++            if (response.status >= 400 && after.cartQuantity(user) != 7) violations.add("loser cart was mutated");
++            if (response.status != 201 && !(response.status == 409
++                    && Set.of("CONCURRENT_UPDATE", "INSUFFICIENT_STOCK").contains(response.code)
++                    && response.cacheControl != null && response.cacheControl.contains("no-store")))
++                violations.add("unexpected checkout HTTP conflict contract");
++            if (response.status >= 500) violations.add("targeted server error");
++        }
++        desiredInvariant(violations);
++    }
++
++    @Test
++    void c2SameCartCommitsAtMostOnceWithoutServerError() throws Exception {
++        scenario.kind = Kind.C2;
++        cart(4, 1, 2);
++        scenario.observations.put("before", freshState());
++        List<Response> responses = runActors(() -> checkout(4), () -> checkout(4));
++        State after = freshState();
++        scenario.observations.put("after", after);
++        assertSchedule(true);
++        List<String> violations = new ArrayList<>();
++        if (responses.stream().filter(r -> r.status == 201).count() != 1) violations.add("expected one successful checkout");
++        if (responses.stream().anyMatch(r -> r.status != 201 && !lockConflict(r))) violations.add("overlapping same-cart loser must be 409 CONCURRENT_UPDATE no-store");
++        if (after.orders.size() != 1 || after.quantity(1) != 2) violations.add("winner order/consumption missing");
++        if (after.orders.size() > 1 || after.quantity(1) > 2) violations.add("duplicate order/consumption");
++        if (after.stock(1) != 10 - after.quantity(1)) violations.add("stock conservation failed");
++        if (responses.stream().anyMatch(r -> r.status >= 500)) violations.add("expected same-cart contention became 5xx");
++        if (after.cartQuantity(4) != 0) violations.add("winner cart not empty");
++        Response sequential = checkout(4);
++        scenario.observations.put("post_commit_request", sequential);
++        if (sequential.status != 400 || !"EMPTY_CART".equals(sequential.code)) violations.add("post-commit EMPTY_CART semantics changed");
++        desiredInvariant(violations);
++    }
++
++    @Test
++    void c4AdminAbsoluteAssignmentAndCheckoutHaveSerializableOutcome() throws Exception {
++        scenario.kind = Kind.C4;
++        cart(4, 1, 3);
++        var food = foodService.getFoodById(1L);
++        FoodRequest assignment = new FoodRequest(food.categoryId(), food.name(), food.description(), food.price(),
++                food.imageUrl(), 20, "ACTIVE");
++        scenario.observations.put("before", freshState());
++        List<Response> responses = runActors(() -> update(assignment), () -> checkout(4));
++        State after = freshState();
++        scenario.observations.put("after", after);
++        assertSchedule(true);
++        Response admin = responses.get(0), checkout = responses.get(1);
++        List<String> violations = new ArrayList<>();
++        if (admin.status != 200 && !lockConflict(admin)) violations.add("unexpected admin HTTP conflict contract");
++        if (checkout.status != 201 && !lockConflict(checkout)) violations.add("unexpected checkout HTTP conflict contract");
++        if (admin.status != 200 && checkout.status != 201) violations.add("no mutation succeeded");
++        if (after.orders.size() != (checkout.status == 201 ? 1 : 0)
++                || after.quantity(1) != (checkout.status == 201 ? 3 : 0)
++                || after.cartQuantity(4) != (checkout.status == 201 ? 0 : 3))
++            violations.add("order/cart/stock-reservation atomicity failed");
++        if (admin.status == 200 && checkout.status == 201 && !Set.of(17, 20).contains(after.stock(1)))
++            violations.add("both actors succeeded but final stock is outside serial outcomes {17,20}");
++        if (admin.status >= 500 || checkout.status >= 500) violations.add("targeted server error");
++        if (admin.status == 200 && checkout.status >= 400 && (after.stock(1) != 20 || after.quantity(1) != 0))
++            violations.add("failed checkout committed effects");
++        if (admin.status >= 400 && checkout.status == 201 && after.stock(1) != 7)
++            violations.add("failed admin overwrote checkout");
++        desiredInvariant(violations);
++    }
++
++    @ParameterizedTest
++    @ValueSource(strings = {"INACTIVE", "INSUFFICIENT"})
++    void laterFoodRejectionRollsBackEarlierReservation(String failure) throws Exception {
++        scenario.kind = Kind.ROLLBACK;
++        cart(4, 1, 3);
++        cart(4, 2, 2);
++        if (failure.equals("INACTIVE")) db.update("UPDATE foods SET status='INACTIVE' WHERE id=2");
++        else db.update("UPDATE foods SET stock_quantity=0 WHERE id=2");
++        State before = freshState();
++        Response response = singleActor(() -> checkout(4));
++        State after = freshState();
++        scenario.observations.putAll(Map.of("before", before, "after", after, "response", response));
++        assertEquals(409, response.status);
++        assertEquals(failure.equals("INACTIVE") ? "FOOD_UNAVAILABLE" : "INSUFFICIENT_STOCK", response.code);
++        assertEquals(before, after, "rollback must restore header/items/stocks/cart");
++        scenario.classification = "LOCAL_VERIFIED_ROLLBACK";
++    }
++
++    @Test
++    void clearFailureAfterOrderSaveRollsBackAllDatabaseEffects() throws Exception {
++        scenario.kind = Kind.CLEAR_FAILURE;
++        cart(4, 1, 2);
++        State before = freshState();
++        Response response = singleActor(() -> checkout(4));
++        State after = freshState();
++        scenario.observations.putAll(Map.of("before", before, "after", after, "response", response,
++                "synthetic_500_excluded_from_contention_denominator", true));
++        assertEquals(500, response.status);
++        assertEquals("INTERNAL_ERROR", response.code);
++        assertEquals(before, after);
++        assertEquals(1, scenario.clearInvocations.get(), "delegate clearCart exactly once, then inject fault");
++        assertTrue(scenario.events.stream().anyMatch(e -> "ROLLBACK".equals(e.get("event"))));
++        scenario.classification = "LOCAL_VERIFIED_FAULT_ROLLBACK";
++    }
++
++    @Test
++    void holderContenderSkeletonUsesIndependentConnectionsAndBoundedRelease() throws Exception {
++        scenario.kind = Kind.CONTENTION;
++        cart(4, 1, 2);
++        scenario.observations.put("before", freshState());
++        Future<?> holder = scenario.pool.submit(() -> {
++            new TransactionTemplate(transactionManager).executeWithoutResult(status -> {
++                db.queryForObject("SELECT id FROM foods WHERE id=1 FOR UPDATE", Long.class);
++                scenario.holderConnection = db.queryForObject("SELECT CONNECTION_ID()", Long.class);
++                scenario.event("holder", "HOLDER_READY", scenario.holderConnection);
++                scenario.holderReady.countDown();
++                scenario.await(scenario.releaseHolder, "holder release");
++                scenario.event("holder", "HOLDER_RELEASE", scenario.holderConnection);
++            });
++        });
++        try {
++            scenario.await(scenario.holderReady, "holder ready");
++            Future<Response> contender = scenario.submit("contender", () -> checkout(4));
++            scenario.await(scenario.contenderRead, "contender read");
++            try {
++                Response early = contender.get(250, TimeUnit.MILLISECONDS);
++                scenario.observations.put("bounded_probe", early);
++            } catch (TimeoutException expectedObservation) {
++                scenario.observations.put("bounded_probe", "WAIT_OBSERVED_WHILE_HOLDER_HELD_LOCK");
++            }
++            scenario.observations.put("probe_window_ms_not_an_acceptance_budget", 250);
++            scenario.releaseHolder.countDown();
++            Response response = contender.get(12, TimeUnit.SECONDS);
++            holder.get(12, TimeUnit.SECONDS);
++            State after = freshState();
++            scenario.observations.putAll(Map.of("response", response, "after", after));
++            Actor actor = scenario.actors.get("contender");
++            assertNotEquals(scenario.holderConnection, actor.connectionId);
++            assertTrue(response.status == 201 || (response.status == 409 && response.code.equals("CONCURRENT_UPDATE")));
++            assertEquals(10 - after.quantity(1), after.stock(1));
++            assertEquals(response.status == 201 ? 1 : 0, after.orders.size());
++            scenario.classification = "LOCAL_VERIFIED_CONTENTION_SCAFFOLD_NOT_NOWAIT_ACCEPTANCE";
++        } finally {
++            scenario.releaseHolder.countDown();
++        }
++    }
++
++    @Test
++    void observerKeepsOriginalProxiesAndDelegatesReadExactlyOnce() throws Exception {
++        scenario.kind = Kind.OBSERVE;
++        State before = freshState();
++        assertSame(foodRepository, observer.foods);
++        assertSame(cartService, observer.carts);
++        assertTrue(AopUtils.isAopProxy(foodRepository));
++        assertTrue(AopUtils.isAopProxy(cartService));
++        singleActor(() -> {
++            assertEquals(1L, foodService.getFoodById(1L).id());
++            return new Response(200, "READ_ONLY", "", "");
++        });
++        assertEquals(1, scenario.foodReads.get());
++        assertEquals(before, freshState());
++        assertTrue(scenario.events.stream().anyMatch(e -> "COMMIT".equals(e.get("event"))));
++        scenario.classification = "LOCAL_VERIFIED_OBSERVER";
++    }
++
++    @org.junit.jupiter.api.RepeatedTest(45)
++    void preIntegrationC1CampaignHasEligibleTransactionOverlap() throws Exception {
++        c1DistinctCartsCannotCommitMoreUnitsThanInitialStock();
++    }
++
++    @Test
++    void reversedMultiFoodCartsHaveConsistentStockAndNoDeadlock() throws Exception {
++        scenario.kind = Kind.C1;
++        cart(4, 2, 3); cart(4, 1, 7);
++        cart(5, 1, 7); cart(5, 2, 3);
++        var responses = runActors(() -> checkout(4), () -> checkout(5));
++        assertSchedule(true);
++        State state = freshState();
++        scenario.observations.putAll(Map.of("after", state, "responses", responses));
++        assertEquals(1, responses.stream().filter(r -> r.status == 201).count());
++        assertTrue(responses.stream().allMatch(r -> r.status == 201 || lockConflict(r)));
++        assertEquals(1, state.orders.size()); assertEquals(3, state.stock(1)); assertEquals(7, state.stock(2));
++        scenario.classification = "LOCAL_VERIFIED_REVERSED_FOOD_ORDER";
++    }
++
++    @org.junit.jupiter.params.ParameterizedTest
++    @org.junit.jupiter.params.provider.ValueSource(strings={"CART", "FOOD", "ORDER_CANCEL", "ORDER_CONFIRM"})
++    void realMutationRoutesMapHeldLocksTo409AndRollback(String kind) throws Exception {
++        scenario.kind = Kind.CONTENTION;
++        cart(4, 1, 2);
++        long orderId = kind.startsWith("ORDER") ? json.readTree(checkout(4).body).path("id").asLong() : 0;
++        State before = freshState();
++        Future<?> holder = scenario.pool.submit(() -> new TransactionTemplate(transactionManager).executeWithoutResult(status -> {
++            if (kind.equals("CART")) db.queryForObject("SELECT id FROM carts WHERE user_id=4 FOR UPDATE", Long.class);
++            else if (kind.equals("FOOD")) db.queryForObject("SELECT id FROM foods WHERE id=1 FOR UPDATE", Long.class);
++            else db.queryForObject("SELECT id FROM orders WHERE id=? FOR UPDATE", Long.class, orderId);
++            scenario.holderConnection = db.queryForObject("SELECT CONNECTION_ID()", Long.class);
++            scenario.event("holder", "HOLDER_READY", scenario.holderConnection);
++            scenario.holderReady.countDown(); scenario.await(scenario.releaseHolder, "production route holder release");
++        }));
++        try {
++            scenario.await(scenario.holderReady, "production route holder ready");
++            Response response = scenario.submit("contender", () -> {
++                if (!kind.startsWith("ORDER")) return checkout(4);
++                var request = kind.equals("ORDER_CANCEL")
++                        ? org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete("/api/orders/" + orderId)
++                        : post("/api/orders/" + orderId + "/confirm");
++                String bearer = kind.equals("ORDER_CANCEL") ? customerTokens.get(4L) : token(2, Role.EMPLOYEE);
++                var result = http.perform(request.header("Authorization", "Bearer " + bearer)).andReturn().getResponse();
++                return new Response(result.getStatus(), json.readTree(result.getContentAsString()).path("code").asText(), result.getHeader("Cache-Control"), result.getContentAsString());
++            }).get(3, TimeUnit.SECONDS);
++            assertFalse(holder.isDone()); assertTrue(lockConflict(response));
++            assertNotEquals(scenario.holderConnection, scenario.actors.get("contender").connectionId);
++            assertEquals(before, freshState());
++            scenario.observations.putAll(Map.of("kind", kind, "before", before, "after", freshState(), "response", response));
++            scenario.classification = "LOCAL_VERIFIED_PRODUCTION_ROUTE_CONFLICT";
++        } finally {scenario.releaseHolder.countDown(); holder.get(5, TimeUnit.SECONDS);}
++    }
++
++    private static boolean lockConflict(Response response) {
++        return response.status == 409 && "CONCURRENT_UPDATE".equals(response.code)
++                && response.cacheControl != null && response.cacheControl.contains("no-store");
++    }
++
++    private void desiredInvariant(List<String> violations) {
++        scenario.observations.put("violations", violations);
++        scenario.classification = violations.isEmpty() ? (scenario.profile == Profile.TARGET_LOCK_CONTENTION ? "LOCAL_VERIFIED_AFTER" : "UNEXPECTED_BASELINE_PASS_RETAINED")
++                : "EXPECTED_BASELINE_RED";
++        assertTrue(violations.isEmpty(), () -> "Approved invariant violated: " + violations);
++    }
++
++    private void assertSchedule(boolean twoActors) {
++        assertTrue(scenario.harnessFailures.isEmpty(), () -> "TEST_HARNESS_DEFECT: " + scenario.harnessFailures);
++        if (twoActors) {
++            Actor first = scenario.actors.get("winner"), second = scenario.actors.get("stale");
++            assertNotNull(first.connectionId, "winner must own an actual transaction connection");
++            assertNotNull(second.connectionId, "contender must own an actual transaction connection");
++            assertNotEquals(first.connectionId, second.connectionId);
++            assertTrue(second.firstTransactionEvent < first.transactionCompleted,
++                    "HTTP start overlap is insufficient: second DB transaction must be active before winner completion");
++            if (scenario.profile == Profile.BASELINE_READ_SCHEDULE) {
++                assertEquals(0, scenario.bothRead.getCount(), "both required read checkpoints must have executed");
++                assertTrue(scenario.events.stream().anyMatch(e -> "COMMIT".equals(e.get("event"))
++                        && "winner".equals(e.get("actor"))));
++            }
++        }
++    }
++
++    private List<Response> runActors(Callable<Response> winner, Callable<Response> stale) throws Exception {
++        Future<Response> first = scenario.submit("winner", winner);
++        Future<Response> second = scenario.submit("stale", stale);
++        Response a = first.get(15, TimeUnit.SECONDS), c = second.get(15, TimeUnit.SECONDS);
++        scenario.observations.put("responses", List.of(a, c));
++        return List.of(a, c);
++    }
++
++    private Response singleActor(Callable<Response> action) throws Exception {
++        return scenario.submit("single", action).get(15, TimeUnit.SECONDS);
++    }
++
++    private String token(long id, Role role) {
++        return tokens.issue(new AuthenticatedUser(Long.toString(id), role)).value();
++    }
++
++    private Response checkout(long customer) throws Exception {
++        var result = http.perform(post("/api/orders").header("Authorization", "Bearer " + customerTokens.get(customer))
++                .contentType("application/json").content(json.writeValueAsBytes(OrderServiceTest.dineIn())))
++                .andReturn().getResponse();
++        return new Response(result.getStatus(), json.readTree(result.getContentAsString()).path("code").asText(),
++                result.getHeader("Cache-Control"), result.getContentAsString());
++    }
++
++    private Response update(FoodRequest request) throws Exception {
++        var result = http.perform(put("/api/foods/1").header("Authorization", "Bearer " + adminToken)
++                .contentType("application/json").content(json.writeValueAsBytes(request))).andReturn().getResponse();
++        return new Response(result.getStatus(), json.readTree(result.getContentAsString()).path("code").asText(),
++                result.getHeader("Cache-Control"), result.getContentAsString());
++    }
++
++    private void cart(long userId, long foodId, int quantity) {
++        new TransactionTemplate(transactionManager).executeWithoutResult(status -> {
++            db.update("INSERT INTO carts(user_id) SELECT ? WHERE NOT EXISTS (SELECT 1 FROM carts WHERE user_id=?)", userId, userId);
++            db.update("INSERT INTO cart_items(cart_id,food_id,quantity) SELECT id,?,? FROM carts WHERE user_id=?", foodId, quantity, userId);
++        });
++    }
++
++    private State freshState() throws SQLException {
++        try (Connection connection = DriverManager.getConnection(MYSQL.getJdbcUrl(), MYSQL.getUsername(), MYSQL.getPassword())) {
++            connection.setAutoCommit(false);
++            List<Map<String, Object>> foods = rows(connection, "SELECT id,stock_quantity,status,name,price FROM foods WHERE id IN(1,2) ORDER BY id");
++            List<Map<String, Object>> carts = rows(connection, "SELECT c.user_id,ci.food_id,ci.quantity FROM carts c JOIN cart_items ci ON ci.cart_id=c.id ORDER BY c.user_id,ci.food_id");
++            List<Map<String, Object>> orders = rows(connection, "SELECT id,user_id,status FROM orders ORDER BY id");
++            List<Map<String, Object>> items = rows(connection, "SELECT order_id,food_id,food_name,unit_price,quantity FROM order_items ORDER BY id");
++            connection.commit();
++            return new State(foods, carts, orders, items);
++        }
++    }
++
++    private static List<Map<String, Object>> rows(Connection connection, String sql) throws SQLException {
++        try (var statement = connection.createStatement(); var rs = statement.executeQuery(sql)) {
++            List<Map<String, Object>> rows = new ArrayList<>();
++            while (rs.next()) {
++                Map<String, Object> row = new LinkedHashMap<>();
++                for (int column = 1; column <= rs.getMetaData().getColumnCount(); column++)
++                    row.put(rs.getMetaData().getColumnLabel(column).toLowerCase(Locale.ROOT), rs.getObject(column));
++                rows.add(row);
++            }
++            return rows;
++        }
++    }
++
++    record Response(int status, String code, String cacheControl, String body) {}
++    record State(List<Map<String, Object>> foods, List<Map<String, Object>> carts,
++                 List<Map<String, Object>> orders, List<Map<String, Object>> items) {
++        int stock(long food) {
++            return foods.stream().filter(r -> ((Number) r.get("id")).longValue() == food)
++                    .mapToInt(r -> ((Number) r.get("stock_quantity")).intValue()).findFirst().orElseThrow();
++        }
++        int quantity(long food) {
++            return items.stream().filter(r -> ((Number) r.get("food_id")).longValue() == food)
++                    .mapToInt(r -> ((Number) r.get("quantity")).intValue()).sum();
++        }
++        int cartQuantity(long user) {
++            return carts.stream().filter(r -> ((Number) r.get("user_id")).longValue() == user)
++                    .mapToInt(r -> ((Number) r.get("quantity")).intValue()).sum();
++        }
++    }
++
++    @TestConfiguration(proxyBeanMethods = false)
++    static class ObserverConfiguration {
++        @Bean
++        Observer scopedConcurrencyObserver(FoodRepository foods, CartRepository cartRows, CartService carts, JdbcTemplate db,
++                                           EntityManagerFactory entityManagerFactory) {
++            return new Observer(foods, cartRows, carts, db, entityManagerFactory);
++        }
++    }
++
++    static final class Observer implements SmartInitializingSingleton {
++        final FoodRepository foods;
++        final CartRepository cartRows;
++        final CartService carts;
++        final JdbcTemplate db;
++        final EntityManagerFactory emf;
++        final AtomicReference<Scenario> current = new AtomicReference<>();
++
++        Observer(FoodRepository foods, CartRepository cartRows, CartService carts, JdbcTemplate db, EntityManagerFactory emf) {
++            this.foods = foods; this.cartRows = cartRows; this.carts = carts; this.db = db; this.emf = emf;
++        }
++
++        @Override public void afterSingletonsInstantiated() {
++            install(foods, "foodRepository");
++            install(cartRows, "cartRepository");
++            install(carts, "cartService");
++        }
++
++        private void install(Object originalProxy, String bean) {
++            if (!(originalProxy instanceof Advised advised) || advised.isFrozen())
++                throw new IllegalStateException("TEST_HARNESS_DEFECT: expected mutable Spring proxy for " + bean);
++            advised.addAdvice(0, (MethodInterceptor) invocation -> {
++                Actor actor = ACTOR.get();
++                if (actor == null || current.get() != actor.scenario) return invocation.proceed();
++                String method = invocation.getMethod().getName();
++                actor.event("CALL " + bean + "." + method);
++                if (actor.scenario.kind == Kind.CONTENTION && bean.equals("foodRepository")
++                        && method.equals("findAllByIdForUpdate")) actor.scenario.contenderRead.countDown();
++                Object result;
++                try {
++                    result = invocation.proceed(); // Delegate the original proxy chain exactly once.
++                } catch (Throwable failure) {
++                    actor.failure(failure);
++                    throw failure;
++                }
++                Scenario s = actor.scenario;
++                if (bean.equals("foodRepository") && method.equals("findById")) {
++                    s.foodReads.incrementAndGet();
++                    if (result instanceof Optional<?> value && value.orElse(null) instanceof Food food)
++                        actor.event("READ_FOOD_" + food.getId() + "_STOCK_" + food.getStockQuantity());
++                    if (s.kind == Kind.CONTENTION) s.contenderRead.countDown();
++                    if (s.profile == Profile.BASELINE_READ_SCHEDULE && (s.kind == Kind.C1 || s.kind == Kind.C4))
++                        s.afterBaselineRead(actor);
++                }
++                if (bean.equals("cartService") && Set.of("getItemsForCheckout", "getItemsForCheckoutLocked").contains(method)
++                        && s.profile == Profile.BASELINE_READ_SCHEDULE && s.kind == Kind.C2)
++                    s.afterBaselineRead(actor); // Map/items are already materialized here.
++                if (bean.equals("cartService") && method.equals("clearCart")) {
++                    s.clearInvocations.incrementAndGet();
++                    if (s.kind == Kind.CLEAR_FAILURE) throw new IllegalStateException("A01 synthetic failure after clearCart");
++                }
++                if (s.profile == Profile.TARGET_LOCK_CONTENTION && bean.equals("foodRepository")
++                        && Set.of("findAllByIdForUpdate", "findByIdForUpdate").contains(method) && s.kind != Kind.C2)
++                    s.afterTargetLock(actor);
++                if (s.profile == Profile.TARGET_LOCK_CONTENTION && bean.equals("cartRepository")
++                        && method.equals("findByUserIdForUpdate") && s.kind == Kind.C2)
++                    s.afterTargetLock(actor);
++                return result;
++            });
++        }
++    }
++
++    public static final class SqlTimeline implements StatementInspector {
++        @Override public String inspect(String sql) {
++            Actor actor = ACTOR.get();
++            if (actor != null) actor.event("SQL " + sql.replaceAll("\\s+", " "));
++            return sql;
++        }
++    }
++
++    static final class Actor {
++        final String name;
++        final Scenario scenario;
++        Long connectionId;
++        long firstTransactionEvent;
++        volatile long transactionCompleted;
++
++        Actor(String name, Scenario scenario) { this.name = name; this.scenario = scenario; }
++
++        void event(String text) {
++            if (TransactionSynchronizationManager.isActualTransactionActive() && connectionId == null) {
++                Long jdbc = scenario.observer.db.queryForObject("SELECT CONNECTION_ID()", Long.class);
++                var em = EntityManagerFactoryUtils.getTransactionalEntityManager(scenario.observer.emf);
++                if (em == null) throw scenario.problem("missing transaction-bound EntityManager");
++                Long orm = em.unwrap(Session.class).doReturningWork(c -> {
++                    try (var st = c.createStatement(); var rs = st.executeQuery("SELECT CONNECTION_ID()")) {
++                        rs.next(); return rs.getLong(1);
++                    }
++                });
++                if (!Objects.equals(jdbc, orm)) throw scenario.problem("JDBC and Hibernate are not using the same transaction connection");
++                connectionId = jdbc;
++                firstTransactionEvent = System.nanoTime();
++                TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
++                    @Override public void afterCompletion(int status) {
++                        transactionCompleted = System.nanoTime();
++                        scenario.event(name, status == STATUS_COMMITTED ? "COMMIT" : "ROLLBACK", connectionId);
++                        if (name.equals("winner")) scenario.winnerCompleted.countDown();
++                        if (name.equals("stale")) scenario.contenderCompleted.countDown();
++                    }
++                });
++            }
++            scenario.event(name, text, connectionId);
++        }
++
++        void failure(Throwable error) {
++            List<String> chain = new ArrayList<>();
++            Set<Throwable> seen = Collections.newSetFromMap(new IdentityHashMap<>());
++            for (Throwable cause = error; cause != null && seen.add(cause); cause = cause.getCause()) {
++                chain.add(cause.getClass().getName() + (cause instanceof SQLException sql
++                        ? " vendor=" + sql.getErrorCode() + " state=" + sql.getSQLState() : ""));
++            }
++            scenario.observations.put(name + "_exception_types", chain);
++        }
++    }
++
++    static final class Scenario implements AutoCloseable {
++        final String name;
++        final Profile profile;
++        final Observer observer;
++        final long origin = System.nanoTime();
++        final ExecutorService pool = Executors.newFixedThreadPool(2);
++        final CountDownLatch bothRead = new CountDownLatch(2);
++        final CountDownLatch winnerCompleted = new CountDownLatch(1);
++        final CountDownLatch contenderCompleted = new CountDownLatch(1);
++        final CountDownLatch holderReady = new CountDownLatch(1);
++        final CountDownLatch releaseHolder = new CountDownLatch(1);
++        final CountDownLatch contenderRead = new CountDownLatch(1);
++        final CyclicBarrier start = new CyclicBarrier(2);
++        final Map<String, Actor> actors = new ConcurrentHashMap<>();
++        final List<Map<String, Object>> events = new CopyOnWriteArrayList<>();
++        final Map<String, Object> observations = new ConcurrentHashMap<>();
++        final List<String> harnessFailures = new CopyOnWriteArrayList<>();
++        final AtomicInteger foodReads = new AtomicInteger();
++        final AtomicInteger clearInvocations = new AtomicInteger();
++        volatile String classification = "INCONCLUSIVE_NOT_CLASSIFIED";
++        volatile Kind kind = Kind.OBSERVE;
++        volatile Long holderConnection;
++
++        Scenario(String name, Profile profile, Observer observer) {
++            this.name = name; this.profile = profile; this.observer = observer;
++        }
++
++        Future<Response> submit(String actorName, Callable<Response> work) {
++            Actor actor = new Actor(actorName, this);
++            actors.put(actorName, actor);
++            return pool.submit(() -> {
++                ACTOR.set(actor);
++                try {
++                    if (actorName.equals("winner") || actorName.equals("stale")) {
++                        try { start.await(5, TimeUnit.SECONDS); }
++                        catch (Exception error) { throw problem("actor start barrier failed: " + error.getClass().getSimpleName()); }
++                        if (profile == Profile.TARGET_LOCK_CONTENTION && actorName.equals("stale")) await(holderReady, "target holder lock");
++                    }
++                    return work.call();
++                } finally { ACTOR.remove(); }
++            });
++        }
++
++        void afterBaselineRead(Actor actor) {
++            if (!Set.of("winner", "stale").contains(actor.name)) return;
++            if (actor.connectionId == null) throw problem("read checkpoint outside a real transaction");
++            event(actor.name, "BASELINE_READ_READY", actor.connectionId);
++            bothRead.countDown();
++            if (actor.name.equals("winner")) await(bothRead, "two committed-fixture read checkpoints");
++            else await(winnerCompleted, "winner transaction completion before stale mutation");
++        }
++
++        void afterTargetLock(Actor actor) {
++            if (actor.name.equals("winner")) {
++                event(actor.name, "TARGET_LOCK_HELD", actor.connectionId);
++                holderReady.countDown();
++                await(contenderCompleted, "contender completion while target lock is held");
++            }
++        }
++
++        void event(String actor, String event, Long connection) {
++            Map<String, Object> row = new LinkedHashMap<>();
++            row.put("actor", actor); row.put("event", event); row.put("elapsed_ns", System.nanoTime() - origin);
++            row.put("connection_id", connection); row.put("transaction_active", TransactionSynchronizationManager.isActualTransactionActive());
++            events.add(row);
++        }
++
++        IllegalStateException problem(String message) {
++            harnessFailures.add(message);
++            classification = "TEST_HARNESS_DEFECT";
++            return new IllegalStateException("TEST_HARNESS_DEFECT: " + message);
++        }
++
++        void await(CountDownLatch latch, String description) {
++            try {
++                if (!latch.await(10, TimeUnit.SECONDS)) throw problem("timeout waiting for " + description);
++            } catch (InterruptedException interrupted) {
++                Thread.currentThread().interrupt(); throw problem("interrupted waiting for " + description);
++            }
++        }
++
++        @Override public void close() throws InterruptedException {
++            winnerCompleted.countDown(); contenderCompleted.countDown(); holderReady.countDown(); releaseHolder.countDown();
++            pool.shutdownNow();
++            if (!pool.awaitTermination(5, TimeUnit.SECONDS)) throw problem("workers not quiescent: quarantine test database");
++        }
++    }
++}
+diff --git a/src/test/java/org/example/OrderMutationBatchTest.java b/src/test/java/org/example/OrderMutationBatchTest.java
+new file mode 100644
+index 0000000..2307eb9
+--- /dev/null
++++ b/src/test/java/org/example/OrderMutationBatchTest.java
+@@ -0,0 +1,37 @@
++package org.example;
++
++import java.time.*;
++import java.math.BigDecimal;
++import java.util.*;
++import org.example.common.BusinessException;
++import org.example.entity.*;
++import org.example.repository.OrderRepository;
++import org.example.service.*;
++import org.junit.jupiter.api.Test;
++import static org.junit.jupiter.api.Assertions.*;
++import static org.mockito.Mockito.*;
++
++class OrderMutationBatchTest {
++    final OrderRepository repository=mock(OrderRepository.class);
++    final FoodService foods=mock(FoodService.class);
++    final OrderService orders=new OrderService(repository,mock(CartService.class),foods,Clock.systemUTC());
++    Order pending(int extra) {
++        var o=OrderServiceTest.order(OrderType.DINE_IN,OrderStatus.PENDING);
++        o.getItems().add(OrderItem.builder().order(o).foodId(1L).quantity(extra).foodName("same food").unitPrice(BigDecimal.TEN).build());
++        when(repository.findByIdForUpdate(1001L)).thenReturn(Optional.of(o));return o;
++    }
++    @Test void cancellationAggregatesRepeatedFoodAndLocksOrderBeforeOneRelease() {
++        var order=pending(3);orders.cancel(4,1001);var sequence=inOrder(repository,foods);
++        sequence.verify(repository).findByIdForUpdate(1001L);sequence.verify(foods).releaseStocks(Map.of(1L,5));
++        assertEquals(OrderStatus.CANCELLED,order.getStatus());verify(repository,never()).findById(1001L);
++    }
++    @Test void releaseFailureLeavesStatusAndCancellationTimestampUnchanged() {
++        var order=pending(3);doThrow(BusinessException.invalid("VALIDATION_ERROR","overflow")).when(foods).releaseStocks(Map.of(1L,5));
++        assertThrows(BusinessException.class,()->orders.cancel(4,1001));assertEquals(OrderStatus.PENDING,order.getStatus());assertNull(order.getCancelledAt());
++    }
++    @Test void quantityAggregationOverflowRejectsBeforeFoodMutation() {
++        var order=pending(Integer.MAX_VALUE);
++        assertEquals("VALIDATION_ERROR",assertThrows(BusinessException.class,()->orders.cancel(4,1001)).code());
++        verifyNoInteractions(foods);assertEquals(OrderStatus.PENDING,order.getStatus());
++    }
++}
+diff --git a/src/test/java/org/example/RepositoryNowaitIntegrationTest.java b/src/test/java/org/example/RepositoryNowaitIntegrationTest.java
+new file mode 100644
+index 0000000..798a052
+--- /dev/null
++++ b/src/test/java/org/example/RepositoryNowaitIntegrationTest.java
+@@ -0,0 +1,157 @@
++package org.example;
++
++import com.fasterxml.jackson.databind.ObjectMapper;
++import java.nio.file.*;
++import java.sql.SQLException;
++import java.time.Instant;
++import java.util.*;
++import java.util.concurrent.*;
++import org.example.common.GlobalErrors;
++import org.example.repository.*;
++import org.hibernate.resource.jdbc.spi.StatementInspector;
++import org.junit.jupiter.api.*;
++import org.junit.jupiter.params.ParameterizedTest;
++import org.junit.jupiter.params.provider.ValueSource;
++import org.springframework.beans.factory.annotation.Autowired;
++import org.springframework.boot.test.context.*;
++import org.springframework.context.annotation.*;
++import org.springframework.core.io.ClassPathResource;
++import org.springframework.dao.PessimisticLockingFailureException;
++import org.springframework.jdbc.core.JdbcTemplate;
++import org.springframework.jdbc.datasource.init.ResourceDatabasePopulator;
++import org.springframework.test.context.*;
++import org.springframework.test.web.servlet.setup.MockMvcBuilders;
++import org.springframework.transaction.annotation.Transactional;
++import org.springframework.transaction.support.TransactionTemplate;
++import org.springframework.web.bind.annotation.*;
++import org.testcontainers.containers.MySQLContainer;
++import org.testcontainers.junit.jupiter.*;
++import static org.junit.jupiter.api.Assertions.*;
++import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
++
++@SpringBootTest @ActiveProfiles("test") @Testcontainers
++@Import(RepositoryNowaitIntegrationTest.ProbeConfiguration.class)
++@Timeout(30)
++class RepositoryNowaitIntegrationTest {
++    @Container static final MySQLContainer<?> MYSQL = new MySQLContainer<>("mysql:8.4")
++            .withDatabaseName("repository_nowait").withInitScript("db/schema.sql");
++    @DynamicPropertySource static void database(DynamicPropertyRegistry p) {
++        p.add("spring.datasource.url", MYSQL::getJdbcUrl); p.add("spring.datasource.username", MYSQL::getUsername);
++        p.add("spring.datasource.password", MYSQL::getPassword); TestAuthKeys.register(p);
++        p.add("spring.jpa.properties.hibernate.session_factory.statement_inspector", () -> SqlCapture.class.getName());
++    }
++    public static class SqlCapture implements StatementInspector {
++        static final Queue<String> SQL = new ConcurrentLinkedQueue<>();
++        public String inspect(String sql) { SQL.add(sql); return sql; }
++    }
++    @Autowired JdbcTemplate db;
++    @Autowired TransactionTemplate transactions;
++    @Autowired CartRepository carts;
++    @Autowired FoodRepository foods;
++    @Autowired OrderRepository orders;
++    @Autowired LockProbeGateway gateway;
++    @Autowired ObjectMapper json;
++    @BeforeEach void seed() {
++        for (String table : List.of("order_items","orders","cart_items","carts","foods","categories","users")) db.update("DELETE FROM "+table);
++        new ResourceDatabasePopulator(new ClassPathResource("db/seed.sql")).execute(Objects.requireNonNull(db.getDataSource()));
++        SqlCapture.SQL.clear();
++    }
++    @Test void lockingQueriesReturnAscendingDistinctFoodsAndMissingOptionals() {
++        transactions.executeWithoutResult(s -> {
++            assertEquals(List.of(1L,2L,14L), foods.findAllByIdForUpdate(List.of(14L,2L,1L,2L)).stream().map(f -> f.getId()).toList());
++            assertTrue(carts.findByUserIdForUpdate(4L).isPresent());
++            assertTrue(orders.findByIdForUpdate(1001L).isPresent());
++            assertTrue(carts.findByUserIdForUpdate(-1L).isEmpty());
++            assertTrue(orders.findByIdForUpdate(-1L).isEmpty());
++        });
++        assertTrue(SqlCapture.SQL.stream().anyMatch(s -> s.toLowerCase().contains("order by") && s.toLowerCase().contains("for update nowait")));
++    }
++    private void lock(String kind) {
++        switch(kind) {
++            case "CART" -> assertTrue(carts.findByUserIdForUpdate(4L).isPresent());
++            case "FOOD" -> assertEquals(1,foods.findAllByIdForUpdate(List.of(1L)).size());
++            case "ORDER" -> assertTrue(orders.findByIdForUpdate(1001L).isPresent());
++            default -> throw new IllegalArgumentException(kind);
++        }
++    }
++    @ParameterizedTest @ValueSource(strings={"CART","FOOD","ORDER"})
++    void actualRepositoriesFailFastRollbackAndMapTo409(String kind) throws Exception {
++        int markerBefore = db.queryForObject("SELECT stock_quantity FROM foods WHERE id=14",Integer.class);
++        var ready=new CountDownLatch(1);var release=new CountDownLatch(1);
++        var pool=Executors.newFixedThreadPool(2);var timer=Executors.newSingleThreadScheduledExecutor();
++        long[] holderConnection={0},held={0}; long started=System.nanoTime();
++        List<String> causes=new CopyOnWriteArrayList<>();Map<String,Object> evidence=new LinkedHashMap<>();
++        var holder=pool.submit(() -> transactions.executeWithoutResult(s -> {
++            lock(kind);holderConnection[0]=db.queryForObject("SELECT CONNECTION_ID()",Long.class);
++            long acquired=System.nanoTime(); ready.countDown();
++            try {if(!release.await(10,TimeUnit.SECONDS))throw new AssertionError("holder release timeout");}
++            catch(InterruptedException e){Thread.currentThread().interrupt();throw new AssertionError(e);}
++            held[0]=System.nanoTime()-acquired;
++        }));
++        try {
++            assertTrue(ready.await(10,TimeUnit.SECONDS));
++            timer.schedule(release::countDown,3200,TimeUnit.MILLISECONDS);
++            var http=MockMvcBuilders.standaloneSetup(new LockProbeController(gateway,causes)).setControllerAdvice(new GlobalErrors()).build();
++            var contender=pool.submit(() -> http.perform(post("/repository-probe/"+kind)).andReturn().getResponse());
++            var response=contender.get(2,TimeUnit.SECONDS);
++            assertFalse(holder.isDone(),"holder must still own lock after contender rollback/HTTP response");
++            evidence.put("response_status",response.getStatus());evidence.put("response_body",response.getContentAsString());
++            evidence.put("cache_control",Objects.toString(response.getHeader("Cache-Control"),""));
++            assertEquals(409,response.getStatus());assertEquals("CONCURRENT_UPDATE",json.readTree(response.getContentAsString()).path("code").asText());
++            assertEquals("no-store",response.getHeader("Cache-Control"));assertNull(response.getHeader("Retry-After"));
++            assertFalse(response.getContentAsString().contains("3572"));
++            assertTrue(gateway.connectionId()>0);
++            assertTrue(gateway.elapsedNanos()>0);
++            assertNotEquals(holderConnection[0],gateway.connectionId());
++            assertTrue(gateway.elapsedNanos()<TimeUnit.SECONDS.toNanos(1),"PROVISIONAL target <1000ms; not official threshold approval");
++            assertTrue(causes.stream().anyMatch(c -> c.contains("CannotAcquireLockException")||c.contains("PessimisticLock")));
++            assertTrue(causes.stream().anyMatch(c -> c.contains("3572")));
++            assertTrue(SqlCapture.SQL.stream().anyMatch(sql -> sql.toLowerCase().contains("for update nowait")));
++            assertEquals(markerBefore,db.queryForObject("SELECT stock_quantity FROM foods WHERE id=14",Integer.class),"marker update rolls back with failed lock");
++            holder.get(6,TimeUnit.SECONDS);
++            assertTrue(held[0]>TimeUnit.SECONDS.toNanos(3));
++            transactions.executeWithoutResult(s -> lock(kind)); // locks are usable after completion
++            evidence.put("result","LOCAL_VERIFIED_PROVISIONAL_TARGET");
++        } finally {
++            release.countDown();timer.shutdownNow();pool.shutdownNow();assertTrue(pool.awaitTermination(5,TimeUnit.SECONDS));
++            evidence.put("kind",kind);evidence.put("source_sha",System.getProperty("byteme.source.sha","UNRECORDED"));
++            evidence.put("patch_sha256",System.getProperty("byteme.patch.sha256","UNRECORDED"));
++            evidence.put("holder_connection",holderConnection[0]);evidence.put("contender_connection",gateway.connectionId());
++            evidence.put("contender_elapsed_ns",gateway.elapsedNanos());evidence.put("holder_lock_held_ns",held[0]);
++            evidence.put("cause_chain",causes);evidence.put("sql",new ArrayList<>(SqlCapture.SQL));
++            evidence.put("target","PROVISIONAL_TECHNICAL_TARGET — HUMAN_APPROVAL_PENDING");
++            evidence.put("scope","Actual ORM repositories -> transactional gateway -> real GlobalErrors; test-only route, production mutation proof still required");
++            evidence.put("total_ns",System.nanoTime()-started);
++            Path out=Path.of(System.getProperty("byteme.evidence.dir","target/nowait-evidence"));Files.createDirectories(out);
++            json.writerWithDefaultPrettyPrinter().writeValue(out.resolve(kind+"-"+UUID.randomUUID()+".json").toFile(),evidence);
++        }
++    }
++    @TestConfiguration(proxyBeanMethods=false) static class ProbeConfiguration {
++        @Bean LockProbeGateway lockProbeGateway(CartRepository c,FoodRepository f,OrderRepository o,JdbcTemplate db) {return new LockProbeGateway(c,f,o,db);}
++    }
++    public static class LockProbeGateway {
++        final CartRepository carts;final FoodRepository foods;final OrderRepository orders;final JdbcTemplate db;
++        volatile long connection,elapsedNanos;
++        LockProbeGateway(CartRepository c,FoodRepository f,OrderRepository o,JdbcTemplate d){carts=c;foods=f;orders=o;db=d;}
++        public long connectionId() { return connection; }
++        public long elapsedNanos() { return elapsedNanos; }
++        @Transactional public void probe(String kind) {
++            connection=db.queryForObject("SELECT CONNECTION_ID()",Long.class);
++            db.update("UPDATE foods SET stock_quantity=stock_quantity+1 WHERE id=14");
++            long start=System.nanoTime();
++            try {switch(kind){case "CART" -> carts.findByUserIdForUpdate(4L);case "FOOD" -> foods.findAllByIdForUpdate(List.of(1L));case "ORDER" -> orders.findByIdForUpdate(1001L);default -> throw new IllegalArgumentException(kind);}}
++            finally {elapsedNanos=System.nanoTime()-start;}
++        }
++    }
++    @RestController static class LockProbeController {
++        final LockProbeGateway gateway;final List<String> causes;
++        LockProbeController(LockProbeGateway g,List<String> c){gateway=g;causes=c;}
++        @PostMapping("/repository-probe/{kind}") void probe(@PathVariable String kind) {
++            try {gateway.probe(kind);}catch(RuntimeException e){
++                for(Throwable t=e;t!=null;t=t.getCause())causes.add(t.getClass().getName()+(t instanceof SQLException sql?" vendor="+sql.getErrorCode()+" state="+sql.getSQLState():""));
++                if(!(e instanceof PessimisticLockingFailureException))throw new AssertionError("Unexpected exception translation",e);
++                throw e;
++            }
++        }
++    }
++}

@@ -1,0 +1,117 @@
+{
+  "id": "D06-standalone-full",
+  "source_sha": "b10fbe6c7706f525ee5ef47a4c79fe71b0cbc72c",
+  "branch": "feature/g4-d-fail-closed-authorization",
+  "workspace": "/home/hoang/ByteMe-phase2-worktrees/g4-d",
+  "working_tree": " M src/main/java/org/example/config/SecurityConfiguration.java\n?? src/test/java/org/example/FailClosedAuthorizationTest.java\n",
+  "patch_sha256": "b13ed478591705f96f39b1f6c3fd81ee316547f923642c34b3e15217585f2c2a",
+  "java_home": "/home/hoang/ByteMe-phase2/target/hardening-20261201T061747Z/jdk21",
+  "command": [
+    "./mvnw",
+    "--batch-mode",
+    "--no-transfer-progress",
+    "-Dstyle.color=never",
+    "-Dbyteme.evidence.dir=/home/hoang/ByteMe-phase2/docs/huyhoang/Evidence/deferred-20261201T103453Z/D06-standalone-full-cases",
+    "-Dbyteme.source.sha=b10fbe6c7706f525ee5ef47a4c79fe71b0cbc72c",
+    "-Dbyteme.patch.sha256=b13ed478591705f96f39b1f6c3fd81ee316547f923642c34b3e15217585f2c2a",
+    "test"
+  ],
+  "start_utc": "2026-12-01T10:48:21.284828+00:00",
+  "end_utc": "2026-12-01T10:50:18.060501+00:00",
+  "exit_code": 1,
+  "tests": [
+    {
+      "name": "org.example.FoodServiceTest",
+      "tests": "11",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "org.example.ArchitectureTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "org.example.FoodCartSecurityTest",
+      "tests": "9",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "org.example.LoginIpFilterTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "org.example.AdaptersTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "org.example.RateLimiterTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "org.example.DatabaseDesignTests",
+      "tests": "10",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "org.example.OrderWebTest",
+      "tests": "10",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "org.example.AuthIntegrationTest",
+      "tests": "8",
+      "failures": "1",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "org.example.FailClosedAuthorizationTest",
+      "tests": "79",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "org.example.OrderIntegrationTest",
+      "tests": "14",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "org.example.OrderServiceTest",
+      "tests": "10",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "org.example.AuthWebAndServiceTest",
+      "tests": "8",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    }
+  ],
+  "official_acceptance": "REVIEW_DEFERRED",
+  "provisional": true
+}

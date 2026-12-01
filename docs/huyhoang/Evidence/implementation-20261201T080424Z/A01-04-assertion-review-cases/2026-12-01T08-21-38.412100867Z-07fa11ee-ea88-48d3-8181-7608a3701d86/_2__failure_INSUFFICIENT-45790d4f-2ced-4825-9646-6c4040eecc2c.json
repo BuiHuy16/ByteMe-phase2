@@ -1,0 +1,138 @@
+{
+  "task_id" : "G4-A-01",
+  "source_sha" : "b10fbe6c7706f525ee5ef47a4c79fe71b0cbc72c",
+  "working_tree_patch_sha256" : "2a6ece5e3993ee93e0b78f77f7a48275c7de515bed6ad952c83b4d61dff88b5a",
+  "profile" : "BASELINE_READ_SCHEDULE",
+  "case" : "[2] failure=INSUFFICIENT",
+  "classification" : "LOCAL_VERIFIED_ROLLBACK",
+  "application_nowait_acceptance" : false,
+  "elapsed_budget_approval" : "PENDING_OD01",
+  "harness_failures" : [ ],
+  "events" : [ {
+    "actor" : "single",
+    "event" : "CALL cartService.getItemsForCheckout",
+    "elapsed_ns" : 51048745,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "single",
+    "event" : "CALL cartRepository.findByUserId",
+    "elapsed_ns" : 51195331,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "single",
+    "event" : "SQL select c1_0.id,c1_0.user_id from carts c1_0 where c1_0.user_id=?",
+    "elapsed_ns" : 52619458,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "single",
+    "event" : "SQL select i1_0.cart_id,i1_0.id,i1_0.food_id,i1_0.quantity from cart_items i1_0 where i1_0.cart_id=? order by i1_0.id",
+    "elapsed_ns" : 55047115,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "single",
+    "event" : "CALL foodRepository.findById",
+    "elapsed_ns" : 57432851,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "single",
+    "event" : "SQL select f1_0.id,f1_0.category_id,f1_0.description,f1_0.image_url,f1_0.name,f1_0.price,f1_0.status,f1_0.stock_quantity from foods f1_0 where f1_0.id=?",
+    "elapsed_ns" : 57807376,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "single",
+    "event" : "READ_FOOD_1_STOCK_10",
+    "elapsed_ns" : 60312726,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "single",
+    "event" : "CALL foodRepository.findById",
+    "elapsed_ns" : 60474313,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "single",
+    "event" : "SQL select f1_0.id,f1_0.category_id,f1_0.description,f1_0.image_url,f1_0.name,f1_0.price,f1_0.status,f1_0.stock_quantity from foods f1_0 where f1_0.id=?",
+    "elapsed_ns" : 60813676,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "single",
+    "event" : "READ_FOOD_2_STOCK_0",
+    "elapsed_ns" : 63681621,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "single",
+    "event" : "ROLLBACK",
+    "elapsed_ns" : 65354648,
+    "connection_id" : 10,
+    "transaction_active" : true
+  } ],
+  "observations" : {
+    "before" : {
+      "foods" : [ {
+        "id" : 1,
+        "stock_quantity" : 10,
+        "status" : "ACTIVE",
+        "name" : "Phở bò tái",
+        "price" : 65000.00
+      }, {
+        "id" : 2,
+        "stock_quantity" : 0,
+        "status" : "ACTIVE",
+        "name" : "Phở gà",
+        "price" : 60000.00
+      } ],
+      "carts" : [ {
+        "user_id" : 4,
+        "food_id" : 1,
+        "quantity" : 3
+      }, {
+        "user_id" : 4,
+        "food_id" : 2,
+        "quantity" : 2
+      } ],
+      "orders" : [ ],
+      "items" : [ ]
+    },
+    "response" : {
+      "status" : 409,
+      "code" : "INSUFFICIENT_STOCK",
+      "cacheControl" : "no-store",
+      "body" : "{\"status\":409,\"code\":\"INSUFFICIENT_STOCK\",\"message\":\"Món \\\"Phở gà\\\" không đủ tồn kho.\",\"path\":\"/api/orders\",\"fieldErrors\":[]}"
+    },
+    "after" : {
+      "foods" : [ {
+        "id" : 1,
+        "stock_quantity" : 10,
+        "status" : "ACTIVE",
+        "name" : "Phở bò tái",
+        "price" : 65000.00
+      }, {
+        "id" : 2,
+        "stock_quantity" : 0,
+        "status" : "ACTIVE",
+        "name" : "Phở gà",
+        "price" : 60000.00
+      } ],
+      "carts" : [ {
+        "user_id" : 4,
+        "food_id" : 1,
+        "quantity" : 3
+      }, {
+        "user_id" : 4,
+        "food_id" : 2,
+        "quantity" : 2
+      } ],
+      "orders" : [ ],
+      "items" : [ ]
+    }
+  }
+}

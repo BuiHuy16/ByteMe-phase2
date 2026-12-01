@@ -1,0 +1,2454 @@
+Compiled from "MySQLDialect.java"
+public class org.hibernate.dialect.MySQLDialect extends org.hibernate.dialect.Dialect {
+  private static final org.hibernate.dialect.DatabaseVersion MINIMUM_VERSION;
+
+  private final org.hibernate.dialect.MySQLStorageEngine storageEngine;
+
+  private final org.hibernate.dialect.Dialect$SizeStrategy sizeStrategy;
+
+  private final int maxVarcharLength;
+
+  private final int maxVarbinaryLength;
+
+  private final boolean noBackslashEscapesEnabled;
+
+  private static final org.hibernate.exception.spi.ViolatedConstraintNameExtractor EXTRACTOR;
+
+  public org.hibernate.dialect.MySQLDialect();
+    Code:
+       0: aload_0
+       1: getstatic     #2                  // Field MINIMUM_VERSION:Lorg/hibernate/dialect/DatabaseVersion;
+       4: invokespecial #3                  // Method "<init>":(Lorg/hibernate/dialect/DatabaseVersion;)V
+       7: return
+
+  public org.hibernate.dialect.MySQLDialect(org.hibernate.dialect.DatabaseVersion);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: iconst_4
+       3: invokespecial #4                  // Method "<init>":(Lorg/hibernate/dialect/DatabaseVersion;I)V
+       6: return
+
+  public org.hibernate.dialect.MySQLDialect(org.hibernate.dialect.DatabaseVersion, int);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: iload_2
+       3: iconst_0
+       4: invokespecial #5                  // Method "<init>":(Lorg/hibernate/dialect/DatabaseVersion;IZ)V
+       7: return
+
+  public org.hibernate.dialect.MySQLDialect(org.hibernate.dialect.DatabaseVersion, org.hibernate.dialect.MySQLServerConfiguration);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: invokevirtual #6                  // Method org/hibernate/dialect/MySQLServerConfiguration.getBytesPerCharacter:()I
+       6: aload_2
+       7: invokevirtual #7                  // Method org/hibernate/dialect/MySQLServerConfiguration.isNoBackslashEscapesEnabled:()Z
+      10: invokespecial #5                  // Method "<init>":(Lorg/hibernate/dialect/DatabaseVersion;IZ)V
+      13: return
+
+  public org.hibernate.dialect.MySQLDialect(org.hibernate.dialect.DatabaseVersion, int, boolean);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #8                  // Method org/hibernate/dialect/Dialect."<init>":(Lorg/hibernate/dialect/DatabaseVersion;)V
+       5: aload_0
+       6: aload_0
+       7: invokevirtual #9                  // Method createStorageEngine:()Lorg/hibernate/dialect/MySQLStorageEngine;
+      10: putfield      #10                 // Field storageEngine:Lorg/hibernate/dialect/MySQLStorageEngine;
+      13: aload_0
+      14: new           #11                 // class org/hibernate/dialect/MySQLDialect$1
+      17: dup
+      18: aload_0
+      19: invokespecial #12                 // Method org/hibernate/dialect/MySQLDialect$1."<init>":(Lorg/hibernate/dialect/MySQLDialect;)V
+      22: putfield      #13                 // Field sizeStrategy:Lorg/hibernate/dialect/Dialect$SizeStrategy;
+      25: aload_0
+      26: aload_0
+      27: invokevirtual #14                 // Method getMySQLVersion:()Lorg/hibernate/dialect/DatabaseVersion;
+      30: iload_2
+      31: invokestatic  #15                 // Method maxVarcharLength:(Lorg/hibernate/dialect/DatabaseVersion;I)I
+      34: putfield      #16                 // Field maxVarcharLength:I
+      37: aload_0
+      38: aload_0
+      39: invokevirtual #14                 // Method getMySQLVersion:()Lorg/hibernate/dialect/DatabaseVersion;
+      42: invokestatic  #17                 // Method maxVarbinaryLength:(Lorg/hibernate/dialect/DatabaseVersion;)I
+      45: putfield      #18                 // Field maxVarbinaryLength:I
+      48: aload_0
+      49: iload_3
+      50: putfield      #19                 // Field noBackslashEscapesEnabled:Z
+      53: return
+
+  public org.hibernate.dialect.MySQLDialect(org.hibernate.engine.jdbc.dialect.spi.DialectResolutionInfo);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokestatic  #20                 // Method createVersion:(Lorg/hibernate/engine/jdbc/dialect/spi/DialectResolutionInfo;)Lorg/hibernate/dialect/DatabaseVersion;
+       5: aload_1
+       6: invokestatic  #21                 // Method org/hibernate/dialect/MySQLServerConfiguration.fromDialectResolutionInfo:(Lorg/hibernate/engine/jdbc/dialect/spi/DialectResolutionInfo;)Lorg/hibernate/dialect/MySQLServerConfiguration;
+       9: invokespecial #22                 // Method "<init>":(Lorg/hibernate/dialect/DatabaseVersion;Lorg/hibernate/dialect/MySQLServerConfiguration;)V
+      12: aload_0
+      13: aload_1
+      14: invokevirtual #23                 // Method registerKeywords:(Lorg/hibernate/engine/jdbc/dialect/spi/DialectResolutionInfo;)V
+      17: return
+
+  protected static org.hibernate.dialect.DatabaseVersion createVersion(org.hibernate.engine.jdbc.dialect.spi.DialectResolutionInfo);
+    Code:
+       0: aload_0
+       1: getstatic     #2                  // Field MINIMUM_VERSION:Lorg/hibernate/dialect/DatabaseVersion;
+       4: invokestatic  #24                 // Method createVersion:(Lorg/hibernate/engine/jdbc/dialect/spi/DialectResolutionInfo;Lorg/hibernate/dialect/DatabaseVersion;)Lorg/hibernate/dialect/DatabaseVersion;
+       7: areturn
+
+  protected static org.hibernate.dialect.DatabaseVersion createVersion(org.hibernate.engine.jdbc.dialect.spi.DialectResolutionInfo, org.hibernate.dialect.DatabaseVersion);
+    Code:
+       0: aload_0
+       1: invokeinterface #25,  1           // InterfaceMethod org/hibernate/engine/jdbc/dialect/spi/DialectResolutionInfo.getDatabaseVersion:()Ljava/lang/String;
+       6: astore_2
+       7: aload_2
+       8: ifnull        69
+      11: ldc           #26                 // String .-
+      13: aload_2
+      14: invokestatic  #27                 // Method org/hibernate/internal/util/StringHelper.split:(Ljava/lang/String;Ljava/lang/String;)[Ljava/lang/String;
+      17: astore_3
+      18: aload_3
+      19: arraylength
+      20: iconst_3
+      21: if_icmplt     69
+      24: aload_3
+      25: iconst_0
+      26: aaload
+      27: invokestatic  #28                 // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+      30: istore        4
+      32: aload_3
+      33: iconst_1
+      34: aaload
+      35: invokestatic  #28                 // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+      38: istore        5
+      40: aload_3
+      41: iconst_2
+      42: aaload
+      43: invokestatic  #28                 // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+      46: istore        6
+      48: iload         4
+      50: invokestatic  #29                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      53: iload         5
+      55: invokestatic  #29                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      58: iload         6
+      60: invokestatic  #29                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      63: invokestatic  #30                 // InterfaceMethod org/hibernate/dialect/DatabaseVersion.make:(Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;)Lorg/hibernate/dialect/DatabaseVersion;
+      66: areturn
+      67: astore        4
+      69: aload_0
+      70: aload_1
+      71: invokeinterface #32,  2           // InterfaceMethod org/hibernate/engine/jdbc/dialect/spi/DialectResolutionInfo.makeCopyOrDefault:(Lorg/hibernate/dialect/DatabaseVersion;)Lorg/hibernate/dialect/DatabaseVersion;
+      76: areturn
+    Exception table:
+       from    to  target type
+          24    66    67   Class java/lang/NumberFormatException
+
+  protected org.hibernate.dialect.DatabaseVersion getMinimumSupportedVersion();
+    Code:
+       0: getstatic     #2                  // Field MINIMUM_VERSION:Lorg/hibernate/dialect/DatabaseVersion;
+       3: areturn
+
+  protected void initDefaultProperties();
+    Code:
+       0: aload_0
+       1: invokespecial #33                 // Method org/hibernate/dialect/Dialect.initDefaultProperties:()V
+       4: aload_0
+       5: invokevirtual #34                 // Method getDefaultProperties:()Ljava/util/Properties;
+       8: ldc           #36                 // String hibernate.max_fetch_depth
+      10: ldc           #37                 // String 2
+      12: invokevirtual #38                 // Method java/util/Properties.setProperty:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;
+      15: pop
+      16: return
+
+  private org.hibernate.dialect.MySQLStorageEngine createStorageEngine();
+    Code:
+       0: invokestatic  #39                 // Method org/hibernate/cfg/Environment.getProperties:()Ljava/util/Properties;
+       3: ldc           #40                 // String hibernate.dialect.storage_engine
+       5: invokevirtual #41                 // Method java/util/Properties.getProperty:(Ljava/lang/String;)Ljava/lang/String;
+       8: astore_1
+       9: aload_1
+      10: ifnonnull     19
+      13: ldc           #40                 // String hibernate.dialect.storage_engine
+      15: invokestatic  #42                 // Method java/lang/System.getProperty:(Ljava/lang/String;)Ljava/lang/String;
+      18: astore_1
+      19: aload_1
+      20: ifnonnull     28
+      23: aload_0
+      24: invokevirtual #43                 // Method getDefaultMySQLStorageEngine:()Lorg/hibernate/dialect/MySQLStorageEngine;
+      27: areturn
+      28: ldc           #44                 // String innodb
+      30: aload_1
+      31: invokevirtual #45                 // Method java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z
+      34: ifeq          41
+      37: getstatic     #46                 // Field org/hibernate/dialect/InnoDBStorageEngine.INSTANCE:Lorg/hibernate/dialect/MySQLStorageEngine;
+      40: areturn
+      41: ldc           #47                 // String myisam
+      43: aload_1
+      44: invokevirtual #45                 // Method java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z
+      47: ifeq          54
+      50: getstatic     #48                 // Field org/hibernate/dialect/MyISAMStorageEngine.INSTANCE:Lorg/hibernate/dialect/MySQLStorageEngine;
+      53: areturn
+      54: new           #49                 // class java/lang/UnsupportedOperationException
+      57: dup
+      58: aload_1
+      59: invokedynamic #50,  0             // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      64: invokespecial #51                 // Method java/lang/UnsupportedOperationException."<init>":(Ljava/lang/String;)V
+      67: athrow
+
+  protected java.lang.String columnType(int);
+    Code:
+       0: iload_1
+       1: lookupswitch  { // 9
+                   -15: 99
+                    -9: 102
+                     2: 93
+                    16: 84
+                    93: 87
+                  2004: 105
+                  2005: 111
+                  2011: 108
+                  2014: 90
+               default: 114
+          }
+      84: ldc           #52                 // String bit
+      86: areturn
+      87: ldc           #53                 // String datetime($p)
+      89: areturn
+      90: ldc           #54                 // String timestamp($p)
+      92: areturn
+      93: aload_0
+      94: iconst_3
+      95: invokevirtual #55                 // Method columnType:(I)Ljava/lang/String;
+      98: areturn
+      99: ldc           #56                 // String char($l) character set utf8
+     101: areturn
+     102: ldc           #57                 // String varchar($l) character set utf8
+     104: areturn
+     105: ldc           #58                 // String longblob
+     107: areturn
+     108: ldc           #59                 // String longtext character set utf8
+     110: areturn
+     111: ldc           #60                 // String longtext
+     113: areturn
+     114: aload_0
+     115: iload_1
+     116: invokespecial #61                 // Method org/hibernate/dialect/Dialect.columnType:(I)Ljava/lang/String;
+     119: areturn
+
+  public boolean useMaterializedLobWhenCapacityExceeded();
+    Code:
+       0: iconst_0
+       1: ireturn
+
+  protected java.lang.String castType(int);
+    Code:
+       0: iload_1
+       1: lookupswitch  { // 18
+                   -15: 168
+                    -9: 168
+                    -7: 156
+                    -6: 159
+                    -5: 159
+                    -3: 171
+                    -2: 171
+                     1: 165
+                     4: 159
+                     5: 159
+                     6: 162
+                     7: 162
+                     8: 162
+                    12: 165
+                    16: 156
+                  4001: 165
+                  4002: 168
+                  4003: 171
+               default: 174
+          }
+     156: ldc           #62                 // String unsigned
+     158: areturn
+     159: ldc           #63                 // String signed
+     161: areturn
+     162: ldc           #64                 // String decimal($p,$s)
+     164: areturn
+     165: ldc           #65                 // String char
+     167: areturn
+     168: ldc           #66                 // String char character set utf8
+     170: areturn
+     171: ldc           #67                 // String binary
+     173: areturn
+     174: aload_0
+     175: iload_1
+     176: invokespecial #68                 // Method org/hibernate/dialect/Dialect.castType:(I)Ljava/lang/String;
+     179: areturn
+
+  protected void registerColumnTypes(org.hibernate.boot.model.TypeContributions, org.hibernate.service.ServiceRegistry);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: invokespecial #69                 // Method org/hibernate/dialect/Dialect.registerColumnTypes:(Lorg/hibernate/boot/model/TypeContributions;Lorg/hibernate/service/ServiceRegistry;)V
+       6: aload_1
+       7: invokeinterface #70,  1           // InterfaceMethod org/hibernate/boot/model/TypeContributions.getTypeConfiguration:()Lorg/hibernate/type/spi/TypeConfiguration;
+      12: invokevirtual #71                 // Method org/hibernate/type/spi/TypeConfiguration.getDdlTypeRegistry:()Lorg/hibernate/type/descriptor/sql/spi/DdlTypeRegistry;
+      15: astore_3
+      16: aload_3
+      17: new           #72                 // class org/hibernate/type/descriptor/sql/internal/DdlTypeImpl
+      20: dup
+      21: sipush        3001
+      24: ldc           #73                 // String json
+      26: aload_0
+      27: invokespecial #74                 // Method org/hibernate/type/descriptor/sql/internal/DdlTypeImpl."<init>":(ILjava/lang/String;Lorg/hibernate/dialect/Dialect;)V
+      30: invokevirtual #75                 // Method org/hibernate/type/descriptor/sql/spi/DdlTypeRegistry.addDescriptor:(Lorg/hibernate/type/descriptor/sql/DdlType;)V
+      33: aload_3
+      34: new           #72                 // class org/hibernate/type/descriptor/sql/internal/DdlTypeImpl
+      37: dup
+      38: sipush        3200
+      41: ldc           #76                 // String geometry
+      43: aload_0
+      44: invokespecial #74                 // Method org/hibernate/type/descriptor/sql/internal/DdlTypeImpl."<init>":(ILjava/lang/String;Lorg/hibernate/dialect/Dialect;)V
+      47: invokevirtual #75                 // Method org/hibernate/type/descriptor/sql/spi/DdlTypeRegistry.addDescriptor:(Lorg/hibernate/type/descriptor/sql/DdlType;)V
+      50: sipush        255
+      53: istore        4
+      55: ldc           #77                 // int 65535
+      57: istore        5
+      59: ldc           #78                 // int 16777215
+      61: istore        6
+      63: bipush        12
+      65: getstatic     #79                 // Field org/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$LobKind.BIGGEST_LOB:Lorg/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$LobKind;
+      68: aload_0
+      69: sipush        2005
+      72: invokevirtual #55                 // Method columnType:(I)Ljava/lang/String;
+      75: aload_0
+      76: iconst_1
+      77: invokevirtual #55                 // Method columnType:(I)Ljava/lang/String;
+      80: aload_0
+      81: iconst_1
+      82: invokevirtual #80                 // Method castType:(I)Ljava/lang/String;
+      85: aload_0
+      86: invokestatic  #81                 // Method org/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType.builder:(ILorg/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$LobKind;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/hibernate/dialect/Dialect;)Lorg/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$Builder;
+      89: aload_0
+      90: invokevirtual #82                 // Method getMaxVarcharLength:()I
+      93: i2l
+      94: ldc           #83                 // String varchar($l)
+      96: invokevirtual #84                 // Method org/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$Builder.withTypeCapacity:(JLjava/lang/String;)Lorg/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$Builder;
+      99: ldc2_w        #85                 // long 16777215l
+     102: ldc           #87                 // String mediumtext
+     104: invokevirtual #84                 // Method org/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$Builder.withTypeCapacity:(JLjava/lang/String;)Lorg/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$Builder;
+     107: astore        7
+     109: aload_0
+     110: invokevirtual #82                 // Method getMaxVarcharLength:()I
+     113: ldc           #77                 // int 65535
+     115: if_icmpge     129
+     118: aload         7
+     120: ldc2_w        #88                 // long 65535l
+     123: ldc           #90                 // String text
+     125: invokevirtual #84                 // Method org/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$Builder.withTypeCapacity:(JLjava/lang/String;)Lorg/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$Builder;
+     128: pop
+     129: aload_3
+     130: aload         7
+     132: invokevirtual #91                 // Method org/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$Builder.build:()Lorg/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType;
+     135: invokevirtual #75                 // Method org/hibernate/type/descriptor/sql/spi/DdlTypeRegistry.addDescriptor:(Lorg/hibernate/type/descriptor/sql/DdlType;)V
+     138: bipush        -9
+     140: getstatic     #79                 // Field org/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$LobKind.BIGGEST_LOB:Lorg/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$LobKind;
+     143: aload_0
+     144: sipush        2011
+     147: invokevirtual #55                 // Method columnType:(I)Ljava/lang/String;
+     150: aload_0
+     151: bipush        -15
+     153: invokevirtual #55                 // Method columnType:(I)Ljava/lang/String;
+     156: aload_0
+     157: bipush        -15
+     159: invokevirtual #80                 // Method castType:(I)Ljava/lang/String;
+     162: aload_0
+     163: invokestatic  #81                 // Method org/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType.builder:(ILorg/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$LobKind;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/hibernate/dialect/Dialect;)Lorg/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$Builder;
+     166: aload_0
+     167: invokevirtual #82                 // Method getMaxVarcharLength:()I
+     170: i2l
+     171: ldc           #57                 // String varchar($l) character set utf8
+     173: invokevirtual #84                 // Method org/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$Builder.withTypeCapacity:(JLjava/lang/String;)Lorg/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$Builder;
+     176: ldc2_w        #85                 // long 16777215l
+     179: ldc           #92                 // String mediumtext character set utf8
+     181: invokevirtual #84                 // Method org/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$Builder.withTypeCapacity:(JLjava/lang/String;)Lorg/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$Builder;
+     184: astore        8
+     186: aload_0
+     187: invokevirtual #82                 // Method getMaxVarcharLength:()I
+     190: ldc           #77                 // int 65535
+     192: if_icmpge     206
+     195: aload         8
+     197: ldc2_w        #88                 // long 65535l
+     200: ldc           #93                 // String text character set utf8
+     202: invokevirtual #84                 // Method org/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$Builder.withTypeCapacity:(JLjava/lang/String;)Lorg/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$Builder;
+     205: pop
+     206: aload_3
+     207: aload         8
+     209: invokevirtual #91                 // Method org/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$Builder.build:()Lorg/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType;
+     212: invokevirtual #75                 // Method org/hibernate/type/descriptor/sql/spi/DdlTypeRegistry.addDescriptor:(Lorg/hibernate/type/descriptor/sql/DdlType;)V
+     215: bipush        -3
+     217: getstatic     #79                 // Field org/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$LobKind.BIGGEST_LOB:Lorg/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$LobKind;
+     220: aload_0
+     221: sipush        2004
+     224: invokevirtual #55                 // Method columnType:(I)Ljava/lang/String;
+     227: aload_0
+     228: bipush        -2
+     230: invokevirtual #55                 // Method columnType:(I)Ljava/lang/String;
+     233: aload_0
+     234: bipush        -2
+     236: invokevirtual #80                 // Method castType:(I)Ljava/lang/String;
+     239: aload_0
+     240: invokestatic  #81                 // Method org/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType.builder:(ILorg/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$LobKind;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/hibernate/dialect/Dialect;)Lorg/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$Builder;
+     243: aload_0
+     244: invokevirtual #94                 // Method getMaxVarbinaryLength:()I
+     247: i2l
+     248: ldc           #95                 // String varbinary($l)
+     250: invokevirtual #84                 // Method org/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$Builder.withTypeCapacity:(JLjava/lang/String;)Lorg/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$Builder;
+     253: ldc2_w        #85                 // long 16777215l
+     256: ldc           #96                 // String mediumblob
+     258: invokevirtual #84                 // Method org/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$Builder.withTypeCapacity:(JLjava/lang/String;)Lorg/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$Builder;
+     261: astore        9
+     263: aload_0
+     264: invokevirtual #94                 // Method getMaxVarbinaryLength:()I
+     267: ldc           #77                 // int 65535
+     269: if_icmpge     283
+     272: aload         9
+     274: ldc2_w        #88                 // long 65535l
+     277: ldc           #97                 // String blob
+     279: invokevirtual #84                 // Method org/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$Builder.withTypeCapacity:(JLjava/lang/String;)Lorg/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$Builder;
+     282: pop
+     283: aload_3
+     284: aload         9
+     286: invokevirtual #91                 // Method org/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$Builder.build:()Lorg/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType;
+     289: invokevirtual #75                 // Method org/hibernate/type/descriptor/sql/spi/DdlTypeRegistry.addDescriptor:(Lorg/hibernate/type/descriptor/sql/DdlType;)V
+     292: aload_3
+     293: new           #72                 // class org/hibernate/type/descriptor/sql/internal/DdlTypeImpl
+     296: dup
+     297: sipush        4003
+     300: aload_0
+     301: sipush        2004
+     304: invokevirtual #55                 // Method columnType:(I)Ljava/lang/String;
+     307: aload_0
+     308: bipush        -2
+     310: invokevirtual #80                 // Method castType:(I)Ljava/lang/String;
+     313: aload_0
+     314: invokespecial #98                 // Method org/hibernate/type/descriptor/sql/internal/DdlTypeImpl."<init>":(ILjava/lang/String;Ljava/lang/String;Lorg/hibernate/dialect/Dialect;)V
+     317: invokevirtual #75                 // Method org/hibernate/type/descriptor/sql/spi/DdlTypeRegistry.addDescriptor:(Lorg/hibernate/type/descriptor/sql/DdlType;)V
+     320: aload_3
+     321: new           #72                 // class org/hibernate/type/descriptor/sql/internal/DdlTypeImpl
+     324: dup
+     325: sipush        4001
+     328: aload_0
+     329: sipush        2005
+     332: invokevirtual #55                 // Method columnType:(I)Ljava/lang/String;
+     335: aload_0
+     336: iconst_1
+     337: invokevirtual #80                 // Method castType:(I)Ljava/lang/String;
+     340: aload_0
+     341: invokespecial #98                 // Method org/hibernate/type/descriptor/sql/internal/DdlTypeImpl."<init>":(ILjava/lang/String;Ljava/lang/String;Lorg/hibernate/dialect/Dialect;)V
+     344: invokevirtual #75                 // Method org/hibernate/type/descriptor/sql/spi/DdlTypeRegistry.addDescriptor:(Lorg/hibernate/type/descriptor/sql/DdlType;)V
+     347: aload_3
+     348: new           #72                 // class org/hibernate/type/descriptor/sql/internal/DdlTypeImpl
+     351: dup
+     352: sipush        4002
+     355: aload_0
+     356: sipush        2005
+     359: invokevirtual #55                 // Method columnType:(I)Ljava/lang/String;
+     362: aload_0
+     363: iconst_1
+     364: invokevirtual #80                 // Method castType:(I)Ljava/lang/String;
+     367: aload_0
+     368: invokespecial #98                 // Method org/hibernate/type/descriptor/sql/internal/DdlTypeImpl."<init>":(ILjava/lang/String;Ljava/lang/String;Lorg/hibernate/dialect/Dialect;)V
+     371: invokevirtual #75                 // Method org/hibernate/type/descriptor/sql/spi/DdlTypeRegistry.addDescriptor:(Lorg/hibernate/type/descriptor/sql/DdlType;)V
+     374: aload_3
+     375: sipush        2004
+     378: aload_0
+     379: sipush        2004
+     382: invokevirtual #55                 // Method columnType:(I)Ljava/lang/String;
+     385: aload_0
+     386: bipush        -2
+     388: invokevirtual #80                 // Method castType:(I)Ljava/lang/String;
+     391: aload_0
+     392: invokestatic  #99                 // Method org/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType.builder:(ILjava/lang/String;Ljava/lang/String;Lorg/hibernate/dialect/Dialect;)Lorg/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$Builder;
+     395: ldc2_w        #100                // long 255l
+     398: ldc           #102                // String tinyblob
+     400: invokevirtual #84                 // Method org/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$Builder.withTypeCapacity:(JLjava/lang/String;)Lorg/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$Builder;
+     403: ldc2_w        #85                 // long 16777215l
+     406: ldc           #96                 // String mediumblob
+     408: invokevirtual #84                 // Method org/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$Builder.withTypeCapacity:(JLjava/lang/String;)Lorg/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$Builder;
+     411: ldc2_w        #88                 // long 65535l
+     414: ldc           #97                 // String blob
+     416: invokevirtual #84                 // Method org/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$Builder.withTypeCapacity:(JLjava/lang/String;)Lorg/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$Builder;
+     419: invokevirtual #91                 // Method org/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$Builder.build:()Lorg/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType;
+     422: invokevirtual #75                 // Method org/hibernate/type/descriptor/sql/spi/DdlTypeRegistry.addDescriptor:(Lorg/hibernate/type/descriptor/sql/DdlType;)V
+     425: aload_3
+     426: sipush        2005
+     429: aload_0
+     430: sipush        2005
+     433: invokevirtual #55                 // Method columnType:(I)Ljava/lang/String;
+     436: aload_0
+     437: iconst_1
+     438: invokevirtual #80                 // Method castType:(I)Ljava/lang/String;
+     441: aload_0
+     442: invokestatic  #99                 // Method org/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType.builder:(ILjava/lang/String;Ljava/lang/String;Lorg/hibernate/dialect/Dialect;)Lorg/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$Builder;
+     445: ldc2_w        #100                // long 255l
+     448: ldc           #103                // String tinytext
+     450: invokevirtual #84                 // Method org/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$Builder.withTypeCapacity:(JLjava/lang/String;)Lorg/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$Builder;
+     453: ldc2_w        #85                 // long 16777215l
+     456: ldc           #87                 // String mediumtext
+     458: invokevirtual #84                 // Method org/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$Builder.withTypeCapacity:(JLjava/lang/String;)Lorg/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$Builder;
+     461: ldc2_w        #88                 // long 65535l
+     464: ldc           #90                 // String text
+     466: invokevirtual #84                 // Method org/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$Builder.withTypeCapacity:(JLjava/lang/String;)Lorg/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$Builder;
+     469: invokevirtual #91                 // Method org/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$Builder.build:()Lorg/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType;
+     472: invokevirtual #75                 // Method org/hibernate/type/descriptor/sql/spi/DdlTypeRegistry.addDescriptor:(Lorg/hibernate/type/descriptor/sql/DdlType;)V
+     475: aload_3
+     476: sipush        2011
+     479: aload_0
+     480: sipush        2011
+     483: invokevirtual #55                 // Method columnType:(I)Ljava/lang/String;
+     486: aload_0
+     487: bipush        -15
+     489: invokevirtual #80                 // Method castType:(I)Ljava/lang/String;
+     492: aload_0
+     493: invokestatic  #99                 // Method org/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType.builder:(ILjava/lang/String;Ljava/lang/String;Lorg/hibernate/dialect/Dialect;)Lorg/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$Builder;
+     496: ldc2_w        #100                // long 255l
+     499: ldc           #104                // String tinytext character set utf8
+     501: invokevirtual #84                 // Method org/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$Builder.withTypeCapacity:(JLjava/lang/String;)Lorg/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$Builder;
+     504: ldc2_w        #85                 // long 16777215l
+     507: ldc           #92                 // String mediumtext character set utf8
+     509: invokevirtual #84                 // Method org/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$Builder.withTypeCapacity:(JLjava/lang/String;)Lorg/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$Builder;
+     512: ldc2_w        #88                 // long 65535l
+     515: ldc           #93                 // String text character set utf8
+     517: invokevirtual #84                 // Method org/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$Builder.withTypeCapacity:(JLjava/lang/String;)Lorg/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$Builder;
+     520: invokevirtual #91                 // Method org/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType$Builder.build:()Lorg/hibernate/type/descriptor/sql/internal/CapacityDependentDdlType;
+     523: invokevirtual #75                 // Method org/hibernate/type/descriptor/sql/spi/DdlTypeRegistry.addDescriptor:(Lorg/hibernate/type/descriptor/sql/DdlType;)V
+     526: aload_3
+     527: new           #105                // class org/hibernate/type/descriptor/sql/internal/NativeEnumDdlTypeImpl
+     530: dup
+     531: aload_0
+     532: invokespecial #106                // Method org/hibernate/type/descriptor/sql/internal/NativeEnumDdlTypeImpl."<init>":(Lorg/hibernate/dialect/Dialect;)V
+     535: invokevirtual #75                 // Method org/hibernate/type/descriptor/sql/spi/DdlTypeRegistry.addDescriptor:(Lorg/hibernate/type/descriptor/sql/DdlType;)V
+     538: aload_3
+     539: new           #107                // class org/hibernate/type/descriptor/sql/internal/NativeOrdinalEnumDdlTypeImpl
+     542: dup
+     543: aload_0
+     544: invokespecial #108                // Method org/hibernate/type/descriptor/sql/internal/NativeOrdinalEnumDdlTypeImpl."<init>":(Lorg/hibernate/dialect/Dialect;)V
+     547: invokevirtual #75                 // Method org/hibernate/type/descriptor/sql/spi/DdlTypeRegistry.addDescriptor:(Lorg/hibernate/type/descriptor/sql/DdlType;)V
+     550: return
+
+  protected static int getCharacterSetBytesPerCharacter(java.sql.DatabaseMetaData);
+    Code:
+       0: aload_0
+       1: ifnull        663
+       4: aload_0
+       5: invokeinterface #109,  1          // InterfaceMethod java/sql/DatabaseMetaData.getConnection:()Ljava/sql/Connection;
+      10: invokeinterface #110,  1          // InterfaceMethod java/sql/Connection.createStatement:()Ljava/sql/Statement;
+      15: astore_1
+      16: aload_1
+      17: ldc           #111                // String SELECT @@character_set_database
+      19: invokeinterface #112,  2          // InterfaceMethod java/sql/Statement.executeQuery:(Ljava/lang/String;)Ljava/sql/ResultSet;
+      24: astore_2
+      25: aload_2
+      26: invokeinterface #113,  1          // InterfaceMethod java/sql/ResultSet.next:()Z
+      31: ifeq          624
+      34: aload_2
+      35: iconst_1
+      36: invokeinterface #114,  2          // InterfaceMethod java/sql/ResultSet.getString:(I)Ljava/lang/String;
+      41: astore_3
+      42: aload_3
+      43: bipush        95
+      45: invokevirtual #115                // Method java/lang/String.indexOf:(I)I
+      48: istore        4
+      50: iload         4
+      52: iconst_m1
+      53: if_icmpne     60
+      56: aload_3
+      57: goto          67
+      60: aload_3
+      61: iconst_0
+      62: iload         4
+      64: invokevirtual #116                // Method java/lang/String.substring:(II)Ljava/lang/String;
+      67: astore        5
+      69: iconst_m1
+      70: istore        6
+      72: aload         5
+      74: invokevirtual #117                // Method java/lang/String.hashCode:()I
+      77: lookupswitch  { // 16
+           -1407100513: 329
+           -1254119555: 431
+            -223775989: 280
+            -119555963: 232
+            -119294931: 312
+            -119294930: 264
+                102128: 448
+               3023669: 397
+               3531201: 465
+               3584301: 363
+               3590783: 346
+               3600241: 296
+              94821579: 380
+              96859738: 414
+             111607308: 216
+             111607366: 248
+               default: 479
+          }
+     216: aload         5
+     218: ldc           #118                // String utf16
+     220: invokevirtual #119                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     223: ifeq          479
+     226: iconst_0
+     227: istore        6
+     229: goto          479
+     232: aload         5
+     234: ldc           #120                // String utf16le
+     236: invokevirtual #119                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     239: ifeq          479
+     242: iconst_1
+     243: istore        6
+     245: goto          479
+     248: aload         5
+     250: ldc           #121                // String utf32
+     252: invokevirtual #119                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     255: ifeq          479
+     258: iconst_2
+     259: istore        6
+     261: goto          479
+     264: aload         5
+     266: ldc           #122                // String utf8mb4
+     268: invokevirtual #119                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     271: ifeq          479
+     274: iconst_3
+     275: istore        6
+     277: goto          479
+     280: aload         5
+     282: ldc           #123                // String gb18030
+     284: invokevirtual #119                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     287: ifeq          479
+     290: iconst_4
+     291: istore        6
+     293: goto          479
+     296: aload         5
+     298: ldc           #124                // String utf8
+     300: invokevirtual #119                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     303: ifeq          479
+     306: iconst_5
+     307: istore        6
+     309: goto          479
+     312: aload         5
+     314: ldc           #125                // String utf8mb3
+     316: invokevirtual #119                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     319: ifeq          479
+     322: bipush        6
+     324: istore        6
+     326: goto          479
+     329: aload         5
+     331: ldc           #126                // String eucjpms
+     333: invokevirtual #119                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     336: ifeq          479
+     339: bipush        7
+     341: istore        6
+     343: goto          479
+     346: aload         5
+     348: ldc           #127                // String ujis
+     350: invokevirtual #119                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     353: ifeq          479
+     356: bipush        8
+     358: istore        6
+     360: goto          479
+     363: aload         5
+     365: ldc           #128                // String ucs2
+     367: invokevirtual #119                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     370: ifeq          479
+     373: bipush        9
+     375: istore        6
+     377: goto          479
+     380: aload         5
+     382: ldc           #129                // String cp932
+     384: invokevirtual #119                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     387: ifeq          479
+     390: bipush        10
+     392: istore        6
+     394: goto          479
+     397: aload         5
+     399: ldc           #130                // String big5
+     401: invokevirtual #119                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     404: ifeq          479
+     407: bipush        11
+     409: istore        6
+     411: goto          479
+     414: aload         5
+     416: ldc           #131                // String euckr
+     418: invokevirtual #119                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     421: ifeq          479
+     424: bipush        12
+     426: istore        6
+     428: goto          479
+     431: aload         5
+     433: ldc           #132                // String gb2312
+     435: invokevirtual #119                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     438: ifeq          479
+     441: bipush        13
+     443: istore        6
+     445: goto          479
+     448: aload         5
+     450: ldc           #133                // String gbk
+     452: invokevirtual #119                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     455: ifeq          479
+     458: bipush        14
+     460: istore        6
+     462: goto          479
+     465: aload         5
+     467: ldc           #134                // String sjis
+     469: invokevirtual #119                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     472: ifeq          479
+     475: bipush        15
+     477: istore        6
+     479: iload         6
+     481: tableswitch   { // 0 to 15
+                     0: 560
+                     1: 560
+                     2: 560
+                     3: 560
+                     4: 560
+                     5: 576
+                     6: 576
+                     7: 576
+                     8: 576
+                     9: 592
+                    10: 592
+                    11: 592
+                    12: 592
+                    13: 592
+                    14: 592
+                    15: 592
+               default: 608
+          }
+     560: iconst_4
+     561: istore        7
+     563: aload_1
+     564: ifnull        573
+     567: aload_1
+     568: invokeinterface #135,  1          // InterfaceMethod java/sql/Statement.close:()V
+     573: iload         7
+     575: ireturn
+     576: iconst_3
+     577: istore        7
+     579: aload_1
+     580: ifnull        589
+     583: aload_1
+     584: invokeinterface #135,  1          // InterfaceMethod java/sql/Statement.close:()V
+     589: iload         7
+     591: ireturn
+     592: iconst_2
+     593: istore        7
+     595: aload_1
+     596: ifnull        605
+     599: aload_1
+     600: invokeinterface #135,  1          // InterfaceMethod java/sql/Statement.close:()V
+     605: iload         7
+     607: ireturn
+     608: iconst_1
+     609: istore        7
+     611: aload_1
+     612: ifnull        621
+     615: aload_1
+     616: invokeinterface #135,  1          // InterfaceMethod java/sql/Statement.close:()V
+     621: iload         7
+     623: ireturn
+     624: aload_1
+     625: ifnull        659
+     628: aload_1
+     629: invokeinterface #135,  1          // InterfaceMethod java/sql/Statement.close:()V
+     634: goto          659
+     637: astore_2
+     638: aload_1
+     639: ifnull        657
+     642: aload_1
+     643: invokeinterface #135,  1          // InterfaceMethod java/sql/Statement.close:()V
+     648: goto          657
+     651: astore_3
+     652: aload_2
+     653: aload_3
+     654: invokevirtual #137                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+     657: aload_2
+     658: athrow
+     659: goto          663
+     662: astore_1
+     663: iconst_4
+     664: ireturn
+    Exception table:
+       from    to  target type
+          16   563   637   Class java/lang/Throwable
+         576   579   637   Class java/lang/Throwable
+         592   595   637   Class java/lang/Throwable
+         608   611   637   Class java/lang/Throwable
+         642   648   651   Class java/lang/Throwable
+           4   573   662   Class java/sql/SQLException
+         576   589   662   Class java/sql/SQLException
+         592   605   662   Class java/sql/SQLException
+         608   621   662   Class java/sql/SQLException
+         624   659   662   Class java/sql/SQLException
+
+  private static int maxVarbinaryLength(org.hibernate.dialect.DatabaseVersion);
+    Code:
+       0: ldc           #77                 // int 65535
+       2: ireturn
+
+  private static int maxVarcharLength(org.hibernate.dialect.DatabaseVersion, int);
+    Code:
+       0: iload_1
+       1: tableswitch   { // 1 to 4
+                     1: 32
+                     2: 35
+                     3: 39
+                     4: 43
+               default: 43
+          }
+      32: ldc           #77                 // int 65535
+      34: ireturn
+      35: sipush        32767
+      38: ireturn
+      39: sipush        21844
+      42: ireturn
+      43: sipush        16383
+      46: ireturn
+
+  public int getMaxVarcharLength();
+    Code:
+       0: aload_0
+       1: getfield      #16                 // Field maxVarcharLength:I
+       4: ireturn
+
+  public int getMaxVarbinaryLength();
+    Code:
+       0: aload_0
+       1: getfield      #18                 // Field maxVarbinaryLength:I
+       4: ireturn
+
+  public boolean isNoBackslashEscapesEnabled();
+    Code:
+       0: aload_0
+       1: getfield      #19                 // Field noBackslashEscapesEnabled:Z
+       4: ireturn
+
+  public java.lang.String getNullColumnString(java.lang.String);
+    Code:
+       0: aload_1
+       1: iconst_1
+       2: iconst_0
+       3: ldc           #139                // String timestamp
+       5: iconst_0
+       6: ldc           #139                // String timestamp
+       8: invokevirtual #140                // Method java/lang/String.length:()I
+      11: invokevirtual #141                // Method java/lang/String.regionMatches:(ZILjava/lang/String;II)Z
+      14: ifeq          20
+      17: ldc           #142                // String  null
+      19: areturn
+      20: aload_0
+      21: aload_1
+      22: invokespecial #143                // Method org/hibernate/dialect/Dialect.getNullColumnString:(Ljava/lang/String;)Ljava/lang/String;
+      25: areturn
+
+  public org.hibernate.dialect.DatabaseVersion getMySQLVersion();
+    Code:
+       0: aload_0
+       1: invokespecial #144                // Method org/hibernate/dialect/Dialect.getVersion:()Lorg/hibernate/dialect/DatabaseVersion;
+       4: areturn
+
+  public org.hibernate.dialect.Dialect$SizeStrategy getSizeStrategy();
+    Code:
+       0: aload_0
+       1: getfield      #13                 // Field sizeStrategy:Lorg/hibernate/dialect/Dialect$SizeStrategy;
+       4: areturn
+
+  public long getDefaultLobLength();
+    Code:
+       0: ldc2_w        #146                // long 2147483647l
+       3: lreturn
+
+  public org.hibernate.type.descriptor.jdbc.JdbcType resolveSqlTypeDescriptor(java.lang.String, int, int, int, org.hibernate.type.descriptor.jdbc.spi.JdbcTypeRegistry);
+    Code:
+       0: iload_2
+       1: lookupswitch  { // 2
+                    -7: 28
+                    -2: 36
+               default: 49
+          }
+      28: aload         5
+      30: bipush        16
+      32: invokevirtual #149                // Method org/hibernate/type/descriptor/jdbc/spi/JdbcTypeRegistry.getDescriptor:(I)Lorg/hibernate/type/descriptor/jdbc/JdbcType;
+      35: areturn
+      36: ldc           #150                // String GEOMETRY
+      38: aload_1
+      39: invokevirtual #119                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      42: ifeq          49
+      45: sipush        3200
+      48: istore_2
+      49: aload_0
+      50: aload_1
+      51: iload_2
+      52: iload_3
+      53: iload         4
+      55: aload         5
+      57: invokespecial #151                // Method org/hibernate/dialect/Dialect.resolveSqlTypeDescriptor:(Ljava/lang/String;IIILorg/hibernate/type/descriptor/jdbc/spi/JdbcTypeRegistry;)Lorg/hibernate/type/descriptor/jdbc/JdbcType;
+      60: areturn
+
+  public int resolveSqlTypeLength(java.lang.String, int, int, int, int);
+    Code:
+       0: iload_2
+       1: iconst_1
+       2: if_icmpne     13
+       5: iload_3
+       6: iconst_4
+       7: if_icmpgt     13
+      10: iload         5
+      12: ireturn
+      13: iload_3
+      14: ireturn
+
+  public int getPreferredSqlTypeCodeForBoolean();
+    Code:
+       0: bipush        -7
+       2: ireturn
+
+  public void initializeFunctionRegistry(org.hibernate.boot.model.FunctionContributions);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #152                // Method org/hibernate/dialect/Dialect.initializeFunctionRegistry:(Lorg/hibernate/boot/model/FunctionContributions;)V
+       5: new           #153                // class org/hibernate/dialect/function/CommonFunctionFactory
+       8: dup
+       9: aload_1
+      10: invokespecial #154                // Method org/hibernate/dialect/function/CommonFunctionFactory."<init>":(Lorg/hibernate/boot/model/FunctionContributions;)V
+      13: astore_2
+      14: aload_2
+      15: invokevirtual #155                // Method org/hibernate/dialect/function/CommonFunctionFactory.soundex:()V
+      18: aload_2
+      19: invokevirtual #156                // Method org/hibernate/dialect/function/CommonFunctionFactory.radians:()V
+      22: aload_2
+      23: invokevirtual #157                // Method org/hibernate/dialect/function/CommonFunctionFactory.degrees:()V
+      26: aload_2
+      27: invokevirtual #158                // Method org/hibernate/dialect/function/CommonFunctionFactory.cot:()V
+      30: aload_2
+      31: invokevirtual #159                // Method org/hibernate/dialect/function/CommonFunctionFactory.log:()V
+      34: aload_2
+      35: invokevirtual #160                // Method org/hibernate/dialect/function/CommonFunctionFactory.log2:()V
+      38: aload_2
+      39: invokevirtual #161                // Method org/hibernate/dialect/function/CommonFunctionFactory.log10:()V
+      42: aload_2
+      43: invokevirtual #162                // Method org/hibernate/dialect/function/CommonFunctionFactory.trim2:()V
+      46: aload_2
+      47: invokevirtual #163                // Method org/hibernate/dialect/function/CommonFunctionFactory.octetLength:()V
+      50: aload_2
+      51: invokevirtual #164                // Method org/hibernate/dialect/function/CommonFunctionFactory.reverse:()V
+      54: aload_2
+      55: invokevirtual #165                // Method org/hibernate/dialect/function/CommonFunctionFactory.space:()V
+      58: aload_2
+      59: invokevirtual #166                // Method org/hibernate/dialect/function/CommonFunctionFactory.repeat:()V
+      62: aload_2
+      63: invokevirtual #167                // Method org/hibernate/dialect/function/CommonFunctionFactory.pad_space:()V
+      66: aload_2
+      67: invokevirtual #168                // Method org/hibernate/dialect/function/CommonFunctionFactory.md5:()V
+      70: aload_2
+      71: invokevirtual #169                // Method org/hibernate/dialect/function/CommonFunctionFactory.yearMonthDay:()V
+      74: aload_2
+      75: invokevirtual #170                // Method org/hibernate/dialect/function/CommonFunctionFactory.hourMinuteSecond:()V
+      78: aload_2
+      79: invokevirtual #171                // Method org/hibernate/dialect/function/CommonFunctionFactory.dayofweekmonthyear:()V
+      82: aload_2
+      83: invokevirtual #172                // Method org/hibernate/dialect/function/CommonFunctionFactory.weekQuarter:()V
+      86: aload_2
+      87: invokevirtual #173                // Method org/hibernate/dialect/function/CommonFunctionFactory.daynameMonthname:()V
+      90: aload_2
+      91: invokevirtual #174                // Method org/hibernate/dialect/function/CommonFunctionFactory.lastDay:()V
+      94: aload_2
+      95: invokevirtual #175                // Method org/hibernate/dialect/function/CommonFunctionFactory.date:()V
+      98: aload_2
+      99: invokevirtual #176                // Method org/hibernate/dialect/function/CommonFunctionFactory.timestamp:()V
+     102: aload_0
+     103: aload_1
+     104: invokevirtual #177                // Method time:(Lorg/hibernate/boot/model/FunctionContributions;)V
+     107: aload_2
+     108: invokevirtual #178                // Method org/hibernate/dialect/function/CommonFunctionFactory.utcDateTimeTimestamp:()V
+     111: aload_2
+     112: invokevirtual #179                // Method org/hibernate/dialect/function/CommonFunctionFactory.rand:()V
+     115: aload_2
+     116: invokevirtual #180                // Method org/hibernate/dialect/function/CommonFunctionFactory.crc32:()V
+     119: aload_2
+     120: invokevirtual #181                // Method org/hibernate/dialect/function/CommonFunctionFactory.sha1:()V
+     123: aload_2
+     124: invokevirtual #182                // Method org/hibernate/dialect/function/CommonFunctionFactory.sha2:()V
+     127: aload_2
+     128: invokevirtual #183                // Method org/hibernate/dialect/function/CommonFunctionFactory.sha:()V
+     131: aload_2
+     132: invokevirtual #184                // Method org/hibernate/dialect/function/CommonFunctionFactory.bitLength:()V
+     135: aload_2
+     136: invokevirtual #163                // Method org/hibernate/dialect/function/CommonFunctionFactory.octetLength:()V
+     139: aload_2
+     140: invokevirtual #185                // Method org/hibernate/dialect/function/CommonFunctionFactory.ascii:()V
+     143: aload_2
+     144: invokevirtual #186                // Method org/hibernate/dialect/function/CommonFunctionFactory.instr:()V
+     147: aload_2
+     148: invokevirtual #187                // Method org/hibernate/dialect/function/CommonFunctionFactory.substr:()V
+     151: aload_2
+     152: invokevirtual #188                // Method org/hibernate/dialect/function/CommonFunctionFactory.position:()V
+     155: aload_2
+     156: invokevirtual #189                // Method org/hibernate/dialect/function/CommonFunctionFactory.nowCurdateCurtime:()V
+     159: aload_2
+     160: invokevirtual #190                // Method org/hibernate/dialect/function/CommonFunctionFactory.trunc_truncate:()V
+     163: aload_2
+     164: invokevirtual #191                // Method org/hibernate/dialect/function/CommonFunctionFactory.insert:()V
+     167: aload_2
+     168: invokevirtual #192                // Method org/hibernate/dialect/function/CommonFunctionFactory.bitandorxornot_operator:()V
+     171: aload_2
+     172: invokevirtual #193                // Method org/hibernate/dialect/function/CommonFunctionFactory.bitAndOr:()V
+     175: aload_2
+     176: invokevirtual #194                // Method org/hibernate/dialect/function/CommonFunctionFactory.stddev:()V
+     179: aload_2
+     180: invokevirtual #195                // Method org/hibernate/dialect/function/CommonFunctionFactory.stddevPopSamp:()V
+     183: aload_2
+     184: invokevirtual #196                // Method org/hibernate/dialect/function/CommonFunctionFactory.variance:()V
+     187: aload_2
+     188: invokevirtual #197                // Method org/hibernate/dialect/function/CommonFunctionFactory.varPopSamp:()V
+     191: aload_2
+     192: invokevirtual #198                // Method org/hibernate/dialect/function/CommonFunctionFactory.datediff:()V
+     195: aload_2
+     196: invokevirtual #199                // Method org/hibernate/dialect/function/CommonFunctionFactory.adddateSubdateAddtimeSubtime:()V
+     199: aload_2
+     200: invokevirtual #200                // Method org/hibernate/dialect/function/CommonFunctionFactory.format_dateFormat:()V
+     203: aload_2
+     204: invokevirtual #201                // Method org/hibernate/dialect/function/CommonFunctionFactory.makedateMaketime:()V
+     207: aload_2
+     208: invokevirtual #202                // Method org/hibernate/dialect/function/CommonFunctionFactory.localtimeLocaltimestamp:()V
+     211: aload_1
+     212: invokeinterface #203,  1          // InterfaceMethod org/hibernate/boot/model/FunctionContributions.getTypeConfiguration:()Lorg/hibernate/type/spi/TypeConfiguration;
+     217: invokevirtual #204                // Method org/hibernate/type/spi/TypeConfiguration.getBasicTypeRegistry:()Lorg/hibernate/type/BasicTypeRegistry;
+     220: astore_3
+     221: aload_1
+     222: invokeinterface #205,  1          // InterfaceMethod org/hibernate/boot/model/FunctionContributions.getFunctionRegistry:()Lorg/hibernate/query/sqm/function/SqmFunctionRegistry;
+     227: astore        4
+     229: aload         4
+     231: ldc           #206                // String pi
+     233: ldc           #207                // String cast(pi() as double)
+     235: invokevirtual #208                // Method org/hibernate/query/sqm/function/SqmFunctionRegistry.patternDescriptorBuilder:(Ljava/lang/String;Ljava/lang/String;)Lorg/hibernate/query/sqm/produce/function/PatternFunctionDescriptorBuilder;
+     238: aload_3
+     239: getstatic     #209                // Field org/hibernate/type/StandardBasicTypes.DOUBLE:Lorg/hibernate/type/BasicTypeReference;
+     242: invokevirtual #210                // Method org/hibernate/type/BasicTypeRegistry.resolve:(Lorg/hibernate/type/BasicTypeReference;)Lorg/hibernate/type/BasicType;
+     245: invokevirtual #211                // Method org/hibernate/query/sqm/produce/function/PatternFunctionDescriptorBuilder.setInvariantType:(Lorg/hibernate/type/BasicType;)Lorg/hibernate/query/sqm/produce/function/PatternFunctionDescriptorBuilder;
+     248: iconst_0
+     249: invokevirtual #212                // Method org/hibernate/query/sqm/produce/function/PatternFunctionDescriptorBuilder.setExactArgumentCount:(I)Lorg/hibernate/query/sqm/produce/function/PatternFunctionDescriptorBuilder;
+     252: ldc           #213                // String
+     254: invokevirtual #214                // Method org/hibernate/query/sqm/produce/function/PatternFunctionDescriptorBuilder.setArgumentListSignature:(Ljava/lang/String;)Lorg/hibernate/query/sqm/produce/function/PatternFunctionDescriptorBuilder;
+     257: invokevirtual #215                // Method org/hibernate/query/sqm/produce/function/PatternFunctionDescriptorBuilder.register:()Lorg/hibernate/query/sqm/function/SqmFunctionDescriptor;
+     260: pop
+     261: aload         4
+     263: ldc           #216                // String chr
+     265: ldc           #217                // String char(?1 using ascii)
+     267: invokevirtual #208                // Method org/hibernate/query/sqm/function/SqmFunctionRegistry.patternDescriptorBuilder:(Ljava/lang/String;Ljava/lang/String;)Lorg/hibernate/query/sqm/produce/function/PatternFunctionDescriptorBuilder;
+     270: aload_3
+     271: getstatic     #218                // Field org/hibernate/type/StandardBasicTypes.CHARACTER:Lorg/hibernate/type/BasicTypeReference;
+     274: invokevirtual #210                // Method org/hibernate/type/BasicTypeRegistry.resolve:(Lorg/hibernate/type/BasicTypeReference;)Lorg/hibernate/type/BasicType;
+     277: invokevirtual #211                // Method org/hibernate/query/sqm/produce/function/PatternFunctionDescriptorBuilder.setInvariantType:(Lorg/hibernate/type/BasicType;)Lorg/hibernate/query/sqm/produce/function/PatternFunctionDescriptorBuilder;
+     280: iconst_1
+     281: invokevirtual #212                // Method org/hibernate/query/sqm/produce/function/PatternFunctionDescriptorBuilder.setExactArgumentCount:(I)Lorg/hibernate/query/sqm/produce/function/PatternFunctionDescriptorBuilder;
+     284: iconst_1
+     285: anewarray     #219                // class org/hibernate/query/sqm/produce/function/FunctionParameterType
+     288: dup
+     289: iconst_0
+     290: getstatic     #220                // Field org/hibernate/query/sqm/produce/function/FunctionParameterType.INTEGER:Lorg/hibernate/query/sqm/produce/function/FunctionParameterType;
+     293: aastore
+     294: invokevirtual #221                // Method org/hibernate/query/sqm/produce/function/PatternFunctionDescriptorBuilder.setParameterTypes:([Lorg/hibernate/query/sqm/produce/function/FunctionParameterType;)Lorg/hibernate/query/sqm/produce/function/PatternFunctionDescriptorBuilder;
+     297: invokevirtual #215                // Method org/hibernate/query/sqm/produce/function/PatternFunctionDescriptorBuilder.register:()Lorg/hibernate/query/sqm/function/SqmFunctionDescriptor;
+     300: pop
+     301: aload         4
+     303: ldc           #65                 // String char
+     305: ldc           #216                // String chr
+     307: invokevirtual #222                // Method org/hibernate/query/sqm/function/SqmFunctionRegistry.registerAlternateKey:(Ljava/lang/String;Ljava/lang/String;)V
+     310: aload_2
+     311: invokevirtual #223                // Method org/hibernate/dialect/function/CommonFunctionFactory.sysdateExplicitMicros:()V
+     314: aload_0
+     315: invokevirtual #14                 // Method getMySQLVersion:()Lorg/hibernate/dialect/DatabaseVersion;
+     318: bipush        8
+     320: iconst_0
+     321: iconst_2
+     322: invokeinterface #224,  4          // InterfaceMethod org/hibernate/dialect/DatabaseVersion.isSameOrAfter:(III)Z
+     327: ifeq          355
+     330: aload_2
+     331: invokevirtual #225                // Method org/hibernate/dialect/function/CommonFunctionFactory.windowFunctions:()V
+     334: aload_0
+     335: invokevirtual #14                 // Method getMySQLVersion:()Lorg/hibernate/dialect/DatabaseVersion;
+     338: bipush        8
+     340: iconst_0
+     341: bipush        11
+     343: invokeinterface #224,  4          // InterfaceMethod org/hibernate/dialect/DatabaseVersion.isSameOrAfter:(III)Z
+     348: ifeq          355
+     351: aload_2
+     352: invokevirtual #226                // Method org/hibernate/dialect/function/CommonFunctionFactory.hypotheticalOrderedSetAggregates_windowEmulation:()V
+     355: aload_2
+     356: invokevirtual #227                // Method org/hibernate/dialect/function/CommonFunctionFactory.listagg_groupConcat:()V
+     359: return
+
+  public void contributeTypes(org.hibernate.boot.model.TypeContributions, org.hibernate.service.ServiceRegistry);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: invokespecial #228                // Method org/hibernate/dialect/Dialect.contributeTypes:(Lorg/hibernate/boot/model/TypeContributions;Lorg/hibernate/service/ServiceRegistry;)V
+       6: aload_1
+       7: invokeinterface #70,  1           // InterfaceMethod org/hibernate/boot/model/TypeContributions.getTypeConfiguration:()Lorg/hibernate/type/spi/TypeConfiguration;
+      12: invokevirtual #229                // Method org/hibernate/type/spi/TypeConfiguration.getJdbcTypeRegistry:()Lorg/hibernate/type/descriptor/jdbc/spi/JdbcTypeRegistry;
+      15: astore_3
+      16: aload_3
+      17: sipush        3001
+      20: getstatic     #230                // Field org/hibernate/dialect/MySQLCastingJsonJdbcType.INSTANCE:Lorg/hibernate/type/descriptor/jdbc/JsonJdbcType;
+      23: invokevirtual #231                // Method org/hibernate/type/descriptor/jdbc/spi/JdbcTypeRegistry.addDescriptorIfAbsent:(ILorg/hibernate/type/descriptor/jdbc/JdbcType;)V
+      26: aload_1
+      27: getstatic     #232                // Field org/hibernate/type/descriptor/jdbc/NullJdbcType.INSTANCE:Lorg/hibernate/type/descriptor/jdbc/NullJdbcType;
+      30: invokeinterface #233,  2          // InterfaceMethod org/hibernate/boot/model/TypeContributions.contributeJdbcType:(Lorg/hibernate/type/descriptor/jdbc/JdbcType;)V
+      35: aload_1
+      36: new           #234                // class org/hibernate/type/NullType
+      39: dup
+      40: getstatic     #232                // Field org/hibernate/type/descriptor/jdbc/NullJdbcType.INSTANCE:Lorg/hibernate/type/descriptor/jdbc/NullJdbcType;
+      43: aload_1
+      44: invokeinterface #70,  1           // InterfaceMethod org/hibernate/boot/model/TypeContributions.getTypeConfiguration:()Lorg/hibernate/type/spi/TypeConfiguration;
+      49: invokevirtual #235                // Method org/hibernate/type/spi/TypeConfiguration.getJavaTypeRegistry:()Lorg/hibernate/type/descriptor/java/spi/JavaTypeRegistry;
+      52: ldc           #236                // class java/lang/Object
+      54: invokevirtual #237                // Method org/hibernate/type/descriptor/java/spi/JavaTypeRegistry.getDescriptor:(Ljava/lang/reflect/Type;)Lorg/hibernate/type/descriptor/java/JavaType;
+      57: invokespecial #238                // Method org/hibernate/type/NullType."<init>":(Lorg/hibernate/type/descriptor/jdbc/JdbcType;Lorg/hibernate/type/descriptor/java/JavaType;)V
+      60: invokeinterface #239,  2          // InterfaceMethod org/hibernate/boot/model/TypeContributions.contributeType:(Lorg/hibernate/type/BasicType;)V
+      65: aload_3
+      66: getstatic     #240                // Field org/hibernate/type/descriptor/jdbc/EnumJdbcType.INSTANCE:Lorg/hibernate/type/descriptor/jdbc/EnumJdbcType;
+      69: invokevirtual #241                // Method org/hibernate/type/descriptor/jdbc/spi/JdbcTypeRegistry.addDescriptor:(Lorg/hibernate/type/descriptor/jdbc/JdbcType;)V
+      72: aload_3
+      73: getstatic     #242                // Field org/hibernate/type/descriptor/jdbc/OrdinalEnumJdbcType.INSTANCE:Lorg/hibernate/type/descriptor/jdbc/OrdinalEnumJdbcType;
+      76: invokevirtual #241                // Method org/hibernate/type/descriptor/jdbc/spi/JdbcTypeRegistry.addDescriptor:(Lorg/hibernate/type/descriptor/jdbc/JdbcType;)V
+      79: return
+
+  public org.hibernate.sql.ast.SqlAstTranslatorFactory getSqlAstTranslatorFactory();
+    Code:
+       0: new           #243                // class org/hibernate/dialect/MySQLDialect$2
+       3: dup
+       4: aload_0
+       5: invokespecial #244                // Method org/hibernate/dialect/MySQLDialect$2."<init>":(Lorg/hibernate/dialect/MySQLDialect;)V
+       8: areturn
+
+  public java.lang.String castPattern(org.hibernate.query.sqm.CastType, org.hibernate.query.sqm.CastType);
+    Code:
+       0: aload_2
+       1: getstatic     #245                // Field org/hibernate/query/sqm/CastType.INTEGER_BOOLEAN:Lorg/hibernate/query/sqm/CastType;
+       4: if_acmpne     58
+       7: getstatic     #246                // Field org/hibernate/dialect/MySQLDialect$3.$SwitchMap$org$hibernate$query$sqm$CastType:[I
+      10: aload_1
+      11: invokevirtual #247                // Method org/hibernate/query/sqm/CastType.ordinal:()I
+      14: iaload
+      15: tableswitch   { // 1 to 6
+                     1: 52
+                     2: 52
+                     3: 52
+                     4: 52
+                     5: 52
+                     6: 52
+               default: 55
+          }
+      52: goto          58
+      55: ldc           #248                // String abs(sign(?1))
+      57: areturn
+      58: aload_0
+      59: aload_1
+      60: aload_2
+      61: invokespecial #249                // Method org/hibernate/dialect/Dialect.castPattern:(Lorg/hibernate/query/sqm/CastType;Lorg/hibernate/query/sqm/CastType;)Ljava/lang/String;
+      64: areturn
+
+  private void time(org.hibernate.boot.model.FunctionContributions);
+    Code:
+       0: aload_1
+       1: invokeinterface #205,  1          // InterfaceMethod org/hibernate/boot/model/FunctionContributions.getFunctionRegistry:()Lorg/hibernate/query/sqm/function/SqmFunctionRegistry;
+       6: ldc           #250                // String time
+       8: invokevirtual #251                // Method org/hibernate/query/sqm/function/SqmFunctionRegistry.namedDescriptorBuilder:(Ljava/lang/String;)Lorg/hibernate/query/sqm/produce/function/NamedFunctionDescriptorBuilder;
+      11: iconst_1
+      12: invokevirtual #252                // Method org/hibernate/query/sqm/produce/function/NamedFunctionDescriptorBuilder.setExactArgumentCount:(I)Lorg/hibernate/query/sqm/produce/function/NamedFunctionDescriptorBuilder;
+      15: aload_1
+      16: invokeinterface #203,  1          // InterfaceMethod org/hibernate/boot/model/FunctionContributions.getTypeConfiguration:()Lorg/hibernate/type/spi/TypeConfiguration;
+      21: invokevirtual #204                // Method org/hibernate/type/spi/TypeConfiguration.getBasicTypeRegistry:()Lorg/hibernate/type/BasicTypeRegistry;
+      24: getstatic     #253                // Field org/hibernate/type/StandardBasicTypes.STRING:Lorg/hibernate/type/BasicTypeReference;
+      27: invokevirtual #210                // Method org/hibernate/type/BasicTypeRegistry.resolve:(Lorg/hibernate/type/BasicTypeReference;)Lorg/hibernate/type/BasicType;
+      30: invokevirtual #254                // Method org/hibernate/query/sqm/produce/function/NamedFunctionDescriptorBuilder.setInvariantType:(Lorg/hibernate/type/BasicType;)Lorg/hibernate/query/sqm/produce/function/NamedFunctionDescriptorBuilder;
+      33: invokevirtual #255                // Method org/hibernate/query/sqm/produce/function/NamedFunctionDescriptorBuilder.register:()Lorg/hibernate/query/sqm/function/SqmFunctionDescriptor;
+      36: pop
+      37: return
+
+  public int getFloatPrecision();
+    Code:
+       0: bipush        23
+       2: ireturn
+
+  public java.lang.String currentTimestamp();
+    Code:
+       0: ldc_w         #256                // String current_timestamp(6)
+       3: areturn
+
+  public long getFractionalSecondPrecisionInNanos();
+    Code:
+       0: ldc2_w        #257                // long 1000l
+       3: lreturn
+
+  public java.lang.String extractPattern(org.hibernate.query.sqm.TemporalUnit);
+    Code:
+       0: getstatic     #259                // Field org/hibernate/dialect/MySQLDialect$3.$SwitchMap$org$hibernate$query$sqm$TemporalUnit:[I
+       3: aload_1
+       4: invokevirtual #260                // Method org/hibernate/query/sqm/TemporalUnit.ordinal:()I
+       7: iaload
+       8: tableswitch   { // 1 to 6
+                     1: 48
+                     2: 52
+                     3: 56
+                     4: 60
+                     5: 64
+                     6: 68
+               default: 72
+          }
+      48: ldc_w         #261                // String (second(?2)+microsecond(?2)/1e6)
+      51: areturn
+      52: ldc_w         #262                // String weekofyear(?2)
+      55: areturn
+      56: ldc_w         #263                // String dayofweek(?2)
+      59: areturn
+      60: ldc_w         #264                // String dayofmonth(?2)
+      63: areturn
+      64: ldc_w         #265                // String dayofyear(?2)
+      67: areturn
+      68: ldc_w         #266                // String unix_timestamp(?2)
+      71: areturn
+      72: ldc_w         #267                // String ?1(?2)
+      75: areturn
+
+  public java.lang.String timestampaddPattern(org.hibernate.query.sqm.TemporalUnit, jakarta.persistence.TemporalType, org.hibernate.query.sqm.IntervalType);
+    Code:
+       0: getstatic     #259                // Field org/hibernate/dialect/MySQLDialect$3.$SwitchMap$org$hibernate$query$sqm$TemporalUnit:[I
+       3: aload_1
+       4: invokevirtual #260                // Method org/hibernate/query/sqm/TemporalUnit.ordinal:()I
+       7: iaload
+       8: lookupswitch  { // 2
+                     7: 36
+                     8: 40
+               default: 44
+          }
+      36: ldc_w         #268                // String timestampadd(microsecond,(?2)/1e3,?3)
+      39: areturn
+      40: ldc_w         #269                // String timestampadd(microsecond,?2,?3)
+      43: areturn
+      44: ldc_w         #270                // String timestampadd(?1,?2,?3)
+      47: areturn
+
+  public java.lang.String timestampdiffPattern(org.hibernate.query.sqm.TemporalUnit, jakarta.persistence.TemporalType, jakarta.persistence.TemporalType);
+    Code:
+       0: getstatic     #259                // Field org/hibernate/dialect/MySQLDialect$3.$SwitchMap$org$hibernate$query$sqm$TemporalUnit:[I
+       3: aload_1
+       4: invokevirtual #260                // Method org/hibernate/query/sqm/TemporalUnit.ordinal:()I
+       7: iaload
+       8: lookupswitch  { // 2
+                     7: 36
+                     8: 40
+               default: 44
+          }
+      36: ldc_w         #271                // String timestampdiff(microsecond,?2,?3)*1e3
+      39: areturn
+      40: ldc_w         #272                // String timestampdiff(microsecond,?2,?3)
+      43: areturn
+      44: ldc_w         #273                // String timestampdiff(?1,?2,?3)
+      47: areturn
+
+  public boolean supportsTemporalLiteralOffset();
+    Code:
+       0: aload_0
+       1: invokevirtual #14                 // Method getMySQLVersion:()Lorg/hibernate/dialect/DatabaseVersion;
+       4: bipush        8
+       6: iconst_0
+       7: bipush        19
+       9: invokeinterface #224,  4          // InterfaceMethod org/hibernate/dialect/DatabaseVersion.isSameOrAfter:(III)Z
+      14: ireturn
+
+  public void appendDateTimeLiteral(org.hibernate.sql.ast.spi.SqlAppender, java.time.temporal.TemporalAccessor, jakarta.persistence.TemporalType, java.util.TimeZone);
+    Code:
+       0: getstatic     #274                // Field org/hibernate/dialect/MySQLDialect$3.$SwitchMap$jakarta$persistence$TemporalType:[I
+       3: aload_3
+       4: invokevirtual #275                // Method jakarta/persistence/TemporalType.ordinal:()I
+       7: iaload
+       8: tableswitch   { // 1 to 3
+                     1: 36
+                     2: 61
+                     3: 86
+               default: 133
+          }
+      36: aload_1
+      37: ldc_w         #276                // String date \'
+      40: invokeinterface #277,  2          // InterfaceMethod org/hibernate/sql/ast/spi/SqlAppender.appendSql:(Ljava/lang/String;)V
+      45: aload_1
+      46: aload_2
+      47: invokestatic  #278                // Method org/hibernate/type/descriptor/DateTimeUtils.appendAsDate:(Lorg/hibernate/sql/ast/spi/SqlAppender;Ljava/time/temporal/TemporalAccessor;)V
+      50: aload_1
+      51: bipush        39
+      53: invokeinterface #279,  2          // InterfaceMethod org/hibernate/sql/ast/spi/SqlAppender.appendSql:(C)V
+      58: goto          141
+      61: aload_1
+      62: ldc_w         #280                // String time \'
+      65: invokeinterface #277,  2          // InterfaceMethod org/hibernate/sql/ast/spi/SqlAppender.appendSql:(Ljava/lang/String;)V
+      70: aload_1
+      71: aload_2
+      72: invokestatic  #281                // Method org/hibernate/type/descriptor/DateTimeUtils.appendAsLocalTime:(Lorg/hibernate/sql/ast/spi/SqlAppender;Ljava/time/temporal/TemporalAccessor;)V
+      75: aload_1
+      76: bipush        39
+      78: invokeinterface #279,  2          // InterfaceMethod org/hibernate/sql/ast/spi/SqlAppender.appendSql:(C)V
+      83: goto          141
+      86: aload_2
+      87: instanceof    #282                // class java/time/ZonedDateTime
+      90: ifeq          101
+      93: aload_2
+      94: checkcast     #282                // class java/time/ZonedDateTime
+      97: invokevirtual #283                // Method java/time/ZonedDateTime.toOffsetDateTime:()Ljava/time/OffsetDateTime;
+     100: astore_2
+     101: aload_1
+     102: ldc_w         #284                // String timestamp \'
+     105: invokeinterface #277,  2          // InterfaceMethod org/hibernate/sql/ast/spi/SqlAppender.appendSql:(Ljava/lang/String;)V
+     110: aload_1
+     111: aload_2
+     112: aload_0
+     113: invokevirtual #285                // Method supportsTemporalLiteralOffset:()Z
+     116: aload         4
+     118: iconst_0
+     119: invokestatic  #286                // Method org/hibernate/type/descriptor/DateTimeUtils.appendAsTimestampWithMicros:(Lorg/hibernate/sql/ast/spi/SqlAppender;Ljava/time/temporal/TemporalAccessor;ZLjava/util/TimeZone;Z)V
+     122: aload_1
+     123: bipush        39
+     125: invokeinterface #279,  2          // InterfaceMethod org/hibernate/sql/ast/spi/SqlAppender.appendSql:(C)V
+     130: goto          141
+     133: new           #287                // class java/lang/IllegalArgumentException
+     136: dup
+     137: invokespecial #288                // Method java/lang/IllegalArgumentException."<init>":()V
+     140: athrow
+     141: return
+
+  public void appendDateTimeLiteral(org.hibernate.sql.ast.spi.SqlAppender, java.util.Date, jakarta.persistence.TemporalType, java.util.TimeZone);
+    Code:
+       0: getstatic     #274                // Field org/hibernate/dialect/MySQLDialect$3.$SwitchMap$jakarta$persistence$TemporalType:[I
+       3: aload_3
+       4: invokevirtual #275                // Method jakarta/persistence/TemporalType.ordinal:()I
+       7: iaload
+       8: tableswitch   { // 1 to 3
+                     1: 36
+                     2: 61
+                     3: 86
+               default: 113
+          }
+      36: aload_1
+      37: ldc_w         #276                // String date \'
+      40: invokeinterface #277,  2          // InterfaceMethod org/hibernate/sql/ast/spi/SqlAppender.appendSql:(Ljava/lang/String;)V
+      45: aload_1
+      46: aload_2
+      47: invokestatic  #289                // Method org/hibernate/type/descriptor/DateTimeUtils.appendAsDate:(Lorg/hibernate/sql/ast/spi/SqlAppender;Ljava/util/Date;)V
+      50: aload_1
+      51: bipush        39
+      53: invokeinterface #279,  2          // InterfaceMethod org/hibernate/sql/ast/spi/SqlAppender.appendSql:(C)V
+      58: goto          121
+      61: aload_1
+      62: ldc_w         #280                // String time \'
+      65: invokeinterface #277,  2          // InterfaceMethod org/hibernate/sql/ast/spi/SqlAppender.appendSql:(Ljava/lang/String;)V
+      70: aload_1
+      71: aload_2
+      72: invokestatic  #290                // Method org/hibernate/type/descriptor/DateTimeUtils.appendAsLocalTime:(Lorg/hibernate/sql/ast/spi/SqlAppender;Ljava/util/Date;)V
+      75: aload_1
+      76: bipush        39
+      78: invokeinterface #279,  2          // InterfaceMethod org/hibernate/sql/ast/spi/SqlAppender.appendSql:(C)V
+      83: goto          121
+      86: aload_1
+      87: ldc_w         #284                // String timestamp \'
+      90: invokeinterface #277,  2          // InterfaceMethod org/hibernate/sql/ast/spi/SqlAppender.appendSql:(Ljava/lang/String;)V
+      95: aload_1
+      96: aload_2
+      97: aload         4
+      99: invokestatic  #291                // Method org/hibernate/type/descriptor/DateTimeUtils.appendAsTimestampWithMicros:(Lorg/hibernate/sql/ast/spi/SqlAppender;Ljava/util/Date;Ljava/util/TimeZone;)V
+     102: aload_1
+     103: bipush        39
+     105: invokeinterface #279,  2          // InterfaceMethod org/hibernate/sql/ast/spi/SqlAppender.appendSql:(C)V
+     110: goto          121
+     113: new           #287                // class java/lang/IllegalArgumentException
+     116: dup
+     117: invokespecial #288                // Method java/lang/IllegalArgumentException."<init>":()V
+     120: athrow
+     121: return
+
+  public void appendDateTimeLiteral(org.hibernate.sql.ast.spi.SqlAppender, java.util.Calendar, jakarta.persistence.TemporalType, java.util.TimeZone);
+    Code:
+       0: getstatic     #274                // Field org/hibernate/dialect/MySQLDialect$3.$SwitchMap$jakarta$persistence$TemporalType:[I
+       3: aload_3
+       4: invokevirtual #275                // Method jakarta/persistence/TemporalType.ordinal:()I
+       7: iaload
+       8: tableswitch   { // 1 to 3
+                     1: 36
+                     2: 61
+                     3: 86
+               default: 113
+          }
+      36: aload_1
+      37: ldc_w         #276                // String date \'
+      40: invokeinterface #277,  2          // InterfaceMethod org/hibernate/sql/ast/spi/SqlAppender.appendSql:(Ljava/lang/String;)V
+      45: aload_1
+      46: aload_2
+      47: invokestatic  #292                // Method org/hibernate/type/descriptor/DateTimeUtils.appendAsDate:(Lorg/hibernate/sql/ast/spi/SqlAppender;Ljava/util/Calendar;)V
+      50: aload_1
+      51: bipush        39
+      53: invokeinterface #279,  2          // InterfaceMethod org/hibernate/sql/ast/spi/SqlAppender.appendSql:(C)V
+      58: goto          121
+      61: aload_1
+      62: ldc_w         #280                // String time \'
+      65: invokeinterface #277,  2          // InterfaceMethod org/hibernate/sql/ast/spi/SqlAppender.appendSql:(Ljava/lang/String;)V
+      70: aload_1
+      71: aload_2
+      72: invokestatic  #293                // Method org/hibernate/type/descriptor/DateTimeUtils.appendAsLocalTime:(Lorg/hibernate/sql/ast/spi/SqlAppender;Ljava/util/Calendar;)V
+      75: aload_1
+      76: bipush        39
+      78: invokeinterface #279,  2          // InterfaceMethod org/hibernate/sql/ast/spi/SqlAppender.appendSql:(C)V
+      83: goto          121
+      86: aload_1
+      87: ldc_w         #284                // String timestamp \'
+      90: invokeinterface #277,  2          // InterfaceMethod org/hibernate/sql/ast/spi/SqlAppender.appendSql:(Ljava/lang/String;)V
+      95: aload_1
+      96: aload_2
+      97: aload         4
+      99: invokestatic  #294                // Method org/hibernate/type/descriptor/DateTimeUtils.appendAsTimestampWithMillis:(Lorg/hibernate/sql/ast/spi/SqlAppender;Ljava/util/Calendar;Ljava/util/TimeZone;)V
+     102: aload_1
+     103: bipush        39
+     105: invokeinterface #279,  2          // InterfaceMethod org/hibernate/sql/ast/spi/SqlAppender.appendSql:(C)V
+     110: goto          121
+     113: new           #287                // class java/lang/IllegalArgumentException
+     116: dup
+     117: invokespecial #288                // Method java/lang/IllegalArgumentException."<init>":()V
+     120: athrow
+     121: return
+
+  public org.hibernate.dialect.SelectItemReferenceStrategy getGroupBySelectItemReferenceStrategy();
+    Code:
+       0: getstatic     #295                // Field org/hibernate/dialect/SelectItemReferenceStrategy.POSITION:Lorg/hibernate/dialect/SelectItemReferenceStrategy;
+       3: areturn
+
+  public boolean supportsColumnCheck();
+    Code:
+       0: aload_0
+       1: invokevirtual #14                 // Method getMySQLVersion:()Lorg/hibernate/dialect/DatabaseVersion;
+       4: bipush        8
+       6: iconst_0
+       7: bipush        16
+       9: invokeinterface #224,  4          // InterfaceMethod org/hibernate/dialect/DatabaseVersion.isSameOrAfter:(III)Z
+      14: ireturn
+
+  public java.lang.String getEnumTypeDeclaration(java.lang.String, java.lang.String[]);
+    Code:
+       0: new           #296                // class java/lang/StringBuilder
+       3: dup
+       4: invokespecial #297                // Method java/lang/StringBuilder."<init>":()V
+       7: astore_3
+       8: aload_3
+       9: ldc_w         #298                // String enum (
+      12: invokevirtual #299                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      15: pop
+      16: ldc           #213                // String
+      18: astore        4
+      20: aload_2
+      21: astore        5
+      23: aload         5
+      25: arraylength
+      26: istore        6
+      28: iconst_0
+      29: istore        7
+      31: iload         7
+      33: iload         6
+      35: if_icmpge     78
+      38: aload         5
+      40: iload         7
+      42: aaload
+      43: astore        8
+      45: aload_3
+      46: aload         4
+      48: invokevirtual #299                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      51: bipush        39
+      53: invokevirtual #300                // Method java/lang/StringBuilder.append:(C)Ljava/lang/StringBuilder;
+      56: aload         8
+      58: invokevirtual #299                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      61: bipush        39
+      63: invokevirtual #300                // Method java/lang/StringBuilder.append:(C)Ljava/lang/StringBuilder;
+      66: pop
+      67: ldc_w         #301                // String ,
+      70: astore        4
+      72: iinc          7, 1
+      75: goto          31
+      78: aload_3
+      79: bipush        41
+      81: invokevirtual #300                // Method java/lang/StringBuilder.append:(C)Ljava/lang/StringBuilder;
+      84: invokevirtual #302                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      87: areturn
+
+  public java.lang.String getQueryHintString(java.lang.String, java.lang.String);
+    Code:
+       0: getstatic     #303                // Field org/hibernate/dialect/hint/IndexQueryHintHandler.INSTANCE:Lorg/hibernate/dialect/hint/IndexQueryHintHandler;
+       3: aload_1
+       4: aload_2
+       5: invokevirtual #304                // Method org/hibernate/dialect/hint/IndexQueryHintHandler.addQueryHints:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+       8: areturn
+
+  public org.hibernate.dialect.sequence.SequenceSupport getSequenceSupport();
+    Code:
+       0: getstatic     #305                // Field org/hibernate/dialect/sequence/NoSequenceSupport.INSTANCE:Lorg/hibernate/dialect/sequence/SequenceSupport;
+       3: areturn
+
+  public org.hibernate.exception.spi.ViolatedConstraintNameExtractor getViolatedConstraintNameExtractor();
+    Code:
+       0: getstatic     #306                // Field EXTRACTOR:Lorg/hibernate/exception/spi/ViolatedConstraintNameExtractor;
+       3: areturn
+
+  public boolean qualifyIndexName();
+    Code:
+       0: iconst_0
+       1: ireturn
+
+  public java.lang.String getAddForeignKeyConstraintString(java.lang.String, java.lang.String[], java.lang.String, java.lang.String[], boolean);
+    Code:
+       0: ldc_w         #307                // String ,
+       3: aload_2
+       4: invokestatic  #308                // Method java/lang/String.join:(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)Ljava/lang/String;
+       7: astore        6
+       9: ldc_w         #307                // String ,
+      12: aload         4
+      14: invokestatic  #308                // Method java/lang/String.join:(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)Ljava/lang/String;
+      17: astore        7
+      19: ldc_w         #309                // String  add constraint %s foreign key (%s) references %s (%s)
+      22: iconst_4
+      23: anewarray     #236                // class java/lang/Object
+      26: dup
+      27: iconst_0
+      28: aload_1
+      29: aastore
+      30: dup
+      31: iconst_1
+      32: aload         6
+      34: aastore
+      35: dup
+      36: iconst_2
+      37: aload_3
+      38: aastore
+      39: dup
+      40: iconst_3
+      41: aload         7
+      43: aastore
+      44: invokestatic  #310                // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      47: areturn
+
+  public java.lang.String getDropForeignKeyString();
+    Code:
+       0: ldc_w         #311                // String drop foreign key
+       3: areturn
+
+  public java.lang.String getDropUniqueKeyString();
+    Code:
+       0: ldc_w         #312                // String drop index
+       3: areturn
+
+  public java.lang.String getAlterColumnTypeString(java.lang.String, java.lang.String, java.lang.String);
+    Code:
+       0: aload_1
+       1: aload_3
+       2: invokevirtual #313                // Method java/lang/String.trim:()Ljava/lang/String;
+       5: invokedynamic #314,  0            // InvokeDynamic #1:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      10: areturn
+
+  public boolean supportsAlterColumnType();
+    Code:
+       0: iconst_1
+       1: ireturn
+
+  public org.hibernate.dialect.pagination.LimitHandler getLimitHandler();
+    Code:
+       0: getstatic     #315                // Field org/hibernate/dialect/pagination/LimitLimitHandler.INSTANCE:Lorg/hibernate/dialect/pagination/LimitLimitHandler;
+       3: areturn
+
+  public char closeQuote();
+    Code:
+       0: bipush        96
+       2: ireturn
+
+  public char openQuote();
+    Code:
+       0: bipush        96
+       2: ireturn
+
+  public boolean canCreateCatalog();
+    Code:
+       0: iconst_1
+       1: ireturn
+
+  public java.lang.String[] getCreateCatalogCommand(java.lang.String);
+    Code:
+       0: iconst_1
+       1: anewarray     #316                // class java/lang/String
+       4: dup
+       5: iconst_0
+       6: aload_1
+       7: invokedynamic #317,  0            // InvokeDynamic #2:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      12: aastore
+      13: areturn
+
+  public java.lang.String[] getDropCatalogCommand(java.lang.String);
+    Code:
+       0: iconst_1
+       1: anewarray     #316                // class java/lang/String
+       4: dup
+       5: iconst_0
+       6: aload_1
+       7: invokedynamic #318,  0            // InvokeDynamic #3:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      12: aastore
+      13: areturn
+
+  public boolean canCreateSchema();
+    Code:
+       0: iconst_0
+       1: ireturn
+
+  public java.lang.String[] getCreateSchemaCommand(java.lang.String);
+    Code:
+       0: new           #49                 // class java/lang/UnsupportedOperationException
+       3: dup
+       4: ldc_w         #319                // String MySQL does not support dropping creating/dropping schemas in the JDBC sense
+       7: invokespecial #51                 // Method java/lang/UnsupportedOperationException."<init>":(Ljava/lang/String;)V
+      10: athrow
+
+  public java.lang.String[] getDropSchemaCommand(java.lang.String);
+    Code:
+       0: new           #49                 // class java/lang/UnsupportedOperationException
+       3: dup
+       4: ldc_w         #319                // String MySQL does not support dropping creating/dropping schemas in the JDBC sense
+       7: invokespecial #51                 // Method java/lang/UnsupportedOperationException."<init>":(Ljava/lang/String;)V
+      10: athrow
+
+  public boolean supportsIfExistsBeforeTableName();
+    Code:
+       0: iconst_1
+       1: ireturn
+
+  public java.lang.String getSelectGUIDString();
+    Code:
+       0: ldc_w         #320                // String select uuid()
+       3: areturn
+
+  public boolean supportsCommentOn();
+    Code:
+       0: iconst_1
+       1: ireturn
+
+  public java.lang.String getTableComment(java.lang.String);
+    Code:
+       0: aload_1
+       1: invokedynamic #321,  0            // InvokeDynamic #4:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       6: areturn
+
+  public java.lang.String getColumnComment(java.lang.String);
+    Code:
+       0: aload_1
+       1: invokedynamic #322,  0            // InvokeDynamic #5:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       6: areturn
+
+  public org.hibernate.dialect.NullOrdering getNullOrdering();
+    Code:
+       0: getstatic     #323                // Field org/hibernate/dialect/NullOrdering.SMALLEST:Lorg/hibernate/dialect/NullOrdering;
+       3: areturn
+
+  public org.hibernate.query.sqm.mutation.spi.SqmMultiTableMutationStrategy getFallbackSqmMutationStrategy(org.hibernate.metamodel.mapping.EntityMappingType, org.hibernate.metamodel.spi.RuntimeModelCreationContext);
+    Code:
+       0: new           #324                // class org/hibernate/query/sqm/mutation/internal/temptable/LocalTemporaryTableMutationStrategy
+       3: dup
+       4: aload_1
+       5: invokedynamic #325,  0            // InvokeDynamic #6:apply:()Ljava/util/function/Function;
+      10: aload_0
+      11: aload_2
+      12: invokestatic  #326                // Method org/hibernate/dialect/temptable/TemporaryTable.createIdTable:(Lorg/hibernate/metamodel/mapping/EntityMappingType;Ljava/util/function/Function;Lorg/hibernate/dialect/Dialect;Lorg/hibernate/metamodel/spi/RuntimeModelCreationContext;)Lorg/hibernate/dialect/temptable/TemporaryTable;
+      15: aload_2
+      16: invokeinterface #327,  1          // InterfaceMethod org/hibernate/metamodel/spi/RuntimeModelCreationContext.getSessionFactory:()Lorg/hibernate/engine/spi/SessionFactoryImplementor;
+      21: invokespecial #328                // Method org/hibernate/query/sqm/mutation/internal/temptable/LocalTemporaryTableMutationStrategy."<init>":(Lorg/hibernate/dialect/temptable/TemporaryTable;Lorg/hibernate/engine/spi/SessionFactoryImplementor;)V
+      24: areturn
+
+  public org.hibernate.query.sqm.mutation.spi.SqmMultiTableInsertStrategy getFallbackSqmInsertStrategy(org.hibernate.metamodel.mapping.EntityMappingType, org.hibernate.metamodel.spi.RuntimeModelCreationContext);
+    Code:
+       0: new           #329                // class org/hibernate/query/sqm/mutation/internal/temptable/LocalTemporaryTableInsertStrategy
+       3: dup
+       4: aload_1
+       5: invokedynamic #330,  0            // InvokeDynamic #7:apply:()Ljava/util/function/Function;
+      10: aload_0
+      11: aload_2
+      12: invokestatic  #331                // Method org/hibernate/dialect/temptable/TemporaryTable.createEntityTable:(Lorg/hibernate/metamodel/mapping/EntityMappingType;Ljava/util/function/Function;Lorg/hibernate/dialect/Dialect;Lorg/hibernate/metamodel/spi/RuntimeModelCreationContext;)Lorg/hibernate/dialect/temptable/TemporaryTable;
+      15: aload_2
+      16: invokeinterface #327,  1          // InterfaceMethod org/hibernate/metamodel/spi/RuntimeModelCreationContext.getSessionFactory:()Lorg/hibernate/engine/spi/SessionFactoryImplementor;
+      21: invokespecial #332                // Method org/hibernate/query/sqm/mutation/internal/temptable/LocalTemporaryTableInsertStrategy."<init>":(Lorg/hibernate/dialect/temptable/TemporaryTable;Lorg/hibernate/engine/spi/SessionFactoryImplementor;)V
+      24: areturn
+
+  public org.hibernate.dialect.temptable.TemporaryTableKind getSupportedTemporaryTableKind();
+    Code:
+       0: getstatic     #333                // Field org/hibernate/dialect/temptable/TemporaryTableKind.LOCAL:Lorg/hibernate/dialect/temptable/TemporaryTableKind;
+       3: areturn
+
+  public java.lang.String getTemporaryTableCreateCommand();
+    Code:
+       0: ldc_w         #334                // String create temporary table if not exists
+       3: areturn
+
+  public java.lang.String getTemporaryTableDropCommand();
+    Code:
+       0: ldc_w         #335                // String drop temporary table
+       3: areturn
+
+  public org.hibernate.query.sqm.mutation.internal.temptable.AfterUseAction getTemporaryTableAfterUseAction();
+    Code:
+       0: getstatic     #336                // Field org/hibernate/query/sqm/mutation/internal/temptable/AfterUseAction.DROP:Lorg/hibernate/query/sqm/mutation/internal/temptable/AfterUseAction;
+       3: areturn
+
+  public org.hibernate.query.sqm.mutation.internal.temptable.BeforeUseAction getTemporaryTableBeforeUseAction();
+    Code:
+       0: getstatic     #337                // Field org/hibernate/query/sqm/mutation/internal/temptable/BeforeUseAction.CREATE:Lorg/hibernate/query/sqm/mutation/internal/temptable/BeforeUseAction;
+       3: areturn
+
+  public int getMaxAliasLength();
+    Code:
+       0: sipush        246
+       3: ireturn
+
+  public int getMaxIdentifierLength();
+    Code:
+       0: bipush        64
+       2: ireturn
+
+  public boolean supportsIsTrue();
+    Code:
+       0: iconst_1
+       1: ireturn
+
+  public boolean supportsCurrentTimestampSelection();
+    Code:
+       0: iconst_1
+       1: ireturn
+
+  public boolean isCurrentTimestampSelectStringCallable();
+    Code:
+       0: iconst_0
+       1: ireturn
+
+  public java.lang.String getCurrentTimestampSelectString();
+    Code:
+       0: ldc_w         #338                // String select now()
+       3: areturn
+
+  public int registerResultSetOutParameter(java.sql.CallableStatement, int) throws java.sql.SQLException;
+    Code:
+       0: iload_2
+       1: ireturn
+
+  public java.sql.ResultSet getResultSet(java.sql.CallableStatement) throws java.sql.SQLException;
+    Code:
+       0: aload_1
+       1: invokeinterface #339,  1          // InterfaceMethod java/sql/CallableStatement.execute:()Z
+       6: istore_2
+       7: iload_2
+       8: ifne          31
+      11: aload_1
+      12: invokeinterface #340,  1          // InterfaceMethod java/sql/CallableStatement.getUpdateCount:()I
+      17: iconst_m1
+      18: if_icmpeq     31
+      21: aload_1
+      22: invokeinterface #341,  1          // InterfaceMethod java/sql/CallableStatement.getMoreResults:()Z
+      27: istore_2
+      28: goto          7
+      31: aload_1
+      32: invokeinterface #342,  1          // InterfaceMethod java/sql/CallableStatement.getResultSet:()Ljava/sql/ResultSet;
+      37: areturn
+
+  public boolean supportsNullPrecedence();
+    Code:
+       0: iconst_0
+       1: ireturn
+
+  public boolean supportsLobValueChangePropagation();
+    Code:
+       0: iconst_0
+       1: ireturn
+
+  public boolean supportsSubqueryOnMutatingTable();
+    Code:
+       0: iconst_0
+       1: ireturn
+
+  public boolean supportsLockTimeouts();
+    Code:
+       0: iconst_0
+       1: ireturn
+
+  public org.hibernate.exception.spi.SQLExceptionConversionDelegate buildSQLExceptionConversionDelegate();
+    Code:
+       0: aload_0
+       1: invokedynamic #343,  0            // InvokeDynamic #8:convert:(Lorg/hibernate/dialect/MySQLDialect;)Lorg/hibernate/exception/spi/SQLExceptionConversionDelegate;
+       6: areturn
+
+  public org.hibernate.engine.jdbc.env.spi.NameQualifierSupport getNameQualifierSupport();
+    Code:
+       0: getstatic     #344                // Field org/hibernate/engine/jdbc/env/spi/NameQualifierSupport.CATALOG:Lorg/hibernate/engine/jdbc/env/spi/NameQualifierSupport;
+       3: areturn
+
+  public org.hibernate.engine.jdbc.env.spi.IdentifierHelper buildIdentifierHelper(org.hibernate.engine.jdbc.env.spi.IdentifierHelperBuilder, java.sql.DatabaseMetaData) throws java.sql.SQLException;
+    Code:
+       0: aload_2
+       1: ifnonnull     18
+       4: aload_1
+       5: getstatic     #345                // Field org/hibernate/engine/jdbc/env/spi/IdentifierCaseStrategy.MIXED:Lorg/hibernate/engine/jdbc/env/spi/IdentifierCaseStrategy;
+       8: invokevirtual #346                // Method org/hibernate/engine/jdbc/env/spi/IdentifierHelperBuilder.setUnquotedCaseStrategy:(Lorg/hibernate/engine/jdbc/env/spi/IdentifierCaseStrategy;)V
+      11: aload_1
+      12: getstatic     #345                // Field org/hibernate/engine/jdbc/env/spi/IdentifierCaseStrategy.MIXED:Lorg/hibernate/engine/jdbc/env/spi/IdentifierCaseStrategy;
+      15: invokevirtual #347                // Method org/hibernate/engine/jdbc/env/spi/IdentifierHelperBuilder.setQuotedCaseStrategy:(Lorg/hibernate/engine/jdbc/env/spi/IdentifierCaseStrategy;)V
+      18: aload_0
+      19: aload_1
+      20: aload_2
+      21: invokespecial #348                // Method org/hibernate/dialect/Dialect.buildIdentifierHelper:(Lorg/hibernate/engine/jdbc/env/spi/IdentifierHelperBuilder;Ljava/sql/DatabaseMetaData;)Lorg/hibernate/engine/jdbc/env/spi/IdentifierHelper;
+      24: areturn
+
+  public org.hibernate.dialect.identity.IdentityColumnSupport getIdentityColumnSupport();
+    Code:
+       0: getstatic     #349                // Field org/hibernate/dialect/identity/MySQLIdentityColumnSupport.INSTANCE:Lorg/hibernate/dialect/identity/MySQLIdentityColumnSupport;
+       3: areturn
+
+  public boolean isJdbcLogWarningsEnabledByDefault();
+    Code:
+       0: iconst_0
+       1: ireturn
+
+  public boolean supportsCascadeDelete();
+    Code:
+       0: aload_0
+       1: getfield      #10                 // Field storageEngine:Lorg/hibernate/dialect/MySQLStorageEngine;
+       4: invokeinterface #350,  1          // InterfaceMethod org/hibernate/dialect/MySQLStorageEngine.supportsCascadeDelete:()Z
+       9: ireturn
+
+  public java.lang.String getTableTypeString();
+    Code:
+       0: aload_0
+       1: getfield      #10                 // Field storageEngine:Lorg/hibernate/dialect/MySQLStorageEngine;
+       4: ldc_w         #351                // String engine
+       7: invokeinterface #352,  2          // InterfaceMethod org/hibernate/dialect/MySQLStorageEngine.getTableTypeString:(Ljava/lang/String;)Ljava/lang/String;
+      12: areturn
+
+  public boolean hasSelfReferentialForeignKeyBug();
+    Code:
+       0: aload_0
+       1: getfield      #10                 // Field storageEngine:Lorg/hibernate/dialect/MySQLStorageEngine;
+       4: invokeinterface #353,  1          // InterfaceMethod org/hibernate/dialect/MySQLStorageEngine.hasSelfReferentialForeignKeyBug:()Z
+       9: ireturn
+
+  public boolean dropConstraints();
+    Code:
+       0: aload_0
+       1: getfield      #10                 // Field storageEngine:Lorg/hibernate/dialect/MySQLStorageEngine;
+       4: invokeinterface #354,  1          // InterfaceMethod org/hibernate/dialect/MySQLStorageEngine.dropConstraints:()Z
+       9: ireturn
+
+  protected org.hibernate.dialect.MySQLStorageEngine getDefaultMySQLStorageEngine();
+    Code:
+       0: getstatic     #46                 // Field org/hibernate/dialect/InnoDBStorageEngine.INSTANCE:Lorg/hibernate/dialect/MySQLStorageEngine;
+       3: areturn
+
+  public void appendLiteral(org.hibernate.sql.ast.spi.SqlAppender, java.lang.String);
+    Code:
+       0: aload_1
+       1: bipush        39
+       3: invokeinterface #279,  2          // InterfaceMethod org/hibernate/sql/ast/spi/SqlAppender.appendSql:(C)V
+       8: iconst_0
+       9: istore_3
+      10: iload_3
+      11: aload_2
+      12: invokevirtual #140                // Method java/lang/String.length:()I
+      15: if_icmpge     92
+      18: aload_2
+      19: iload_3
+      20: invokevirtual #355                // Method java/lang/String.charAt:(I)C
+      23: istore        4
+      25: iload         4
+      27: lookupswitch  { // 2
+                    39: 52
+                    92: 63
+               default: 78
+          }
+      52: aload_1
+      53: bipush        39
+      55: invokeinterface #279,  2          // InterfaceMethod org/hibernate/sql/ast/spi/SqlAppender.appendSql:(C)V
+      60: goto          78
+      63: aload_0
+      64: getfield      #19                 // Field noBackslashEscapesEnabled:Z
+      67: ifne          78
+      70: aload_1
+      71: bipush        92
+      73: invokeinterface #279,  2          // InterfaceMethod org/hibernate/sql/ast/spi/SqlAppender.appendSql:(C)V
+      78: aload_1
+      79: iload         4
+      81: invokeinterface #279,  2          // InterfaceMethod org/hibernate/sql/ast/spi/SqlAppender.appendSql:(C)V
+      86: iinc          3, 1
+      89: goto          10
+      92: aload_1
+      93: bipush        39
+      95: invokeinterface #279,  2          // InterfaceMethod org/hibernate/sql/ast/spi/SqlAppender.appendSql:(C)V
+     100: return
+
+  public void appendDatetimeFormat(org.hibernate.sql.ast.spi.SqlAppender, java.lang.String);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: invokestatic  #356                // Method datetimeFormat:(Ljava/lang/String;)Lorg/hibernate/dialect/Replacer;
+       5: invokevirtual #357                // Method org/hibernate/dialect/Replacer.result:()Ljava/lang/String;
+       8: invokeinterface #277,  2          // InterfaceMethod org/hibernate/sql/ast/spi/SqlAppender.appendSql:(Ljava/lang/String;)V
+      13: return
+
+  public static org.hibernate.dialect.Replacer datetimeFormat(java.lang.String);
+    Code:
+       0: new           #358                // class org/hibernate/dialect/Replacer
+       3: dup
+       4: aload_0
+       5: ldc_w         #359                // String \'
+       8: ldc           #213                // String
+      10: invokespecial #360                // Method org/hibernate/dialect/Replacer."<init>":(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+      13: ldc_w         #361                // String %
+      16: ldc_w         #362                // String %%
+      19: invokevirtual #363                // Method org/hibernate/dialect/Replacer.replace:(Ljava/lang/String;Ljava/lang/String;)Lorg/hibernate/dialect/Replacer;
+      22: ldc_w         #364                // String yyyy
+      25: ldc_w         #365                // String %Y
+      28: invokevirtual #363                // Method org/hibernate/dialect/Replacer.replace:(Ljava/lang/String;Ljava/lang/String;)Lorg/hibernate/dialect/Replacer;
+      31: ldc_w         #366                // String yyy
+      34: ldc_w         #365                // String %Y
+      37: invokevirtual #363                // Method org/hibernate/dialect/Replacer.replace:(Ljava/lang/String;Ljava/lang/String;)Lorg/hibernate/dialect/Replacer;
+      40: ldc_w         #367                // String yy
+      43: ldc_w         #368                // String %y
+      46: invokevirtual #363                // Method org/hibernate/dialect/Replacer.replace:(Ljava/lang/String;Ljava/lang/String;)Lorg/hibernate/dialect/Replacer;
+      49: ldc_w         #369                // String y
+      52: ldc_w         #365                // String %Y
+      55: invokevirtual #363                // Method org/hibernate/dialect/Replacer.replace:(Ljava/lang/String;Ljava/lang/String;)Lorg/hibernate/dialect/Replacer;
+      58: ldc_w         #370                // String MMMM
+      61: ldc_w         #371                // String %M
+      64: invokevirtual #363                // Method org/hibernate/dialect/Replacer.replace:(Ljava/lang/String;Ljava/lang/String;)Lorg/hibernate/dialect/Replacer;
+      67: ldc_w         #372                // String MMM
+      70: ldc_w         #373                // String %b
+      73: invokevirtual #363                // Method org/hibernate/dialect/Replacer.replace:(Ljava/lang/String;Ljava/lang/String;)Lorg/hibernate/dialect/Replacer;
+      76: ldc_w         #374                // String MM
+      79: ldc_w         #375                // String %m
+      82: invokevirtual #363                // Method org/hibernate/dialect/Replacer.replace:(Ljava/lang/String;Ljava/lang/String;)Lorg/hibernate/dialect/Replacer;
+      85: ldc_w         #376                // String M
+      88: ldc_w         #377                // String %c
+      91: invokevirtual #363                // Method org/hibernate/dialect/Replacer.replace:(Ljava/lang/String;Ljava/lang/String;)Lorg/hibernate/dialect/Replacer;
+      94: ldc_w         #378                // String ww
+      97: ldc_w         #379                // String %v
+     100: invokevirtual #363                // Method org/hibernate/dialect/Replacer.replace:(Ljava/lang/String;Ljava/lang/String;)Lorg/hibernate/dialect/Replacer;
+     103: ldc_w         #380                // String w
+     106: ldc_w         #379                // String %v
+     109: invokevirtual #363                // Method org/hibernate/dialect/Replacer.replace:(Ljava/lang/String;Ljava/lang/String;)Lorg/hibernate/dialect/Replacer;
+     112: ldc_w         #381                // String YYYY
+     115: ldc_w         #382                // String %x
+     118: invokevirtual #363                // Method org/hibernate/dialect/Replacer.replace:(Ljava/lang/String;Ljava/lang/String;)Lorg/hibernate/dialect/Replacer;
+     121: ldc_w         #383                // String YYY
+     124: ldc_w         #382                // String %x
+     127: invokevirtual #363                // Method org/hibernate/dialect/Replacer.replace:(Ljava/lang/String;Ljava/lang/String;)Lorg/hibernate/dialect/Replacer;
+     130: ldc_w         #384                // String YY
+     133: ldc_w         #382                // String %x
+     136: invokevirtual #363                // Method org/hibernate/dialect/Replacer.replace:(Ljava/lang/String;Ljava/lang/String;)Lorg/hibernate/dialect/Replacer;
+     139: ldc_w         #385                // String Y
+     142: ldc_w         #382                // String %x
+     145: invokevirtual #363                // Method org/hibernate/dialect/Replacer.replace:(Ljava/lang/String;Ljava/lang/String;)Lorg/hibernate/dialect/Replacer;
+     148: ldc_w         #386                // String EEEE
+     151: ldc_w         #387                // String %W
+     154: invokevirtual #363                // Method org/hibernate/dialect/Replacer.replace:(Ljava/lang/String;Ljava/lang/String;)Lorg/hibernate/dialect/Replacer;
+     157: ldc_w         #388                // String EEE
+     160: ldc_w         #389                // String %a
+     163: invokevirtual #363                // Method org/hibernate/dialect/Replacer.replace:(Ljava/lang/String;Ljava/lang/String;)Lorg/hibernate/dialect/Replacer;
+     166: ldc_w         #390                // String ee
+     169: ldc_w         #391                // String %w
+     172: invokevirtual #363                // Method org/hibernate/dialect/Replacer.replace:(Ljava/lang/String;Ljava/lang/String;)Lorg/hibernate/dialect/Replacer;
+     175: ldc_w         #392                // String e
+     178: ldc_w         #391                // String %w
+     181: invokevirtual #363                // Method org/hibernate/dialect/Replacer.replace:(Ljava/lang/String;Ljava/lang/String;)Lorg/hibernate/dialect/Replacer;
+     184: ldc_w         #393                // String dd
+     187: ldc_w         #394                // String %d
+     190: invokevirtual #363                // Method org/hibernate/dialect/Replacer.replace:(Ljava/lang/String;Ljava/lang/String;)Lorg/hibernate/dialect/Replacer;
+     193: ldc_w         #395                // String d
+     196: ldc_w         #396                // String %e
+     199: invokevirtual #363                // Method org/hibernate/dialect/Replacer.replace:(Ljava/lang/String;Ljava/lang/String;)Lorg/hibernate/dialect/Replacer;
+     202: ldc_w         #397                // String DDD
+     205: ldc_w         #398                // String %j
+     208: invokevirtual #363                // Method org/hibernate/dialect/Replacer.replace:(Ljava/lang/String;Ljava/lang/String;)Lorg/hibernate/dialect/Replacer;
+     211: ldc_w         #399                // String DD
+     214: ldc_w         #398                // String %j
+     217: invokevirtual #363                // Method org/hibernate/dialect/Replacer.replace:(Ljava/lang/String;Ljava/lang/String;)Lorg/hibernate/dialect/Replacer;
+     220: ldc_w         #400                // String D
+     223: ldc_w         #398                // String %j
+     226: invokevirtual #363                // Method org/hibernate/dialect/Replacer.replace:(Ljava/lang/String;Ljava/lang/String;)Lorg/hibernate/dialect/Replacer;
+     229: ldc_w         #401                // String a
+     232: ldc_w         #402                // String %p
+     235: invokevirtual #363                // Method org/hibernate/dialect/Replacer.replace:(Ljava/lang/String;Ljava/lang/String;)Lorg/hibernate/dialect/Replacer;
+     238: ldc_w         #403                // String hh
+     241: ldc_w         #404                // String %I
+     244: invokevirtual #363                // Method org/hibernate/dialect/Replacer.replace:(Ljava/lang/String;Ljava/lang/String;)Lorg/hibernate/dialect/Replacer;
+     247: ldc_w         #405                // String HH
+     250: ldc_w         #406                // String %H
+     253: invokevirtual #363                // Method org/hibernate/dialect/Replacer.replace:(Ljava/lang/String;Ljava/lang/String;)Lorg/hibernate/dialect/Replacer;
+     256: ldc_w         #407                // String h
+     259: ldc_w         #408                // String %l
+     262: invokevirtual #363                // Method org/hibernate/dialect/Replacer.replace:(Ljava/lang/String;Ljava/lang/String;)Lorg/hibernate/dialect/Replacer;
+     265: ldc_w         #409                // String H
+     268: ldc_w         #410                // String %k
+     271: invokevirtual #363                // Method org/hibernate/dialect/Replacer.replace:(Ljava/lang/String;Ljava/lang/String;)Lorg/hibernate/dialect/Replacer;
+     274: ldc_w         #411                // String mm
+     277: ldc_w         #412                // String %i
+     280: invokevirtual #363                // Method org/hibernate/dialect/Replacer.replace:(Ljava/lang/String;Ljava/lang/String;)Lorg/hibernate/dialect/Replacer;
+     283: ldc_w         #413                // String m
+     286: ldc_w         #412                // String %i
+     289: invokevirtual #363                // Method org/hibernate/dialect/Replacer.replace:(Ljava/lang/String;Ljava/lang/String;)Lorg/hibernate/dialect/Replacer;
+     292: ldc_w         #414                // String ss
+     295: ldc_w         #415                // String %S
+     298: invokevirtual #363                // Method org/hibernate/dialect/Replacer.replace:(Ljava/lang/String;Ljava/lang/String;)Lorg/hibernate/dialect/Replacer;
+     301: ldc_w         #416                // String s
+     304: ldc_w         #415                // String %S
+     307: invokevirtual #363                // Method org/hibernate/dialect/Replacer.replace:(Ljava/lang/String;Ljava/lang/String;)Lorg/hibernate/dialect/Replacer;
+     310: ldc_w         #417                // String SSSSSS
+     313: ldc_w         #418                // String %f
+     316: invokevirtual #363                // Method org/hibernate/dialect/Replacer.replace:(Ljava/lang/String;Ljava/lang/String;)Lorg/hibernate/dialect/Replacer;
+     319: ldc_w         #419                // String SSSSS
+     322: ldc_w         #418                // String %f
+     325: invokevirtual #363                // Method org/hibernate/dialect/Replacer.replace:(Ljava/lang/String;Ljava/lang/String;)Lorg/hibernate/dialect/Replacer;
+     328: ldc_w         #420                // String SSSS
+     331: ldc_w         #418                // String %f
+     334: invokevirtual #363                // Method org/hibernate/dialect/Replacer.replace:(Ljava/lang/String;Ljava/lang/String;)Lorg/hibernate/dialect/Replacer;
+     337: ldc_w         #421                // String SSS
+     340: ldc_w         #418                // String %f
+     343: invokevirtual #363                // Method org/hibernate/dialect/Replacer.replace:(Ljava/lang/String;Ljava/lang/String;)Lorg/hibernate/dialect/Replacer;
+     346: ldc_w         #422                // String SS
+     349: ldc_w         #418                // String %f
+     352: invokevirtual #363                // Method org/hibernate/dialect/Replacer.replace:(Ljava/lang/String;Ljava/lang/String;)Lorg/hibernate/dialect/Replacer;
+     355: ldc_w         #423                // String S
+     358: ldc_w         #418                // String %f
+     361: invokevirtual #363                // Method org/hibernate/dialect/Replacer.replace:(Ljava/lang/String;Ljava/lang/String;)Lorg/hibernate/dialect/Replacer;
+     364: areturn
+
+  private java.lang.String withTimeout(java.lang.String, int);
+    Code:
+       0: iload_2
+       1: tableswitch   { // -2 to 0
+                    -2: 46
+                    -1: 64
+                     0: 28
+               default: 66
+          }
+      28: aload_0
+      29: invokevirtual #424                // Method supportsNoWait:()Z
+      32: ifeq          44
+      35: aload_1
+      36: invokedynamic #425,  0            // InvokeDynamic #9:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      41: goto          45
+      44: aload_1
+      45: areturn
+      46: aload_0
+      47: invokevirtual #426                // Method supportsSkipLocked:()Z
+      50: ifeq          62
+      53: aload_1
+      54: invokedynamic #427,  0            // InvokeDynamic #10:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      59: goto          63
+      62: aload_1
+      63: areturn
+      64: aload_1
+      65: areturn
+      66: aload_0
+      67: invokevirtual #428                // Method supportsWait:()Z
+      70: ifeq          87
+      73: aload_1
+      74: aload_0
+      75: iload_2
+      76: invokevirtual #429                // Method getTimeoutInSeconds:(I)I
+      79: invokedynamic #430,  0            // InvokeDynamic #11:makeConcatWithConstants:(Ljava/lang/String;I)Ljava/lang/String;
+      84: goto          88
+      87: aload_1
+      88: areturn
+
+  public java.lang.String getWriteLockString(int);
+    Code:
+       0: aload_0
+       1: aload_0
+       2: invokevirtual #431                // Method getForUpdateString:()Ljava/lang/String;
+       5: iload_1
+       6: invokevirtual #432                // Method withTimeout:(Ljava/lang/String;I)Ljava/lang/String;
+       9: areturn
+
+  public java.lang.String getWriteLockString(java.lang.String, int);
+    Code:
+       0: aload_0
+       1: aload_0
+       2: aload_1
+       3: invokevirtual #433                // Method getForUpdateString:(Ljava/lang/String;)Ljava/lang/String;
+       6: iload_2
+       7: invokevirtual #432                // Method withTimeout:(Ljava/lang/String;I)Ljava/lang/String;
+      10: areturn
+
+  public java.lang.String getReadLockString(int);
+    Code:
+       0: aload_0
+       1: aload_0
+       2: invokevirtual #434                // Method supportsForShare:()Z
+       5: ifeq          14
+       8: ldc_w         #435                // String  for share
+      11: goto          17
+      14: ldc_w         #436                // String  lock in share mode
+      17: iload_1
+      18: invokevirtual #432                // Method withTimeout:(Ljava/lang/String;I)Ljava/lang/String;
+      21: areturn
+
+  public java.lang.String getReadLockString(java.lang.String, int);
+    Code:
+       0: aload_0
+       1: invokevirtual #437                // Method supportsAliasLocks:()Z
+       4: ifeq          26
+       7: aload_0
+       8: invokevirtual #434                // Method supportsForShare:()Z
+      11: ifeq          26
+      14: aload_0
+      15: aload_1
+      16: invokedynamic #438,  0            // InvokeDynamic #12:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      21: iload_2
+      22: invokevirtual #432                // Method withTimeout:(Ljava/lang/String;I)Ljava/lang/String;
+      25: areturn
+      26: aload_0
+      27: iload_2
+      28: invokevirtual #439                // Method getReadLockString:(I)Ljava/lang/String;
+      31: areturn
+
+  public java.lang.String getForUpdateSkipLockedString();
+    Code:
+       0: aload_0
+       1: invokevirtual #426                // Method supportsSkipLocked:()Z
+       4: ifeq          13
+       7: ldc_w         #440                // String  for update skip locked
+      10: goto          17
+      13: aload_0
+      14: invokevirtual #431                // Method getForUpdateString:()Ljava/lang/String;
+      17: areturn
+
+  public java.lang.String getForUpdateSkipLockedString(java.lang.String);
+    Code:
+       0: aload_0
+       1: invokevirtual #426                // Method supportsSkipLocked:()Z
+       4: ifeq          27
+       7: aload_0
+       8: invokevirtual #437                // Method supportsAliasLocks:()Z
+      11: ifeq          27
+      14: aload_0
+      15: aload_1
+      16: invokevirtual #433                // Method getForUpdateString:(Ljava/lang/String;)Ljava/lang/String;
+      19: invokedynamic #427,  0            // InvokeDynamic #10:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      24: goto          31
+      27: aload_0
+      28: invokevirtual #441                // Method getForUpdateSkipLockedString:()Ljava/lang/String;
+      31: areturn
+
+  public java.lang.String getForUpdateNowaitString();
+    Code:
+       0: aload_0
+       1: invokevirtual #424                // Method supportsNoWait:()Z
+       4: ifeq          13
+       7: ldc_w         #442                // String  for update nowait
+      10: goto          17
+      13: aload_0
+      14: invokevirtual #431                // Method getForUpdateString:()Ljava/lang/String;
+      17: areturn
+
+  public java.lang.String getForUpdateNowaitString(java.lang.String);
+    Code:
+       0: aload_0
+       1: invokevirtual #424                // Method supportsNoWait:()Z
+       4: ifeq          27
+       7: aload_0
+       8: invokevirtual #437                // Method supportsAliasLocks:()Z
+      11: ifeq          27
+      14: aload_0
+      15: aload_1
+      16: invokevirtual #433                // Method getForUpdateString:(Ljava/lang/String;)Ljava/lang/String;
+      19: invokedynamic #425,  0            // InvokeDynamic #9:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      24: goto          31
+      27: aload_0
+      28: invokevirtual #443                // Method getForUpdateNowaitString:()Ljava/lang/String;
+      31: areturn
+
+  public java.lang.String getForUpdateString(java.lang.String);
+    Code:
+       0: aload_0
+       1: invokevirtual #437                // Method supportsAliasLocks:()Z
+       4: ifeq          16
+       7: aload_1
+       8: invokedynamic #444,  0            // InvokeDynamic #13:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      13: goto          20
+      16: aload_0
+      17: invokevirtual #431                // Method getForUpdateString:()Ljava/lang/String;
+      20: areturn
+
+  public boolean supportsOffsetInSubquery();
+    Code:
+       0: iconst_1
+       1: ireturn
+
+  public boolean supportsWindowFunctions();
+    Code:
+       0: aload_0
+       1: invokevirtual #14                 // Method getMySQLVersion:()Lorg/hibernate/dialect/DatabaseVersion;
+       4: bipush        8
+       6: iconst_0
+       7: iconst_2
+       8: invokeinterface #224,  4          // InterfaceMethod org/hibernate/dialect/DatabaseVersion.isSameOrAfter:(III)Z
+      13: ireturn
+
+  public boolean supportsLateral();
+    Code:
+       0: aload_0
+       1: invokevirtual #14                 // Method getMySQLVersion:()Lorg/hibernate/dialect/DatabaseVersion;
+       4: bipush        8
+       6: iconst_0
+       7: bipush        14
+       9: invokeinterface #224,  4          // InterfaceMethod org/hibernate/dialect/DatabaseVersion.isSameOrAfter:(III)Z
+      14: ireturn
+
+  public boolean supportsRecursiveCTE();
+    Code:
+       0: aload_0
+       1: invokevirtual #14                 // Method getMySQLVersion:()Lorg/hibernate/dialect/DatabaseVersion;
+       4: bipush        8
+       6: iconst_0
+       7: bipush        14
+       9: invokeinterface #224,  4          // InterfaceMethod org/hibernate/dialect/DatabaseVersion.isSameOrAfter:(III)Z
+      14: ireturn
+
+  public boolean supportsSkipLocked();
+    Code:
+       0: iconst_1
+       1: ireturn
+
+  public boolean supportsNoWait();
+    Code:
+       0: iconst_1
+       1: ireturn
+
+  public boolean supportsWait();
+    Code:
+       0: iconst_0
+       1: ireturn
+
+  public org.hibernate.dialect.RowLockStrategy getWriteRowLockStrategy();
+    Code:
+       0: aload_0
+       1: invokevirtual #437                // Method supportsAliasLocks:()Z
+       4: ifeq          13
+       7: getstatic     #445                // Field org/hibernate/dialect/RowLockStrategy.TABLE:Lorg/hibernate/dialect/RowLockStrategy;
+      10: goto          16
+      13: getstatic     #446                // Field org/hibernate/dialect/RowLockStrategy.NONE:Lorg/hibernate/dialect/RowLockStrategy;
+      16: areturn
+
+  protected void registerDefaultKeywords();
+    Code:
+       0: aload_0
+       1: invokespecial #447                // Method org/hibernate/dialect/Dialect.registerDefaultKeywords:()V
+       4: aload_0
+       5: ldc_w         #448                // String key
+       8: invokevirtual #449                // Method registerKeyword:(Ljava/lang/String;)V
+      11: return
+
+  boolean supportsForShare();
+    Code:
+       0: iconst_1
+       1: ireturn
+
+  boolean supportsAliasLocks();
+    Code:
+       0: iconst_1
+       1: ireturn
+
+  public org.hibernate.dialect.FunctionalDependencyAnalysisSupport getFunctionalDependencyAnalysisSupport();
+    Code:
+       0: getstatic     #450                // Field org/hibernate/dialect/FunctionalDependencyAnalysisSupportImpl.TABLE_GROUP:Lorg/hibernate/dialect/FunctionalDependencyAnalysisSupportImpl;
+       3: areturn
+
+  public boolean canDisableConstraints();
+    Code:
+       0: iconst_1
+       1: ireturn
+
+  public java.lang.String getDisableConstraintsStatement();
+    Code:
+       0: ldc_w         #451                // String set foreign_key_checks = 0
+       3: areturn
+
+  public java.lang.String getEnableConstraintsStatement();
+    Code:
+       0: ldc_w         #452                // String set foreign_key_checks = 1
+       3: areturn
+
+  public org.hibernate.dialect.DmlTargetColumnQualifierSupport getDmlTargetColumnQualifierSupport();
+    Code:
+       0: getstatic     #453                // Field org/hibernate/dialect/DmlTargetColumnQualifierSupport.TABLE_ALIAS:Lorg/hibernate/dialect/DmlTargetColumnQualifierSupport;
+       3: areturn
+
+  public boolean supportsFromClauseInUpdate();
+    Code:
+       0: iconst_1
+       1: ireturn
+
+  public java.lang.String getDual();
+    Code:
+       0: ldc_w         #454                // String dual
+       3: areturn
+
+  public boolean supportsBindingNullSqlTypeForSetNull();
+    Code:
+       0: iconst_1
+       1: ireturn
+
+  private org.hibernate.JDBCException lambda$buildSQLExceptionConversionDelegate$3(java.sql.SQLException, java.lang.String, java.lang.String);
+    Code:
+       0: aload_1
+       1: invokevirtual #455                // Method java/sql/SQLException.getErrorCode:()I
+       4: lookupswitch  { // 5
+                  1062: 78
+                  1205: 56
+                  1206: 67
+                  1207: 67
+                  3572: 56
+               default: 106
+          }
+      56: new           #456                // class org/hibernate/PessimisticLockException
+      59: dup
+      60: aload_2
+      61: aload_1
+      62: aload_3
+      63: invokespecial #457                // Method org/hibernate/PessimisticLockException."<init>":(Ljava/lang/String;Ljava/sql/SQLException;Ljava/lang/String;)V
+      66: areturn
+      67: new           #458                // class org/hibernate/exception/LockAcquisitionException
+      70: dup
+      71: aload_2
+      72: aload_1
+      73: aload_3
+      74: invokespecial #459                // Method org/hibernate/exception/LockAcquisitionException."<init>":(Ljava/lang/String;Ljava/sql/SQLException;Ljava/lang/String;)V
+      77: areturn
+      78: aload_0
+      79: invokevirtual #460                // Method getViolatedConstraintNameExtractor:()Lorg/hibernate/exception/spi/ViolatedConstraintNameExtractor;
+      82: aload_1
+      83: invokeinterface #461,  2          // InterfaceMethod org/hibernate/exception/spi/ViolatedConstraintNameExtractor.extractConstraintName:(Ljava/sql/SQLException;)Ljava/lang/String;
+      88: astore        4
+      90: new           #462                // class org/hibernate/exception/ConstraintViolationException
+      93: dup
+      94: aload_2
+      95: aload_1
+      96: aload_3
+      97: getstatic     #463                // Field org/hibernate/exception/ConstraintViolationException$ConstraintKind.UNIQUE:Lorg/hibernate/exception/ConstraintViolationException$ConstraintKind;
+     100: aload         4
+     102: invokespecial #464                // Method org/hibernate/exception/ConstraintViolationException."<init>":(Ljava/lang/String;Ljava/sql/SQLException;Ljava/lang/String;Lorg/hibernate/exception/ConstraintViolationException$ConstraintKind;Ljava/lang/String;)V
+     105: areturn
+     106: aload_1
+     107: invokestatic  #465                // Method org/hibernate/internal/util/JdbcExceptionHelper.extractSqlState:(Ljava/sql/SQLException;)Ljava/lang/String;
+     110: astore        4
+     112: aload         4
+     114: ifnull        238
+     117: aload         4
+     119: astore        5
+     121: iconst_m1
+     122: istore        6
+     124: aload         5
+     126: invokevirtual #117                // Method java/lang/String.hashCode:()I
+     129: lookupswitch  { // 2
+              49500725: 173
+              49530515: 156
+               default: 187
+          }
+     156: aload         5
+     158: ldc_w         #466                // String 41000
+     161: invokevirtual #119                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     164: ifeq          187
+     167: iconst_0
+     168: istore        6
+     170: goto          187
+     173: aload         5
+     175: ldc_w         #467                // String 40001
+     178: invokevirtual #119                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     181: ifeq          187
+     184: iconst_1
+     185: istore        6
+     187: iload         6
+     189: lookupswitch  { // 2
+                     0: 216
+                     1: 227
+               default: 238
+          }
+     216: new           #468                // class org/hibernate/exception/LockTimeoutException
+     219: dup
+     220: aload_2
+     221: aload_1
+     222: aload_3
+     223: invokespecial #469                // Method org/hibernate/exception/LockTimeoutException."<init>":(Ljava/lang/String;Ljava/sql/SQLException;Ljava/lang/String;)V
+     226: areturn
+     227: new           #458                // class org/hibernate/exception/LockAcquisitionException
+     230: dup
+     231: aload_2
+     232: aload_1
+     233: aload_3
+     234: invokespecial #459                // Method org/hibernate/exception/LockAcquisitionException."<init>":(Ljava/lang/String;Ljava/sql/SQLException;Ljava/lang/String;)V
+     237: areturn
+     238: aconst_null
+     239: areturn
+
+  private static java.lang.String lambda$getFallbackSqmInsertStrategy$2(java.lang.String);
+    Code:
+       0: aload_0
+       1: invokedynamic #470,  0            // InvokeDynamic #14:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       6: areturn
+
+  private static java.lang.String lambda$getFallbackSqmMutationStrategy$1(java.lang.String);
+    Code:
+       0: aload_0
+       1: invokedynamic #471,  0            // InvokeDynamic #15:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       6: areturn
+
+  private static java.lang.String lambda$static$0(java.sql.SQLException);
+    Code:
+       0: aload_0
+       1: invokestatic  #465                // Method org/hibernate/internal/util/JdbcExceptionHelper.extractSqlState:(Ljava/sql/SQLException;)Ljava/lang/String;
+       4: astore_1
+       5: aload_1
+       6: ifnull        46
+       9: aload_1
+      10: invokestatic  #28                 // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+      13: lookupswitch  { // 1
+                 23000: 32
+               default: 46
+          }
+      32: ldc_w         #472                // String  for key \'
+      35: ldc_w         #359                // String \'
+      38: aload_0
+      39: invokevirtual #473                // Method java/sql/SQLException.getMessage:()Ljava/lang/String;
+      42: invokestatic  #474                // Method org/hibernate/exception/spi/TemplatedViolatedConstraintNameExtractor.extractUsingTemplate:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      45: areturn
+      46: aconst_null
+      47: areturn
+
+  static {};
+    Code:
+       0: bipush        8
+       2: invokestatic  #29                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       5: invokestatic  #475                // InterfaceMethod org/hibernate/dialect/DatabaseVersion.make:(Ljava/lang/Integer;)Lorg/hibernate/dialect/DatabaseVersion;
+       8: putstatic     #2                  // Field MINIMUM_VERSION:Lorg/hibernate/dialect/DatabaseVersion;
+      11: new           #476                // class org/hibernate/exception/spi/TemplatedViolatedConstraintNameExtractor
+      14: dup
+      15: invokedynamic #477,  0            // InvokeDynamic #16:apply:()Ljava/util/function/Function;
+      20: invokespecial #478                // Method org/hibernate/exception/spi/TemplatedViolatedConstraintNameExtractor."<init>":(Ljava/util/function/Function;)V
+      23: putstatic     #306                // Field EXTRACTOR:Lorg/hibernate/exception/spi/ViolatedConstraintNameExtractor;
+      26: return
+}

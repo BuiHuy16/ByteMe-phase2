@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="org.example.OrderServiceTest" time="0.963" tests="13" errors="0" skipped="0" failures="0" flakes="0">
+  <testcase name="confirmIsPendingToConfirmedOnly" classname="org.example.OrderServiceTest" time="0.766" />
+  <testcase name="ownershipIsCheckedBeforeAnyMutation" classname="org.example.OrderServiceTest" time="0.027" />
+  <testcase name="checkoutUsesServerPricesInCartOrderAndClearsCartLast" classname="org.example.OrderServiceTest" time="0.025" />
+  <testcase name="customerListIsAlwaysScopedAndEmployeeDefaultsToActiveOrders" classname="org.example.OrderServiceTest" time="0.015" />
+  <testcase name="emptyCartOrFoodFailureNeverSavesOrClears" classname="org.example.OrderServiceTest" time="0.017" />
+  <testcase name="appliesOrderTypeRulesBeforeCallingCart" classname="org.example.OrderServiceTest" time="0.005" />
+  <testcase name="listRestoresPageIdOrderBeforeMappingAndCounting" classname="org.example.OrderServiceTest" time="0.007" />
+  <testcase name="everyStatusTransitionMatchesServingTypeAndConfirmationMetadata" classname="org.example.OrderServiceTest" time="0.037" />
+  <testcase name="deliveryKeepsTrimmedRecipientAndBlankNoteBecomesNull" classname="org.example.OrderServiceTest" time="0.004" />
+  <testcase name="listRejectsMissingUnexpectedAndDuplicateFetchedOrders" classname="org.example.OrderServiceTest" time="0.009" />
+  <testcase name="emptyPageSkipsBulkFetchButStillCounts" classname="org.example.OrderServiceTest" time="0.005" />
+  <testcase name="customerCanOnlyCancelPendingAndStockIsRestoredOnceInItemOrder" classname="org.example.OrderServiceTest" time="0.013" />
+  <testcase name="missingCartIsEmptyCartAndDoesNotTouchFoodsOrOrders" classname="org.example.OrderServiceTest" time="0.004" />
+</testsuite>

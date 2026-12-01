@@ -1,0 +1,114 @@
+{
+  "task_id" : "G4-A-01",
+  "source_sha" : "b10fbe6c7706f525ee5ef47a4c79fe71b0cbc72c",
+  "working_tree_patch_sha256" : "f65720ee6ccb05b1d5e4ce42d4d3a32902213de88ca73aa10b7f511495514e69",
+  "profile" : "TARGET_LOCK_CONTENTION",
+  "case" : "[2] failure=INSUFFICIENT",
+  "classification" : "LOCAL_VERIFIED_ROLLBACK",
+  "application_nowait_acceptance" : false,
+  "elapsed_budget_approval" : "PENDING_OD01",
+  "harness_failures" : [ ],
+  "events" : [ {
+    "actor" : "single",
+    "event" : "CALL cartService.getItemsForCheckoutLocked",
+    "elapsed_ns" : 78956810,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "single",
+    "event" : "CALL cartRepository.findByUserIdForUpdate",
+    "elapsed_ns" : 79178974,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "single",
+    "event" : "SQL select c1_0.id,c1_0.user_id from carts c1_0 where c1_0.user_id=? for update nowait",
+    "elapsed_ns" : 81427159,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "single",
+    "event" : "SQL select i1_0.cart_id,i1_0.id,i1_0.food_id,i1_0.quantity from cart_items i1_0 where i1_0.cart_id=? order by i1_0.id",
+    "elapsed_ns" : 85216944,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "single",
+    "event" : "CALL foodRepository.findAllByIdForUpdate",
+    "elapsed_ns" : 88513159,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "single",
+    "event" : "SQL select f1_0.id,f1_0.category_id,f1_0.description,f1_0.image_url,f1_0.name,f1_0.price,f1_0.status,f1_0.stock_quantity from foods f1_0 where f1_0.id in (?,?) order by f1_0.id for update nowait",
+    "elapsed_ns" : 91190832,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "single",
+    "event" : "ROLLBACK",
+    "elapsed_ns" : 97742981,
+    "connection_id" : 10,
+    "transaction_active" : true
+  } ],
+  "observations" : {
+    "before" : {
+      "foods" : [ {
+        "id" : 1,
+        "stock_quantity" : 10,
+        "status" : "ACTIVE",
+        "name" : "Phở bò tái",
+        "price" : 65000.00
+      }, {
+        "id" : 2,
+        "stock_quantity" : 0,
+        "status" : "ACTIVE",
+        "name" : "Phở gà",
+        "price" : 60000.00
+      } ],
+      "carts" : [ {
+        "user_id" : 4,
+        "food_id" : 1,
+        "quantity" : 3
+      }, {
+        "user_id" : 4,
+        "food_id" : 2,
+        "quantity" : 2
+      } ],
+      "orders" : [ ],
+      "items" : [ ]
+    },
+    "response" : {
+      "status" : 409,
+      "code" : "INSUFFICIENT_STOCK",
+      "cacheControl" : "no-store",
+      "body" : "{\"status\":409,\"code\":\"INSUFFICIENT_STOCK\",\"message\":\"Món \\\"Phở gà\\\" không đủ tồn kho.\",\"path\":\"/api/orders\",\"fieldErrors\":[]}"
+    },
+    "after" : {
+      "foods" : [ {
+        "id" : 1,
+        "stock_quantity" : 10,
+        "status" : "ACTIVE",
+        "name" : "Phở bò tái",
+        "price" : 65000.00
+      }, {
+        "id" : 2,
+        "stock_quantity" : 0,
+        "status" : "ACTIVE",
+        "name" : "Phở gà",
+        "price" : 60000.00
+      } ],
+      "carts" : [ {
+        "user_id" : 4,
+        "food_id" : 1,
+        "quantity" : 3
+      }, {
+        "user_id" : 4,
+        "food_id" : 2,
+        "quantity" : 2
+      } ],
+      "orders" : [ ],
+      "items" : [ ]
+    }
+  }
+}

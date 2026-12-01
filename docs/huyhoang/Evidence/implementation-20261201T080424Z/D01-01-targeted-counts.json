@@ -1,0 +1,9 @@
+[
+  {
+    "name": "org.example.FailClosedAuthorizationTest",
+    "tests": "79",
+    "failures": "3",
+    "errors": "0",
+    "skipped": "0"
+  }
+]

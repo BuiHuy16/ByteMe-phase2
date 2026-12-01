@@ -1,0 +1,8 @@
+{
+  "ref": "5323603",
+  "source_sha": "53236033061e48d4e233895e65c04e8bc9675591",
+  "extraction_command": "git archive 53236033061e48d4e233895e65c04e8bc9675591 src pom.xml mvnw .mvn",
+  "artifact_sha256": "f3c5349d8cb4409a2a43b767ee4693de1b5188d926a95bfe218593729080cc1f",
+  "snapshot_root": "target/hardening-20261201T061747Z/snapshot-B01",
+  "tracked_source_changes": false
+}

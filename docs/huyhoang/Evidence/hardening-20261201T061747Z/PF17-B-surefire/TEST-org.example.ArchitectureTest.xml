@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="org.example.ArchitectureTest" time="3.133" tests="5" errors="0" skipped="0" failures="1" flakes="0">
+  <testcase name="servicesDoNotDependOnControllers" classname="org.example.ArchitectureTest" time="0.196">
+    <system-out>13:24:40.051 [main] INFO com.tngtech.archunit.core.PluginLoader -- Detected Java version 21.0.12.1
+</system-out>
+  </testcase>
+  <testcase name="businessLayerDoesNotUseWebFrameworkOrDatabaseLibraries" classname="org.example.ArchitectureTest" time="0.02">
+    <failure message="Architecture Violation [Priority: MEDIUM] - Rule 'no classes that reside in a package '..service..' should depend on classes that reside in any package ['org.springframework.web..', 'org.springframework.http..', 'jakarta.servlet..', 'org.springframework.data..', 'org.springframework.jdbc..', 'org.springframework.orm..', 'jakarta.persistence..', 'org.hibernate..', 'java.sql..'], because tầng nghiệp vụ không import framework web hay thư viện DB (docs/2026.md)' was violated (1 times):&#10;Method &lt;org.example.service.OrderService.list(long, org.example.shared.api.Role, org.example.entity.OrderStatus, org.example.entity.OrderType, int, int)&gt; calls method &lt;org.springframework.data.domain.PageRequest.of(int, int)&gt; in (OrderService.java:88)" type="java.lang.AssertionError">java.lang.AssertionError: 
+Architecture Violation [Priority: MEDIUM] - Rule 'no classes that reside in a package '..service..' should depend on classes that reside in any package ['org.springframework.web..', 'org.springframework.http..', 'jakarta.servlet..', 'org.springframework.data..', 'org.springframework.jdbc..', 'org.springframework.orm..', 'jakarta.persistence..', 'org.hibernate..', 'java.sql..'], because tầng nghiệp vụ không import framework web hay thư viện DB (docs/2026.md)' was violated (1 times):
+Method &lt;org.example.service.OrderService.list(long, org.example.shared.api.Role, org.example.entity.OrderStatus, org.example.entity.OrderType, int, int)&gt; calls method &lt;org.springframework.data.domain.PageRequest.of(int, int)&gt; in (OrderService.java:88)
+	at com.tngtech.archunit.lang.ArchRule$Assertions.assertNoViolation(ArchRule.java:94)
+	at com.tngtech.archunit.lang.ArchRule$Assertions.check(ArchRule.java:86)
+	at com.tngtech.archunit.lang.ArchRule$Factory$SimpleArchRule.check(ArchRule.java:165)
+	at org.example.ArchitectureTest.businessLayerDoesNotUseWebFrameworkOrDatabaseLibraries(ArchitectureTest.java:24)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+</failure>
+  </testcase>
+  <testcase name="businessLayerDoesNotCallJpaSpecificRepositoryMethods" classname="org.example.ArchitectureTest" time="0.033" />
+  <testcase name="repositoriesDoNotDependOnControllers" classname="org.example.ArchitectureTest" time="0.015" />
+  <testcase name="controllersGoThroughServices" classname="org.example.ArchitectureTest" time="0.012" />
+</testsuite>

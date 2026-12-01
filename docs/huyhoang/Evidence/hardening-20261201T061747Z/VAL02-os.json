@@ -1,0 +1,18 @@
+{
+  "evidence_id": "VAL02",
+  "related_task_ids": [
+    "G4-A-01",
+    "G4-D-01"
+  ],
+  "source_sha": "b10fbe6c7706f525ee5ef47a4c79fe71b0cbc72c",
+  "working_tree": "same main;documentation-only changes and ignored generated target",
+  "environment": "host OS allowlist",
+  "exact_command": "python3 -c 'from pathlib import Path;lines=Path('\"'\"'/etc/os-release'\"'\"').read_text().splitlines();print('\"'\"'\\n'\"'\"'.join(l for l in lines if l.startswith(('\"'\"'PRETTY_NAME='\"'\"','\"'\"'VERSION_ID='\"'\"','\"'\"'ID='\"'\"'))))'",
+  "started_utc": "2026-12-01T07:02:43.520630+00:00",
+  "ended_utc": "2026-12-01T07:02:43.646303+00:00",
+  "exit_code": 0,
+  "artifact": "docs/huyhoang/Evidence/hardening-20261201T061747Z/VAL02-os.log",
+  "result": "OS observed",
+  "limitations": "No Kaggle comparability claim",
+  "reviewer_status": "PENDING"
+}

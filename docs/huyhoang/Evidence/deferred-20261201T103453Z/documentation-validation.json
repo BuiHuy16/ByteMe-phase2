@@ -1,0 +1,35 @@
+{
+  "timestamp_utc": "2026-12-01T10:58:17.654024+00:00",
+  "command": "python3 target/deferred_finish.py",
+  "markdown_files": 52,
+  "primary": 30,
+  "reviewer": 39,
+  "task_count": 69,
+  "missing_coverage": {
+    "rtm": [],
+    "ledger": [],
+    "readiness": [],
+    "acceptance": []
+  },
+  "dependency_edges": 123,
+  "cycles": [],
+  "broken_links": [],
+  "unbalanced_fences": [],
+  "whitespace": [],
+  "credential_patterns": [],
+  "old_manifests": [
+    {
+      "directory": "docs/huyhoang/Evidence/hardening-20261201T061747Z",
+      "manifest_entries": 77,
+      "mismatches": 0
+    },
+    {
+      "directory": "docs/huyhoang/Evidence/implementation-20261201T080424Z",
+      "manifest_entries": 153,
+      "mismatches": 0
+    }
+  ],
+  "scope_checks": false,
+  "limitations": "Path/coverage/AC/DAG/fence/credential-pattern validation plus manual source/test/method ownership review. Not a semantic proof of every natural-language statement or final architecture acceptance.",
+  "exit_code": 0
+}

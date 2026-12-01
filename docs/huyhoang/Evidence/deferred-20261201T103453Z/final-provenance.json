@@ -1,0 +1,134 @@
+{
+  "timestamp_utc": "2026-12-01T10:58:14.558587+00:00",
+  "mode": "DEFERRED_HUMAN_REVIEW",
+  "official_workflow_changed": false,
+  "official_acceptance_new": 0,
+  "java_home": "/home/hoang/ByteMe-phase2/target/hardening-20261201T061747Z/jdk21",
+  "source_base": "b10fbe6c7706f525ee5ef47a4c79fe71b0cbc72c",
+  "worktrees": {
+    "A": {
+      "path": "/home/hoang/ByteMe-phase2",
+      "branch": "feature/g4-a-pessimistic-locking",
+      "sha": "b10fbe6c7706f525ee5ef47a4c79fe71b0cbc72c",
+      "git_status": " M src/main/java/org/example/repository/CartRepository.java\n M src/main/java/org/example/repository/FoodRepository.java\n M src/main/java/org/example/repository/OrderRepository.java\n M src/main/java/org/example/service/CartService.java\n M src/main/java/org/example/service/FoodService.java\n M src/main/java/org/example/service/OrderService.java\n M src/main/resources/static/openapi.yaml\n M src/test/java/org/example/FoodServiceTest.java\n M src/test/java/org/example/OrderServiceTest.java\n?? docs.zip\n?? docs/huyhoang.zip\n?? docs/huyhoang/\n?? src/test/java/org/example/FoodBatchStockTest.java\n?? src/test/java/org/example/OrderConcurrencyIntegrationTest.java\n?? src/test/java/org/example/OrderMutationBatchTest.java\n?? src/test/java/org/example/RepositoryNowaitIntegrationTest.java\n",
+      "files_changed": [
+        "src/main/java/org/example/repository/CartRepository.java",
+        "src/main/java/org/example/repository/FoodRepository.java",
+        "src/main/java/org/example/repository/OrderRepository.java",
+        "src/main/java/org/example/service/CartService.java",
+        "src/main/java/org/example/service/FoodService.java",
+        "src/main/java/org/example/service/OrderService.java",
+        "src/main/resources/static/openapi.yaml",
+        "src/test/java/org/example/FoodServiceTest.java",
+        "src/test/java/org/example/OrderServiceTest.java",
+        "src/test/java/org/example/FoodBatchStockTest.java",
+        "src/test/java/org/example/OrderConcurrencyIntegrationTest.java",
+        "src/test/java/org/example/OrderMutationBatchTest.java",
+        "src/test/java/org/example/RepositoryNowaitIntegrationTest.java"
+      ],
+      "file_sha256": {
+        "src/main/java/org/example/repository/CartRepository.java": "8f83cbe24ff837b233f9401a5b1698dc1a6443a047f3cf50311e552ffd2ad0e6",
+        "src/main/java/org/example/repository/FoodRepository.java": "19718fc26c8108bcb7bd50a664e65274c5f118535165168726e7d347a7032a5a",
+        "src/main/java/org/example/repository/OrderRepository.java": "5a4ae6d230a22cfd2fe3aa4d1ff50263061f1507f6becbfa1d803169cf3afae0",
+        "src/main/java/org/example/service/CartService.java": "bfb9aaefe9f58c77d1733242e70ca1022f2f36559af5c22e72ba02afe749cadb",
+        "src/main/java/org/example/service/FoodService.java": "64ce2cbbd2cfc743c8ec31de9781274deede7b3883069811b24f1412c2295aaf",
+        "src/main/java/org/example/service/OrderService.java": "849fc177cbefc6b60eef5dcc6ad177308b2e358ad4683ef4092812e9000ebbef",
+        "src/main/resources/static/openapi.yaml": "a17b6dab961b38ccf95b49034ace92fda7ba25d11bc0586ff92ae30453c9f845",
+        "src/test/java/org/example/FoodServiceTest.java": "d53c8987ce35ae37104eef70d9b79863cde16662930810d4bd18784d17c9721d",
+        "src/test/java/org/example/OrderServiceTest.java": "70e44ad1bd04c6259a99891393675f39cf4e5b83bcf5d95c42e0bfa9f54422b6",
+        "src/test/java/org/example/FoodBatchStockTest.java": "76fc08bfbdb904bc10adaa46b554c9d0a16f8f32f0e5f871644c24189e1c52bc",
+        "src/test/java/org/example/OrderConcurrencyIntegrationTest.java": "691b46d9478036a3f7beaf7f008f7ddf8e488cf510187aec628a8e0f5f889eb8",
+        "src/test/java/org/example/OrderMutationBatchTest.java": "9a0f25401930efe1ca106928aaf5367da31ebf1cc26e095ff1fcd019c43423cc",
+        "src/test/java/org/example/RepositoryNowaitIntegrationTest.java": "dfb39a6c5b91a547b34478f80b039d63a9755af6743f284bcd5c65a035b3f964"
+      },
+      "patch_sha256": "f4385276d280994deaea66985771495c31e6ce724eda4b1186faf0642b711ad6",
+      "tested_source_still_matches": true
+    },
+    "D": {
+      "path": "/home/hoang/ByteMe-phase2-worktrees/g4-d",
+      "branch": "feature/g4-d-fail-closed-authorization",
+      "sha": "b10fbe6c7706f525ee5ef47a4c79fe71b0cbc72c",
+      "git_status": " M src/main/java/org/example/config/SecurityConfiguration.java\n?? src/test/java/org/example/FailClosedAuthorizationTest.java\n",
+      "files_changed": [
+        "src/main/java/org/example/config/SecurityConfiguration.java",
+        "src/test/java/org/example/FailClosedAuthorizationTest.java"
+      ],
+      "file_sha256": {
+        "src/main/java/org/example/config/SecurityConfiguration.java": "20c7e7c009af5ce9e0896ca853a994f50b10200b8a5811b8c2788ee997bac85a",
+        "src/test/java/org/example/FailClosedAuthorizationTest.java": "851c0462c9b2fe4d1f918577f6bd69d5e653c5494b1343c105fdf620a5a1440f"
+      },
+      "patch_sha256": "b13ed478591705f96f39b1f6c3fd81ee316547f923642c34b3e15217585f2c2a",
+      "tested_source_still_matches": true
+    }
+  },
+  "archive_hash_drift": [],
+  "intentional_tracked_changes": [
+    "src/main/java/org/example/repository/CartRepository.java",
+    "src/main/java/org/example/repository/FoodRepository.java",
+    "src/main/java/org/example/repository/OrderRepository.java",
+    "src/main/java/org/example/service/CartService.java",
+    "src/main/java/org/example/service/FoodService.java",
+    "src/main/java/org/example/service/OrderService.java",
+    "src/main/resources/static/openapi.yaml",
+    "src/test/java/org/example/FoodServiceTest.java",
+    "src/test/java/org/example/OrderServiceTest.java"
+  ],
+  "scope_violation": false,
+  "old_manifests": [
+    {
+      "directory": "docs/huyhoang/Evidence/hardening-20261201T061747Z",
+      "manifest_entries": 77,
+      "mismatches": 0
+    },
+    {
+      "directory": "docs/huyhoang/Evidence/implementation-20261201T080424Z",
+      "manifest_entries": 153,
+      "mismatches": 0
+    }
+  ],
+  "docs_updated": [
+    "/home/hoang/ByteMe-phase2/docs/huyhoang/05_IMPLEMENTATION_READINESS_GATE.md",
+    "/home/hoang/ByteMe-phase2/docs/huyhoang/04_RISK_AND_BLOCKER_REGISTER.md",
+    "/home/hoang/ByteMe-phase2/docs/huyhoang/README.md",
+    "/home/hoang/ByteMe-phase2/docs/huyhoang/02_CURRENT_STATE_AND_GAP_ANALYSIS.md",
+    "/home/hoang/ByteMe-phase2/docs/huyhoang/VALIDATION_REPORT.md",
+    "/home/hoang/ByteMe-phase2/docs/huyhoang/IMPLEMENTATION_EXECUTION_LOG.md",
+    "/home/hoang/ByteMe-phase2/docs/huyhoang/00_MASTER_EXECUTION_PLAN.md",
+    "/home/hoang/ByteMe-phase2/docs/huyhoang/07_CODING_EXECUTION_PLAYBOOK.md",
+    "/home/hoang/ByteMe-phase2/docs/huyhoang/03_TASK_DEPENDENCY_AND_CRITICAL_PATH.md",
+    "/home/hoang/ByteMe-phase2/docs/huyhoang/06_OPEN_DECISION_REGISTER.md",
+    "/home/hoang/ByteMe-phase2/docs/huyhoang/G7/08_EMERGENCY_SUBMISSION_PROCEDURE.md",
+    "/home/hoang/ByteMe-phase2/docs/huyhoang/G7/07_FINAL_ACCEPTANCE_CHECKLIST.md",
+    "/home/hoang/ByteMe-phase2/docs/huyhoang/G7/04_QUALITY_ATTRIBUTE_ASSESSMENT.md",
+    "/home/hoang/ByteMe-phase2/docs/huyhoang/G7/01_ARCHITECTURE_IMPROVEMENT_REPORT.md",
+    "/home/hoang/ByteMe-phase2/docs/huyhoang/G7/02_ARCHITECTURE_DIAGRAMS.md",
+    "/home/hoang/ByteMe-phase2/docs/huyhoang/G7/05_DEMO_SCRIPT.md",
+    "/home/hoang/ByteMe-phase2/docs/huyhoang/G7/06_DEFENSE_QA.md",
+    "/home/hoang/ByteMe-phase2/docs/huyhoang/G7/03_REQUIREMENTS_TRACEABILITY_MATRIX.md",
+    "/home/hoang/ByteMe-phase2/docs/huyhoang/G6/01_BENCHMARK_INCIDENT_PROCEDURE.md",
+    "/home/hoang/ByteMe-phase2/docs/huyhoang/G6/02_CORRECTNESS_EVALUATION.md",
+    "/home/hoang/ByteMe-phase2/docs/huyhoang/G6/03_ADR_ACCEPTANCE_MATRIX.md",
+    "/home/hoang/ByteMe-phase2/docs/huyhoang/G5/04_CODE_FREEZE_REVIEW_CHECKLIST.md",
+    "/home/hoang/ByteMe-phase2/docs/huyhoang/G5/01_FULL_REGRESSION_PLAN.md",
+    "/home/hoang/ByteMe-phase2/docs/huyhoang/G5/03_FIX_AND_RETEST_PROCEDURE.md",
+    "/home/hoang/ByteMe-phase2/docs/huyhoang/G5/02_CONCURRENCY_VERIFICATION_PLAN.md",
+    "/home/hoang/ByteMe-phase2/docs/huyhoang/G4-D/07_PR_REVIEW_CHECKLIST.md",
+    "/home/hoang/ByteMe-phase2/docs/huyhoang/G4-D/06_AUTH_REGRESSION_AND_INTEGRATION.md",
+    "/home/hoang/ByteMe-phase2/docs/huyhoang/G4-D/04_IMPLEMENTATION_PLAN.md",
+    "/home/hoang/ByteMe-phase2/docs/huyhoang/G4-D/05_SECURITY_TEST_SPECIFICATION.md",
+    "/home/hoang/ByteMe-phase2/docs/huyhoang/G4-D/02_FAIL_CLOSED_SECURITY_DESIGN.md",
+    "/home/hoang/ByteMe-phase2/docs/huyhoang/Evidence/EVIDENCE_GAP_REGISTER.md",
+    "/home/hoang/ByteMe-phase2/docs/huyhoang/Evidence/EVIDENCE_INDEX.md",
+    "/home/hoang/ByteMe-phase2/docs/huyhoang/G4-A/05_CONCURRENCY_TEST_SPECIFICATION.md",
+    "/home/hoang/ByteMe-phase2/docs/huyhoang/G4-A/03_LOCK_ORDER_AND_TRANSACTION_DESIGN.md",
+    "/home/hoang/ByteMe-phase2/docs/huyhoang/G4-A/07_CONFLICT_HANDLING_API_CONTRACT.md",
+    "/home/hoang/ByteMe-phase2/docs/huyhoang/G4-A/08_REGRESSION_AND_ACCEPTANCE_PLAN.md",
+    "/home/hoang/ByteMe-phase2/docs/huyhoang/G4-A/09_PR_REVIEW_CHECKLIST.md",
+    "/home/hoang/ByteMe-phase2/docs/huyhoang/G4-A/04_IMPLEMENTATION_PLAN.md",
+    "/home/hoang/ByteMe-phase2/docs/huyhoang/G4-A/06_MYSQL_NO_WAIT_VERIFICATION.md",
+    "/home/hoang/ByteMe-phase2/docs/huyhoang/G4-A/02_PESSIMISTIC_LOCKING_DESIGN.md",
+    "/home/hoang/ByteMe-phase2/docs/huyhoang/Reviews/CROSS_PHASE_REVIEW_CHECKLIST.md",
+    "/home/hoang/ByteMe-phase2/docs/huyhoang/Reviews/G4-C_DEPENDENCY_BOUNDARIES_REVIEW.md",
+    "/home/hoang/ByteMe-phase2/docs/huyhoang/Reviews/G4-B_TWO_STEP_FETCHING_REVIEW.md"
+  ]
+}

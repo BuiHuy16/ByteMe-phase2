@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="org.example.DatabaseDesignTests" time="24.594" tests="10" errors="0" skipped="0" failures="0" flakes="0">
+  <testcase name="sampleDataCannotBeLoadedTwice" classname="org.example.DatabaseDesignTests" time="0.517">
+    <system-out>2026-12-01T17:45:51.250+07:00  INFO 663103 --- [byteme] [           main] tc.mysql:8.4                             : Creating container for image: mysql:8.4
+2026-12-01T17:45:51.426+07:00  INFO 663103 --- [byteme] [           main] tc.mysql:8.4                             : Container mysql:8.4 is starting: d40caea5e4bc4340987ccf57535658c04e1a619cbc039f8a0203fcaecd32f60b
+2026-12-01T17:45:51.917+07:00  INFO 663103 --- [byteme] [           main] tc.mysql:8.4                             : Waiting for database connection to become available at jdbc:mysql://localhost:32801/byteme_database_design using query 'SELECT 1'
+2026-12-01T17:46:10.351+07:00  INFO 663103 --- [byteme] [           main] tc.mysql:8.4                             : Container mysql:8.4 started in PT19.100749791S
+2026-12-01T17:46:10.352+07:00  INFO 663103 --- [byteme] [           main] tc.mysql:8.4                             : Container is started (JDBC URL: jdbc:mysql://localhost:32801/byteme_database_design)
+2026-12-01T17:46:10.355+07:00  INFO 663103 --- [byteme] [           main] org.testcontainers.ext.ScriptUtils       : Executing database script from db/schema.sql
+2026-12-01T17:46:10.720+07:00  INFO 663103 --- [byteme] [           main] org.testcontainers.ext.ScriptUtils       : Executed database script from db/schema.sql in 364 ms.
+</system-out>
+  </testcase>
+  <testcase name="cartLinesAndReferencesStayConsistent" classname="org.example.DatabaseDesignTests" time="0.114" />
+  <testcase name="demoPasswordsAreBcryptHashes" classname="org.example.DatabaseDesignTests" time="2.875" />
+  <testcase name="orderTypeIsExplicitAndSupportedPaymentsAreAccepted" classname="org.example.DatabaseDesignTests" time="0.068" />
+  <testcase name="namesAndAccountIdentifiersCannotBeDuplicated" classname="org.example.DatabaseDesignTests" time="0.051" />
+  <testcase name="changingTheMenuPreservesOrderSnapshotsAndTotals" classname="org.example.DatabaseDesignTests" time="0.048" />
+  <testcase name="sampleDataHasExpectedCountsAndHistoricalTotals" classname="org.example.DatabaseDesignTests" time="0.525" />
+  <testcase name="schemaCanBeRerunWithoutChangingData" classname="org.example.DatabaseDesignTests" time="0.259" />
+  <testcase name="totalsFollowItemChangesWithoutUpdatingTheHeader" classname="org.example.DatabaseDesignTests" time="0.031" />
+  <testcase name="invalidUserEnumsAndMissingOrderTypeAreRejected" classname="org.example.DatabaseDesignTests" time="0.032" />
+</testsuite>

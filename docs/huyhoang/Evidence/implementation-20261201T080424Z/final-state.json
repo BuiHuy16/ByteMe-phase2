@@ -1,0 +1,63 @@
+{
+  "timestamp_utc": "2026-12-01T08:23:21.998238+00:00",
+  "source_sha": "b10fbe6c7706f525ee5ef47a4c79fe71b0cbc72c",
+  "approval_status": "PENDING_HUY_REVIEW",
+  "accepted_new_tasks": 0,
+  "production_changes": false,
+  "commit_push_merge_rebase": false,
+  "A_final_run": "A01-04-assertion-review",
+  "D_final_run": "D01-01-targeted",
+  "tracked_hash_drift": [],
+  "user_archive_hash_drift": [],
+  "A": {
+    "workspace": "/home/hoang/ByteMe-phase2",
+    "branch": "feature/g4-a-pessimistic-locking",
+    "source_sha": "b10fbe6c7706f525ee5ef47a4c79fe71b0cbc72c",
+    "status": "?? docs.zip\n?? docs/huyhoang.zip\n?? docs/huyhoang/\n?? src/test/java/org/example/OrderConcurrencyIntegrationTest.java\n",
+    "tracked_diff": [],
+    "source_file": "/home/hoang/ByteMe-phase2/src/test/java/org/example/OrderConcurrencyIntegrationTest.java",
+    "source_lines": 653,
+    "harness_sha256": "bef1fb84803b86f976b5ea357b9d288440ea50ac4f1501f6289b71cdce33b671",
+    "tested_patch": "docs/huyhoang/Evidence/implementation-20261201T080424Z/A01-04-assertion-review-source.patch",
+    "patch_sha256": "2a6ece5e3993ee93e0b78f77f7a48275c7de515bed6ad952c83b4d61dff88b5a",
+    "current_source_matches_tested_harness": true
+  },
+  "D": {
+    "workspace": "/home/hoang/ByteMe-phase2-worktrees/g4-d",
+    "branch": "feature/g4-d-fail-closed-authorization",
+    "source_sha": "b10fbe6c7706f525ee5ef47a4c79fe71b0cbc72c",
+    "status": "?? src/test/java/org/example/FailClosedAuthorizationTest.java\n",
+    "tracked_diff": [],
+    "source_file": "/home/hoang/ByteMe-phase2-worktrees/g4-d/src/test/java/org/example/FailClosedAuthorizationTest.java",
+    "source_lines": 189,
+    "harness_sha256": "851c0462c9b2fe4d1f918577f6bd69d5e653c5494b1343c105fdf620a5a1440f",
+    "tested_patch": "docs/huyhoang/Evidence/implementation-20261201T080424Z/D01-01-targeted-source.patch",
+    "patch_sha256": "32b94b83c3318710950ac8facb4ae82df43a730355dd0a0af0f075a3fd08febe",
+    "current_source_matches_tested_harness": true
+  },
+  "docs_updated": [
+    "docs/huyhoang/05_IMPLEMENTATION_READINESS_GATE.md",
+    "docs/huyhoang/04_RISK_AND_BLOCKER_REGISTER.md",
+    "docs/huyhoang/README.md",
+    "docs/huyhoang/02_CURRENT_STATE_AND_GAP_ANALYSIS.md",
+    "docs/huyhoang/VALIDATION_REPORT.md",
+    "docs/huyhoang/00_MASTER_EXECUTION_PLAN.md",
+    "docs/huyhoang/07_CODING_EXECUTION_PLAYBOOK.md",
+    "docs/huyhoang/03_TASK_DEPENDENCY_AND_CRITICAL_PATH.md",
+    "docs/huyhoang/DISCOVERY_SNAPSHOT.md",
+    "docs/huyhoang/06_OPEN_DECISION_REGISTER.md",
+    "docs/huyhoang/G7/03_REQUIREMENTS_TRACEABILITY_MATRIX.md",
+    "docs/huyhoang/G4-D/04_IMPLEMENTATION_PLAN.md",
+    "docs/huyhoang/G4-D/05_SECURITY_TEST_SPECIFICATION.md",
+    "docs/huyhoang/Evidence/EVIDENCE_COLLECTION_GUIDE.md",
+    "docs/huyhoang/Evidence/EVIDENCE_GAP_REGISTER.md",
+    "docs/huyhoang/Evidence/EVIDENCE_INDEX.md",
+    "docs/huyhoang/G4-A/05_CONCURRENCY_TEST_SPECIFICATION.md",
+    "docs/huyhoang/G4-A/04_IMPLEMENTATION_PLAN.md",
+    "docs/huyhoang/Reviews/G4-C_DEPENDENCY_BOUNDARIES_REVIEW.md",
+    "docs/huyhoang/Reviews/G4-B_TWO_STEP_FETCHING_REVIEW.md"
+  ],
+  "docs_created": [
+    "docs/huyhoang/IMPLEMENTATION_EXECUTION_LOG.md"
+  ]
+}

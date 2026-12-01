@@ -1,0 +1,18 @@
+{
+  "evidence_id": "VAL01",
+  "related_task_ids": [
+    "G4-A-01",
+    "G4-A-06"
+  ],
+  "source_sha": "b10fbe6c7706f525ee5ef47a4c79fe71b0cbc72c",
+  "working_tree": "same main,documentation only modifications/untracked",
+  "environment": "task-local Java21,resolved Spring Data Commons jar",
+  "exact_command": "/home/hoang/ByteMe-phase2/target/hardening-20261201T061747Z/jdk21/bin/javap -classpath /home/hoang/.m2/repository/org/springframework/data/spring-data-commons/3.5.13/spring-data-commons-3.5.13.jar org.springframework.data.repository.CrudRepository",
+  "started_utc": "2026-12-01T06:57:11.028689+00:00",
+  "ended_utc": "2026-12-01T06:57:11.405005+00:00",
+  "exit_code": 0,
+  "artifact": "docs/huyhoang/Evidence/hardening-20261201T061747Z/VAL01-inherited-crud.log",
+  "result": "Inherited CrudRepository.save/findById declared and verified",
+  "limitations": "Symbol validation,not runtime locking proof",
+  "reviewer_status": "PENDING"
+}

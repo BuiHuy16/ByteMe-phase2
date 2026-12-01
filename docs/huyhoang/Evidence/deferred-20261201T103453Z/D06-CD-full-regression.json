@@ -1,0 +1,138 @@
+{
+  "id": "D06-CD-full-regression",
+  "source_sha": "8d4dc396650f660e146fa557a70c9606e6368292",
+  "branch": "",
+  "workspace": "/home/hoang/ByteMe-phase2/target/deferred-20261201T103453Z/compatibility-CD",
+  "working_tree": " M src/main/java/org/example/config/SecurityConfiguration.java\n M src/test/java/org/example/AuthIntegrationTest.java\n?? src/test/java/org/example/FailClosedAuthorizationTest.java\n",
+  "patch_sha256": "468c8588eb6ba805a65217a590a5d3a0c5e5af879920f730d784bef8ca9f33bb",
+  "java_home": "/home/hoang/ByteMe-phase2/target/hardening-20261201T061747Z/jdk21",
+  "command": [
+    "./mvnw",
+    "--batch-mode",
+    "--no-transfer-progress",
+    "-Dstyle.color=never",
+    "-Dbyteme.evidence.dir=/home/hoang/ByteMe-phase2/docs/huyhoang/Evidence/deferred-20261201T103453Z/D06-CD-full-regression-cases",
+    "-Dbyteme.source.sha=8d4dc396650f660e146fa557a70c9606e6368292",
+    "-Dbyteme.patch.sha256=468c8588eb6ba805a65217a590a5d3a0c5e5af879920f730d784bef8ca9f33bb",
+    "test"
+  ],
+  "start_utc": "2026-12-01T10:45:01.651771+00:00",
+  "end_utc": "2026-12-01T10:47:16.253366+00:00",
+  "exit_code": 0,
+  "tests": [
+    {
+      "name": "org.example.FoodServiceTest",
+      "tests": "11",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "org.example.ArchitectureTest",
+      "tests": "7",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "org.example.FoodCartSecurityTest",
+      "tests": "9",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "org.example.LoginIpFilterTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "org.example.AdaptersTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "org.example.RateLimiterTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "org.example.repository.MySqlAccountRepositoryTest",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "org.example.DatabaseDesignTests",
+      "tests": "10",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "org.example.OrderWebTest",
+      "tests": "10",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "org.example.AuthIntegrationTest",
+      "tests": "8",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "org.example.repository.RepositoryExceptionTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "org.example.FailClosedAuthorizationTest",
+      "tests": "79",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "org.example.OrderIntegrationTest",
+      "tests": "14",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "org.example.service.AuthServiceExceptionMappingTest",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "org.example.OrderServiceTest",
+      "tests": "10",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "org.example.AuthWebAndServiceTest",
+      "tests": "10",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    }
+  ],
+  "official_acceptance": "REVIEW_DEFERRED",
+  "provisional": true
+}

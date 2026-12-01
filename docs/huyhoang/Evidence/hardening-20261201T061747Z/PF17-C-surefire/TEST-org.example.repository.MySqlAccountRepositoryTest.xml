@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="org.example.repository.MySqlAccountRepositoryTest" time="1.712" tests="6" errors="0" skipped="0" failures="0" flakes="0">
+  <testcase name="credentialLookupFailureUsesRepositoryExceptionAndPreservesCause" classname="org.example.repository.MySqlAccountRepositoryTest" time="1.54">
+    <system-err>Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/home/hoang/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.8/byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+</system-err>
+  </testcase>
+  <testcase name="createCustomerKeepsEntityAndResultMapping" classname="org.example.repository.MySqlAccountRepositoryTest" time="0.018" />
+  <testcase name="createCustomerOtherFailureUsesGeneralRepositoryException" classname="org.example.repository.MySqlAccountRepositoryTest" time="0.008" />
+  <testcase name="existsFailureUsesRepositoryExceptionAndPreservesCause" classname="org.example.repository.MySqlAccountRepositoryTest" time="0.006" />
+  <testcase name="createCustomerDetectsMySqlDuplicateAndPreservesCause(String)[1]" classname="org.example.repository.MySqlAccountRepositoryTest" time="0.017" />
+  <testcase name="createCustomerDetectsMySqlDuplicateAndPreservesCause(String)[2]" classname="org.example.repository.MySqlAccountRepositoryTest" time="0.008" />
+</testsuite>

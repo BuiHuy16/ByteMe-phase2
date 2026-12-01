@@ -1,0 +1,148 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------------< org.example:byteme >-------------------------
+[INFO] Building ByteMe 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ byteme ---
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] Copying 3 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ byteme ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 69 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ byteme ---
+[INFO] skip non existing resourceDirectory /home/hoang/ByteMe-phase2/target/hardening-20261201T061747Z/snapshot-C01/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ byteme ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 14 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ byteme ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.example.ArchitectureTest
+13:30:22.126 [main] INFO com.tngtech.archunit.core.PluginLoader -- Detected Java version 21.0.12.1
+[ERROR] Tests run: 7, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 3.330 s <<< FAILURE! -- in org.example.ArchitectureTest
+[ERROR] org.example.ArchitectureTest.repositoriesDoNotDependOnServices -- Time elapsed: 0.023 s <<< FAILURE!
+java.lang.AssertionError: 
+Architecture Violation [Priority: MEDIUM] - Rule 'no classes that reside in a package '..repository..' should depend on classes that reside in a package '..service..', because repository không được phụ thuộc ngược vào service (ADR-003)' was violated (4 times):
+Method <org.example.repository.MySqlAccountRepository.createCustomer(org.example.dto.NewCustomer)> calls constructor <org.example.service.AccountPersistenceException.<init>(java.lang.Throwable)> in (MySqlAccountRepository.java:50)
+Method <org.example.repository.MySqlAccountRepository.createCustomer(org.example.dto.NewCustomer)> calls constructor <org.example.service.DuplicateAccountException.<init>()> in (MySqlAccountRepository.java:48)
+Method <org.example.repository.MySqlAccountRepository.existsByEmailOrPhone(java.lang.String, java.lang.String)> calls constructor <org.example.service.AccountPersistenceException.<init>(java.lang.Throwable)> in (MySqlAccountRepository.java:28)
+Method <org.example.repository.MySqlAccountRepository.findCredentialByEmail(java.lang.String)> calls constructor <org.example.service.AccountPersistenceException.<init>(java.lang.Throwable)> in (MySqlAccountRepository.java:60)
+	at com.tngtech.archunit.lang.ArchRule$Assertions.assertNoViolation(ArchRule.java:94)
+	at com.tngtech.archunit.lang.ArchRule$Assertions.check(ArchRule.java:86)
+	at com.tngtech.archunit.lang.ArchRule$Factory$SimpleArchRule.check(ArchRule.java:165)
+	at org.example.ArchitectureTest.repositoriesDoNotDependOnServices(ArchitectureTest.java:55)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] org.example.ArchitectureTest.topLevelPackagesAreFreeOfCycles -- Time elapsed: 0.208 s <<< FAILURE!
+java.lang.AssertionError: 
+Architecture Violation [Priority: MEDIUM] - Rule 'slices matching 'org.example.(*)..' should be free of cycles, because các package top-level phải không có cycle (ADR-003)' was violated (1 times):
+Cycle detected: Slice repository -> 
+                Slice service -> 
+                Slice repository
+  1. Dependencies of Slice repository
+    - Method <org.example.repository.MySqlAccountRepository.existsByEmailOrPhone(java.lang.String, java.lang.String)> calls constructor <org.example.service.AccountPersistenceException.<init>(java.lang.Throwable)> in (MySqlAccountRepository.java:28)
+    - Method <org.example.repository.MySqlAccountRepository.createCustomer(org.example.dto.NewCustomer)> calls constructor <org.example.service.DuplicateAccountException.<init>()> in (MySqlAccountRepository.java:48)
+    - Method <org.example.repository.MySqlAccountRepository.createCustomer(org.example.dto.NewCustomer)> calls constructor <org.example.service.AccountPersistenceException.<init>(java.lang.Throwable)> in (MySqlAccountRepository.java:50)
+    - Method <org.example.repository.MySqlAccountRepository.findCredentialByEmail(java.lang.String)> calls constructor <org.example.service.AccountPersistenceException.<init>(java.lang.Throwable)> in (MySqlAccountRepository.java:60)
+  2. Dependencies of Slice service
+    - Constructor <org.example.service.CartService.<init>(org.example.repository.CartRepository, org.example.service.FoodService)> has parameter of type <org.example.repository.CartRepository> in (CartService.java:0)
+    - Constructor <org.example.service.FoodService.<init>(org.example.repository.FoodRepository, org.example.repository.CategoryRepository)> has parameter of type <org.example.repository.CategoryRepository> in (FoodService.java:0)
+    - Constructor <org.example.service.FoodService.<init>(org.example.repository.FoodRepository, org.example.repository.CategoryRepository)> has parameter of type <org.example.repository.FoodRepository> in (FoodService.java:0)
+    - Constructor <org.example.service.LoginService.<init>(org.example.repository.AccountRepository, org.example.service.PasswordHasher, org.example.service.TokenIssuer)> has parameter of type <org.example.repository.AccountRepository> in (LoginService.java:0)
+    - Constructor <org.example.service.OrderService.<init>(org.example.repository.OrderRepository, org.example.service.CartService, org.example.service.FoodService, java.time.Clock)> has parameter of type <org.example.repository.OrderRepository> in (OrderService.java:0)
+    - Constructor <org.example.service.RegisterService.<init>(org.example.repository.AccountRepository, org.example.service.PasswordHasher)> has parameter of type <org.example.repository.AccountRepository> in (RegisterService.java:0)
+    - Field <org.example.service.CartService.cartRepository> has type <org.example.repository.CartRepository> in (CartService.java:0)
+    - Field <org.example.service.FoodService.categoryRepository> has type <org.example.repository.CategoryRepository> in (FoodService.java:0)
+    - Field <org.example.service.FoodService.foodRepository> has type <org.example.repository.FoodRepository> in (FoodService.java:0)
+    - Field <org.example.service.LoginService.repository> has type <org.example.repository.AccountRepository> in (LoginService.java:0)
+    - Field <org.example.service.OrderService.orders> has type <org.example.repository.OrderRepository> in (OrderService.java:0)
+    - Field <org.example.service.RegisterService.repository> has type <org.example.repository.AccountRepository> in (RegisterService.java:0)
+    - Method <org.example.service.LoginService.login(org.example.dto.LoginCommand)> calls method <org.example.repository.AccountRepository.findCredentialByEmail(java.lang.String)> in (LoginService.java:27)
+    - Method <org.example.service.CartService.getCart(long)> calls method <org.example.repository.CartRepository.findByUserId(java.lang.Long)> in (CartService.java:30)
+    - Method <org.example.service.RegisterService.register(org.example.dto.RegisterCommand)> calls method <org.example.repository.AccountRepository.existsByEmailOrPhone(java.lang.String, java.lang.String)> in (RegisterService.java:30)
+    - Method <org.example.service.FoodService.getActiveFoods(java.lang.Long)> calls method <org.example.repository.FoodRepository.findActive(java.lang.Long)> in (FoodService.java:31)
+    - Method <org.example.service.RegisterService.register(org.example.dto.RegisterCommand)> calls method <org.example.repository.AccountRepository.createCustomer(org.example.dto.NewCustomer)> in (RegisterService.java:31)
+    - Method <org.example.service.CartService.addToCart(long, org.example.dto.AddToCartRequest)> calls method <org.example.repository.CartRepository.findByUserId(java.lang.Long)> in (CartService.java:37)
+    - Method <org.example.service.CartService.addToCart(long, org.example.dto.AddToCartRequest)> calls method <org.example.repository.CartRepository.save(java.lang.Object)> in (CartService.java:38)
+    - Method <org.example.service.FoodService.searchFoods(java.lang.String, java.lang.Long)> calls method <org.example.repository.FoodRepository.searchActive(java.lang.String, java.lang.Long)> in (FoodService.java:50)
+    (20 further dependencies have been omitted...)
+	at com.tngtech.archunit.lang.ArchRule$Assertions.assertNoViolation(ArchRule.java:94)
+	at com.tngtech.archunit.lang.ArchRule$Assertions.check(ArchRule.java:86)
+	at com.tngtech.archunit.lang.ArchRule$Factory$SimpleArchRule.check(ArchRule.java:165)
+	at com.tngtech.archunit.library.dependencies.SliceRule.check(SliceRule.java:81)
+	at org.example.ArchitectureTest.topLevelPackagesAreFreeOfCycles(ArchitectureTest.java:62)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   ArchitectureTest.repositoriesDoNotDependOnServices:55 Architecture Violation [Priority: MEDIUM] - Rule 'no classes that reside in a package '..repository..' should depend on classes that reside in a package '..service..', because repository không được phụ thuộc ngược vào service (ADR-003)' was violated (4 times):
+Method <org.example.repository.MySqlAccountRepository.createCustomer(org.example.dto.NewCustomer)> calls constructor <org.example.service.AccountPersistenceException.<init>(java.lang.Throwable)> in (MySqlAccountRepository.java:50)
+Method <org.example.repository.MySqlAccountRepository.createCustomer(org.example.dto.NewCustomer)> calls constructor <org.example.service.DuplicateAccountException.<init>()> in (MySqlAccountRepository.java:48)
+Method <org.example.repository.MySqlAccountRepository.existsByEmailOrPhone(java.lang.String, java.lang.String)> calls constructor <org.example.service.AccountPersistenceException.<init>(java.lang.Throwable)> in (MySqlAccountRepository.java:28)
+Method <org.example.repository.MySqlAccountRepository.findCredentialByEmail(java.lang.String)> calls constructor <org.example.service.AccountPersistenceException.<init>(java.lang.Throwable)> in (MySqlAccountRepository.java:60)
+[ERROR]   ArchitectureTest.topLevelPackagesAreFreeOfCycles:62 Architecture Violation [Priority: MEDIUM] - Rule 'slices matching 'org.example.(*)..' should be free of cycles, because các package top-level phải không có cycle (ADR-003)' was violated (1 times):
+Cycle detected: Slice repository -> 
+                Slice service -> 
+                Slice repository
+  1. Dependencies of Slice repository
+    - Method <org.example.repository.MySqlAccountRepository.existsByEmailOrPhone(java.lang.String, java.lang.String)> calls constructor <org.example.service.AccountPersistenceException.<init>(java.lang.Throwable)> in (MySqlAccountRepository.java:28)
+    - Method <org.example.repository.MySqlAccountRepository.createCustomer(org.example.dto.NewCustomer)> calls constructor <org.example.service.DuplicateAccountException.<init>()> in (MySqlAccountRepository.java:48)
+    - Method <org.example.repository.MySqlAccountRepository.createCustomer(org.example.dto.NewCustomer)> calls constructor <org.example.service.AccountPersistenceException.<init>(java.lang.Throwable)> in (MySqlAccountRepository.java:50)
+    - Method <org.example.repository.MySqlAccountRepository.findCredentialByEmail(java.lang.String)> calls constructor <org.example.service.AccountPersistenceException.<init>(java.lang.Throwable)> in (MySqlAccountRepository.java:60)
+  2. Dependencies of Slice service
+    - Constructor <org.example.service.CartService.<init>(org.example.repository.CartRepository, org.example.service.FoodService)> has parameter of type <org.example.repository.CartRepository> in (CartService.java:0)
+    - Constructor <org.example.service.FoodService.<init>(org.example.repository.FoodRepository, org.example.repository.CategoryRepository)> has parameter of type <org.example.repository.CategoryRepository> in (FoodService.java:0)
+    - Constructor <org.example.service.FoodService.<init>(org.example.repository.FoodRepository, org.example.repository.CategoryRepository)> has parameter of type <org.example.repository.FoodRepository> in (FoodService.java:0)
+    - Constructor <org.example.service.LoginService.<init>(org.example.repository.AccountRepository, org.example.service.PasswordHasher, org.example.service.TokenIssuer)> has parameter of type <org.example.repository.AccountRepository> in (LoginService.java:0)
+    - Constructor <org.example.service.OrderService.<init>(org.example.repository.OrderRepository, org.example.service.CartService, org.example.service.FoodService, java.time.Clock)> has parameter of type <org.example.repository.OrderRepository> in (OrderService.java:0)
+    - Constructor <org.example.service.RegisterService.<init>(org.example.repository.AccountRepository, org.example.service.PasswordHasher)> has parameter of type <org.example.repository.AccountRepository> in (RegisterService.java:0)
+    - Field <org.example.service.CartService.cartRepository> has type <org.example.repository.CartRepository> in (CartService.java:0)
+    - Field <org.example.service.FoodService.categoryRepository> has type <org.example.repository.CategoryRepository> in (FoodService.java:0)
+    - Field <org.example.service.FoodService.foodRepository> has type <org.example.repository.FoodRepository> in (FoodService.java:0)
+    - Field <org.example.service.LoginService.repository> has type <org.example.repository.AccountRepository> in (LoginService.java:0)
+    - Field <org.example.service.OrderService.orders> has type <org.example.repository.OrderRepository> in (OrderService.java:0)
+    - Field <org.example.service.RegisterService.repository> has type <org.example.repository.AccountRepository> in (RegisterService.java:0)
+    - Method <org.example.service.LoginService.login(org.example.dto.LoginCommand)> calls method <org.example.repository.AccountRepository.findCredentialByEmail(java.lang.String)> in (LoginService.java:27)
+    - Method <org.example.service.CartService.getCart(long)> calls method <org.example.repository.CartRepository.findByUserId(java.lang.Long)> in (CartService.java:30)
+    - Method <org.example.service.RegisterService.register(org.example.dto.RegisterCommand)> calls method <org.example.repository.AccountRepository.existsByEmailOrPhone(java.lang.String, java.lang.String)> in (RegisterService.java:30)
+    - Method <org.example.service.FoodService.getActiveFoods(java.lang.Long)> calls method <org.example.repository.FoodRepository.findActive(java.lang.Long)> in (FoodService.java:31)
+    - Method <org.example.service.RegisterService.register(org.example.dto.RegisterCommand)> calls method <org.example.repository.AccountRepository.createCustomer(org.example.dto.NewCustomer)> in (RegisterService.java:31)
+    - Method <org.example.service.CartService.addToCart(long, org.example.dto.AddToCartRequest)> calls method <org.example.repository.CartRepository.findByUserId(java.lang.Long)> in (CartService.java:37)
+    - Method <org.example.service.CartService.addToCart(long, org.example.dto.AddToCartRequest)> calls method <org.example.repository.CartRepository.save(java.lang.Object)> in (CartService.java:38)
+    - Method <org.example.service.FoodService.searchFoods(java.lang.String, java.lang.Long)> calls method <org.example.repository.FoodRepository.searchActive(java.lang.String, java.lang.Long)> in (FoodService.java:50)
+    (20 further dependencies have been omitted...)
+[INFO] 
+[ERROR] Tests run: 7, Failures: 2, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  13.160 s
+[INFO] Finished at: 2026-12-01T13:30:25+07:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.6:test (default-test) on project byteme: There are test failures.
+[ERROR] 
+[ERROR] See /home/hoang/ByteMe-phase2/target/hardening-20261201T061747Z/snapshot-C01/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

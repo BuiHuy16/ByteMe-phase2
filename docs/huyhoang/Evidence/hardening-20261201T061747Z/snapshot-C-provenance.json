@@ -1,0 +1,8 @@
+{
+  "ref": "origin/feature/g4-c-dependency-boundaries",
+  "source_sha": "8d4dc396650f660e146fa557a70c9606e6368292",
+  "extraction_command": "git archive 8d4dc396650f660e146fa557a70c9606e6368292 src pom.xml mvnw .mvn",
+  "artifact_sha256": "ddf0b953df7eca2b168e9d1da8dff9df0535571d0383c10722baa338dba78da3",
+  "snapshot_root": "target/hardening-20261201T061747Z/snapshot-C",
+  "tracked_source_changes": false
+}

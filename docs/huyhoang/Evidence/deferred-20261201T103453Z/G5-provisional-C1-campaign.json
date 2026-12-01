@@ -1,0 +1,1411 @@
+{
+  "task": "G5-03 provisional / G4-A-08",
+  "classification": "PRE-INTEGRATION VERIFICATION — OFFICIAL G5 ACCEPTANCE PENDING",
+  "source_base": "b10fbe6c7706f525ee5ef47a4c79fe71b0cbc72c",
+  "source_patch_sha256": "f4385276d280994deaea66985771495c31e6ce724eda4b1186faf0642b711ad6",
+  "attempts": 45,
+  "eligible": 45,
+  "failed": 0,
+  "invalid": 0,
+  "inconclusive": 0,
+  "oversell_or_lost_update": 0,
+  "targeted_5xx": 0,
+  "rounds": [
+    {
+      "case": "repetition 10 of 45",
+      "artifact": "A08-full-regression-cases/2026-12-01T10-44-51.221676183Z-1829806a-8587-40b0-8d51-a9b4c7b3e790/repetition_10_of_45-652dffd0-c90d-4428-b93d-ec1f3e01fae8.json",
+      "sha256": "78808944237cb1440e9e47408f7ba31ecc4d9665de1c4cb620b8612d4e25aaa2",
+      "actors": {
+        "winner": {
+          "connection_ids": [
+            10
+          ],
+          "start_ns": 104735436,
+          "end_ns": 179290743
+        },
+        "stale": {
+          "connection_ids": [
+            11
+          ],
+          "start_ns": 131411632,
+          "end_ns": 151831720
+        }
+      },
+      "overlap": true,
+      "distinct_connections": true,
+      "eligible": true,
+      "passed": true,
+      "stock": 3,
+      "consumed": 7,
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "case": "repetition 11 of 45",
+      "artifact": "A08-full-regression-cases/2026-12-01T10-44-51.221676183Z-1829806a-8587-40b0-8d51-a9b4c7b3e790/repetition_11_of_45-09723302-1a7c-4b2f-a33c-a25629b91754.json",
+      "sha256": "f7368563c6131f35d1e6cc25cf54f82e64869d06ffe31e32174da50e55f009c2",
+      "actors": {
+        "winner": {
+          "connection_ids": [
+            10
+          ],
+          "start_ns": 75461226,
+          "end_ns": 146854639
+        },
+        "stale": {
+          "connection_ids": [
+            11
+          ],
+          "start_ns": 103024941,
+          "end_ns": 119648651
+        }
+      },
+      "overlap": true,
+      "distinct_connections": true,
+      "eligible": true,
+      "passed": true,
+      "stock": 3,
+      "consumed": 7,
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "case": "repetition 12 of 45",
+      "artifact": "A08-full-regression-cases/2026-12-01T10-44-51.221676183Z-1829806a-8587-40b0-8d51-a9b4c7b3e790/repetition_12_of_45-b99a9e72-603e-4941-bfa9-ee723d292085.json",
+      "sha256": "780774bbfecca47d192e2031d7abfd3a98c40da6c2b70fc7472170a3afeaa7a9",
+      "actors": {
+        "winner": {
+          "connection_ids": [
+            10
+          ],
+          "start_ns": 76156430,
+          "end_ns": 166934510
+        },
+        "stale": {
+          "connection_ids": [
+            11
+          ],
+          "start_ns": 114179489,
+          "end_ns": 135459435
+        }
+      },
+      "overlap": true,
+      "distinct_connections": true,
+      "eligible": true,
+      "passed": true,
+      "stock": 3,
+      "consumed": 7,
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "case": "repetition 13 of 45",
+      "artifact": "A08-full-regression-cases/2026-12-01T10-44-51.221676183Z-1829806a-8587-40b0-8d51-a9b4c7b3e790/repetition_13_of_45-e178276a-504a-4c3c-a9f8-0bf8e947f7d5.json",
+      "sha256": "e7b229a66260366f87a23bf344ab3fb1e4d5ac017f579387828b0e26f2cb79e1",
+      "actors": {
+        "winner": {
+          "connection_ids": [
+            10
+          ],
+          "start_ns": 88443492,
+          "end_ns": 175278630
+        },
+        "stale": {
+          "connection_ids": [
+            11
+          ],
+          "start_ns": 119264973,
+          "end_ns": 140692932
+        }
+      },
+      "overlap": true,
+      "distinct_connections": true,
+      "eligible": true,
+      "passed": true,
+      "stock": 3,
+      "consumed": 7,
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "case": "repetition 14 of 45",
+      "artifact": "A08-full-regression-cases/2026-12-01T10-44-51.221676183Z-1829806a-8587-40b0-8d51-a9b4c7b3e790/repetition_14_of_45-7775fef5-c116-4e33-b8c9-e70732e01730.json",
+      "sha256": "162e30ce95d572e22300461cbdabe0a46b8261d43cfbb142b03b6b6afe5da128",
+      "actors": {
+        "winner": {
+          "connection_ids": [
+            10
+          ],
+          "start_ns": 82451789,
+          "end_ns": 161895967
+        },
+        "stale": {
+          "connection_ids": [
+            11
+          ],
+          "start_ns": 112498015,
+          "end_ns": 130599036
+        }
+      },
+      "overlap": true,
+      "distinct_connections": true,
+      "eligible": true,
+      "passed": true,
+      "stock": 3,
+      "consumed": 7,
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "case": "repetition 15 of 45",
+      "artifact": "A08-full-regression-cases/2026-12-01T10-44-51.221676183Z-1829806a-8587-40b0-8d51-a9b4c7b3e790/repetition_15_of_45-6c92f763-5641-44d8-ab82-1afec9cd9711.json",
+      "sha256": "63794529662ff72523390eb2a88bc3aaf68f0f85a4f8de3cca2906426a7f1fc0",
+      "actors": {
+        "winner": {
+          "connection_ids": [
+            10
+          ],
+          "start_ns": 65783018,
+          "end_ns": 158958697
+        },
+        "stale": {
+          "connection_ids": [
+            11
+          ],
+          "start_ns": 98047999,
+          "end_ns": 120855636
+        }
+      },
+      "overlap": true,
+      "distinct_connections": true,
+      "eligible": true,
+      "passed": true,
+      "stock": 3,
+      "consumed": 7,
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "case": "repetition 16 of 45",
+      "artifact": "A08-full-regression-cases/2026-12-01T10-44-51.221676183Z-1829806a-8587-40b0-8d51-a9b4c7b3e790/repetition_16_of_45-68a25203-4bfb-4655-a18e-afd9311999c8.json",
+      "sha256": "9b7a3032bf39268b0297c4f33b3a4315bf12c923f440cef9ca444e1ca69ed8ef",
+      "actors": {
+        "winner": {
+          "connection_ids": [
+            10
+          ],
+          "start_ns": 90050585,
+          "end_ns": 178392395
+        },
+        "stale": {
+          "connection_ids": [
+            11
+          ],
+          "start_ns": 118773253,
+          "end_ns": 137369015
+        }
+      },
+      "overlap": true,
+      "distinct_connections": true,
+      "eligible": true,
+      "passed": true,
+      "stock": 3,
+      "consumed": 7,
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "case": "repetition 17 of 45",
+      "artifact": "A08-full-regression-cases/2026-12-01T10-44-51.221676183Z-1829806a-8587-40b0-8d51-a9b4c7b3e790/repetition_17_of_45-bf4fea6d-5995-4f89-8229-d21404bd849c.json",
+      "sha256": "95c646baf08f2d20cddd985e7f97b38520b2f5a1efd3be0c563992bdd49e9c99",
+      "actors": {
+        "winner": {
+          "connection_ids": [
+            10
+          ],
+          "start_ns": 144545552,
+          "end_ns": 273963614
+        },
+        "stale": {
+          "connection_ids": [
+            11
+          ],
+          "start_ns": 183744015,
+          "end_ns": 208416661
+        }
+      },
+      "overlap": true,
+      "distinct_connections": true,
+      "eligible": true,
+      "passed": true,
+      "stock": 3,
+      "consumed": 7,
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "case": "repetition 18 of 45",
+      "artifact": "A08-full-regression-cases/2026-12-01T10-44-51.221676183Z-1829806a-8587-40b0-8d51-a9b4c7b3e790/repetition_18_of_45-f494bd21-352d-4e8f-9e93-0911d407878a.json",
+      "sha256": "d0f1185d185bdf38c1d62fdf3775243a99e05b634b7e217331a1f404bc398939",
+      "actors": {
+        "winner": {
+          "connection_ids": [
+            10
+          ],
+          "start_ns": 69114076,
+          "end_ns": 168001882
+        },
+        "stale": {
+          "connection_ids": [
+            11
+          ],
+          "start_ns": 96937656,
+          "end_ns": 118842985
+        }
+      },
+      "overlap": true,
+      "distinct_connections": true,
+      "eligible": true,
+      "passed": true,
+      "stock": 3,
+      "consumed": 7,
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "case": "repetition 19 of 45",
+      "artifact": "A08-full-regression-cases/2026-12-01T10-44-51.221676183Z-1829806a-8587-40b0-8d51-a9b4c7b3e790/repetition_19_of_45-c5fb170d-c565-4ad2-bf79-7270e3ce858b.json",
+      "sha256": "3ca11a72c0f4739ca32829519973328371f033c426bdc42e56d6db98b8bf6da0",
+      "actors": {
+        "winner": {
+          "connection_ids": [
+            10
+          ],
+          "start_ns": 106557124,
+          "end_ns": 194609578
+        },
+        "stale": {
+          "connection_ids": [
+            11
+          ],
+          "start_ns": 134804092,
+          "end_ns": 156120649
+        }
+      },
+      "overlap": true,
+      "distinct_connections": true,
+      "eligible": true,
+      "passed": true,
+      "stock": 3,
+      "consumed": 7,
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "case": "repetition 1 of 45",
+      "artifact": "A08-full-regression-cases/2026-12-01T10-44-51.221676183Z-1829806a-8587-40b0-8d51-a9b4c7b3e790/repetition_1_of_45-7f03dc23-efda-4ba1-868b-68656fa8e6ef.json",
+      "sha256": "fab53eafb4f91259f56db935e5c55feb33f84d36ac32ab971299c981f34e3d1e",
+      "actors": {
+        "winner": {
+          "connection_ids": [
+            10
+          ],
+          "start_ns": 68559954,
+          "end_ns": 160775653
+        },
+        "stale": {
+          "connection_ids": [
+            11
+          ],
+          "start_ns": 95600838,
+          "end_ns": 118456506
+        }
+      },
+      "overlap": true,
+      "distinct_connections": true,
+      "eligible": true,
+      "passed": true,
+      "stock": 3,
+      "consumed": 7,
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "case": "repetition 20 of 45",
+      "artifact": "A08-full-regression-cases/2026-12-01T10-44-51.221676183Z-1829806a-8587-40b0-8d51-a9b4c7b3e790/repetition_20_of_45-610c8b3a-f6e0-4002-a1e7-d53dc476019d.json",
+      "sha256": "2ede08b012ab2f98dfbe01675bd6e25d1c670415635d7a6863bf89f90337c7e5",
+      "actors": {
+        "winner": {
+          "connection_ids": [
+            10
+          ],
+          "start_ns": 125159335,
+          "end_ns": 245873138
+        },
+        "stale": {
+          "connection_ids": [
+            11
+          ],
+          "start_ns": 180818535,
+          "end_ns": 209222447
+        }
+      },
+      "overlap": true,
+      "distinct_connections": true,
+      "eligible": true,
+      "passed": true,
+      "stock": 3,
+      "consumed": 7,
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "case": "repetition 21 of 45",
+      "artifact": "A08-full-regression-cases/2026-12-01T10-44-51.221676183Z-1829806a-8587-40b0-8d51-a9b4c7b3e790/repetition_21_of_45-5d4e99fd-0260-448d-8de7-8623fb96bb1e.json",
+      "sha256": "05fd1c9e241c4087b3ebd901922655a46a8cd7d01e92c8e0f03634c717766934",
+      "actors": {
+        "winner": {
+          "connection_ids": [
+            10
+          ],
+          "start_ns": 130528875,
+          "end_ns": 208056184
+        },
+        "stale": {
+          "connection_ids": [
+            11
+          ],
+          "start_ns": 158993998,
+          "end_ns": 174864463
+        }
+      },
+      "overlap": true,
+      "distinct_connections": true,
+      "eligible": true,
+      "passed": true,
+      "stock": 3,
+      "consumed": 7,
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "case": "repetition 22 of 45",
+      "artifact": "A08-full-regression-cases/2026-12-01T10-44-51.221676183Z-1829806a-8587-40b0-8d51-a9b4c7b3e790/repetition_22_of_45-03bc85ac-ea5b-44b5-872c-357b9daa1ed7.json",
+      "sha256": "f7af2c18c197828b402e7df8aa6c03d4e0686579dd47f297717b2ef6e2a0c6b5",
+      "actors": {
+        "winner": {
+          "connection_ids": [
+            10
+          ],
+          "start_ns": 53032487,
+          "end_ns": 124927121
+        },
+        "stale": {
+          "connection_ids": [
+            11
+          ],
+          "start_ns": 78761304,
+          "end_ns": 96258553
+        }
+      },
+      "overlap": true,
+      "distinct_connections": true,
+      "eligible": true,
+      "passed": true,
+      "stock": 3,
+      "consumed": 7,
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "case": "repetition 23 of 45",
+      "artifact": "A08-full-regression-cases/2026-12-01T10-44-51.221676183Z-1829806a-8587-40b0-8d51-a9b4c7b3e790/repetition_23_of_45-ad23bbfb-6679-46f8-8d84-88123154e5f7.json",
+      "sha256": "0d2871bd2b500c533a04b47b1741a9bacb5a2ee28cc615ecbb8b9926fbc83b9b",
+      "actors": {
+        "winner": {
+          "connection_ids": [
+            10
+          ],
+          "start_ns": 63942951,
+          "end_ns": 155894155
+        },
+        "stale": {
+          "connection_ids": [
+            11
+          ],
+          "start_ns": 99609672,
+          "end_ns": 123500341
+        }
+      },
+      "overlap": true,
+      "distinct_connections": true,
+      "eligible": true,
+      "passed": true,
+      "stock": 3,
+      "consumed": 7,
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "case": "repetition 24 of 45",
+      "artifact": "A08-full-regression-cases/2026-12-01T10-44-51.221676183Z-1829806a-8587-40b0-8d51-a9b4c7b3e790/repetition_24_of_45-f34dfb1c-8325-453e-a64b-50ed833cdfad.json",
+      "sha256": "8f7e6a0f269b9c7c07cf762d37b0ae1fdbcb5f8c97d5c222e8eadb34e17eb15f",
+      "actors": {
+        "winner": {
+          "connection_ids": [
+            10
+          ],
+          "start_ns": 93079518,
+          "end_ns": 167743448
+        },
+        "stale": {
+          "connection_ids": [
+            11
+          ],
+          "start_ns": 125071403,
+          "end_ns": 140001149
+        }
+      },
+      "overlap": true,
+      "distinct_connections": true,
+      "eligible": true,
+      "passed": true,
+      "stock": 3,
+      "consumed": 7,
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "case": "repetition 25 of 45",
+      "artifact": "A08-full-regression-cases/2026-12-01T10-44-51.221676183Z-1829806a-8587-40b0-8d51-a9b4c7b3e790/repetition_25_of_45-6c6b7f50-5562-4d24-a383-c183658cd328.json",
+      "sha256": "2122531422d5d775f383c9662c79f856cc1416a1e6b0920f9f00873bfe67b0ea",
+      "actors": {
+        "winner": {
+          "connection_ids": [
+            10
+          ],
+          "start_ns": 78585021,
+          "end_ns": 148772420
+        },
+        "stale": {
+          "connection_ids": [
+            11
+          ],
+          "start_ns": 105811999,
+          "end_ns": 121091032
+        }
+      },
+      "overlap": true,
+      "distinct_connections": true,
+      "eligible": true,
+      "passed": true,
+      "stock": 3,
+      "consumed": 7,
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "case": "repetition 26 of 45",
+      "artifact": "A08-full-regression-cases/2026-12-01T10-44-51.221676183Z-1829806a-8587-40b0-8d51-a9b4c7b3e790/repetition_26_of_45-ab783fe7-59e4-4b7b-95c8-91fc1c4429b7.json",
+      "sha256": "351002188c01e32d4b7d49e4e8906f2347add3f676c5bbfc6a71b3b88aa966ad",
+      "actors": {
+        "winner": {
+          "connection_ids": [
+            10
+          ],
+          "start_ns": 53145970,
+          "end_ns": 114153870
+        },
+        "stale": {
+          "connection_ids": [
+            11
+          ],
+          "start_ns": 74877755,
+          "end_ns": 88218629
+        }
+      },
+      "overlap": true,
+      "distinct_connections": true,
+      "eligible": true,
+      "passed": true,
+      "stock": 3,
+      "consumed": 7,
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "case": "repetition 27 of 45",
+      "artifact": "A08-full-regression-cases/2026-12-01T10-44-51.221676183Z-1829806a-8587-40b0-8d51-a9b4c7b3e790/repetition_27_of_45-ac5dc8ae-450a-42e0-ad46-6a2673d28106.json",
+      "sha256": "a48972901878163b7829743335065ed9f00ad0b9b3a32865f8f592482e5d66cf",
+      "actors": {
+        "winner": {
+          "connection_ids": [
+            10
+          ],
+          "start_ns": 70953265,
+          "end_ns": 131225650
+        },
+        "stale": {
+          "connection_ids": [
+            11
+          ],
+          "start_ns": 92295812,
+          "end_ns": 108354081
+        }
+      },
+      "overlap": true,
+      "distinct_connections": true,
+      "eligible": true,
+      "passed": true,
+      "stock": 3,
+      "consumed": 7,
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "case": "repetition 28 of 45",
+      "artifact": "A08-full-regression-cases/2026-12-01T10-44-51.221676183Z-1829806a-8587-40b0-8d51-a9b4c7b3e790/repetition_28_of_45-197bd6fd-6346-44ec-b033-87b910fc07e4.json",
+      "sha256": "320331f00c3ef5e5acf0f227e503a6a2e2ed3b91e26b2556c714ca30d0539a54",
+      "actors": {
+        "winner": {
+          "connection_ids": [
+            10
+          ],
+          "start_ns": 60560691,
+          "end_ns": 117732993
+        },
+        "stale": {
+          "connection_ids": [
+            11
+          ],
+          "start_ns": 82132753,
+          "end_ns": 95472877
+        }
+      },
+      "overlap": true,
+      "distinct_connections": true,
+      "eligible": true,
+      "passed": true,
+      "stock": 3,
+      "consumed": 7,
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "case": "repetition 29 of 45",
+      "artifact": "A08-full-regression-cases/2026-12-01T10-44-51.221676183Z-1829806a-8587-40b0-8d51-a9b4c7b3e790/repetition_29_of_45-89a1f6ba-5796-4396-ac73-86ad5125bcc4.json",
+      "sha256": "28adf92b7277918d9258efd974427cb79f4873d98d8f73dedc20bbdf16c8b18e",
+      "actors": {
+        "winner": {
+          "connection_ids": [
+            10
+          ],
+          "start_ns": 56705992,
+          "end_ns": 122562872
+        },
+        "stale": {
+          "connection_ids": [
+            11
+          ],
+          "start_ns": 82408939,
+          "end_ns": 99099181
+        }
+      },
+      "overlap": true,
+      "distinct_connections": true,
+      "eligible": true,
+      "passed": true,
+      "stock": 3,
+      "consumed": 7,
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "case": "repetition 2 of 45",
+      "artifact": "A08-full-regression-cases/2026-12-01T10-44-51.221676183Z-1829806a-8587-40b0-8d51-a9b4c7b3e790/repetition_2_of_45-c53a64d0-05c4-4f41-a91c-2e55d1f44dfa.json",
+      "sha256": "080f9ca8fbfca6e284d8ca2fa391160e3e93cd82b20fb59a8d91bee303295d3d",
+      "actors": {
+        "winner": {
+          "connection_ids": [
+            10
+          ],
+          "start_ns": 80119950,
+          "end_ns": 176953674
+        },
+        "stale": {
+          "connection_ids": [
+            11
+          ],
+          "start_ns": 119968127,
+          "end_ns": 140882805
+        }
+      },
+      "overlap": true,
+      "distinct_connections": true,
+      "eligible": true,
+      "passed": true,
+      "stock": 3,
+      "consumed": 7,
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "case": "repetition 30 of 45",
+      "artifact": "A08-full-regression-cases/2026-12-01T10-44-51.221676183Z-1829806a-8587-40b0-8d51-a9b4c7b3e790/repetition_30_of_45-70b8b2da-d71d-44fe-ac15-ab93f114c6ab.json",
+      "sha256": "39a73b131548e5c6eebbd973f2b52109c750a5845280dcd2482d08579405e7d5",
+      "actors": {
+        "winner": {
+          "connection_ids": [
+            10
+          ],
+          "start_ns": 58941708,
+          "end_ns": 112280202
+        },
+        "stale": {
+          "connection_ids": [
+            11
+          ],
+          "start_ns": 76850035,
+          "end_ns": 89910923
+        }
+      },
+      "overlap": true,
+      "distinct_connections": true,
+      "eligible": true,
+      "passed": true,
+      "stock": 3,
+      "consumed": 7,
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "case": "repetition 31 of 45",
+      "artifact": "A08-full-regression-cases/2026-12-01T10-44-51.221676183Z-1829806a-8587-40b0-8d51-a9b4c7b3e790/repetition_31_of_45-c4323422-3358-4eb1-abf8-761a5066b9c6.json",
+      "sha256": "0c0ac91fd72ace0d0578b7a128ff03c57a4040bd37ed083703624aafaf8a2244",
+      "actors": {
+        "winner": {
+          "connection_ids": [
+            10
+          ],
+          "start_ns": 51294882,
+          "end_ns": 97403407
+        },
+        "stale": {
+          "connection_ids": [
+            11
+          ],
+          "start_ns": 67682608,
+          "end_ns": 77740884
+        }
+      },
+      "overlap": true,
+      "distinct_connections": true,
+      "eligible": true,
+      "passed": true,
+      "stock": 3,
+      "consumed": 7,
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "case": "repetition 32 of 45",
+      "artifact": "A08-full-regression-cases/2026-12-01T10-44-51.221676183Z-1829806a-8587-40b0-8d51-a9b4c7b3e790/repetition_32_of_45-835f94cd-aa41-4221-a2e1-a07134255c66.json",
+      "sha256": "70b3e3a0ba49f89e2baefdf4ccfb500daff158fc501f210e34dd2fb2dc153529",
+      "actors": {
+        "winner": {
+          "connection_ids": [
+            10
+          ],
+          "start_ns": 55295124,
+          "end_ns": 102900650
+        },
+        "stale": {
+          "connection_ids": [
+            11
+          ],
+          "start_ns": 72573338,
+          "end_ns": 83291138
+        }
+      },
+      "overlap": true,
+      "distinct_connections": true,
+      "eligible": true,
+      "passed": true,
+      "stock": 3,
+      "consumed": 7,
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "case": "repetition 33 of 45",
+      "artifact": "A08-full-regression-cases/2026-12-01T10-44-51.221676183Z-1829806a-8587-40b0-8d51-a9b4c7b3e790/repetition_33_of_45-708b81d3-ea13-4d5d-9ba9-57668f334ed0.json",
+      "sha256": "9c1fbc9a05ae47aff5460966b465f0d7e70f2bbeac50f11fe88a36d2864137aa",
+      "actors": {
+        "winner": {
+          "connection_ids": [
+            10
+          ],
+          "start_ns": 68772150,
+          "end_ns": 125516893
+        },
+        "stale": {
+          "connection_ids": [
+            11
+          ],
+          "start_ns": 89227359,
+          "end_ns": 102074042
+        }
+      },
+      "overlap": true,
+      "distinct_connections": true,
+      "eligible": true,
+      "passed": true,
+      "stock": 3,
+      "consumed": 7,
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "case": "repetition 34 of 45",
+      "artifact": "A08-full-regression-cases/2026-12-01T10-44-51.221676183Z-1829806a-8587-40b0-8d51-a9b4c7b3e790/repetition_34_of_45-6f9acfd0-6583-47a3-a897-82796b2155ff.json",
+      "sha256": "cc1cc7842ff58ae4ab09106c55cab261f04c4a4a9a8c604d6ff4bec4a6e79b33",
+      "actors": {
+        "winner": {
+          "connection_ids": [
+            10
+          ],
+          "start_ns": 61126063,
+          "end_ns": 115664211
+        },
+        "stale": {
+          "connection_ids": [
+            11
+          ],
+          "start_ns": 82485701,
+          "end_ns": 94753822
+        }
+      },
+      "overlap": true,
+      "distinct_connections": true,
+      "eligible": true,
+      "passed": true,
+      "stock": 3,
+      "consumed": 7,
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "case": "repetition 35 of 45",
+      "artifact": "A08-full-regression-cases/2026-12-01T10-44-51.221676183Z-1829806a-8587-40b0-8d51-a9b4c7b3e790/repetition_35_of_45-1814983f-d246-490b-a462-097b35016d1b.json",
+      "sha256": "3f7af432ae0a8d39668554acaeb608b690976449cdabef5f7f5dc443a33a97ec",
+      "actors": {
+        "winner": {
+          "connection_ids": [
+            10
+          ],
+          "start_ns": 63023342,
+          "end_ns": 127186358
+        },
+        "stale": {
+          "connection_ids": [
+            11
+          ],
+          "start_ns": 84496313,
+          "end_ns": 99125232
+        }
+      },
+      "overlap": true,
+      "distinct_connections": true,
+      "eligible": true,
+      "passed": true,
+      "stock": 3,
+      "consumed": 7,
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "case": "repetition 36 of 45",
+      "artifact": "A08-full-regression-cases/2026-12-01T10-44-51.221676183Z-1829806a-8587-40b0-8d51-a9b4c7b3e790/repetition_36_of_45-0892d484-c5f0-4311-9e2c-90ec4e1c525f.json",
+      "sha256": "50ff17f0bc4bbab8a547d0a80f787b053744fe91d519b2692bc39e182ed803ad",
+      "actors": {
+        "winner": {
+          "connection_ids": [
+            10
+          ],
+          "start_ns": 93881775,
+          "end_ns": 210318443
+        },
+        "stale": {
+          "connection_ids": [
+            11
+          ],
+          "start_ns": 135753964,
+          "end_ns": 181086113
+        }
+      },
+      "overlap": true,
+      "distinct_connections": true,
+      "eligible": true,
+      "passed": true,
+      "stock": 3,
+      "consumed": 7,
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "case": "repetition 37 of 45",
+      "artifact": "A08-full-regression-cases/2026-12-01T10-44-51.221676183Z-1829806a-8587-40b0-8d51-a9b4c7b3e790/repetition_37_of_45-95899611-c236-42fe-9402-f1e0ca8ef9c0.json",
+      "sha256": "27d42af57149d01f67815a21fb3066b7dece11e9fb17baab2f0a6655816e1b58",
+      "actors": {
+        "winner": {
+          "connection_ids": [
+            10
+          ],
+          "start_ns": 74766153,
+          "end_ns": 136060500
+        },
+        "stale": {
+          "connection_ids": [
+            11
+          ],
+          "start_ns": 96769304,
+          "end_ns": 111099558
+        }
+      },
+      "overlap": true,
+      "distinct_connections": true,
+      "eligible": true,
+      "passed": true,
+      "stock": 3,
+      "consumed": 7,
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "case": "repetition 38 of 45",
+      "artifact": "A08-full-regression-cases/2026-12-01T10-44-51.221676183Z-1829806a-8587-40b0-8d51-a9b4c7b3e790/repetition_38_of_45-9b0179bd-fece-4847-bb65-8289dfa3c88e.json",
+      "sha256": "e46b14a6afba947408fa676d811d9e57b42d7692e5df38727aa0305016cb0fe7",
+      "actors": {
+        "winner": {
+          "connection_ids": [
+            10
+          ],
+          "start_ns": 67940073,
+          "end_ns": 129739910
+        },
+        "stale": {
+          "connection_ids": [
+            11
+          ],
+          "start_ns": 89950504,
+          "end_ns": 106284069
+        }
+      },
+      "overlap": true,
+      "distinct_connections": true,
+      "eligible": true,
+      "passed": true,
+      "stock": 3,
+      "consumed": 7,
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "case": "repetition 39 of 45",
+      "artifact": "A08-full-regression-cases/2026-12-01T10-44-51.221676183Z-1829806a-8587-40b0-8d51-a9b4c7b3e790/repetition_39_of_45-65bd1348-97e9-4c90-a86c-e5e4c4362e26.json",
+      "sha256": "b5c7b5f17650459c8e1cda6e310637578f4ff1e1d651075a1c80bd965f62b7a7",
+      "actors": {
+        "winner": {
+          "connection_ids": [
+            10
+          ],
+          "start_ns": 79121993,
+          "end_ns": 144016914
+        },
+        "stale": {
+          "connection_ids": [
+            11
+          ],
+          "start_ns": 103386290,
+          "end_ns": 117058151
+        }
+      },
+      "overlap": true,
+      "distinct_connections": true,
+      "eligible": true,
+      "passed": true,
+      "stock": 3,
+      "consumed": 7,
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "case": "repetition 3 of 45",
+      "artifact": "A08-full-regression-cases/2026-12-01T10-44-51.221676183Z-1829806a-8587-40b0-8d51-a9b4c7b3e790/repetition_3_of_45-c7248c0c-785b-4c55-b9b1-60a917a1bc7f.json",
+      "sha256": "88f9d532fb444dab1f31c0e61ade53af5bf816574b197996d66f94efb3e1d97c",
+      "actors": {
+        "winner": {
+          "connection_ids": [
+            10
+          ],
+          "start_ns": 80869706,
+          "end_ns": 169247216
+        },
+        "stale": {
+          "connection_ids": [
+            11
+          ],
+          "start_ns": 119593299,
+          "end_ns": 136958144
+        }
+      },
+      "overlap": true,
+      "distinct_connections": true,
+      "eligible": true,
+      "passed": true,
+      "stock": 3,
+      "consumed": 7,
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "case": "repetition 40 of 45",
+      "artifact": "A08-full-regression-cases/2026-12-01T10-44-51.221676183Z-1829806a-8587-40b0-8d51-a9b4c7b3e790/repetition_40_of_45-327b2b6a-c8f7-442b-8a5a-c3a6e60844d0.json",
+      "sha256": "fce7c3823d5af7597a30d4eb78e8a1acd0101a1e50b65f5ae351637cf70d4c7e",
+      "actors": {
+        "winner": {
+          "connection_ids": [
+            10
+          ],
+          "start_ns": 68744799,
+          "end_ns": 133432216
+        },
+        "stale": {
+          "connection_ids": [
+            11
+          ],
+          "start_ns": 92678890,
+          "end_ns": 107579136
+        }
+      },
+      "overlap": true,
+      "distinct_connections": true,
+      "eligible": true,
+      "passed": true,
+      "stock": 3,
+      "consumed": 7,
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "case": "repetition 41 of 45",
+      "artifact": "A08-full-regression-cases/2026-12-01T10-44-51.221676183Z-1829806a-8587-40b0-8d51-a9b4c7b3e790/repetition_41_of_45-a2ed7588-09ca-4315-b037-e8788463e0f3.json",
+      "sha256": "8a686da73559a55cf40a694f629fddbc36ff048f5c39d05d34f1a6ffefdacf08",
+      "actors": {
+        "winner": {
+          "connection_ids": [
+            10
+          ],
+          "start_ns": 56918557,
+          "end_ns": 118279155
+        },
+        "stale": {
+          "connection_ids": [
+            11
+          ],
+          "start_ns": 76857466,
+          "end_ns": 90172569
+        }
+      },
+      "overlap": true,
+      "distinct_connections": true,
+      "eligible": true,
+      "passed": true,
+      "stock": 3,
+      "consumed": 7,
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "case": "repetition 42 of 45",
+      "artifact": "A08-full-regression-cases/2026-12-01T10-44-51.221676183Z-1829806a-8587-40b0-8d51-a9b4c7b3e790/repetition_42_of_45-ffc48e7d-aa28-4f97-b669-38507fa9f87a.json",
+      "sha256": "2ef5ce0fc95630b05516f64c997620d98fa24620d23b98d94173537266a0d0af",
+      "actors": {
+        "winner": {
+          "connection_ids": [
+            10
+          ],
+          "start_ns": 60449129,
+          "end_ns": 119574662
+        },
+        "stale": {
+          "connection_ids": [
+            11
+          ],
+          "start_ns": 81396939,
+          "end_ns": 93713921
+        }
+      },
+      "overlap": true,
+      "distinct_connections": true,
+      "eligible": true,
+      "passed": true,
+      "stock": 3,
+      "consumed": 7,
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "case": "repetition 43 of 45",
+      "artifact": "A08-full-regression-cases/2026-12-01T10-44-51.221676183Z-1829806a-8587-40b0-8d51-a9b4c7b3e790/repetition_43_of_45-e9fbcb0f-d78f-4c97-97d1-4f79f8b74de1.json",
+      "sha256": "36f9320d290781e4da11a6991a2611c64756f3c3fd4b632db19c58019a9f39c3",
+      "actors": {
+        "winner": {
+          "connection_ids": [
+            10
+          ],
+          "start_ns": 62148884,
+          "end_ns": 129380803
+        },
+        "stale": {
+          "connection_ids": [
+            11
+          ],
+          "start_ns": 84444821,
+          "end_ns": 97835086
+        }
+      },
+      "overlap": true,
+      "distinct_connections": true,
+      "eligible": true,
+      "passed": true,
+      "stock": 3,
+      "consumed": 7,
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "case": "repetition 44 of 45",
+      "artifact": "A08-full-regression-cases/2026-12-01T10-44-51.221676183Z-1829806a-8587-40b0-8d51-a9b4c7b3e790/repetition_44_of_45-ec86a693-6901-4302-a5f0-e9c2feb08cb0.json",
+      "sha256": "3c62a3ed2b0c5999c5b53e61ba3d0c4cc93aa7f29e667ab6c941412528264ec0",
+      "actors": {
+        "winner": {
+          "connection_ids": [
+            10
+          ],
+          "start_ns": 57492349,
+          "end_ns": 134748354
+        },
+        "stale": {
+          "connection_ids": [
+            11
+          ],
+          "start_ns": 79247435,
+          "end_ns": 93463857
+        }
+      },
+      "overlap": true,
+      "distinct_connections": true,
+      "eligible": true,
+      "passed": true,
+      "stock": 3,
+      "consumed": 7,
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "case": "repetition 45 of 45",
+      "artifact": "A08-full-regression-cases/2026-12-01T10-44-51.221676183Z-1829806a-8587-40b0-8d51-a9b4c7b3e790/repetition_45_of_45-4aa8211d-0485-431c-938b-8c9f991d9829.json",
+      "sha256": "709fd590d1ee46e21ebf9a3b0adb263b7cabe1e60514c947e50c2fa5ce1acbd6",
+      "actors": {
+        "winner": {
+          "connection_ids": [
+            10
+          ],
+          "start_ns": 54566569,
+          "end_ns": 124595575
+        },
+        "stale": {
+          "connection_ids": [
+            11
+          ],
+          "start_ns": 79918099,
+          "end_ns": 95330005
+        }
+      },
+      "overlap": true,
+      "distinct_connections": true,
+      "eligible": true,
+      "passed": true,
+      "stock": 3,
+      "consumed": 7,
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "case": "repetition 4 of 45",
+      "artifact": "A08-full-regression-cases/2026-12-01T10-44-51.221676183Z-1829806a-8587-40b0-8d51-a9b4c7b3e790/repetition_4_of_45-41033b93-9e21-4f1f-8f86-b6539bba3643.json",
+      "sha256": "dc64e22ea5b41afdcbe27ff745ed84f6797404bf2f81a9917fce89a3b763b739",
+      "actors": {
+        "winner": {
+          "connection_ids": [
+            10
+          ],
+          "start_ns": 89169886,
+          "end_ns": 192636804
+        },
+        "stale": {
+          "connection_ids": [
+            11
+          ],
+          "start_ns": 137413994,
+          "end_ns": 158553157
+        }
+      },
+      "overlap": true,
+      "distinct_connections": true,
+      "eligible": true,
+      "passed": true,
+      "stock": 3,
+      "consumed": 7,
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "case": "repetition 5 of 45",
+      "artifact": "A08-full-regression-cases/2026-12-01T10-44-51.221676183Z-1829806a-8587-40b0-8d51-a9b4c7b3e790/repetition_5_of_45-f060135d-44b7-4d8e-967d-7c664e973511.json",
+      "sha256": "1fb14e51b3a17b59ae5e0dad404491db9a640c39bd21c291fd0d72dfa0f3c888",
+      "actors": {
+        "winner": {
+          "connection_ids": [
+            10
+          ],
+          "start_ns": 100500408,
+          "end_ns": 190031602
+        },
+        "stale": {
+          "connection_ids": [
+            11
+          ],
+          "start_ns": 137506296,
+          "end_ns": 157594708
+        }
+      },
+      "overlap": true,
+      "distinct_connections": true,
+      "eligible": true,
+      "passed": true,
+      "stock": 3,
+      "consumed": 7,
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "case": "repetition 6 of 45",
+      "artifact": "A08-full-regression-cases/2026-12-01T10-44-51.221676183Z-1829806a-8587-40b0-8d51-a9b4c7b3e790/repetition_6_of_45-8c90ebc5-32ca-4c27-8b89-d50ea48bc12e.json",
+      "sha256": "9125f15bd4f8be7d043338e699d9e00139121b949c23400cfa460c9cec745b72",
+      "actors": {
+        "winner": {
+          "connection_ids": [
+            10
+          ],
+          "start_ns": 70306830,
+          "end_ns": 162766554
+        },
+        "stale": {
+          "connection_ids": [
+            11
+          ],
+          "start_ns": 102584511,
+          "end_ns": 123440098
+        }
+      },
+      "overlap": true,
+      "distinct_connections": true,
+      "eligible": true,
+      "passed": true,
+      "stock": 3,
+      "consumed": 7,
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "case": "repetition 7 of 45",
+      "artifact": "A08-full-regression-cases/2026-12-01T10-44-51.221676183Z-1829806a-8587-40b0-8d51-a9b4c7b3e790/repetition_7_of_45-8bddf5a2-6d35-4621-a3f3-fc0ba907a5b7.json",
+      "sha256": "98c235f0503b89c9cbbb8304eeb613bdd370ccd54cf8a1d729fa2d39003243d9",
+      "actors": {
+        "winner": {
+          "connection_ids": [
+            10
+          ],
+          "start_ns": 90704578,
+          "end_ns": 179021077
+        },
+        "stale": {
+          "connection_ids": [
+            11
+          ],
+          "start_ns": 120819175,
+          "end_ns": 140163331
+        }
+      },
+      "overlap": true,
+      "distinct_connections": true,
+      "eligible": true,
+      "passed": true,
+      "stock": 3,
+      "consumed": 7,
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "case": "repetition 8 of 45",
+      "artifact": "A08-full-regression-cases/2026-12-01T10-44-51.221676183Z-1829806a-8587-40b0-8d51-a9b4c7b3e790/repetition_8_of_45-b9f5a6f2-6221-4ba3-994f-34f9ea2a595e.json",
+      "sha256": "fed3685e3f47e9e75b710e8880dff39dd49c1fc36488d084b0c4c4d192f5c6c0",
+      "actors": {
+        "winner": {
+          "connection_ids": [
+            10
+          ],
+          "start_ns": 66516572,
+          "end_ns": 139028097
+        },
+        "stale": {
+          "connection_ids": [
+            11
+          ],
+          "start_ns": 93358692,
+          "end_ns": 110852000
+        }
+      },
+      "overlap": true,
+      "distinct_connections": true,
+      "eligible": true,
+      "passed": true,
+      "stock": 3,
+      "consumed": 7,
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "case": "repetition 9 of 45",
+      "artifact": "A08-full-regression-cases/2026-12-01T10-44-51.221676183Z-1829806a-8587-40b0-8d51-a9b4c7b3e790/repetition_9_of_45-534fa2f3-a09a-4e8c-9ef0-bcbb7783c6a5.json",
+      "sha256": "45a348ffc53a4afa76adb75645e5b54a5fa9eb80638c3801068ed81575b3b53d",
+      "actors": {
+        "winner": {
+          "connection_ids": [
+            10
+          ],
+          "start_ns": 79003449,
+          "end_ns": 185458579
+        },
+        "stale": {
+          "connection_ids": [
+            11
+          ],
+          "start_ns": 114638668,
+          "end_ns": 144475210
+        }
+      },
+      "overlap": true,
+      "distinct_connections": true,
+      "eligible": true,
+      "passed": true,
+      "stock": 3,
+      "consumed": 7,
+      "statuses": [
+        201,
+        409
+      ]
+    }
+  ],
+  "limitations": "Single local A branch; deterministic observer-assisted schedule; not official benchmark/protocol comparability or A+B+C+D integrated/frozen acceptance. C2/C4 and rollback cases retained separately, not claimed as 45 official rounds."
+}

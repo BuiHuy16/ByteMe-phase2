@@ -1,0 +1,32 @@
+{
+  "contender_start_ms": 12053.769,
+  "vendor_code": 3572,
+  "dialect_write_lock_zero": " for update nowait",
+  "dialect": "org.hibernate.dialect.MySQLDialect",
+  "holder_rollback": true,
+  "sql_state": "HY000",
+  "jdbc_exception": "java.sql.SQLException",
+  "verified_held_lock_overlap": true,
+  "lock_attempt_elapsed_ms": 124.81791,
+  "capability_only": true,
+  "contender_rollback": true,
+  "holder_ready_ms": 11999.958337,
+  "contender_end_ms": 12178.605661,
+  "supports_no_wait": true,
+  "contender_connection": 11,
+  "holder_release_ms": 15501.175927,
+  "isolation": "REPEATABLE-READ",
+  "global_wait_seconds_observed": 50,
+  "hibernate_translation": "org.hibernate.PessimisticLockException",
+  "final_values": {
+    "1": 10,
+    "2": 20
+  },
+  "mysql_version": "8.4.13",
+  "jdbc_nowait_supported": true,
+  "fresh_connection": 12,
+  "holder_connection": 10,
+  "spring_translation": "org.springframework.dao.PessimisticLockingFailureException",
+  "application_acceptance": false,
+  "independent_connections": true
+}

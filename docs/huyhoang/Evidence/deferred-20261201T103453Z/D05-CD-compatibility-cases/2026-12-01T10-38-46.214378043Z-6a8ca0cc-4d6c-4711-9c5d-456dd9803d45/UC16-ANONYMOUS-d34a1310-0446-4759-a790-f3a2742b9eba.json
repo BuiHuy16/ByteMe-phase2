@@ -1,0 +1,15 @@
+{
+  "task" : "G4-D-01",
+  "id" : "UC16",
+  "caller" : "ANONYMOUS",
+  "method" : "POST",
+  "path" : "/api/orders/1001/confirm",
+  "expectedStatus" : 401,
+  "actualStatus" : 401,
+  "controllerInvocations" : 0,
+  "cacheControl" : "no-store",
+  "sourceSha" : "8d4dc396650f660e146fa557a70c9606e6368292",
+  "patchSha256" : "468c8588eb6ba805a65217a590a5d3a0c5e5af879920f730d784bef8ca9f33bb",
+  "classification" : "OBSERVED_EXPECTATION_MATCH",
+  "limitations" : "Real production filter chains, mocked JWT decoding/services; not persistence/ownership/integrated acceptance; Huy review pending"
+}

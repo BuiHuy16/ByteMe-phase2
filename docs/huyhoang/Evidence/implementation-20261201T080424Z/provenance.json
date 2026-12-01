@@ -1,0 +1,44 @@
+{
+  "source_sha": "b10fbe6c7706f525ee5ef47a4c79fe71b0cbc72c",
+  "timestamp_utc": "2026-12-01T08:17:50.006006+00:00",
+  "jdk_home": "/home/hoang/ByteMe-phase2/target/hardening-20261201T061747Z/jdk21",
+  "java_default_unchanged": true,
+  "os": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+  "cpus": 8,
+  "disk_free_bytes": 55439892480,
+  "memory": [
+    "MemTotal:       14194864 kB",
+    "MemAvailable:    5654380 kB"
+  ],
+  "remote_refs": "cached; not fetched, not live remote status",
+  "worktrees": "worktree /home/hoang/ByteMe-phase2\nHEAD b10fbe6c7706f525ee5ef47a4c79fe71b0cbc72c\nbranch refs/heads/feature/g4-a-pessimistic-locking\n\nworktree /home/hoang/ByteMe-phase2-worktrees/g4-d\nHEAD b10fbe6c7706f525ee5ef47a4c79fe71b0cbc72c\nbranch refs/heads/feature/g4-d-fail-closed-authorization\n\n",
+  "environment_names_present_only": {
+    "JAVA_HOME": true,
+    "DB_URL": false,
+    "DB_USERNAME": false,
+    "DB_PASSWORD": false,
+    "DOCKER_HOST": false,
+    "MAVEN_OPTS": false,
+    "JAVA_TOOL_OPTIONS": false
+  },
+  "tracked_files_changed_from_start": [],
+  "initial_execution_metadata_correction": "A01-01/A01-02 recorder working_tree label retained hardening text main. Actual branch was feature/g4-a-pessimistic-locking, same base SHA; each immutable source patch identifies tested harness. No tracked production/config changes occurred. Subsequent command metadata captures git status live.",
+  "A": {
+    "workspace": "/home/hoang/ByteMe-phase2",
+    "branch": "feature/g4-a-pessimistic-locking",
+    "source_sha": "b10fbe6c7706f525ee5ef47a4c79fe71b0cbc72c",
+    "working_tree": "?? docs.zip\n?? docs/huyhoang.zip\n?? docs/huyhoang/\n?? src/test/java/org/example/OrderConcurrencyIntegrationTest.java\n",
+    "harness_sha256": "ee605c4056ece33167c0da8bc8641ac5f11aadec60fde956aac498d8f2651da1",
+    "tracked_diff_stat": "",
+    "untracked_test_lines": 632
+  },
+  "D": {
+    "workspace": "/home/hoang/ByteMe-phase2-worktrees/g4-d",
+    "branch": "feature/g4-d-fail-closed-authorization",
+    "source_sha": "b10fbe6c7706f525ee5ef47a4c79fe71b0cbc72c",
+    "working_tree": "?? src/test/java/org/example/FailClosedAuthorizationTest.java\n",
+    "harness_sha256": "851c0462c9b2fe4d1f918577f6bd69d5e653c5494b1343c105fdf620a5a1440f",
+    "tracked_diff_stat": "",
+    "untracked_test_lines": 189
+  }
+}

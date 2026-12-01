@@ -1,0 +1,66 @@
+import java.sql.*;
+import java.util.*;
+import java.util.concurrent.*;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import org.testcontainers.containers.MySQLContainer;
+import org.hibernate.dialect.MySQLDialect;
+import org.hibernate.dialect.DatabaseVersion;
+import org.springframework.orm.jpa.vendor.HibernateJpaDialect;
+public class CapabilityProbe {
+ static long zero=System.nanoTime();
+ static double ms(){return (System.nanoTime()-zero)/1_000_000.0;}
+ static long id(Connection c) throws SQLException {try(var s=c.createStatement();var rs=s.executeQuery("SELECT CONNECTION_ID()")){rs.next();return rs.getLong(1);}}
+ static void sql(Connection c,String q) throws SQLException {try(var s=c.createStatement()){s.execute(q);}}
+ public static void main(String[] args)throws Exception{
+  var record=new ConcurrentHashMap<String,Object>();
+  record.put("capability_only",true);record.put("application_acceptance",false);
+  var pool=Executors.newFixedThreadPool(2);var timer=Executors.newSingleThreadScheduledExecutor();
+  var ready=new CountDownLatch(1);var release=new CountDownLatch(1);
+  try(var mysql=new MySQLContainer<>("mysql:8.4").withDatabaseName("hardening_capability").withUsername("capability_actor").withPassword(UUID.randomUUID().toString()).withTmpFs(Map.of("/var/lib/mysql","rw,size=768m"))){
+   mysql.start();
+   try(Connection fixture=DriverManager.getConnection(mysql.getJdbcUrl(),mysql.getUsername(),mysql.getPassword())){
+    sql(fixture,"CREATE TABLE capability_probe (id INT PRIMARY KEY, value_num INT NOT NULL) ENGINE=InnoDB");
+    sql(fixture,"INSERT INTO capability_probe VALUES (1,10),(2,20)");
+    try(var s=fixture.createStatement();var rs=s.executeQuery("SELECT VERSION(),@@transaction_isolation,@@innodb_lock_wait_timeout")){rs.next();record.put("mysql_version",rs.getString(1));record.put("isolation",rs.getString(2));record.put("global_wait_seconds_observed",rs.getInt(3));}
+   }
+   var dialect=new MySQLDialect(DatabaseVersion.make(8,4,13));
+   record.put("dialect",dialect.getClass().getName());record.put("supports_no_wait",dialect.supportsNoWait());record.put("dialect_write_lock_zero",dialect.getWriteLockString(0));
+   var holder=pool.submit(()->{
+    try(Connection c=DriverManager.getConnection(mysql.getJdbcUrl(),mysql.getUsername(),mysql.getPassword())){
+     c.setAutoCommit(false);record.put("holder_connection",id(c));
+     sql(c,"SELECT * FROM capability_probe WHERE id=1 FOR UPDATE");sql(c,"UPDATE capability_probe SET value_num=11 WHERE id=1");record.put("holder_ready_ms",ms());ready.countDown();
+     if(!release.await(8,TimeUnit.SECONDS))throw new IllegalStateException("holder protection timeout");
+     record.put("holder_release_ms",ms());c.rollback();record.put("holder_rollback",true);
+    }catch(Exception e){throw new RuntimeException(e);}
+   });
+   if(!ready.await(10,TimeUnit.SECONDS))throw new IllegalStateException("holder not ready");
+   timer.schedule(release::countDown,3500,TimeUnit.MILLISECONDS);
+   var contender=pool.submit(()->{
+    try(Connection c=DriverManager.getConnection(mysql.getJdbcUrl(),mysql.getUsername(),mysql.getPassword())){
+     c.setAutoCommit(false);record.put("contender_connection",id(c));sql(c,"UPDATE capability_probe SET value_num=21 WHERE id=2");
+     record.put("contender_start_ms",ms());long t=System.nanoTime();
+     try(var s=c.createStatement()){
+      s.setQueryTimeout(2);
+      s.executeQuery("SELECT * FROM capability_probe WHERE id=1 FOR UPDATE NOWAIT");record.put("unexpected_lock_success",true);
+     }catch(SQLException e){
+      record.put("jdbc_exception",e.getClass().getName());record.put("vendor_code",e.getErrorCode());record.put("sql_state",e.getSQLState());
+      var converted=dialect.buildSQLExceptionConversionDelegate().convert(e,"isolated capability failure","SELECT ... FOR UPDATE NOWAIT");
+      record.put("hibernate_translation",converted==null?"UNCLASSIFIED":converted.getClass().getName());
+      if(converted!=null){var translated=new HibernateJpaDialect().translateExceptionIfPossible(converted);record.put("spring_translation",translated==null?"UNCLASSIFIED":translated.getClass().getName());}
+     }finally{record.put("lock_attempt_elapsed_ms",(System.nanoTime()-t)/1_000_000.0);record.put("contender_end_ms",ms());c.rollback();record.put("contender_rollback",true);}
+    }catch(Exception e){throw new RuntimeException(e);}
+   });
+   contender.get(6,TimeUnit.SECONDS);holder.get(10,TimeUnit.SECONDS);
+   try(Connection fresh=DriverManager.getConnection(mysql.getJdbcUrl(),mysql.getUsername(),mysql.getPassword())){
+    record.put("fresh_connection",id(fresh));try(var s=fresh.createStatement();var rs=s.executeQuery("SELECT id,value_num FROM capability_probe ORDER BY id")){
+     var values=new LinkedHashMap<Integer,Integer>();while(rs.next())values.put(rs.getInt(1),rs.getInt(2));record.put("final_values",values);if(!values.equals(Map.of(1,10,2,20)))throw new IllegalStateException("rollback failed");
+    }
+   }
+   boolean overlap=((Number)record.get("holder_ready_ms")).doubleValue()<((Number)record.get("contender_start_ms")).doubleValue() && ((Number)record.get("contender_end_ms")).doubleValue()<((Number)record.get("holder_release_ms")).doubleValue();
+   record.put("verified_held_lock_overlap",overlap);record.put("independent_connections",!record.get("holder_connection").equals(record.get("contender_connection")));
+   record.put("jdbc_nowait_supported",Objects.equals(record.get("vendor_code"),3572)&&overlap);
+   System.out.println("CAPABILITY_RESULT_JSON="+new ObjectMapper().writeValueAsString(record));
+   if(!Objects.equals(record.get("vendor_code"),3572)||!overlap)throw new IllegalStateException("NOWAIT capability not proven");
+  }finally{release.countDown();pool.shutdownNow();timer.shutdownNow();pool.awaitTermination(5,TimeUnit.SECONDS);}
+ }
+}

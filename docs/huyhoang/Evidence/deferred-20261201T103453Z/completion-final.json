@@ -1,0 +1,63 @@
+{
+  "source_base": "b10fbe6c7706f525ee5ef47a4c79fe71b0cbc72c",
+  "mode": "User-authorized provisional local successors; review deferred, official requirements/workflow unchanged",
+  "primary": 30,
+  "reviewer": 39,
+  "primary_local_states": {
+    "REVIEW_READY": 7,
+    "LOCAL_VERIFIED": 17,
+    "BLOCKED_EXTERNAL": 6
+  },
+  "all_local_states": {
+    "LOCAL_VERIFIED": 19,
+    "REVIEW_READY": 19,
+    "BLOCKED_EXTERNAL": 31
+  },
+  "primary_acceptance": {
+    "REVIEW_DEFERRED": 24,
+    "NOT_REVIEWED": 4,
+    "ACCEPTED": 2
+  },
+  "new_official_acceptance": 0,
+  "A_full": {
+    "tests": 164,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "CD_full": {
+    "tests": 187,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "D_standalone_full": {
+    "tests": 169,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "C1_eligible_rounds": 45,
+  "unresolved_owner_technical_blocker": null,
+  "external_blockers": [
+    "B-R01 owner fix",
+    "official A->B->C->D integration",
+    "D05 Auth patch application after C merge",
+    "review/budget/proof-scope acceptance",
+    "freeze/JAR/official AFTER/final package"
+  ],
+  "reviewer_task_packages_ready": 12,
+  "new_additional_review_packages": [
+    "G4-B-02",
+    "G4-B-03",
+    "G4-B-04",
+    "G4-B-05",
+    "G4-B-06",
+    "G4-C-02",
+    "G4-C-03",
+    "G4-C-04",
+    "G4-C-05",
+    "G4-C-06"
+  ],
+  "supersedes": "completion.json: additional technically-available B02..06/C02..06 reviewer checks completed without owner code changes"
+}
