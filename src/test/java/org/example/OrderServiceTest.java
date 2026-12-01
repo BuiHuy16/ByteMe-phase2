@@ -19,7 +19,6 @@ import org.example.entity.*;
 import org.example.repository.OrderRepository;
 import org.example.service.OrderService;
 import org.example.shared.api.Role;
-import org.springframework.data.domain.PageRequest;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
@@ -150,7 +149,7 @@ class OrderServiceTest {
     }
 
     @Test void customerListIsAlwaysScopedAndEmployeeDefaultsToActiveOrders() {
-        when(orders.findPageIds(any(), any(), any(), any())).thenReturn(List.of(1001L));
+        when(orders.findPageIds(any(), any(), any(), anyInt(), anyInt())).thenReturn(List.of(1001L));
         when(orders.findWithItemsByIdIn(List.of(1001L)))
                 .thenReturn(List.of(order(OrderType.DINE_IN, OrderStatus.PENDING)));
         when(orders.countMatching(any(), any(), any())).thenReturn(7L);
@@ -158,16 +157,16 @@ class OrderServiceTest {
         assertEquals(7L, page.totalElements());
         assertEquals(1, page.content().size());
         assertEquals(new BigDecimal("130000.00"), page.content().getFirst().totalAmount());
-        verify(orders).findPageIds(4L, List.of(OrderStatus.values()), null, PageRequest.of(0, 20));
+        verify(orders).findPageIds(4L, List.of(OrderStatus.values()), null, 0, 20);
         verify(orders).countMatching(4L, List.of(OrderStatus.values()), null);
 
         var active = List.of(OrderStatus.PENDING, OrderStatus.CONFIRMED, OrderStatus.PROCESSING, OrderStatus.SHIPPING);
         service.list(EMPLOYEE, Role.EMPLOYEE, null, null, 0, 20);
-        verify(orders).findPageIds(null, active, null, PageRequest.of(0, 20));
+        verify(orders).findPageIds(null, active, null, 0, 20);
         service.list(EMPLOYEE, Role.EMPLOYEE, OrderStatus.PENDING, OrderType.DINE_IN, 1, 5);
-        verify(orders).findPageIds(null, List.of(OrderStatus.PENDING), OrderType.DINE_IN, PageRequest.of(1, 5));
+        verify(orders).findPageIds(null, List.of(OrderStatus.PENDING), OrderType.DINE_IN, 1, 5);
         service.list(CUSTOMER, Role.CUSTOMER, OrderStatus.COMPLETED, OrderType.DELIVERY, 2, 100);
-        verify(orders).findPageIds(4L, List.of(OrderStatus.COMPLETED), OrderType.DELIVERY, PageRequest.of(2, 100));
+        verify(orders).findPageIds(4L, List.of(OrderStatus.COMPLETED), OrderType.DELIVERY, 2, 100);
 
         assertCode("VALIDATION_ERROR", () -> service.list(CUSTOMER, Role.CUSTOMER, null, null, -1, 20));
         assertCode("VALIDATION_ERROR", () -> service.list(CUSTOMER, Role.CUSTOMER, null, null, 0, 0));
@@ -181,7 +180,7 @@ class OrderServiceTest {
         first.setId(1001L);
         Order second = order(OrderType.DELIVERY, OrderStatus.CONFIRMED);
         second.setId(1002L);
-        when(orders.findPageIds(4L, List.of(OrderStatus.values()), null, PageRequest.of(0, 20)))
+        when(orders.findPageIds(4L, List.of(OrderStatus.values()), null, 0, 20))
                 .thenReturn(List.of(1002L, 1001L));
         when(orders.findWithItemsByIdIn(List.of(1002L, 1001L))).thenReturn(List.of(first, second));
         when(orders.countMatching(4L, List.of(OrderStatus.values()), null)).thenReturn(2L);
@@ -193,7 +192,7 @@ class OrderServiceTest {
     }
 
     @Test void emptyPageSkipsBulkFetchButStillCounts() {
-        when(orders.findPageIds(4L, List.of(OrderStatus.values()), null, PageRequest.of(3, 20)))
+        when(orders.findPageIds(4L, List.of(OrderStatus.values()), null, 3, 20))
                 .thenReturn(List.of());
         when(orders.countMatching(4L, List.of(OrderStatus.values()), null)).thenReturn(47L);
 
@@ -209,7 +208,7 @@ class OrderServiceTest {
         first.setId(1001L);
         Order second = order(OrderType.DINE_IN, OrderStatus.PENDING);
         second.setId(1002L);
-        when(orders.findPageIds(any(), any(), any(), any()))
+        when(orders.findPageIds(any(), any(), any(), anyInt(), anyInt()))
                 .thenReturn(List.of(1001L, 1002L), List.of(1001L), List.of(1001L));
         when(orders.findWithItemsByIdIn(List.of(1001L, 1002L))).thenReturn(List.of(first));
         when(orders.findWithItemsByIdIn(List.of(1001L)))

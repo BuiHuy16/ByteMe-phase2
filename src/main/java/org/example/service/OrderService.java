@@ -9,7 +9,6 @@ import org.example.dto.OrderPage;
 import org.example.entity.*;
 import org.example.repository.OrderRepository;
 import org.example.shared.api.Role;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -86,7 +85,7 @@ public class OrderService {
         // Customers only see their own orders.
         Long ownerId = role == Role.CUSTOMER ? userId : null;
 
-        List<Long> pageIds = orders.findPageIds(ownerId, statuses, type, PageRequest.of(page, size));
+        List<Long> pageIds = orders.findPageIds(ownerId, statuses, type, page, size);
         List<Order> fetched = pageIds.isEmpty()
                 ? List.of()
                 : orders.findWithItemsByIdIn(pageIds);

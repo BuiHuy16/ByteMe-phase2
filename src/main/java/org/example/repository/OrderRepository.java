@@ -41,6 +41,11 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
     @Query("select o.id " + FILTER + " order by o.createdAt desc, o.id desc")
     List<Long> findPageIds(Long userId, Collection<OrderStatus> statuses, OrderType type, Pageable pageable);
 
+    default List<Long> findPageIds(Long userId, Collection<OrderStatus> statuses, OrderType type,
+                                   int page, int size) {
+        return findPageIds(userId, statuses, type, PageRequest.of(page, size));
+    }
+
     @Query("select distinct o from Order o left join fetch o.items where o.id in :ids")
     List<Order> findWithItemsByIdIn(Collection<Long> ids);
 
