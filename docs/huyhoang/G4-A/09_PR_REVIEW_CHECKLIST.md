@@ -1,3 +1,43 @@
+# A reviewer package và reconciliation
+
+**Cập nhật hiện hành:** 2026-12-02T10:59:38.480275+00:00 · main `553e9fc35c6509f7980d8749931a00402bbc375b`.
+
+**Mục đích:** Huy có exact source/diff/tests/decisions/commands
+
+**Phạm vi / Task IDs:** A already merged; check list not new approval · A09; review B07; A01 …08.
+
+**Source of truth:** [TASK_TRACKER](../../phase2/TASK_TRACKER.md), [GIT_WORKFLOW](../../phase2/GIT_WORKFLOW.md), [ADRs và QAS](../../phase2/03_ARCHITECTURE_DECISIONS.md). [Execution ledger](../IMPLEMENTATION_EXECUTION_LOG.md) giữ các chiều trạng thái độc lập; tài liệu này không thay official acceptance.
+
+## Current implementation và evidence boundary
+
+A đã vào main qua f81378c → c63ece3 trước B; branch tên chuẩn `feature/g4-a-pessimistic-locking` vẫn b10fbe6 không phải actual implementation head. [A08-full-regression.json](../Evidence/deferred-20261201T103453Z/A08-full-regression.json) ghi 164/164 PASS trên base b10fbe6 +patch SHA f4385276 …;13/13 archived source hashes khớp f81378c. Main hiện A+B khác3 shared files do B, nên old A PASS không là new integrated proof. A09 DONE theo canonical PR6one-time decisionbasis; A01 …08 TODO, OD01/ A03 scope chưa có disposition riêng rõ ràng. Không cần implement lại A; cần review/reconciliation/official integrated verification.
+
+## Source/test/evidence packet
+
+- Actual A commit f81378c and merge c63ece3; read `git show --stat f81378c` and `git diff b10fbe6 f81378c -- src/main src/test` without checking out. Complete A patch [A08-full-regression.patch](../Evidence/deferred-20261201T103453Z/A08-full-regression.patch) includes new tests; archived 13 source hashes match published A13 /13.
+- Review Cart/Food/Orderrepositoryannotations/hint0, CartService.getItemsForCheckoutLocked, FoodService.reserveStocks / releaseStocks /admin paths, OrderService create/cancel/ updateStatus / moveTo; noBlistmethodsclaimedA-owned.
+- Tests RepositoryNowaitIntegrationTest, OrderConcurrencyIntegrationTest, FoodBatchStockTest, OrderMutationBatchTest, impacted FoodService / OrderService /Web/Integration; [A08-full-regression-surefire](../Evidence/deferred-20261201T103453Z/A08-full-regression-surefire) and45roundcampaignactualstates.
+- Decisions OD01numericbudget/ A03 scope pending explicit disposition; actualPR6one-time exception iscanonicaldecisionbasis for A09 DONE, notGitHubapproval. PR6recordreview=[] and technical review no clear correctness defect muststayaccurate.
+
+## Huy review check list (pending unless existing record says otherwise)
+
+- [ ] Lock graph Cart/Order→Food AS C, no Food→Cart/Order path, outer transactions/proxies/default isolation correct.
+- [ ] Batch validate-all-before-mutate/overflow/inactive release and item ordering preserved.
+- [ ] SQLNOWAIT/typed cause/marker rollback/real HTTP 409/no-store/no autoretry evidence applicable.
+- [ ] Original failures/invalid measurement retained and corrected reason clear; eligiblecampaignexact45/disjointconnections/actualoverlap/final DB.
+- [ ] Scope/source/test hashes an dB preservation verified; A09 DONE record notunrelatedapprovalwaiver.
+- [ ] ActualOD01/ A03 decision recorded; A01 …08/M2officialreconciliation by authorized owner/workflow, notthisdocument.
+
+Reproduction commands in [CP5/CP6](../07_CODING_EXECUTION_PLAYBOOK.md); don'trerunoldbaselineorredoAproduction. Current main shared 3 files need new combined proof after C/D. Source/executableidentity remains separatefromdoccommitSHA.
+
+
+## Lịch sử — SUPERSEDED cho current-state claims
+
+Snapshot sau đây được giữ nguyên để traceability. Các câu “current/main/latest/READY” trong snapshot chỉ nói về nguồn/ngày ghi bên trong (30/11–01/12/2026), **không áp dụng cho trạng thái hiện hành ở trên**. Các artifact raw và execution reports lịch sử không bị sửa.
+
+<details>
+<summary>Nội dung trước reconciliation 02/12/2026</summary>
+
 # Checklist review và handoff A
 
 > **Actual A implementation:** [A full report](../Evidence/deferred-20261201T103453Z/A08-full-regression.json):164PASS,0fail/error/skip; [patch](../Evidence/deferred-20261201T103453Z/A08-full-regression.patch), [45eligibleC1](../Evidence/deferred-20261201T103453Z/G5-provisional-C1-campaign.json). Existing methods now include repository locks,CartService.getItemsForCheckoutLocked,FoodService.reserveStocks/releaseStocks and locked Order mutations. Full source signatures above older PLANNED sections are current only on A feature branch. SQL NOWAIT,PRIMARY range/no-filesort plan,Cart/Order→FoodASC,validate-all-before-mutate,rollback and real API409 proven in local scope; no official latency/benchmark acceptance. Initial measurement0ns was invalid,corrected via proxy getters; use A03-measurement-correction/A08 artifacts. [Ledger](../IMPLEMENTATION_EXECUTION_LOG.md) records provisional successors,deferred Huy review and rework/retest impact. Official plan/ADR unchanged.
@@ -60,3 +100,5 @@ Validation:164/164 full A tests pass,including45eligible actual-overlap C1 round
 - `test(concurrency): verify invariants and full regression [G4-A-08]`
 
 Do not stage the whole currentworktree into one claimedtaskcommit: current untrackedconcurrencyfile combines test-first/finalassertions; use preserved BEFOREpatches and reviewed scopedpatches to choose coherent slices. No commitSHA/PRnumber/approval exists yet.
+
+</details>

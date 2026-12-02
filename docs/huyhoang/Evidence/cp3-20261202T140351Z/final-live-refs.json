@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "git",
+    "ls-remote",
+    "--heads",
+    "origin",
+    "refs/heads/main",
+    "refs/heads/feature/g4-c-dependency-boundaries"
+  ],
+  "observed_utc": "2026-12-02T14:09:11.520546+00:00",
+  "exit_code": 0,
+  "stdout": "0e8f9d015acd39582e4ac7523132fee6789a3090\trefs/heads/feature/g4-c-dependency-boundaries\n245eed60314e270817459235d09be359ea44c758\trefs/heads/main\n",
+  "stderr": ""
+}

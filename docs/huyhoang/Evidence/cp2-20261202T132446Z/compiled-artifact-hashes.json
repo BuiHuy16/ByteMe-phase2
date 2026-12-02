@@ -1,0 +1,8 @@
+{
+  "target/classes/org/example/service/OrderService.class": "31b3f24e758d34fc090158df7f2c16e81e406303d0257348a27aca14ea98ef69",
+  "target/classes/org/example/repository/OrderRepository.class": "e6fb38c8358f119dea8cd05a61c40c98bde4f63317e5898d50319f3bc0159d19",
+  "target/test-classes/org/example/ArchitectureTest.class": "607af2c2e5666d9dd27b8bc0b84a56dddb93b17f8be9395d69cf7482bb8910a6",
+  "target/test-classes/org/example/OrderServiceTest.class": "cff9106a9065b929a2b102fe7906a68b70fb9f02cbff9cc6c1b5ddf8319e9946",
+  "target/test-classes/org/example/OrderQueryCountIntegrationTest.class": "70fcebfe782e810b627dea4ad9622f1b17b6b0dec08ac50180f658b1c0b1e1b6",
+  "target/test-classes/org/example/OrderQueryCountIntegrationTest$SqlCapture.class": "139688e57e2959ee1a567e8681d6c38d050ff5cab4aa255e426e67609066ae48"
+}

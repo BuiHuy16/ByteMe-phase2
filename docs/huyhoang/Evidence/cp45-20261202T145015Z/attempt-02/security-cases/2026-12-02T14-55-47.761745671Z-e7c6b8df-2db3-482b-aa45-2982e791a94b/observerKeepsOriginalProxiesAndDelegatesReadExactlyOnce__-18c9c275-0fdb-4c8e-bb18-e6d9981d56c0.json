@@ -1,0 +1,37 @@
+{
+  "task_id" : "G4-A-01",
+  "source_sha" : "245eed60314e270817459235d09be359ea44c758",
+  "working_tree_patch_sha256" : "591312005d509829844721a2fe42c8aaa77cf06c4d09eb82816a62bde9a5da14",
+  "profile" : "TARGET_LOCK_CONTENTION",
+  "case" : "observerKeepsOriginalProxiesAndDelegatesReadExactlyOnce()",
+  "classification" : "LOCAL_VERIFIED_OBSERVER",
+  "application_nowait_acceptance" : false,
+  "elapsed_budget_approval" : "PENDING_OD01",
+  "harness_failures" : [ ],
+  "events" : [ {
+    "actor" : "single",
+    "event" : "CALL foodRepository.findById",
+    "elapsed_ns" : 40977423,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "single",
+    "event" : "SQL select f1_0.id,f1_0.category_id,f1_0.description,f1_0.image_url,f1_0.name,f1_0.price,f1_0.status,f1_0.stock_quantity from foods f1_0 where f1_0.id=?",
+    "elapsed_ns" : 59634839,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "single",
+    "event" : "READ_FOOD_1_STOCK_10",
+    "elapsed_ns" : 64355224,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "single",
+    "event" : "COMMIT",
+    "elapsed_ns" : 65859182,
+    "connection_id" : 10,
+    "transaction_active" : true
+  } ],
+  "observations" : { }
+}

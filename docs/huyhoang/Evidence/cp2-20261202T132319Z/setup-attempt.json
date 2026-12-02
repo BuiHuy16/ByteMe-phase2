@@ -1,0 +1,6 @@
+{
+  "phase": "PREPARATION_ONLY_NOT_APPLICATION_TEST",
+  "exit_code": 1,
+  "error": "Initial byte equality assertion encountered working-tree CRLF versus Git LF in unused Windows wrapper mvnw.cmd",
+  "disposition": "Preserve bytes. Accept only explicitly checked line-ending-only Windows wrapper difference; all Java/resource/POM/Linux wrapper tested inputs must match exact commit bytes. No production/test/config edit or Maven run occurred."
+}

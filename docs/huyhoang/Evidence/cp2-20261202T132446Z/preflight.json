@@ -1,0 +1,101 @@
+[
+  {
+    "argv": [
+      "git",
+      "ls-remote",
+      "--heads",
+      "origin",
+      "main",
+      "feature/g4-b-two-step-fetching",
+      "feature/g4-c-dependency-boundaries"
+    ],
+    "cwd": "/home/hoang/ByteMe-phase2",
+    "start_utc": "2026-12-02T13:24:48.060250+00:00",
+    "end_utc": "2026-12-02T13:24:49.222795+00:00",
+    "exit_code": 0,
+    "stdout": "3398fb1c5b6cb832ace1aa1f8183b3f5f959487f\trefs/heads/feature/g4-b-two-step-fetching\n8d4dc396650f660e146fa557a70c9606e6368292\trefs/heads/feature/g4-c-dependency-boundaries\n553e9fc35c6509f7980d8749931a00402bbc375b\trefs/heads/main\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/home/hoang/ByteMe-phase2/target/hardening-20261201T061747Z/jdk21/bin/java",
+      "-version"
+    ],
+    "cwd": "/home/hoang/ByteMe-phase2",
+    "start_utc": "2026-12-02T13:24:49.222832+00:00",
+    "end_utc": "2026-12-02T13:24:49.299974+00:00",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "openjdk version \"21.0.12.1\" 2026-08-18 LTS\nOpenJDK Runtime Environment Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS)\nOpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode, sharing)\n"
+  },
+  {
+    "argv": [
+      "./mvnw",
+      "--version"
+    ],
+    "cwd": "/home/hoang/ByteMe-phase2/target/cp2-20261202T132446Z/source",
+    "start_utc": "2026-12-02T13:24:49.300001+00:00",
+    "end_utc": "2026-12-02T13:24:49.926531+00:00",
+    "exit_code": 0,
+    "stdout": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)\nMaven home: /home/hoang/.m2/wrapper/dists/apache-maven-3.9.11-bin/86516310/apache-maven-3.9.11\nJava version: 21.0.12.1, vendor: Eclipse Adoptium, runtime: /home/hoang/ByteMe-phase2/target/hardening-20261201T061747Z/jdk21\nDefault locale: en, platform encoding: UTF-8\nOS name: \"linux\", version: \"6.8.0-151-generic\", arch: \"amd64\", family: \"unix\"\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "version",
+      "--format",
+      "{{.Client.Version}} {{.Server.Version}}"
+    ],
+    "cwd": "/home/hoang/ByteMe-phase2",
+    "start_utc": "2026-12-02T13:24:49.926558+00:00",
+    "end_utc": "2026-12-02T13:24:49.972447+00:00",
+    "exit_code": 0,
+    "stdout": "29.1.3 29.1.3\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "info",
+      "--format",
+      "{{.OSType}} {{.Architecture}} {{.Driver}}"
+    ],
+    "cwd": "/home/hoang/ByteMe-phase2",
+    "start_utc": "2026-12-02T13:24:49.972469+00:00",
+    "end_utc": "2026-12-02T13:24:50.075077+00:00",
+    "exit_code": 0,
+    "stdout": "linux x86_64 overlay2\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "image",
+      "inspect",
+      "mysql:8.4",
+      "--format",
+      "{{.Id}} {{json .RepoDigests}} {{.Os}}/{{.Architecture}}"
+    ],
+    "cwd": "/home/hoang/ByteMe-phase2",
+    "start_utc": "2026-12-02T13:24:50.075100+00:00",
+    "end_utc": "2026-12-02T13:24:50.108740+00:00",
+    "exit_code": 0,
+    "stdout": "sha256:0977972cb2d5dd2bb989213b9973a612df98d3d018c0473314475d69e9a3241f [\"mysql@sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00\"] linux/amd64\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "ps",
+      "--format",
+      "{{.ID}} {{.Image}} {{.Names}}"
+    ],
+    "cwd": "/home/hoang/ByteMe-phase2",
+    "start_utc": "2026-12-02T13:24:50.108765+00:00",
+    "end_utc": "2026-12-02T13:24:50.139694+00:00",
+    "exit_code": 0,
+    "stdout": "38414a3f2612 postgres:15-alpine readhead_postgres\n851d4e45994b redis:7-alpine readhead_redis\n6c106e1a4228 postgres:16 b2b-postgres\n2710680e2dc5 security-patterns-gateway-dashboard-bff security-patterns-gateway-dashboard-bff-1\n550f9eeef88f security-patterns-gateway-order-service security-patterns-gateway-order-service-1\n5edfad5c5795 security-patterns-gateway-user-service security-patterns-gateway-user-service-1\n16f1b653baa4 owasp/modsecurity-crs:4.25.1-nginx-202609180209 security-patterns-waf-waf-1\n9d7b47233734 bkimminich/juice-shop:v17.1.1 security-patterns-waf-web-1\n03e6a1658dc4 nginx:1.28.0-alpine3.21-slim security-patterns-gateway-gateway-1\nad237514a632 bitnamilegacy/minio:2025.7.23-debian-12-r5 security-patterns-gateway-minio-1\n5286b35f711c postgres:17 human-compter-interaction-db_test-1\n",
+    "stderr": ""
+  }
+]

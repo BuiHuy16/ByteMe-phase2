@@ -1,0 +1,28 @@
+{
+  "base": "245eed60314e270817459235d09be359ea44c758",
+  "C_owned_Auth_preserved": true,
+  "original_D_security_equals_candidate": true,
+  "changed_existing_files": [
+    "src/main/java/org/example/config/SecurityConfiguration.java",
+    "src/test/java/org/example/AuthIntegrationTest.java"
+  ],
+  "new_files": [
+    "src/test/java/org/example/FailClosedAuthorizationTest.java"
+  ],
+  "complete_patch_dry_check": {
+    "argv": [
+      "git",
+      "apply",
+      "--check",
+      "--verbose",
+      "--unsafe-paths",
+      "--directory=/home/hoang/ByteMe-phase2/target/cp45-20261202T145015Z/patch-check",
+      "/home/hoang/ByteMe-phase2/docs/huyhoang/Evidence/cp45-20261202T145015Z/complete-D-candidate.patch"
+    ],
+    "cwd": "/tmp",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "Checking patch /home/hoang/ByteMe-phase2/target/cp45-20261202T145015Z/patch-check/src/main/java/org/example/config/SecurityConfiguration.java...\nChecking patch /home/hoang/ByteMe-phase2/target/cp45-20261202T145015Z/patch-check/src/test/java/org/example/AuthIntegrationTest.java...\nChecking patch /home/hoang/ByteMe-phase2/target/cp45-20261202T145015Z/patch-check/src/test/java/org/example/FailClosedAuthorizationTest.java...\n"
+  },
+  "scope": "Only D-owned fallback, D Auth setup and D security test. No edit to C persistence assertions, Arch rules, fixtures, production matchers, config or dependencies."
+}

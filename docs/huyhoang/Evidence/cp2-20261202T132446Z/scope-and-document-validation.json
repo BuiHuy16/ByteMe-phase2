@@ -1,0 +1,97 @@
+{
+  "protected": {
+    "checked": 589,
+    "mismatches": []
+  },
+  "root_inputs": {
+    "checked": 97,
+    "mismatches": []
+  },
+  "old_target_reports": {
+    "checked": 32,
+    "mismatches": []
+  },
+  "isolated_inputs": {
+    "checked": 97,
+    "mismatches": []
+  },
+  "existing_docs_and_evidence": {
+    "checked": 806,
+    "mismatches": []
+  },
+  "windows_wrapper_preserved": true,
+  "head_preserved": true,
+  "refs_preserved": true,
+  "worktrees": {
+    "/home/hoang/ByteMe-phase2-worktrees/g4-d": {
+      "head_preserved": true,
+      "status_preserved": true,
+      "source": {
+        "checked": 89,
+        "mismatches": []
+      }
+    },
+    "/home/hoang/ByteMe-phase2/target/deferred-20261201T103453Z/compatibility-CD": {
+      "head_preserved": true,
+      "status_preserved": true,
+      "source": {
+        "checked": 94,
+        "mismatches": []
+      }
+    }
+  },
+  "docs": {
+    "IMPLEMENTATION_EXECUTION_LOG.md": {
+      "historical_suffix_preserved": true,
+      "before_sha256": "1ac6821bae8a731b459d455cce3dbf87d85860f5748ae8b11b3744dd08aaabb7",
+      "after_sha256": "035b6fd22e44ac9a9822de4146eedb40ef770cfd28642d569c1b5fe58af49ae2",
+      "task_count": 69,
+      "task_ids_preserved": true,
+      "ownership_criteria_dependencies_acceptance_preserved": true,
+      "broken_current_links": []
+    },
+    "Reviews/G4-B_TWO_STEP_FETCHING_REVIEW.md": {
+      "historical_suffix_preserved": true,
+      "before_sha256": "e84a58eeec87df73de0a3e5646eff0b8ce381c47a31a54f71f905e9b4e964571",
+      "after_sha256": "4f6cb16527be66c0759bc5ce6af145856cf6fef8f78713fe80a0574be1e9d720",
+      "broken_current_links": []
+    },
+    "Evidence/EVIDENCE_INDEX.md": {
+      "historical_suffix_preserved": true,
+      "before_sha256": "7b2fec41e1a8a1d383aa0e1b4b7c9d645baacbeb76c3c727cb1b246541dc2e6d",
+      "after_sha256": "83694f87abffbc3e262e6519bea698a1ef51f1095bc0c39cceceddbdff52d0c4",
+      "broken_current_links": []
+    },
+    "G7/03_REQUIREMENTS_TRACEABILITY_MATRIX.md": {
+      "historical_suffix_preserved": true,
+      "before_sha256": "62186b87fb6261569873bf2abcfdc36b4cd65b807e32982912f075208d2a455d",
+      "after_sha256": "a996f206f0c9eddaaf0ed76eae7ee707de46d987d24c34bbca9ba1ef4f2c1329",
+      "task_count": 69,
+      "task_ids_preserved": true,
+      "ownership_criteria_dependencies_acceptance_preserved": true,
+      "broken_current_links": []
+    },
+    "04_RISK_AND_BLOCKER_REGISTER.md": {
+      "historical_suffix_preserved": true,
+      "before_sha256": "05593383d997580ddc36787cab00c50159d31c024d9b0503b63e37762f76a83d",
+      "after_sha256": "fe944d5a64fe3f81bd1abfc45f67d847356a3eeca2aaf52d5170467e673515b2",
+      "broken_current_links": []
+    }
+  },
+  "diff_check": {
+    "argv": [
+      "git",
+      "diff",
+      "--check",
+      "--",
+      "docs/huyhoang/04_RISK_AND_BLOCKER_REGISTER.md",
+      "docs/huyhoang/Evidence/EVIDENCE_INDEX.md",
+      "docs/huyhoang/G7/03_REQUIREMENTS_TRACEABILITY_MATRIX.md",
+      "docs/huyhoang/IMPLEMENTATION_EXECUTION_LOG.md",
+      "docs/huyhoang/Reviews/G4-B_TWO_STEP_FETCHING_REVIEW.md"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  "observation_utc": "2026-12-02T13:32:15.594589+00:00"
+}

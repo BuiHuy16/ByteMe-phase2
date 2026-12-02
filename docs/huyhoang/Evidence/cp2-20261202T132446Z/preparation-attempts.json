@@ -1,0 +1,26 @@
+{
+  "application_test_invocations": 1,
+  "preparation_only_attempts": [
+    {
+      "path": "docs/huyhoang/Evidence/cp2-20261202T132319Z/setup-attempt.json",
+      "sha256": "ac731044b28429a7fdabf7d73d2ac74ea0b096d29e922c4e00b9c81d1a838512",
+      "metadata": {
+        "phase": "PREPARATION_ONLY_NOT_APPLICATION_TEST",
+        "exit_code": 1,
+        "error": "Initial byte equality assertion encountered working-tree CRLF versus Git LF in unused Windows wrapper mvnw.cmd",
+        "disposition": "Preserve bytes. Accept only explicitly checked line-ending-only Windows wrapper difference; all Java/resource/POM/Linux wrapper tested inputs must match exact commit bytes. No production/test/config edit or Maven run occurred."
+      }
+    },
+    {
+      "path": "docs/huyhoang/Evidence/cp2-20261202T132357Z/setup-attempt.json",
+      "sha256": "26cb059fc6a1ccfc9841fe3b147169f44777220ee610db65e14f1314c919cb9b",
+      "metadata": {
+        "phase": "PREPARATION_ONLY_NOT_APPLICATION_TEST",
+        "exit_code": 1,
+        "error": "git archive applies CRLF attributes to the unused Windows mvnw.cmd wrapper; all tested Java/resources/POM/Linux wrapper match commit bytes",
+        "disposition": "Exclude unused Windows wrapper from Linux verification input set; do not edit its existing bytes. No Maven application tests had run."
+      }
+    }
+  ],
+  "limitation": "Two setup byte-equality/export helper exits occurred before Maven tests. No failed application test hidden or discarded."
+}

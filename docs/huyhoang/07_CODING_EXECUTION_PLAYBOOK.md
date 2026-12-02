@@ -1,3 +1,277 @@
+# Remaining execution playbook —8 checkpoints
+
+**Cập nhật hiện hành:** 2026-12-02T10:59:38.480275+00:00 · main `553e9fc35c6509f7980d8749931a00402bbc375b`.
+
+**Mục đích:** Exact remaining instructions và execution prompts không cần re-plan quy trình
+
+**Phạm vi / Task IDs:** Future execution only; not performed now · G4-B review/C readiness/ D05 …07/G5/G6/G7.
+
+**Source of truth:** [TASK_TRACKER](../phase2/TASK_TRACKER.md), [GIT_WORKFLOW](../phase2/GIT_WORKFLOW.md), [ADRs và QAS](../phase2/03_ARCHITECTURE_DECISIONS.md). [Execution ledger](IMPLEMENTATION_EXECUTION_LOG.md) giữ các chiều trạng thái độc lập; tài liệu này không thay official acceptance.
+
+
+## Current execution — CP3–CP5 (2026-12-02T14:58:54.981679+00:00)
+
+C technical approval đã được **Nguyễn Văn Huy Hoàng trực tiếp xác nhận sau merge**: [actual decision](Evidence/cp45-20261202T145015Z/human-C-reviewer-decision.json). CP3 mở local execution; official tracker không sửa. CP4/D05 và CP5/D06 đã LOCAL_VERIFIED trên **base245eed6 + D patch `591312005d509829844721a2fe42c8aaa77cf06c4d09eb82816a62bde9a5da14`**: [full verify275/275 PASS,0failure/error/skip,exit0](Evidence/cp45-20261202T145015Z/attempt-02/run.json), [reviewable final patch](Evidence/cp45-20261202T145015Z/attempt-02/complete-D-candidate.patch). Candidate ở `/home/hoang/ByteMe-phase2/target/cp45-20261202T145015Z/candidate`, không D commit/merge mới; dirty D/root refs giữ nguyên.
+
+D82 gồm72 matrix +4 unlisted/counter0 +3 invalid bearer +1 context isolation (chỉ2 production chains) +2 public health/docs với actual counter. Arch7/Auth8/A concurrency61/NOWAIT4/Bquery8 PASS cùng source; C-owned persistence assertions/fixtures không đổi. First run275PASS được giữ, infrastructure counter metadata được sửa bằng D-only test change rồi full rerun: [correction](Evidence/cp45-20261202T145015Z/measurement-correction.json).
+
+**D07 REVIEW_READY — chờ Huy review/approval và quyền publish/integration. CP6/7/8 không được mở như official execution:** D chưa merge, chưa có official G5/freeze/AFTER/final acceptance. Không performance improvement claim. [Ledger](IMPLEMENTATION_EXECUTION_LOG.md) / [D handoff](G4-D/07_PR_REVIEW_CHECKLIST.md) giữ detailed provenance, owner actions và [checksums](Evidence/cp45-20261202T145015Z/SHA256SUMS). Các status prose trước execution này là historical snapshots; không dùng để kết luận C còn thiếu approval hoặc D05 chưa implement.
+
+## Cách dùng và trạng thái phiên
+
+Đây là runbook duy nhất cho remaining execution; **không checkpoint nào được thực thi trong phiên documentation**. Commands có thể chạy code/Git/database chỉ là hướng dẫn cho phiên sau với scope/user authorization và prerequisites thật. Không dùng CP4 rebase trên D dirty hiện tại. Không tự thực thi owner work của Huy. Java 21 được đặt per-process, không sửa system profile/config.
+
+```bash
+TASK_JDK=/home/hoang/ByteMe-phase2/target/hardening-20261201T061747Z/jdk21
+```
+
+Path này tồn tại trong historical run, cần kiểm tra lại Java version khi execution. Evidence-grade Maven bổ sung actual `-Dbyteme.evidence.dir=<unique-run-dir> -Dbyteme.source.sha=<actual-head/base> -Dbyteme.patch.sha256=<complete-patch-sha256>`; không chạy placeholder literally/không ghi UNRECORDED. Archive raw reports trước command kế tiếp, không clean target chứa work tree/evidence.
+
+## Checkpoint 1 — Pre-integration audit
+
+**Prerequisites / required inputs:** A/B actual source + known C/D locations; review/static prep allowed, runtime/Git mutation only future authorization.
+
+**Commands (future only):**
+
+```bash
+cd /home/hoang/ByteMe-phase2
+git rev-parse HEAD
+git status --short
+git branch -avv
+git worktree list --porcelain
+git ls-remote --heads origin
+git log --first-parent --oneline -8
+git merge-base --is-ancestor f81378c c63ece3
+git merge-base --is-ancestor c63ece3 HEAD
+git -C /home/hoang/ByteMe-phase2-worktrees/g4-d status --short
+sha256sum docs/huyhoang/Evidence/deferred-20261201T103453Z/D05-owned-auth-blocks.patch
+```
+
+**Expected result / acceptance:** Ancestry and freshness recorded; current source/dirty files match intended snapshot; existing user changes preserved.
+
+**Stop conditions:** Unexpected HEAD/remote/source drift, missing artifacts, dirty D not safely published, official prerequisite unknown: do not checkout/rebase/reset/stash/overwrite.
+
+**Required evidence / handoff:** UTC/ref/full SHA/remotehead/status/patch hashes/owner handoff, no credentials.
+
+**Execution prompt sẵn dùng:**
+
+```text
+Rediscover actual main/A/B/C/D and evidence hashes. Read canonical tracker/workflow, this ledger and context report. Preserve dirty D and all raw artifacts. Produce pre-integration audit with exact source and gate discrepancies; do not run downstream dependent work until ready.
+Read canonical task acceptance and preserve method ownership. No fabricated result/sign-off.
+Report exact source, changed files (if authorized), commands/results, evidence and remaining blockers.
+```
+
+## Checkpoint 2 — B-R01 verification
+
+**Prerequisites / required inputs:** Chosen fixed B/A+B head contains ce68896; future test authorization, Java 21/Testcontainers; Huy owner/Hoàng reviewer.
+
+**Commands (future only):**
+
+```bash
+git show ce68896 -- src/main/java/org/example/service/OrderService.java src/main/java/org/example/repository/OrderRepository.java src/test/java/org/example/OrderServiceTest.java
+env JAVA_HOME="$TASK_JDK" PATH="$TASK_JDK/bin:$PATH" ./mvnw --batch-mode --no-transfer-progress '-Dtest=ArchitectureTest,OrderServiceTest,OrderQueryCountIntegrationTest' test
+```
+
+**Expected result / acceptance:** No service Spring Data dependency; all required rules pass; list scopes/sizes1/5/20/50/empty/zero/multi/ties/filter/DTO preserve;3appSELECTnonempty/captured≤4/0 collection fetch.
+
+**Stop conditions:** Architecture/query/page failure, unknown skips, wrong head/runtime; handownerfindingtoHuy, noBcodeorArchruleweakening.
+
+**Required evidence / handoff:** New head/base+patch/run command/UTC/JVM/exit/raw XML+SQLcounts; actualPR7CI/review record still separate.
+
+**Execution prompt sẵn dùng:**
+
+```text
+Review ce68896 wrapper/current source. Run exact ArchitectureTest, OrderServiceTest, OrderQueryCountIntegrationTest on ready authorized head with Java 21 and disposable MySQL. Archive raw results then propose B-R01runtimeclosure only if tests meet criterion; do not edit Bcode or self-approve official review.
+Read canonical task acceptance and preserve method ownership. No fabricated result/sign-off.
+Report exact source, changed files (if authorized), commands/results, evidence and remaining blockers.
+```
+
+## Checkpoint 3 — C integration readiness
+
+**Prerequisites / required inputs:** B09 actual handoff, C01 …06deliverables; HuyintegratesC, Hoàng reviews C07. HoàngdoesnotperformHuyownedchanges.
+
+**Commands (future only):**
+
+```bash
+git show 8d4dc39:src/test/java/org/example/ArchitectureTest.java
+git diff b10fbe6 8d4dc39 -- src/main/java/org/example/repository src/main/java/org/example/service/RegisterService.java src/main/java/org/example/service/LoginService.java src/test/java/org/example/AuthIntegrationTest.java
+# On Huy-supplied ready A+B+C candidate, after separate execution authorization:
+env JAVA_HOME="$TASK_JDK" PATH="$TASK_JDK/bin:$PATH" ./mvnw --batch-mode --no-transfer-progress '-Dtest=ArchitectureTest,AuthIntegrationTest,AuthWebAndServiceTest,org.example.repository.RepositoryExceptionTest,org.example.repository.MySqlAccountRepositoryTest,org.example.service.AuthServiceExceptionMappingTest' test
+```
+
+**Expected result / acceptance:** C05 handoff states C-owned fixture/persistence unchanged D blocks; C06 Arch0reverse/0 cycle/Auth+impacted A/Bpass; real C07 review/merge SHA includes A+B.
+
+**Stop conditions:** Cstill b10fbe6 -only, missing C05 / C06 evidence/actual review, unknown cycle, A/B method overwrite: block final D.
+
+**Required evidence / handoff:** Actual integrated A+B+C base SHA, Chead/merge, rawC/impacted gates, method diff, review/CI records.
+
+**Execution prompt sẵn dùng:**
+
+```text
+Review C owner-provided integrated candidate/handoff; compare approved boundaries and Auth cause/error contracts, preserve A/B/D ownership. Verify architecture/Auth/impacted reports same head; list exact unmet C05 / C06 / C07 criteria and request owner artifacts. Do not implement/rebase C yourself.
+Read canonical task acceptance and preserve method ownership. No fabricated result/sign-off.
+Report exact source, changed files (if authorized), commands/results, evidence and remaining blockers.
+```
+
+## Checkpoint 4 — D-05 shared Auth integration
+
+**Prerequisites / required inputs:** Accepted C05 handoff and correct readybase; final D base includes C07 merge. UsermustauthorizeimplementationandGitmutations separately; dirty D must be preserved first.
+
+**Commands (future only):**
+
+```bash
+git -C /home/hoang/ByteMe-phase2-worktrees/g4-d status --short
+git -C /home/hoang/ByteMe-phase2-worktrees/g4-d diff -- src/main/java/org/example/config/SecurityConfiguration.java
+sha256sum /home/hoang/ByteMe-phase2/docs/huyhoang/Evidence/deferred-20261201T103453Z/D05-owned-auth-blocks.patch
+# Future only: AFTER dirty D is safely committed/published as authorized, C merge is present,
+# coordinated rebase is authorized and working tree is clean. Never run blindly on today's dirty D.
+git fetch origin
+git -C /home/hoang/ByteMe-phase2-worktrees/g4-d rebase origin/main
+# On ready D candidate only; if already integrated, inspect rather than apply twice:
+git -C /home/hoang/ByteMe-phase2-worktrees/g4-d apply --check /home/hoang/ByteMe-phase2/docs/huyhoang/Evidence/deferred-20261201T103453Z/D05-owned-auth-blocks.patch
+git -C /home/hoang/ByteMe-phase2-worktrees/g4-d apply /home/hoang/ByteMe-phase2/docs/huyhoang/Evidence/deferred-20261201T103453Z/D05-owned-auth-blocks.patch
+```
+
+**Expected result / acceptance:** D only@Import/ ScopeSecuritySetup; exact 2 scope paths in AuthIntegrationTest context; retain JSON 200/generic 500/C persistence/race/fixture; separate FailClosedAuthorizationTest actual chains.
+
+**Stop conditions:** Dirtyworkunpreserved, missing C gate, patch check conflict/changed owned blocks, production allow list needed, setup discovered in boundary context: stop owner review; nowholefilecopy.
+
+**Required evidence / handoff:** New base/head+complete patch hash, scoped Auth diff, C block hashes before/after, tests/raw XML/context isolation proof.
+
+**Execution prompt sẵn dùng:**
+
+```text
+Implement D05 on ready integrated C base using existing checked patch; inspect actual shared method strictJsonIsLimitedToAuthButErrorBodyIsShared and C-owned persistence blocks. Preserve original 200/500 purpose, isolate test-only chain from boundary suite; no service/production matcher/C fixture edits. Apply minimal owned setup, validate context and archive exact-source evidence. Follow Git prerequisites; no rebase while dirty.
+Read canonical task acceptance and preserve method ownership. No fabricated result/sign-off.
+Report exact source, changed files (if authorized), commands/results, evidence and remaining blockers.
+```
+
+## Checkpoint 5 — D-06 / D-07 gates and review
+
+**Prerequisites / required inputs:** D03 /04/05+ C06 complete, C07 merged before D final merge; ready D candidate+Java 21/disposable DB. D reviewer Huy.
+
+**Commands (future only):**
+
+```bash
+env JAVA_HOME="$TASK_JDK" PATH="$TASK_JDK/bin:$PATH" ./mvnw --batch-mode --no-transfer-progress '-Dtest=FailClosedAuthorizationTest,FoodCartSecurityTest,OrderWebTest,AuthIntegrationTest,AuthWebAndServiceTest,ArchitectureTest,org.example.repository.RepositoryExceptionTest,org.example.repository.MySqlAccountRepositoryTest,org.example.service.AuthServiceExceptionMappingTest,AdaptersTest,LoginIpFilterTest,RateLimiterTest' test
+env JAVA_HOME="$TASK_JDK" PATH="$TASK_JDK/bin:$PATH" ./mvnw --batch-mode --no-transfer-progress '-Dtest=RepositoryNowaitIntegrationTest,OrderConcurrencyIntegrationTest,FoodBatchStockTest,OrderMutationBatchTest,FoodServiceTest,OrderServiceTest,OrderIntegrationTest,OrderQueryCountIntegrationTest' test
+git diff --check
+git diff origin/main...HEAD --stat
+```
+
+**Expected result / acceptance:** 18×4 unchanged policy;3 roles 403/an on 401/counter 0; invalid bearer 401/headers/body; Auth scope JSON 200/generic 500; CArch/Auth+A locks/B query all pass on one source. Required full regression when new changes/planrequire, official G5 after merge.
+
+**Stop conditions:** Any role/payload/ownership drift, probe invocation, C cycle/Auth failure, scope chain leak, missing gate/raw source, actual review absent: no D merge.
+
+**Required evidence / handoff:** D06 run package/source hashes/tests/owned diff/context proof; Huy real review/CI decision; authorized D07 merge SHA after C.
+
+**Execution prompt sẵn dùng:**
+
+```text
+Execute D06 D/C security Auth architecture and impacted A/B gates on ready integrated candidate; validate required publicinfra/precedence/body coverage from TEST_SPEC and fix only D-owned verified gaps. Preserve failures. Prepare D07 reviewable packet for Huy; do not claim official acceptance or merge without actual approval/publishingauthorization.
+Read canonical task acceptance and preserve method ownership. No fabricated result/sign-off.
+Report exact source, changed files (if authorized), commands/results, evidence and remaining blockers.
+```
+
+## Checkpoint 6 — Official G5 verification
+
+**Prerequisites / required inputs:** AllfourG4mergesandrequiredreviewsrecorded, clean/reviewed actual integrated source, test inventory resolved, Java 21/Maven/Docker/MySQL ready.
+
+**Commands (future only):**
+
+```bash
+git rev-parse HEAD
+git status --short
+env JAVA_HOME="$TASK_JDK" PATH="$TASK_JDK/bin:$PATH" ./mvnw --batch-mode --no-transfer-progress verify
+# The full suite already includes @RepeatedTest(45); reuse complete eligible case evidence.
+# Focused campaign only if full run lacks required captured evidence or a justified change/retest:
+env JAVA_HOME="$TASK_JDK" PATH="$TASK_JDK/bin:$PATH" ./mvnw --batch-mode --no-transfer-progress '-Dtest=OrderConcurrencyIntegrationTest#preIntegrationC1CampaignHasEligibleTransactionOverlap' test
+# Huy-owned black-box task on an authorized isolated Compose deployment only:
+python3 -X utf8 scripts/test-endpoints.py
+```
+
+**Expected result / acceptance:** Inventory all required suites,0 failures/errors/unexplainedskips; ≥45eligibleoverlappingC1/nooversell/lost update/targeted5xx; C2/C4/rollback/reversed/cancel; API/query/Docker/cleanup by owners. No hardcoded175/187 expected total.
+
+**Stop conditions:** Missing merged source, workers not quiescent, shared deployment DB, real invariant/security failure, sourcechangedmidrun, unknown skips: preserve failure/stop freeze.
+
+**Required evidence / handoff:** G5 01 full XML/log/provenance; G503allattemptledger/fresh DB/connectiontimeline; G502/04/05Huydeliverables; G506fix/no-fixneededrecord+review.
+
+**Execution prompt sẵn dùng:**
+
+```text
+Run official G5 on actual merged A+B+C+D with per-command Java 21/evidence IDs. Inventory tests dynamically, archive full verify once including 45 eligible C1 case evidence; run focused only with justified evidence gap/change. Coordinate Huy API/query/Docker tasks; classify all attempts/failures, scopedownerfix→focused→required full retest; no freeze until all mandatory gates reviewed.
+Read canonical task acceptance and preserve method ownership. No fabricated result/sign-off.
+Report exact source, changed files (if authorized), commands/results, evidence and remaining blockers.
+```
+
+## Checkpoint 7 — Freeze / G6 evaluation
+
+**Prerequisites / required inputs:** G501…06 proof/review/noP0; HuyownsG507freeze/G6 runs, Hoàng review/evaluation/incident support.
+
+**Commands (future only):**
+
+```bash
+git rev-parse HEAD
+sha256sum target/application.jar
+# Inputs below are actual files supplied by Huy; PENDING names are not evidence.
+python3 benchmarks/phase2/kaggle/compare_manifests.py BEFORE_MANIFEST.json AFTER_RUN1_MANIFEST.json AFTER_RUN2_MANIFEST.json AFTER_RUN3_MANIFEST.json
+python3 benchmarks/phase2/tools/aggregate_runs.py --minimum-runs 3 --target-runs 5 --output-json AFTER_AGGREGATE.json --output-markdown AFTER_AGGREGATE.md AFTER_RUN1.zip AFTER_RUN2.zip AFTER_RUN3.zip
+```
+
+**Expected result / acceptance:** Actual reviewed freeze/full SHA/JAR hash/toolchain/locks; ≥3 valid same-treatmentIntel for minimum PASS, otherwiseNOT_METlimitedreport; per criterion correctness/performance separate.
+
+**Stop conditions:** Missing freeze, stale jar, mixedCPU/SHA/config/protocol, missing phases/reset/raw/cleanuptelemetry: classifyinvalid/in compatible/inconclusive, no false performance PASS.
+
+**Required evidence / handoff:** Freeze/build manifest and true approvals; perrunzip/hash/manifest/raw metrics/resources/validity; minimum decision; ADRcriterionmatrix/incidentrecords.
+
+**Execution prompt sẵn dùng:**
+
+```text
+Review Huy actual freeze/AFTER inputs and provenance, do not run official benchmark for Huy. Evaluate QAS-A/B/C/D with raw source-correct evidence, exactthresholds/minimum group and resource/committed throughput/conflictrate context. Incident fixes require owner review/refreeze/rerun. IfminimumNOT_MET write shortfall/limitations and finishG6/G7 reports without inventedaggregate/improvement.
+Read canonical task acceptance and preserve method ownership. No fabricated result/sign-off.
+Report exact source, changed files (if authorized), commands/results, evidence and remaining blockers.
+```
+
+## Checkpoint 8 — G7 final acceptance / package / submission
+
+**Prerequisites / required inputs:** G6evaluationorlimitedreportcomplete, required integrated/freeze inputs, Huyexperiment/reproductiondocs and actual final reviews; destination/access supplied by owner.
+
+**Commands (future only):**
+
+```bash
+# Read-only package verification after Huy supplies the actual approved artifact:
+sha256sum APPROVED_SUBMISSION_PACKAGE.zip
+python3 -m zipfile -t APPROVED_SUBMISSION_PACKAGE.zip
+# Re-run documentation link/coverage/Mermaid/source-reference checks on the final delivery source.
+# No automatic submission/message/upload; Huy performs authorized G7-12 and supplies receipt.
+```
+
+**Expected result / acceptance:** Reports/RTM/diagrams/quality claims match final source/evidence; actualrehearsalorprovenfallback; approved package checksum/no-secrets; bothverifyactualreceiptdeadline09/12.
+
+**Stop conditions:** Missing input/approval/package/receipt/destination/cutoff, unsupported claim/mixedsource: recordgap/escalate, no inventedincidentoracceptance.
+
+**Required evidence / handoff:** Finaldocsvalidation/rehearsalrecord/package inventory+hash/approvals/receiptverification; G713actualincidentorno-incidentclosureonlyafterwindow.
+
+**Execution prompt sẵn dùng:**
+
+```text
+Finalize G7 prepared reports/RTM/quality/demoQ&A with real G5/G6 or limited evidence, verify Huy experiment/reproduction deliverables, run documentedrehearsal when authorized and record actual outcome. Perform final requirements audit with true criteria/evidence/review; review approved package hash/content and actualsubmissionreceipt with Huy. Do not submit/sign/closeconditionalincidentsfromtemplates.
+Read canonical task acceptance and preserve method ownership. No fabricated result/sign-off.
+Report exact source, changed files (if authorized), commands/results, evidence and remaining blockers.
+```
+
+## Các input chưa có không được tự điền
+
+Actual C merge SHA, final D head/merge, full integrated G5 results, freeze/JAR, AFTER group/metrics, finalrehearsal/package/receipt là PENDING. CPinputs phải lấy từ actual owner artifact, không dùng current 553e9fc làm future frozen SHA. B08 recorded 135/175 giữ nguyên scope/provenance limitation. Chi tiết D05 context/conflict tại [D integration runbook](G4-D/06_AUTH_REGRESSION_AND_INTEGRATION.md); reviewer packet tại [handoff](FINAL_REVIEW_AND_INTEGRATION_HANDOFF.md).
+
+
+## Lịch sử — SUPERSEDED cho current-state claims
+
+Snapshot sau đây được giữ nguyên để traceability. Các câu “current/main/latest/READY” trong snapshot chỉ nói về nguồn/ngày ghi bên trong (30/11–01/12/2026), **không áp dụng cho trạng thái hiện hành ở trên**. Các artifact raw và execution reports lịch sử không bị sửa.
+
+<details>
+<summary>Nội dung trước reconciliation 02/12/2026</summary>
+
 # Coding Execution Playbook — prompts sẵn dùng khi gate mở
 
 > **Current deferred-review execution 01/12/2026:** [ledger](IMPLEMENTATION_EXECUTION_LOG.md) và [actual results](Evidence/deferred-20261201T103453Z/completion-final.json) supersede historical planning/readiness bên dưới. A full 164PASS; C+D snapshot 187PASS. D standalone 169 tests/1 failure do shared Auth fixture chưa nhận D-owned test-only policy. Không official acceptance/merge/freeze/benchmark. Human review hoãn theo yêu cầu người dùng; technical gates vẫn bắt buộc.
@@ -226,3 +500,5 @@ Exact verification commands cho document tasks: run link/symbol/RTM validation t
 ## Java selection rule cho mọi prompt
 
 `env JAVA_HOME=... PATH=... ./mvnw -version` chỉ áp dụng cho invocation đó, không export môi trường cho các lệnh tiếp theo. Thiết lập `TASK_JDK` bằng path trong Common execution contract, rồi dùng **per-command prefix cho mọi Maven command**. Không chạy bare wrapper với default Java17. Các prompt riêng phải đọc common contract này trước thực thi. Không sửa shell profile hoặc global Java configuration.
+
+</details>

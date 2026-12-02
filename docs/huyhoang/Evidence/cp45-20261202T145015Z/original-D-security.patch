@@ -1,0 +1,13 @@
+diff --git a/src/main/java/org/example/config/SecurityConfiguration.java b/src/main/java/org/example/config/SecurityConfiguration.java
+index 667da15..5b6db83 100644
+--- a/src/main/java/org/example/config/SecurityConfiguration.java
++++ b/src/main/java/org/example/config/SecurityConfiguration.java
+@@ -35,7 +35,7 @@ public class SecurityConfiguration {
+               .requestMatchers(HttpMethod.POST, "/api/orders/*/confirm").hasRole("EMPLOYEE")
+               .requestMatchers(HttpMethod.PUT, "/api/orders/*/status").hasRole("EMPLOYEE")
+               .requestMatchers(HttpMethod.GET, "/api/orders", "/api/orders/**").hasAnyRole("CUSTOMER", "EMPLOYEE")
+-              .anyRequest().authenticated())
++              .anyRequest().denyAll())
+           .oauth2ResourceServer(resource->resource.jwt(jwt->jwt.jwtAuthenticationConverter(token->{
+               Role role=Role.valueOf(token.getClaimAsString("role"));
+               return UsernamePasswordAuthenticationToken.authenticated(new AuthenticatedUser(token.getSubject(),role),"",

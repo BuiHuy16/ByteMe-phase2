@@ -1,3 +1,72 @@
+# Actual lock graph và transaction boundary
+
+**Cập nhật hiện hành:** 2026-12-02T10:59:38.480275+00:00 · main `553e9fc35c6509f7980d8749931a00402bbc375b`.
+
+**Mục đích:** Truy vết lock/order/rollback trên entry paths thật
+
+**Phạm vi / Task IDs:** No changed transaction/isolation policy · A04 /05/06; A08.
+
+**Source of truth:** [TASK_TRACKER](../../phase2/TASK_TRACKER.md), [GIT_WORKFLOW](../../phase2/GIT_WORKFLOW.md), [ADRs và QAS](../../phase2/03_ARCHITECTURE_DECISIONS.md). [Execution ledger](../IMPLEMENTATION_EXECUTION_LOG.md) giữ các chiều trạng thái độc lập; tài liệu này không thay official acceptance.
+
+## Current implementation và evidence boundary
+
+A đã vào main qua f81378c → c63ece3 trước B; branch tên chuẩn `feature/g4-a-pessimistic-locking` vẫn b10fbe6 không phải actual implementation head. [A08-full-regression.json](../Evidence/deferred-20261201T103453Z/A08-full-regression.json) ghi 164/164 PASS trên base b10fbe6 +patch SHA f4385276 …;13/13 archived source hashes khớp f81378c. Main hiện A+B khác3 shared files do B, nên old A PASS không là new integrated proof. A09 DONE theo canonical PR6one-time decisionbasis; A01 …08 TODO, OD01/ A03 scope chưa có disposition riêng rõ ràng. Không cần implement lại A; cần review/reconciliation/official integrated verification.
+## Outer transactions và lock lifetime
+
+| Entry path | Actual acquisition sequence | Atomic work / semantics |
+|---|---|---|
+| OrderService.create (@Transactional) | Cart lock→read items→Food IDs AS C | Validate/reserve/snapshot/save/clear, then outer commit; failure all rollback |
+| FoodService.updateFood / deleteFood | Food lock đầu tiên trước mutation | Absolute assignment/INACTIVE; serialize với checkout/cancel |
+| OrderService.cancel | Order lock→owner/state checks→Food IDs AS C | Group release once, timestamps/statussameTx |
+| OrderService.confirm/ updateStatus | Order lock; cancellation then Food IDs AS C | State checks trên locked row; confirmselfinvokesbutouterproxytransactionexists |
+
+Helpers REQUIRED tham gia caller transaction; Isolation. DEFAULT giữ MySQLREPEATABLE_READ, không REQUIRES_NEW/partial commit. Lock release tại actual outer commit/rollback, không helper return. Không preload decisionentity bằng staleordinaryread trước locklookup. DTO mapping hoàn tất trong transaction.
+
+```mermaid
+flowchart LR
+    Cart["Checkout Cart lock"] --> Food["Distinct Food IDs ASC / NOWAIT"]
+    Order["Order lock for cancel/status"] --> Food
+    Admin["Admin update/delete"] --> Food
+    Food --> End["Validate all / mutate / outer commit or rollback"]
+```
+
+## Checkout sequence (implemented A; main A+B)
+
+```mermaid
+sequenceDiagram
+    participant C as Checkout controller
+    participant S as OrderService transaction
+    participant DB as MySQL
+    C->>S: create(customerId,request)
+    S->>DB: lock Cart NOWAIT then read items
+    S->>DB: lock Food IDs ORDER BY id NOWAIT
+    S->>S: validate all then reserve and build snapshots
+    S->>DB: save Order/items and clear Cart
+    alt success
+        S->>DB: outer COMMIT
+        S-->>C: OrderDto / HTTP201
+    else typed contention or failure
+        S->>DB: outer ROLLBACK
+        S-->>C: typed exception / advice409 for lock conflict
+    end
+```
+
+## Admin/C4 và cancellation reasoning
+
+Nếu checkout commit 7 trước admin set 20 thì final 20; admin commit 20 trước checkout thì17. Nếu actor conflict/rollback, state theo committed actors, không ép17/20 khi admin failed. Cancellation release dùng locked Order và grouped Food quantities; competingcancel chỉ release once. Current state đã đổi có thể business INVALID_ORDER_TRANSITION, khác actualcontestedlock409.
+
+## Verification/limitation
+
+Observer records transaction active/connectionID/synchronizationcompletion và actual SQL. ReversedmultiFoodcarts kiểm two input orders vẫn sorted locking/final state; no observeddeadlock trong tests, **không đảm bảo tuyệt đối không deadlock** vì FK/flush/implicit D Blocks. Typeddeadlockrollback mapping giữ 409. A03 marker write before conflict phải rollback thông qua Spring transaction, không chỉ manualJDBCrollback. [Testspec](05_CONCURRENCY_TEST_SPECIFICATION.md), [NOWAITrecord](06_MYSQL_NO_WAIT_VERIFICATION.md).
+
+
+## Lịch sử — SUPERSEDED cho current-state claims
+
+Snapshot sau đây được giữ nguyên để traceability. Các câu “current/main/latest/READY” trong snapshot chỉ nói về nguồn/ngày ghi bên trong (30/11–01/12/2026), **không áp dụng cho trạng thái hiện hành ở trên**. Các artifact raw và execution reports lịch sử không bị sửa.
+
+<details>
+<summary>Nội dung trước reconciliation 02/12/2026</summary>
+
 # Lock graph và transaction design
 
 > **Actual A implementation:** [A full report](../Evidence/deferred-20261201T103453Z/A08-full-regression.json):164PASS,0fail/error/skip; [patch](../Evidence/deferred-20261201T103453Z/A08-full-regression.patch), [45eligibleC1](../Evidence/deferred-20261201T103453Z/G5-provisional-C1-campaign.json). Existing methods now include repository locks,CartService.getItemsForCheckoutLocked,FoodService.reserveStocks/releaseStocks and locked Order mutations. Full source signatures above older PLANNED sections are current only on A feature branch. SQL NOWAIT,PRIMARY range/no-filesort plan,Cart/Order→FoodASC,validate-all-before-mutate,rollback and real API409 proven in local scope; no official latency/benchmark acceptance. Initial measurement0ns was invalid,corrected via proxy getters; use A03-measurement-correction/A08 artifacts. [Ledger](../IMPLEMENTATION_EXECUTION_LOG.md) records provisional successors,deferred Huy review and rework/retest impact. Official plan/ADR unchanged.
@@ -74,3 +143,5 @@ Review lock entry trước mọi read dùng cho quyết định mutation; unit c
 Test-only observer phải kiểm `TransactionSynchronizationManager.isActualTransactionActive()` và ghi `CONNECTION_ID()` qua transaction-bound connection, không mở connection mới rồi gán nhầm identity cho worker. Capture rollback/commit completion bằng test-only transaction synchronization callbacks; dùng completion events, không timestamp trước method return làm commit proof. Transaction timeout/future deadline dùng để bảo vệ harness, không là approved lock wait budget.
 
 NO_WAIT error ở MySQL có thể chỉ kết thúc statement; application cần exception propagate qua transactional boundary để toàn transaction rollback. A-NW rollback test mutate fixture-marker khác row bị khóa trước conflict trong T2, assert marker trở lại ban đầu sau rollback. JDBC capability check có rollback thủ công chỉ chứng minh DB primitive, không chứng minh Spring rollback. Không thêm automatic retry, checked-exception swallowing hoặc generic RuntimeException→409 handler.
+
+</details>

@@ -1,0 +1,6 @@
+{
+  "phase": "PREPARATION_ONLY_NOT_APPLICATION_TEST",
+  "exit_code": 1,
+  "error": "git archive applies CRLF attributes to the unused Windows mvnw.cmd wrapper; all tested Java/resources/POM/Linux wrapper match commit bytes",
+  "disposition": "Exclude unused Windows wrapper from Linux verification input set; do not edit its existing bytes. No Maven application tests had run."
+}

@@ -1,3 +1,41 @@
+# Authorization BEFORE/AFTER record
+
+**Cập nhật hiện hành:** 2026-12-02T10:59:38.480275+00:00 · main `553e9fc35c6509f7980d8749931a00402bbc375b`.
+
+**Mục đích:** Bằng chứng fallback policy và registered probe đúng nguồn
+
+**Phạm vi / Task IDs:** Preserve 18 existing policies · D01 /02/04.
+
+**Source of truth:** [TASK_TRACKER](../../phase2/TASK_TRACKER.md), [GIT_WORKFLOW](../../phase2/GIT_WORKFLOW.md), [ADRs và QAS](../../phase2/03_ARCHITECTURE_DECISIONS.md). [Execution ledger](../IMPLEMENTATION_EXECUTION_LOG.md) giữ các chiều trạng thái độc lập; tài liệu này không thay official acceptance.
+
+## Current state và source scope
+
+Main 553e9fc có A+B, protectedApi vẫn `.anyRequest().authenticated()`. D work tree `/home/hoang/ByteMe-phase2-worktrees/g4-d` ở b10fbe6 có dirty one-line`.denyAll()` và untracked FailClosedAuthorizationTest;2 source hashes match archived D provenance. D01 …04 local verified, không cần viết lại. [D selectedrun](../Evidence/deferred-20261201T103453Z/D02-D04-authorization.json):79D+32 regression=111 PASS. [Dstandalonefull](../Evidence/deferred-20261201T103453Z/D06-standalone-full.json):168 PASS /1 FAIL. [DetachedCDfull](../Evidence/deferred-20261201T103453Z/D06-CD-full-regression.json):187/187 PASS trên C 8d4dc39 +patch 468c85 …, không A+B+C+D accepted. C05 / C06 handoff/ C07 integration còn external; all official D rows TODO.
+
+## BEFORE và AFTER
+
+Baseline b10fbe6 : hai SecurityFilterChain s; publicAuth path-only permitAll; protected chain explicit public/roles rồi terminal authenticated. All 18 production operations đã có policy; exposurelàfutureunmatchedroute được valid role đi vào, không claim currentexploit. AuthIntegrationTest strictJsonIsLimitedToAuthButErrorBodyIsShared dùng scope-check outside production matchers vàmong200/generic 500.
+
+ D01 test-first trên BEFORE:79 invocations/3ExpectedRED ở valid CUSTOMER/EMPLOYEE/ADMINunlistedprobe;76 remaining cases pass. Registered probe handler exists, old fallback allows controller; không dùng 404/nonexistentroute làmproof. Nguồn `docs/huyhoang/Evidence/implementation-20261201T080424Z/D01-01-targeted-counts.json` và source patch/raw XML.
+
+AFTER one-line policy: test `/phase2-unlisted/probe` anonymous 401,3 valid roles 403, no-store,401 Bearer và controller counter 0.72 operations/roles preserved,3 invalid bearer paths 401; current production main chưa có D. Auth scope fixture fail standalone đúng nguyên nhân và D05 narrowtestsetupđãthửCD; không sửa production policy.
+
+## Role/public nuance và limitation
+
+NoADMINhierarchy. FoodGETpublicbutinvalidbearertriggersprotectedJWT401; Auth public chain không resource-serverfilter, giữdifferentbearernuance. publicAuth matcher path-only và Cart all-method prefix giữ nguyên dùplanmôtảPOSTbusinessoperation. UC18 CUSTOMER+EMPLOYEE giữ approved source/OpenAPI; employee-onlyhistoricalprose làdiscrepancykhông tự đổi quyền.
+
+## Remaining acceptance
+
+Rerun 79+existing C/Auth/security/impacted A/B trên actual integrated C+D base; evaluatepublicinfra/precedence/body coverage; Huy real review/D merge after C. Matrix details ở[18×4record](03_ENDPOINT_ROLE_MATRIX.md), shared fixture ở[runbook](06_AUTH_REGRESSION_AND_INTEGRATION.md).
+
+
+## Lịch sử — SUPERSEDED cho current-state claims
+
+Snapshot sau đây được giữ nguyên để traceability. Các câu “current/main/latest/READY” trong snapshot chỉ nói về nguồn/ngày ghi bên trong (30/11–01/12/2026), **không áp dụng cho trạng thái hiện hành ở trên**. Các artifact raw và execution reports lịch sử không bị sửa.
+
+<details>
+<summary>Nội dung trước reconciliation 02/12/2026</summary>
+
 # Authorization baseline
 
 > **Hardening01/12/2026:** source SHA main không đổi; [readiness hiện hành](../05_IMPLEMENTATION_READINESS_GATE.md), [runtime/preflight mới](../Evidence/PREFLIGHT_EXECUTION_REPORT.md). Metadata30/11 và nhận định “khảo sát30/11” là lịch sử; không dùng chúng thay kết quả hardening hoặc official tracker.
@@ -37,3 +75,5 @@ Source main/SHA chưa đổi. PF14 baseline đã thực thi AuthIntegrationTest8
 Matcher precedence cần giữ: order1 publicAuth theo **path** (không theo method), order2 public infrastructure→GET Food wildcard→method-specific Food writes→all-method Cart prefix→method-specific Order writes→GET Order prefixes→terminal. `GET /api/foods/search` cũng match GET `/api/foods/**`; không bị terminal chặn. Wrong methods tới path publicAuth hoặc Cart vẫn đi chain/policy tương ứng trước controller405; không sửa rộng policy trong D. Synthetic probe phải ngoài mọi wildcard hiện hữu.
 
 Không tìm thấy @EnableMethodSecurity/@PreAuthorize/@Secured/@RolesAllowed trên production source main; quyền endpoint ở filter chains, ownership ở `OrderService.requireOwner`, customer list ownerId và CartService userId predicates. Role matrix không thay ownership/BOLA regression. UC18 discrepancy còn đúng: README/UC18 prose EMPLOYEE-only; source/OpenAPI/approved ADR giữ CUSTOMER+EMPLOYEE. Không tự đổi permission hoặc tạo endpoint19 để “sửa” discrepancy.
+
+</details>

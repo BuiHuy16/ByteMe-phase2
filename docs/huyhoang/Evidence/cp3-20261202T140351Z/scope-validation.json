@@ -1,0 +1,105 @@
+{
+  "timestamp": "2026-12-02T14:08:33.412446+00:00",
+  "production_test_resources": {
+    "checked": 93,
+    "mismatches": []
+  },
+  "old_artifacts": {
+    "checked": 826,
+    "mismatches": []
+  },
+  "refs_preserved": true,
+  "head_preserved": true,
+  "worktrees": {
+    "/home/hoang/ByteMe-phase2-worktrees/g4-d": {
+      "head_preserved": true,
+      "status_preserved": true,
+      "source": {
+        "checked": 89,
+        "mismatches": []
+      }
+    },
+    "/home/hoang/ByteMe-phase2/target/deferred-20261201T103453Z/compatibility-CD": {
+      "head_preserved": true,
+      "status_preserved": true,
+      "source": {
+        "checked": 94,
+        "mismatches": []
+      }
+    }
+  },
+  "docs": {
+    "IMPLEMENTATION_EXECUTION_LOG.md": {
+      "before_sha256": "035b6fd22e44ac9a9822de4146eedb40ef770cfd28642d569c1b5fe58af49ae2",
+      "after_sha256": "48ee5f5cd678bc049351ff5a870898f9e30ce173cf9cae51f8d02ac669b22ad0",
+      "historical_suffix_preserved": true,
+      "broken_current_links": [],
+      "task_count": 69,
+      "task_ids_preserved": true,
+      "ownership_requirements_dependencies_preserved": true
+    },
+    "05_IMPLEMENTATION_READINESS_GATE.md": {
+      "before_sha256": "0b061cad8404e745a023a448a16dccaaeb52c21ea3e5645b67a3818620dd89a8",
+      "after_sha256": "319efa8eccf19b9d0dedb756336d8d51c2edf90af5861bbfddef75e4d8089b8c",
+      "historical_suffix_preserved": true,
+      "broken_current_links": [],
+      "task_count": 69,
+      "task_ids_preserved": true,
+      "ownership_requirements_dependencies_preserved": true
+    },
+    "04_RISK_AND_BLOCKER_REGISTER.md": {
+      "before_sha256": "fe944d5a64fe3f81bd1abfc45f67d847356a3eeca2aaf52d5170467e673515b2",
+      "after_sha256": "f726bbe08db1ebd37a5eef6ac31bfc1bb5b4802e652e95c36d80ff1f6256f966",
+      "historical_suffix_preserved": true,
+      "broken_current_links": []
+    },
+    "Evidence/EVIDENCE_INDEX.md": {
+      "before_sha256": "83694f87abffbc3e262e6519bea698a1ef51f1095bc0c39cceceddbdff52d0c4",
+      "after_sha256": "98f250ee4f3995bd26cd318fceed75dbfd9d42ce506c95633b78c93b2940c090",
+      "historical_suffix_preserved": true,
+      "broken_current_links": []
+    },
+    "G7/03_REQUIREMENTS_TRACEABILITY_MATRIX.md": {
+      "before_sha256": "a996f206f0c9eddaaf0ed76eae7ee707de46d987d24c34bbca9ba1ef4f2c1329",
+      "after_sha256": "afde95118460fcfeee734344fa2712c2b5b71e319b53877fb5c6de1d2c12a82e",
+      "historical_suffix_preserved": true,
+      "broken_current_links": [],
+      "task_count": 69,
+      "task_ids_preserved": true,
+      "ownership_requirements_dependencies_preserved": true
+    },
+    "Reviews/G4-C_DEPENDENCY_BOUNDARIES_REVIEW.md": {
+      "before_sha256": "8e60737a3dfc11a7e8bdfff4ff93541678390a543ca0c8d845e0f777a3b8d80c",
+      "after_sha256": "c624f4a9498f9ba55a76563ecd31a8e850b3d86c99db679c24b36b2e02743cbb",
+      "historical_suffix_preserved": true,
+      "broken_current_links": []
+    },
+    "G4-D/06_AUTH_REGRESSION_AND_INTEGRATION.md": {
+      "before_sha256": "50e904eae90489e7cbe3cc4d3bda6cf28c75515bb0e4bf2562104a2067cf19bf",
+      "after_sha256": "b7ac0e42a1ec25b3583e5b3b50e02ef5e23bcfba348f9e1c0c2aa901151bb1ed",
+      "historical_suffix_preserved": true,
+      "broken_current_links": []
+    },
+    "FINAL_REVIEW_AND_INTEGRATION_HANDOFF.md": {
+      "before_sha256": "e847edf9fbce860f9f14cddc3e80919eaa673209a3e8b127b8b68ecbafe265f9",
+      "after_sha256": "e52b34c78aa84473ca20395730331b22efabb372cdca251f92a4ee78491def3e",
+      "historical_suffix_preserved": true,
+      "broken_current_links": []
+    },
+    "06_OPEN_DECISION_REGISTER.md": {
+      "before_sha256": "21d5420c49d97ef629595129f5a5c6ac6aec7e8ba0bf55aadf3e1fdaccfc32f8",
+      "after_sha256": "a1e3b90e902a5378e77fe707a6832f9027815d0b570a137abddc2769b3750440",
+      "historical_suffix_preserved": true,
+      "broken_current_links": []
+    }
+  },
+  "diff_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "canonical_and_source_diff_exit_code": 0,
+  "cp2_manifest": {
+    "entries": 23,
+    "mismatches": []
+  }
+}

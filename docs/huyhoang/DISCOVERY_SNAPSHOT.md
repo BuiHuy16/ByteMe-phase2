@@ -1,3 +1,46 @@
+# Repository rediscovery và source drift
+
+**Cập nhật hiện hành:** 2026-12-02T10:59:38.480275+00:00 · main `553e9fc35c6509f7980d8749931a00402bbc375b`.
+
+**Mục đích:** Ghi observation mới, locations/ancestry/freshness
+
+**Phạm vi / Task IDs:** Read-only Git/source/manifest checks · G4-A/B/C/D; G5–G7 inputs.
+
+**Source of truth:** [TASK_TRACKER](../phase2/TASK_TRACKER.md), [GIT_WORKFLOW](../phase2/GIT_WORKFLOW.md), [ADRs và QAS](../phase2/03_ARCHITECTURE_DECISIONS.md). [Execution ledger](IMPLEMENTATION_EXECUTION_LOG.md) giữ các chiều trạng thái độc lập; tài liệu này không thay official acceptance.
+
+## Trạng thái hiện hành và mức độ kết luận
+
+| Workstream | Actual implementation / integration | Verification áp dụng | Official boundary |
+|---|---|---|---|
+| G3 | ADR-001…004 ACCEPTED, plans APPROVED; publication PR4/db39c50 | Decision và publication record | G3-01…04 DONE; không suy implementation accepted |
+| G4-A | Actual source f81378c, merge c63ece3 vào main trước B; branch tên chuẩn A vẫn b10fbe6 | Historical A164/164;45 attempts/45 eligible/45 PASS trên A patch;13/13 archived source hashes match f81378c | A09 DONE theo one-time PR6 decision; A01 …08 TODO, OD01/proof-scope disposition chưa rõ riêng |
+| G4-B | ce68896 repository pagination wrapper; 3398fb1 →PR7merge 553e9fc; main chứa A+B | SOURCE_FIX_VERIFIED — RUNTIME_RETEST_PENDING độc lập trên current head; owner narrative ghi 135/175, raw exact-head 175 chưa có trong artifacts đã kiểm | B07 / B08 DONE; B09 IN_PROGRESS dù merge đã có; cần actual PR7 review/CI record, không tự đổi tracker |
+| G4-C | Live và cached C 8d4dc39 trên b10fbe6; chưa ancestor main | C39 selected pass; detached C+D187 pass, không A+B+C integration | C01 …07 TODO; Huy cung cấp C05 / C06 handoff và C07 integrated base/gates/review/merge |
+| G4-D | D work tree b10fbe6 +dirty denyAll +untracked Dtest; main vẫn authenticated fallback |79 D+32 regression=111 pass; standalone 168 PASS /1 FAIL; detachedCD187 PASS; source hashes vẫn match archived D | D01 …07 TODO; D05 prepared patch chưa có trên feature D; D06 / D07 chờ C |
+| G5 | Pre-integration campaign đã có; official A+B+C+D chưa có | Old45 rounds không thay official integrated campaign | G5 tasks TODO, không freeze |
+| G6/G7 | Runbooks/reports/RTM chuẩn bị được từ evidence hiện có | No frozen AFTER group/minimum gate, no rehearsal/receipt | Final evidence/approval/package/submission PENDING |
+
+Observation Git dùng live `git ls-remote --heads origin`, không fetch: live main 553e9fc, B 3398fb1, C 8d4dc39. Cached B eaf2597 là STALE. Không giả định unpublished changes của Huy. Ancestry f81378c → c63ece3 → ce68896 → 553e9fc đã kiểm; C 8d4dc39 không ancestor main. Không unresolved index conflict được quan sát.
+
+## Locations và drift
+
+- Root main `553e9fc35c6509f7980d8749931a00402bbc375b`, initial status chỉ untracked context report; source/index clean.
+- Local branch chuẩn A b10fbe6 là stale name; actual A đã commit f81378c /PR6merge c63ece3; không suy từ B merge.
+- Dpath `/home/hoang/ByteMe-phase2-worktrees/g4-d`: b10fbe6, modified SecurityConfiguration /untracked FailClosedAuthorizationTest. CD path `target/deferred-20261201T103453Z/compatibility-CD`: detached 8d4dc39, modifiedconfig/ AuthIntegrationTest +untracked D test.
+- Live refs main 553e9fc /B 3398fb1 /C 8d4dc39 verified at observation; cached B eaf2597 not fresh. No fetch/pull/historychange.
+- A13 archived source hashes match f81378c 13/13; main differs3files OrderService / OrderRepository / OrderServiceTest dueB. Preserve A historical results but mark integrated source REVERIFICATION_REQUIRED.
+- D2 source hashes match actual D work tree. D05 only patch remains `19848a4b0d4902c4fde8654ad88ae489603dac54ad43c7f110f7a6bf22a35c3f`; CD complete patch matches run metadata, but not current main base.
+
+Machine-readable audit: [evidence reconciliation](Evidence/finalization-20261202T105938Z/evidence-reconciliation.json). No future conflict-free rebase/runtime/approval inferred. No unresolved index conflict observed. PR7merge exists but actual review/CIeventdata not collected; tracker B09 /milestonesneedauthorizedfactualreconciliation.
+
+
+## Lịch sử — SUPERSEDED cho current-state claims
+
+Snapshot sau đây được giữ nguyên để traceability. Các câu “current/main/latest/READY” trong snapshot chỉ nói về nguồn/ngày ghi bên trong (30/11–01/12/2026), **không áp dụng cho trạng thái hiện hành ở trên**. Các artifact raw và execution reports lịch sử không bị sửa.
+
+<details>
+<summary>Nội dung trước reconciliation 02/12/2026</summary>
+
 # Repository discovery snapshot
 
 > **Current deferred execution:** base SHA unchanged, A feature now has repository locks/batch transactions and164fulltestsPASS; D has denyAll/79casesPASS. Detached C+D snapshot187PASS; Dstandalone168PASS/1sharedAuthfixturefailure,preparedD05patch waits correctCintegration. Actualworkspaces/sourcepatches/hashes in [final provenance](Evidence/deferred-20261201T103453Z/final-provenance.json); [ledger](IMPLEMENTATION_EXECUTION_LOG.md) supersedes prior test-only snapshot. CachedB/C refs unchanged,no fetch/live remote assertion.
@@ -187,3 +230,5 @@ Main/HEAD và cachedB/Ctips không đổi;chỉ mộtmainworktree,khôngfetch/ch
 Preflight run `hardening-20261201T061747Z` đã tạo ignoredtarget compile/classes/reports/taskJDK21/brancharchives và rawsanitizedevidence trong docs/huyhoang/Evidence/hardening-20261201T061747Z. DefaultJava17;task-localTemurin21.0.12.1,Wrapper3.9.11,Docker29.1.3,Testcontainers1.21.4,MySQL8.4.13,RRobserved,SpringBoot3.5.16,DataJPA3.5.13,Hibernate6.6.53.Final,Connector9.7.0. Fullmain90 pass,Bsnapshot26/1Archfailure,Csnapshot39 pass;BEFOREB01(8 tests/3RED),C01(7 tests/2RED) độc lập. No G4-A/Dnewimplementation hoặc integrationmerge.
 
 Actualcommand/time/exit/source/evidence ở [preflight](Evidence/PREFLIGHT_EXECUTION_REPORT.md). Bytecode/nativeJDBCcapability không appNO_WAITproof;actualAppSessionFactorydialectchưa introspect riêng,không suy verifiedfield từmanualDialectconstructor. Ports8080/8081occupied,không gọishared app/DB. JDK/toolingexport task-local,không global package/dependency/CIchange. Source/testcatalogue30/11 còn applicable;futurelocking/probetestclasses vẫn PLANNED.
+
+</details>

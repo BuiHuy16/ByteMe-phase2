@@ -1,0 +1,235 @@
+{
+  "task_id" : "G4-A-01",
+  "source_sha" : "245eed60314e270817459235d09be359ea44c758",
+  "working_tree_patch_sha256" : "591312005d509829844721a2fe42c8aaa77cf06c4d09eb82816a62bde9a5da14",
+  "profile" : "TARGET_LOCK_CONTENTION",
+  "case" : "repetition 26 of 45",
+  "classification" : "LOCAL_VERIFIED_AFTER",
+  "application_nowait_acceptance" : false,
+  "elapsed_budget_approval" : "PENDING_OD01",
+  "harness_failures" : [ ],
+  "events" : [ {
+    "actor" : "winner",
+    "event" : "CALL cartService.getItemsForCheckoutLocked",
+    "elapsed_ns" : 51285522,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "winner",
+    "event" : "CALL cartRepository.findByUserIdForUpdate",
+    "elapsed_ns" : 51409193,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "winner",
+    "event" : "SQL select c1_0.id,c1_0.user_id from carts c1_0 where c1_0.user_id=? for update nowait",
+    "elapsed_ns" : 52125157,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "winner",
+    "event" : "SQL select i1_0.cart_id,i1_0.id,i1_0.food_id,i1_0.quantity from cart_items i1_0 where i1_0.cart_id=? order by i1_0.id",
+    "elapsed_ns" : 54323698,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "winner",
+    "event" : "CALL foodRepository.findAllByIdForUpdate",
+    "elapsed_ns" : 56488450,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "winner",
+    "event" : "SQL select f1_0.id,f1_0.category_id,f1_0.description,f1_0.image_url,f1_0.name,f1_0.price,f1_0.status,f1_0.stock_quantity from foods f1_0 where f1_0.id in (?) order by f1_0.id for update nowait",
+    "elapsed_ns" : 59162904,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "winner",
+    "event" : "TARGET_LOCK_HELD",
+    "elapsed_ns" : 61796698,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "stale",
+    "event" : "CALL cartService.getItemsForCheckoutLocked",
+    "elapsed_ns" : 72570675,
+    "connection_id" : 11,
+    "transaction_active" : true
+  }, {
+    "actor" : "stale",
+    "event" : "CALL cartRepository.findByUserIdForUpdate",
+    "elapsed_ns" : 72707736,
+    "connection_id" : 11,
+    "transaction_active" : true
+  }, {
+    "actor" : "stale",
+    "event" : "SQL select c1_0.id,c1_0.user_id from carts c1_0 where c1_0.user_id=? for update nowait",
+    "elapsed_ns" : 73560990,
+    "connection_id" : 11,
+    "transaction_active" : true
+  }, {
+    "actor" : "stale",
+    "event" : "SQL select i1_0.cart_id,i1_0.id,i1_0.food_id,i1_0.quantity from cart_items i1_0 where i1_0.cart_id=? order by i1_0.id",
+    "elapsed_ns" : 76956468,
+    "connection_id" : 11,
+    "transaction_active" : true
+  }, {
+    "actor" : "stale",
+    "event" : "CALL foodRepository.findAllByIdForUpdate",
+    "elapsed_ns" : 80002504,
+    "connection_id" : 11,
+    "transaction_active" : true
+  }, {
+    "actor" : "stale",
+    "event" : "SQL select f1_0.id,f1_0.category_id,f1_0.description,f1_0.image_url,f1_0.name,f1_0.price,f1_0.status,f1_0.stock_quantity from foods f1_0 where f1_0.id in (?) order by f1_0.id for update nowait",
+    "elapsed_ns" : 82867179,
+    "connection_id" : 11,
+    "transaction_active" : true
+  }, {
+    "actor" : "stale",
+    "event" : "ROLLBACK",
+    "elapsed_ns" : 87469694,
+    "connection_id" : 11,
+    "transaction_active" : true
+  }, {
+    "actor" : "winner",
+    "event" : "CALL orderRepository.save",
+    "elapsed_ns" : 87981217,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "winner",
+    "event" : "SQL insert into orders (cancelled_at,completed_at,confirmed_at,confirmed_by,created_at,note,order_type,payment_method,recipient_name,shipping_address,shipping_phone,status,table_number,updated_at,user_id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+    "elapsed_ns" : 88979092,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "winner",
+    "event" : "SQL insert into order_items (food_id,food_name,order_id,quantity,unit_price) values (?,?,?,?,?)",
+    "elapsed_ns" : 92874922,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "winner",
+    "event" : "CALL cartService.clearCart",
+    "elapsed_ns" : 95785098,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "winner",
+    "event" : "CALL cartRepository.findByUserId",
+    "elapsed_ns" : 95899038,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "winner",
+    "event" : "SQL select c1_0.id,c1_0.user_id from carts c1_0 where c1_0.user_id=?",
+    "elapsed_ns" : 98959775,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "winner",
+    "event" : "CALL cartRepository.saveChanges",
+    "elapsed_ns" : 100943385,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "winner",
+    "event" : "CALL cartRepository.saveAndFlush",
+    "elapsed_ns" : 101091026,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "winner",
+    "event" : "SQL update foods set category_id=?,description=?,image_url=?,name=?,price=?,status=?,stock_quantity=? where id=?",
+    "elapsed_ns" : 102498444,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "winner",
+    "event" : "SQL delete from cart_items where id=?",
+    "elapsed_ns" : 104902106,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "winner",
+    "event" : "COMMIT",
+    "elapsed_ns" : 110349865,
+    "connection_id" : 10,
+    "transaction_active" : true
+  } ],
+  "observations" : {
+    "stale_exception_types" : [ "org.springframework.dao.PessimisticLockingFailureException", "org.hibernate.PessimisticLockException", "java.sql.SQLException vendor=3572 state=HY000" ],
+    "before" : {
+      "foods" : [ {
+        "id" : 1,
+        "stock_quantity" : 10,
+        "status" : "ACTIVE",
+        "name" : "Phở bò tái",
+        "price" : 65000.00
+      }, {
+        "id" : 2,
+        "stock_quantity" : 10,
+        "status" : "ACTIVE",
+        "name" : "Phở gà",
+        "price" : 60000.00
+      } ],
+      "carts" : [ {
+        "user_id" : 4,
+        "food_id" : 1,
+        "quantity" : 7
+      }, {
+        "user_id" : 5,
+        "food_id" : 1,
+        "quantity" : 7
+      } ],
+      "orders" : [ ],
+      "items" : [ ]
+    },
+    "violations" : [ ],
+    "responses" : [ {
+      "status" : 201,
+      "code" : "",
+      "cacheControl" : "no-store",
+      "body" : "{\"id\":1036,\"userId\":4,\"orderType\":\"DINE_IN\",\"status\":\"PENDING\",\"tableNumber\":\"B05\",\"recipientName\":null,\"shippingPhone\":null,\"shippingAddress\":null,\"paymentMethod\":\"CASH\",\"note\":\"Ít cay\",\"confirmedBy\":null,\"confirmedAt\":null,\"cancelledAt\":null,\"completedAt\":null,\"createdAt\":\"2026-12-02T14:56:25.319877Z\",\"updatedAt\":\"2026-12-02T14:56:25.319877Z\",\"items\":[{\"foodId\":1,\"foodName\":\"Phở bò tái\",\"unitPrice\":65000.00,\"quantity\":7,\"lineTotal\":455000.00}],\"totalAmount\":455000.00}"
+    }, {
+      "status" : 409,
+      "code" : "CONCURRENT_UPDATE",
+      "cacheControl" : "no-store",
+      "body" : "{\"status\":409,\"code\":\"CONCURRENT_UPDATE\",\"message\":\"Dữ liệu đang được cập nhật đồng thời, vui lòng thử lại.\",\"path\":\"/api/orders\",\"fieldErrors\":[]}"
+    } ],
+    "after" : {
+      "foods" : [ {
+        "id" : 1,
+        "stock_quantity" : 3,
+        "status" : "ACTIVE",
+        "name" : "Phở bò tái",
+        "price" : 65000.00
+      }, {
+        "id" : 2,
+        "stock_quantity" : 10,
+        "status" : "ACTIVE",
+        "name" : "Phở gà",
+        "price" : 60000.00
+      } ],
+      "carts" : [ {
+        "user_id" : 5,
+        "food_id" : 1,
+        "quantity" : 7
+      } ],
+      "orders" : [ {
+        "id" : 1036,
+        "user_id" : 4,
+        "status" : "PENDING"
+      } ],
+      "items" : [ {
+        "order_id" : 1036,
+        "food_id" : 1,
+        "food_name" : "Phở bò tái",
+        "unit_price" : 65000.00,
+        "quantity" : 7
+      } ]
+    }
+  }
+}

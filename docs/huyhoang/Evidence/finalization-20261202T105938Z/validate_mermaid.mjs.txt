@@ -1,0 +1,23 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {pathToFileURL} from 'node:url';
+const root='/home/hoang/ByteMe-phase2';
+const pkg=path.join(root,'target/hardening-20261201T061747Z/validator/node_modules');
+const {JSDOM}=await import(pathToFileURL(path.join(pkg,'jsdom/lib/api.js')).href);
+const dom=new JSDOM('<!DOCTYPE html><html><body></body></html>');
+globalThis.window=dom.window;globalThis.document=dom.window.document;
+const {default:mermaid}=await import(pathToFileURL(path.join(pkg,'mermaid/dist/mermaid.esm.mjs')).href);
+mermaid.initialize({startOnLoad:false});
+function files(d){return fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(path.join(d,e.name)):e.name.endsWith('.md')?[path.join(d,e.name)]:[]);}
+const started=new Date().toISOString();const results=[];
+for(const file of files(path.join(root,'docs/huyhoang'))){
+ const s=fs.readFileSync(file,'utf8');const history=s.indexOf('\n## Lịch sử —');
+ for(const m of s.matchAll(/```mermaid\r?\n([\s\S]*?)```/g)){
+  const row={file:path.relative(root,file),line:s.slice(0,m.index).split('\n').length,scope:history>=0&&m.index>history?'HISTORICAL_SUPERSEDED':'CURRENT'};
+  try{await mermaid.parse(m[1]);row.result='PARSE_OK';}catch(e){row.result='FAIL';row.error=String(e);}
+  results.push(row);
+ }
+}
+const out={kind:'DOCUMENTATION_SYNTAX_VALIDATION_ONLY',started_utc:started,ended_utc:new Date().toISOString(),node:process.version,mermaid_version:JSON.parse(fs.readFileSync(path.join(pkg,'mermaid/package.json'))).version,results,total:results.length,failures:results.filter(x=>x.result==='FAIL'),result:results.every(x=>x.result==='PARSE_OK')?'PASS':'FAIL',limitations:'Syntax parse only; no visual render review, no application runtime/architecture proof'};
+fs.writeFileSync(path.join(root,'docs/huyhoang/Evidence','mermaid-recheck-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json'),JSON.stringify(out,null,2));
+console.log(JSON.stringify({result:out.result,total:out.total,current:results.filter(x=>x.scope==='CURRENT').length,failures:out.failures}));process.exitCode=out.failures.length?1:0;

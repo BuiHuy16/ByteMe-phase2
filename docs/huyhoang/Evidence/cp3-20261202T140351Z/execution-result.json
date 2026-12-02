@@ -1,0 +1,147 @@
+{
+  "checkpoint": "CP3",
+  "status": "BLOCKED_EXTERNAL",
+  "reason": "C source merged/CI pass, but mandatory reviewer approval and accepted handoff record not verified; no automatic acceptance",
+  "tested_locally": false,
+  "new_application_test_invocations": 0,
+  "checkpoints_executed": [
+    "CP3 read-only readiness/static patch check/CI evidence reconciliation"
+  ],
+  "downstream": {
+    "CP4": "NOT_EXECUTED — prerequisite not satisfied",
+    "CP5": "NOT_EXECUTED — prerequisite not satisfied",
+    "CP6": "NOT_EXECUTED — prerequisite not satisfied",
+    "CP7": "NOT_EXECUTED — prerequisite not satisfied",
+    "CP8": "NOT_EXECUTED — prerequisite not satisfied"
+  },
+  "source": {
+    "local_main": "553e9fc35c6509f7980d8749931a00402bbc375b",
+    "remote_main": "245eed60314e270817459235d09be359ea44c758",
+    "C_head": "0e8f9d015acd39582e4ac7523132fee6789a3090",
+    "D_base": "b10fbe6c7706f525ee5ef47a4c79fe71b0cbc72c"
+  },
+  "CI": [
+    {
+      "run": 46892404047,
+      "head": "0e8f9d015acd39582e4ac7523132fee6789a3090",
+      "tests": 193,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "result": "PASS",
+      "scope": "Observed existing GitHub CI log; no new local execution, no raw XML downloaded"
+    },
+    {
+      "run": 46893357420,
+      "head": "0e8f9d015acd39582e4ac7523132fee6789a3090",
+      "tests": 193,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "result": "PASS",
+      "scope": "Observed existing GitHub CI log; no new local execution, no raw XML downloaded"
+    }
+  ],
+  "C_tasks": [
+    {
+      "task": "G4-C-01",
+      "implementation": "IMPLEMENTED",
+      "integration": "INTEGRATED_REMOTE_MAIN",
+      "verification": "CI_PASS_ON_C_HEAD",
+      "official_tracker": "TODO",
+      "official_acceptance": "NOT_VERIFIED",
+      "source_commit": "c8fb9d0"
+    },
+    {
+      "task": "G4-C-02",
+      "implementation": "IMPLEMENTED",
+      "integration": "INTEGRATED_REMOTE_MAIN",
+      "verification": "CI_PASS_ON_C_HEAD",
+      "official_tracker": "TODO",
+      "official_acceptance": "NOT_VERIFIED",
+      "source_commit": "32c787f"
+    },
+    {
+      "task": "G4-C-03",
+      "implementation": "IMPLEMENTED",
+      "integration": "INTEGRATED_REMOTE_MAIN",
+      "verification": "CI_PASS_ON_C_HEAD",
+      "official_tracker": "TODO",
+      "official_acceptance": "NOT_VERIFIED",
+      "source_commit": "0f024ed"
+    },
+    {
+      "task": "G4-C-04",
+      "implementation": "IMPLEMENTED",
+      "integration": "INTEGRATED_REMOTE_MAIN",
+      "verification": "CI_PASS_ON_C_HEAD",
+      "official_tracker": "TODO",
+      "official_acceptance": "NOT_VERIFIED",
+      "source_commit": "4762771"
+    },
+    {
+      "task": "G4-C-05",
+      "implementation": "IMPLEMENTED",
+      "integration": "INTEGRATED_REMOTE_MAIN",
+      "verification": "CI_PASS_ON_C_HEAD",
+      "official_tracker": "TODO",
+      "official_acceptance": "NOT_VERIFIED",
+      "source_commit": "a7d7283"
+    },
+    {
+      "task": "G4-C-06",
+      "implementation": "IMPLEMENTED",
+      "integration": "INTEGRATED_REMOTE_MAIN",
+      "verification": "CI_PASS_ON_C_HEAD",
+      "official_tracker": "TODO",
+      "official_acceptance": "NOT_VERIFIED",
+      "source_commit": "7133c3f"
+    },
+    {
+      "task": "G4-C-07",
+      "implementation": "IMPLEMENTED",
+      "integration": "INTEGRATED_REMOTE_MAIN",
+      "verification": "CI_PASS_ON_C_HEAD",
+      "official_tracker": "IN_REVIEW",
+      "official_acceptance": "NOT_VERIFIED",
+      "source_commit": "0e8f9d0"
+    }
+  ],
+  "static_checks": {
+    "six_AB_blobs_unchanged": true,
+    "D_scope_method_preserved": true,
+    "D_patch_check_exit_code": 0,
+    "D_patch_applied": false
+  },
+  "blockers": [
+    {
+      "kind": "BLOCKED_EXTERNAL / BLOCKED_REVIEW",
+      "item": "C07 human reviewer decision not present in PR8 or inspected latest tracked records; latest tracker still IN_REVIEW",
+      "owners": "Hoàng human reviewer; Huy owner/handoff coordinator"
+    },
+    {
+      "kind": "BLOCKED_EXTERNAL",
+      "item": "Accepted exact-source C05/C06 handoff/review reconciliation; CI and implementation exist, do not ask Huy to reimplement C",
+      "owners": "Huy supplies scoped handoff; Hoàng reviews"
+    },
+    {
+      "kind": "PRECONDITION",
+      "item": "Dirty D must remain preserved and future candidate use verified A+B+C source without unauthorized rebase/commit; safe source transition not executed",
+      "owners": "Hoàng D owner"
+    }
+  ],
+  "not_blockers_anymore": [
+    "C source integration: PR8 merged",
+    "C CI result: both runs success",
+    "B09 published decision: existing project-owner confirmation DONE in remote tracker",
+    "B-R01 CP2 runtime fix"
+  ],
+  "next": "Complete CP3 human review/handoff record, then CP4 D05 on verified base; later CP5 D gates/human D review, CP6 after D merge, CP7 frozen inputs, CP8 actual evidence",
+  "scope_compliance": "No production/test/config/schema edits, no shared DB/test/benchmark execution, no root refs/history edits, D/CD dirty worktrees and historical manifests preserved",
+  "limitations": [
+    "No CI raw XML downloaded; selected log excerpts only",
+    "No new independent local runtime verification on245eed6",
+    "No inference of acceptance from merge or green CI",
+    "No messages sent to Huy; handoff prepared in existing FINAL_REVIEW_AND_INTEGRATION_HANDOFF.md"
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "task_id" : "G4-A-01",
+  "source_sha" : "245eed60314e270817459235d09be359ea44c758",
+  "working_tree_patch_sha256" : "0cd4512c04ea0c889a313230598fffdc805de48465fbf5c237f0b5b25f91b176",
+  "profile" : "TARGET_LOCK_CONTENTION",
+  "case" : "[6] kind=ORDER_CONFIRM",
+  "classification" : "LOCAL_VERIFIED_PRODUCTION_ROUTE_CONFLICT",
+  "application_nowait_acceptance" : false,
+  "elapsed_budget_approval" : "PENDING_OD01",
+  "harness_failures" : [ ],
+  "events" : [ {
+    "actor" : "holder",
+    "event" : "HOLDER_READY",
+    "elapsed_ns" : 124643460,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "contender",
+    "event" : "CALL orderRepository.findByIdForUpdate",
+    "elapsed_ns" : 143377834,
+    "connection_id" : 11,
+    "transaction_active" : true
+  }, {
+    "actor" : "contender",
+    "event" : "SQL select o1_0.id,o1_0.cancelled_at,o1_0.completed_at,o1_0.confirmed_at,o1_0.confirmed_by,o1_0.created_at,o1_0.note,o1_0.order_type,o1_0.payment_method,o1_0.recipient_name,o1_0.shipping_address,o1_0.shipping_phone,o1_0.status,o1_0.table_number,o1_0.updated_at,o1_0.user_id from orders o1_0 where o1_0.id=? for update nowait",
+    "elapsed_ns" : 144435755,
+    "connection_id" : 11,
+    "transaction_active" : true
+  }, {
+    "actor" : "contender",
+    "event" : "ROLLBACK",
+    "elapsed_ns" : 152079556,
+    "connection_id" : 11,
+    "transaction_active" : true
+  } ],
+  "observations" : {
+    "contender_exception_types" : [ "org.springframework.dao.PessimisticLockingFailureException", "org.hibernate.PessimisticLockException", "java.sql.SQLException vendor=3572 state=HY000" ],
+    "before" : {
+      "foods" : [ {
+        "id" : 1,
+        "stock_quantity" : 8,
+        "status" : "ACTIVE",
+        "name" : "Phở bò tái",
+        "price" : 65000.00
+      }, {
+        "id" : 2,
+        "stock_quantity" : 10,
+        "status" : "ACTIVE",
+        "name" : "Phở gà",
+        "price" : 60000.00
+      } ],
+      "carts" : [ ],
+      "orders" : [ {
+        "id" : 1057,
+        "user_id" : 4,
+        "status" : "PENDING"
+      } ],
+      "items" : [ {
+        "order_id" : 1057,
+        "food_id" : 1,
+        "food_name" : "Phở bò tái",
+        "unit_price" : 65000.00,
+        "quantity" : 2
+      } ]
+    },
+    "kind" : "ORDER_CONFIRM",
+    "response" : {
+      "status" : 409,
+      "code" : "CONCURRENT_UPDATE",
+      "cacheControl" : "no-store",
+      "body" : "{\"status\":409,\"code\":\"CONCURRENT_UPDATE\",\"message\":\"Dữ liệu đang được cập nhật đồng thời, vui lòng thử lại.\",\"path\":\"/api/orders/1057/confirm\",\"fieldErrors\":[]}"
+    },
+    "after" : {
+      "foods" : [ {
+        "id" : 1,
+        "stock_quantity" : 8,
+        "status" : "ACTIVE",
+        "name" : "Phở bò tái",
+        "price" : 65000.00
+      }, {
+        "id" : 2,
+        "stock_quantity" : 10,
+        "status" : "ACTIVE",
+        "name" : "Phở gà",
+        "price" : 60000.00
+      } ],
+      "carts" : [ ],
+      "orders" : [ {
+        "id" : 1057,
+        "user_id" : 4,
+        "status" : "PENDING"
+      } ],
+      "items" : [ {
+        "order_id" : 1057,
+        "food_id" : 1,
+        "food_name" : "Phở bò tái",
+        "unit_price" : 65000.00,
+        "quantity" : 2
+      } ]
+    }
+  }
+}

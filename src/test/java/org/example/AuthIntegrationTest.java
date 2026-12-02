@@ -26,7 +26,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 
 @org.springframework.test.context.ActiveProfiles("test")
-@org.springframework.context.annotation.Import(AuthIntegrationTest.OtherModuleController.class)
+@org.springframework.context.annotation.Import({AuthIntegrationTest.OtherModuleController.class, AuthIntegrationTest.ScopeSecuritySetup.class})
 @SpringBootTest @AutoConfigureMockMvc(print=MockMvcPrint.NONE) @Testcontainers
 class AuthIntegrationTest {
     @Container static final MySQLContainer<?> MYSQL=new MySQLContainer<>("mysql:8.4")
@@ -138,6 +138,20 @@ class AuthIntegrationTest {
         assertEquals(401,http.perform(get("/api/cart").header("Authorization","Bearer broken")).andReturn().getResponse().getStatus());
     }
     @Autowired TokenIssuer tokens;
+    // Test-only policy for the JSON/global-error fixture; independent of D unlisted-route proof.
+    @org.springframework.boot.test.context.TestConfiguration(proxyBeanMethods = false)
+    static class ScopeSecuritySetup {
+        @org.springframework.context.annotation.Bean
+        @org.springframework.core.annotation.Order(0)
+        org.springframework.security.web.SecurityFilterChain scopeFixturePolicy(
+                org.springframework.security.config.annotation.web.builders.HttpSecurity http) throws Exception {
+            return http.securityMatcher("/scope-check/echo", "/scope-check/error")
+                    .csrf(csrf -> csrf.disable())
+                    .authorizeHttpRequests(auth -> auth.anyRequest().authenticated())
+                    .oauth2ResourceServer(server -> server.jwt(org.springframework.security.config.Customizer.withDefaults()))
+                    .build();
+        }
+    }
     @org.springframework.web.bind.annotation.RestController
     static class OtherModuleController {
         record Input(String value) {}

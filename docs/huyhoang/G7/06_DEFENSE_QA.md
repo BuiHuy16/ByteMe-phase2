@@ -1,3 +1,113 @@
+# Defense Q&A bám actual source/evidence
+
+**Cập nhật hiện hành:** 2026-12-02T10:59:38.480275+00:00 · main `553e9fc35c6509f7980d8749931a00402bbc375b`.
+
+**Mục đích:** Có thể trả lời rationale/cơchế/tradeoffs/limitations
+
+**Phạm vi / Task IDs:** Preparedanswersnotrehearsalrecord · G7-08; review G7-10.
+
+**Source of truth:** [TASK_TRACKER](../../phase2/TASK_TRACKER.md), [GIT_WORKFLOW](../../phase2/GIT_WORKFLOW.md), [ADRs và QAS](../../phase2/03_ARCHITECTURE_DECISIONS.md). [Execution ledger](../IMPLEMENTATION_EXECUTION_LOG.md) giữ các chiều trạng thái độc lập; tài liệu này không thay official acceptance.
+
+## Cách bảo vệ kết luận
+
+Mỗi câu trả lời nêu cơ chế, actual source/evidence và giới hạn. Local PASS không official acceptance; source fixed không runtime verified; reportkhôngbịa metric/approval. Referenceschi tiết: [RTM](03_REQUIREMENTS_TRACEABILITY_MATRIX.md), [Aproof](../G4-A/06_MYSQL_NO_WAIT_VERIFICATION.md), [Dcontract](../G4-D/06_AUTH_REGRESSION_AND_INTEGRATION.md), [ADRledger](../G6/03_ADR_ACCEPTANCE_MATRIX.md).
+
+## 1. Tại sao chọn Pessimistic Locking?
+
+Race ở cùng Cart/Food/Order cần serialize current-state decisions trong caller transaction; existing MySQL/JPA row locks/hint0 tránh thêm version column và giữ scope migration nhỏ. A đã hiện thực lock graph và actual NOWAIT/rollback proof; trade-off là contention409 và cần đo successful throughput/latency.
+
+## 2. Tại sao không Optimistic Locking?
+
+@Version có thể phát hiện lost update nhưng cần version/schema và conflict timing/retry semantics khác, trong khi approved ADR001 chọn locking. Không khẳng định optimistic kém tuyệt đối; quyết định dựa scope, conflict behavior và evidence của bài toán này.
+
+## 3. NOWAIT thực tế hoạt động thế nào?
+
+Repository PESSIMISTIC_WRITE /hint0 generate FOR UPDATE NOWAIT trên MySQL 8.4.13 trong recorded tests; heldlock contender khác connection nhận vendor 3572, Hibernate/Spring typed failure, outer rollback và409. Annotation đơn lẻ không proof. Corrected A03 elapsed và holder duration có raw JSON; numeric budget vẫn provisionalOD01.
+
+## 4. Vì sao lock ordering cần thiết?
+
+Mọi checkout Cart→Food AS C, cancel Order→Food AS C, admin Food; không application Food→Cart/Order edge trong scope. Input sort phải đi cùng query ORDER BY/generated SQL/plan/observed contention; FK/flush implicit locks vẫn có thể deadlock, không absolute guarantee.
+
+## 5. Tại sao phải khóa Admin mutation?
+
+Admin absolute assignment cạnh tranh checkoutincrement/decrement cùng stock; nếu không cùng Food lock protocol có thể cả hai success nhưng final 7 thay vìserial17/20 trong fixture 10/set20/q3. Current update/delete lock before decision/mutation.
+
+## 6. Validate-all-before-mutate bảo vệ gì?
+
+Batch reserve/release xác minh positive quantity/missing/active/stock/overflow cho mọi row trước thaymanagedstate, tránh partial managedmutation khi later row fail. DB rollback vẫn là layer riêng cho failure sau write/flush/clear; hai proof bổ sung nhau.
+
+## 7. Transaction rollback bảo vệ dữ liệu thế nào?
+
+Unchecked typed failure phải propagate ra Spring outer transaction; saveOrder/items/stock/cart bị rollback cùng nhau. SQLNOWAIT có thể chỉ fail statement, nên test marker write before conflict/fresh DB after rollback cần thiết để chứng minh apptransactionrollback.
+
+## 8. Vì sao409 thay500?
+
+Expectedcontention là conflict với current state, không genericserverdefect. Existing GlobalErrors.lockConflict maps Spring PessimisticLockingFailureException →409 CONCURRENT_UPDATE /no-store/genericmessage. Không map mọi RuntimeException thành 409 hoặc leak DB cause.
+
+## 9. Vì sao không automatic retry?
+
+Noapprovedidempotency/retrycontract, retry có thể đổi actor outcome/sideeffect/snapshot vàchecontention. Client đọc lại committed state rồi request mới. TestmethodwordRetryable không có nghĩa serverretryloop.
+
+## 10. Fail-open và fail-closed khác nhau ở đây?
+
+Authenticated fallback cho mọi valid role vào route mới chưa policy: maintenanceexposure. denyAll mặc định từchối unmatchedroute, yêu cầu explicit reviewed policy; không phải chặn toàn bộ 18 existing operations.
+
+## 11. Tại sao terminal denyAll?
+
+Giữ original matcher order/public roles rồi denyunmatched, production diff nhỏ và executableguard registered probe/counter 0. PermanentADR004decision, không temporaryplaceholderđợiCpermissionAPI.
+
+## 12. Tại sao test-only security policy phải isolation?
+
+LegacyJSON/global error fixture cần 200/500 ngoài Auth nhưng nằm ngoài production matchers. Narrow ScopeSecuritySetup chỉ hai fixture paths trong AuthIntegrationTest giữ test purpose; nếu lọt boundary suite có thể false proof. Unlistedprobe suite dùng actual production chains và registered handler/counter 0.
+
+## 13. Local tests có thay official integration không?
+
+Không: A patch/D patch/C-only/CD different SHA và C/D chưa main. Even 13 published A hash matches, main 3 shared files change dB. Final combined source/gates/real review/merge freeze là additionalcriteria, không cộng isolated PASS counts.
+
+## 14. 45 rounds chứng minh gì?
+
+45 retained eligible attempts cóactualoverlap/distinct transactions/connections/fresh DB và0violations trong recorded fixture/protocol. Không thống kêmọiinterleavings, deadlockimpossibility hay benchmarkimprovement. Fail attempt đủ premise phải giữ trong denominator, không gọiINVALID đểloại.
+
+## 15. B-R01 đã sửa chưa?
+
+Sourcefixyes: ce68896 moves PageRequest construction to repository primitive wrapper; service không Spring Data import vàArchrulekhông đổi. SOURCE_FIX_VERIFIED — RUNTIME_RETEST_PENDING độc lập new head; B08 records 135/175 nhưng raw exacthead 175 chưa có trong inspection. Main B đã merge, review/CI official record separate.
+
+## 16. Shared Auth cần C cung cấp API permission mới không?
+
+Không. AuthenticatedUser /Role/ TokenIssuer /JWT chains có trước C, diff C giữ nguyên. C exception boundary/Auth fixture/Archgates và integrated base là prerequisites D05 / D06; không tạo Permission Service để by pass denyAll.
+
+## 17. Có giảmquery thì latency chắc giảm không?
+
+Không. Two-stepfetchboundsroundtrips và giữ API, nhưng latency/resources/conflicts/hardware cần≥3 valid same-treatmentIntelfrozenAFTER. ADR002queryefficiency khác response-timeimprovementthreshold; 409fastrejectcũngcầnsuccessfulthroughputcontext.
+
+## 18. C cleanup có biến app thành hexagonal không?
+
+Không. Chỉ removehai reverse exception imports/cycle, add repo-local types/service mapping+gates; DTO/entity/layercoupling remains deferred. No measured change-coststudy.
+
+## 19. UC18 CUSTOMER hay chỉ EMPLOYEE?
+
+Approved source/OpenAPI/ADR004choCUSTOMER+EMPLOYEEGETorders, CUSTOMER own-only tại service, noADMINinheritance. Historical employee-onlyprose làdiscrepancy; không tự đổi quyền đểhòaquyết.
+
+## 20. Nếu AFTER thiếu minimum hoặc guard fail?
+
+Preserve invalid/in compatible runs, noCPU/SHApooling; minimumNOT_MET→limited report/performance INCONCLUSIVE vàvẫnbáocáo/nộpđúnghạn. Verified criterion failure ghi FAIL /trade-off, không rewrite threshold.
+
+## 21. Limitations/future work nào còn?
+
+ConcurrentCartCRUD/first-cart, JWTrotation/revocation/deploymenthardening, broad DTO/port ref actor, Foodsearch/index/cache đều ngoài approved scope. Final integration/coverage/approval/performance/package/receipt cần actual inputs; no fake conclusion.
+
+## Finalization / rehearsal
+
+G7-08preparedQ&A complete; finalclaimsreconcileactualG5/G6/frozen inputs, HuyG7-10rehearsalrecordandHoàngreview. No rehearsalwasexecuted/marked PASS in documentation phase. Missingmetricansweris INCONCLUSIVE with exact required input, notinventednumber.
+
+
+## Lịch sử — SUPERSEDED cho current-state claims
+
+Snapshot sau đây được giữ nguyên để traceability. Các câu “current/main/latest/READY” trong snapshot chỉ nói về nguồn/ngày ghi bên trong (30/11–01/12/2026), **không áp dụng cho trạng thái hiện hành ở trên**. Các artifact raw và execution reports lịch sử không bị sửa.
+
+<details>
+<summary>Nội dung trước reconciliation 02/12/2026</summary>
+
 # Câu hỏi vấn đáp và câu trả lời có căn cứ
 
 ## Questions answered by actual implementation
@@ -79,3 +189,5 @@ Concurrent cart CRUD/first-cart race, broad clean architecture, food search/inde
 Pre-draft được cập nhật với [preflight](../Evidence/PREFLIGHT_EXECUTION_REPORT.md):main 90/90baselinepass;B latest26 tests/1architecturefailure (PageRequest source boundary);C selected39/39 pass;NOWAITJDBCcapability/errorconversion/rollback trênMySQL8.4.13. Đây là observations có source/provenance,không fourmergedADRs hoặc officialAFTER. Không ghi cảbốn cải tiếnPASS,tăngsecurity/performance tổng thể hoặc approvedreview cá nhân từ dữ liệu này.
 
 G7 primary dependencies giữ [taskcards](../02_CURRENT_STATE_AND_GAP_ANALYSIS.md)/[per-taskgate](../05_IMPLEMENTATION_READINESS_GATE.md). Input/output/recovery contracts ở [playbook](../07_CODING_EXECUTION_PLAYBOOK.md);đổi PLANNED refs thành existingartifacts chỉ khi thực sự có. Final claims phải linkrequirement→task→ADR→design→actualsource/test→rawapplicableevidence→criterionresult. Demo/rehearsal/submission task cần actualexecution/receipt hoặc no-incidentclosure,không templates/sign-off giả. Knownlimitations:context/testharness applicationwiring chưaverify,newlocks/denyAll chưaimplement,B-R01 chưafix,integrated/freeze/AFTER chưa có;rolepolicy/ownership không bị sửa tronghardening.
+
+</details>

@@ -1,0 +1,174 @@
+{
+  "observed_utc": "2026-12-02T10:59:38.480275+00:00",
+  "kind": "READ_ONLY_IN_MEMORY_PATCH_IDENTITY_CHECK",
+  "patch_checks": [
+    {
+      "run": "A08-full-regression",
+      "file": "src/main/java/org/example/repository/CartRepository.java",
+      "expected_post_patch_sha256": "8f83cbe24ff837b233f9401a5b1698dc1a6443a047f3cf50311e552ffd2ad0e6",
+      "actual_location": "f81378c",
+      "actual_sha256": "8f83cbe24ff837b233f9401a5b1698dc1a6443a047f3cf50311e552ffd2ad0e6",
+      "matches": true
+    },
+    {
+      "run": "A08-full-regression",
+      "file": "src/main/java/org/example/repository/FoodRepository.java",
+      "expected_post_patch_sha256": "19718fc26c8108bcb7bd50a664e65274c5f118535165168726e7d347a7032a5a",
+      "actual_location": "f81378c",
+      "actual_sha256": "19718fc26c8108bcb7bd50a664e65274c5f118535165168726e7d347a7032a5a",
+      "matches": true
+    },
+    {
+      "run": "A08-full-regression",
+      "file": "src/main/java/org/example/repository/OrderRepository.java",
+      "expected_post_patch_sha256": "5a4ae6d230a22cfd2fe3aa4d1ff50263061f1507f6becbfa1d803169cf3afae0",
+      "actual_location": "f81378c",
+      "actual_sha256": "5a4ae6d230a22cfd2fe3aa4d1ff50263061f1507f6becbfa1d803169cf3afae0",
+      "matches": true
+    },
+    {
+      "run": "A08-full-regression",
+      "file": "src/main/java/org/example/service/CartService.java",
+      "expected_post_patch_sha256": "bfb9aaefe9f58c77d1733242e70ca1022f2f36559af5c22e72ba02afe749cadb",
+      "actual_location": "f81378c",
+      "actual_sha256": "bfb9aaefe9f58c77d1733242e70ca1022f2f36559af5c22e72ba02afe749cadb",
+      "matches": true
+    },
+    {
+      "run": "A08-full-regression",
+      "file": "src/main/java/org/example/service/FoodService.java",
+      "expected_post_patch_sha256": "64ce2cbbd2cfc743c8ec31de9781274deede7b3883069811b24f1412c2295aaf",
+      "actual_location": "f81378c",
+      "actual_sha256": "64ce2cbbd2cfc743c8ec31de9781274deede7b3883069811b24f1412c2295aaf",
+      "matches": true
+    },
+    {
+      "run": "A08-full-regression",
+      "file": "src/main/java/org/example/service/OrderService.java",
+      "expected_post_patch_sha256": "849fc177cbefc6b60eef5dcc6ad177308b2e358ad4683ef4092812e9000ebbef",
+      "actual_location": "f81378c",
+      "actual_sha256": "849fc177cbefc6b60eef5dcc6ad177308b2e358ad4683ef4092812e9000ebbef",
+      "matches": true
+    },
+    {
+      "run": "A08-full-regression",
+      "file": "src/main/resources/static/openapi.yaml",
+      "expected_post_patch_sha256": "a17b6dab961b38ccf95b49034ace92fda7ba25d11bc0586ff92ae30453c9f845",
+      "actual_location": "f81378c",
+      "actual_sha256": "a17b6dab961b38ccf95b49034ace92fda7ba25d11bc0586ff92ae30453c9f845",
+      "matches": true
+    },
+    {
+      "run": "A08-full-regression",
+      "file": "src/test/java/org/example/FoodServiceTest.java",
+      "expected_post_patch_sha256": "d53c8987ce35ae37104eef70d9b79863cde16662930810d4bd18784d17c9721d",
+      "actual_location": "f81378c",
+      "actual_sha256": "d53c8987ce35ae37104eef70d9b79863cde16662930810d4bd18784d17c9721d",
+      "matches": true
+    },
+    {
+      "run": "A08-full-regression",
+      "file": "src/test/java/org/example/OrderServiceTest.java",
+      "expected_post_patch_sha256": "70e44ad1bd04c6259a99891393675f39cf4e5b83bcf5d95c42e0bfa9f54422b6",
+      "actual_location": "f81378c",
+      "actual_sha256": "70e44ad1bd04c6259a99891393675f39cf4e5b83bcf5d95c42e0bfa9f54422b6",
+      "matches": true
+    },
+    {
+      "run": "A08-full-regression",
+      "file": "src/test/java/org/example/FoodBatchStockTest.java",
+      "expected_post_patch_sha256": "76fc08bfbdb904bc10adaa46b554c9d0a16f8f32f0e5f871644c24189e1c52bc",
+      "actual_location": "f81378c",
+      "actual_sha256": "76fc08bfbdb904bc10adaa46b554c9d0a16f8f32f0e5f871644c24189e1c52bc",
+      "matches": true
+    },
+    {
+      "run": "A08-full-regression",
+      "file": "src/test/java/org/example/OrderConcurrencyIntegrationTest.java",
+      "expected_post_patch_sha256": "691b46d9478036a3f7beaf7f008f7ddf8e488cf510187aec628a8e0f5f889eb8",
+      "actual_location": "f81378c",
+      "actual_sha256": "691b46d9478036a3f7beaf7f008f7ddf8e488cf510187aec628a8e0f5f889eb8",
+      "matches": true
+    },
+    {
+      "run": "A08-full-regression",
+      "file": "src/test/java/org/example/OrderMutationBatchTest.java",
+      "expected_post_patch_sha256": "9a0f25401930efe1ca106928aaf5367da31ebf1cc26e095ff1fcd019c43423cc",
+      "actual_location": "f81378c",
+      "actual_sha256": "9a0f25401930efe1ca106928aaf5367da31ebf1cc26e095ff1fcd019c43423cc",
+      "matches": true
+    },
+    {
+      "run": "A08-full-regression",
+      "file": "src/test/java/org/example/RepositoryNowaitIntegrationTest.java",
+      "expected_post_patch_sha256": "dfb39a6c5b91a547b34478f80b039d63a9755af6743f284bcd5c65a035b3f964",
+      "actual_location": "f81378c",
+      "actual_sha256": "dfb39a6c5b91a547b34478f80b039d63a9755af6743f284bcd5c65a035b3f964",
+      "matches": true
+    },
+    {
+      "run": "D02-D04-authorization",
+      "file": "src/main/java/org/example/config/SecurityConfiguration.java",
+      "expected_post_patch_sha256": "20c7e7c009af5ce9e0896ca853a994f50b10200b8a5811b8c2788ee997bac85a",
+      "actual_location": "/home/hoang/ByteMe-phase2-worktrees/g4-d",
+      "actual_sha256": "20c7e7c009af5ce9e0896ca853a994f50b10200b8a5811b8c2788ee997bac85a",
+      "matches": true
+    },
+    {
+      "run": "D02-D04-authorization",
+      "file": "src/test/java/org/example/FailClosedAuthorizationTest.java",
+      "expected_post_patch_sha256": "851c0462c9b2fe4d1f918577f6bd69d5e653c5494b1343c105fdf620a5a1440f",
+      "actual_location": "/home/hoang/ByteMe-phase2-worktrees/g4-d",
+      "actual_sha256": "851c0462c9b2fe4d1f918577f6bd69d5e653c5494b1343c105fdf620a5a1440f",
+      "matches": true
+    },
+    {
+      "run": "D06-CD-full-regression",
+      "file": "src/main/java/org/example/config/SecurityConfiguration.java",
+      "expected_post_patch_sha256": "20c7e7c009af5ce9e0896ca853a994f50b10200b8a5811b8c2788ee997bac85a",
+      "actual_location": "/home/hoang/ByteMe-phase2/target/deferred-20261201T103453Z/compatibility-CD",
+      "actual_sha256": "20c7e7c009af5ce9e0896ca853a994f50b10200b8a5811b8c2788ee997bac85a",
+      "matches": true
+    },
+    {
+      "run": "D06-CD-full-regression",
+      "file": "src/test/java/org/example/AuthIntegrationTest.java",
+      "expected_post_patch_sha256": "06273f5391e83945114e84c9667aa0d2f8b8ed46117133c12ba0b6f3e1a70187",
+      "actual_location": "/home/hoang/ByteMe-phase2/target/deferred-20261201T103453Z/compatibility-CD",
+      "actual_sha256": "06273f5391e83945114e84c9667aa0d2f8b8ed46117133c12ba0b6f3e1a70187",
+      "matches": true
+    },
+    {
+      "run": "D06-CD-full-regression",
+      "file": "src/test/java/org/example/FailClosedAuthorizationTest.java",
+      "expected_post_patch_sha256": "851c0462c9b2fe4d1f918577f6bd69d5e653c5494b1343c105fdf620a5a1440f",
+      "actual_location": "/home/hoang/ByteMe-phase2/target/deferred-20261201T103453Z/compatibility-CD",
+      "actual_sha256": "851c0462c9b2fe4d1f918577f6bd69d5e653c5494b1343c105fdf620a5a1440f",
+      "matches": true
+    }
+  ],
+  "A_owned_methods_preserved_in_main": [
+    {
+      "method": "create",
+      "A_commit_vs_main_equal": true
+    },
+    {
+      "method": "cancel",
+      "A_commit_vs_main_equal": true
+    },
+    {
+      "method": "confirm",
+      "A_commit_vs_main_equal": true
+    },
+    {
+      "method": "updateStatus",
+      "A_commit_vs_main_equal": true
+    },
+    {
+      "method": "moveTo",
+      "A_commit_vs_main_equal": true
+    }
+  ],
+  "all_matches": true,
+  "limitations": "Code identity only; no patch applied to workspace, no application tests or integration execution"
+}

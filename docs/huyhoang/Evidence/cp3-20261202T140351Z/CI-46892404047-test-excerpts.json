@@ -1,0 +1,41 @@
+{
+  "argv": [
+    "gh",
+    "run",
+    "view",
+    "46892404047",
+    "--log"
+  ],
+  "exit_code": 0,
+  "observed_utc": "2026-12-02T14:05:48.371180+00:00",
+  "type": "SELECTED_CI_LOG_LINES_NOT_COMPLETE_RAW_LOG",
+  "selection": "test totals / BUILD result / G4-B-06 counts only",
+  "lines": [
+    "build\tBuild and test\t2026-12-02T13:32:05.7211567Z [INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.275 s -- in org.example.FoodServiceTest",
+    "build\tBuild and test\t2026-12-02T13:32:06.7397961Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.026 s -- in org.example.AdaptersTest",
+    "build\tBuild and test\t2026-12-02T13:32:09.8337509Z [INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.097 s -- in org.example.OrderWebTest",
+    "build\tBuild and test\t2026-12-02T13:32:43.6907959Z [INFO] Tests run: 61, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 33.83 s -- in org.example.OrderConcurrencyIntegrationTest",
+    "build\tBuild and test\t2026-12-02T13:32:44.2248097Z [INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.546 s -- in org.example.FoodCartSecurityTest",
+    "build\tBuild and test\t2026-12-02T13:32:53.4067734Z [INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.192 s -- in org.example.OrderIntegrationTest",
+    "build\tBuild and test\t2026-12-02T13:32:53.4261764Z [INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in org.example.FoodBatchStockTest",
+    "build\tBuild and test\t2026-12-02T13:32:55.6142604Z [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.193 s -- in org.example.ArchitectureTest",
+    "build\tBuild and test\t2026-12-02T13:32:55.7387821Z [INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.118 s -- in org.example.repository.MySqlAccountRepositoryTest",
+    "build\tBuild and test\t2026-12-02T13:32:55.7487469Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in org.example.repository.RepositoryExceptionTest",
+    "build\tBuild and test\t2026-12-02T13:33:06.3050450Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.57 s -- in org.example.AuthIntegrationTest",
+    "build\tBuild and test\t2026-12-02T13:33:06.5667681Z [INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.249 s -- in org.example.service.AuthServiceExceptionMappingTest",
+    "build\tBuild and test\t2026-12-02T13:33:06.9354023Z [INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.365 s -- in org.example.AuthWebAndServiceTest",
+    "build\tBuild and test\t2026-12-02T13:33:06.9356400Z [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in org.example.LoginIpFilterTest",
+    "build\tBuild and test\t2026-12-02T13:33:06.9407229Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in org.example.RateLimiterTest",
+    "build\tBuild and test\t2026-12-02T13:33:07.0691616Z [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.125 s -- in org.example.OrderMutationBatchTest",
+    "build\tBuild and test\t2026-12-02T13:33:16.2908418Z [INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.222 s -- in org.example.DatabaseDesignTests",
+    "build\tBuild and test\t2026-12-02T13:33:16.3408679Z [INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.040 s -- in org.example.OrderServiceTest",
+    "build\tBuild and test\t2026-12-02T13:33:34.5214867Z [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 18.19 s -- in org.example.RepositoryNowaitIntegrationTest",
+    "build\tBuild and test\t2026-12-02T13:33:43.5165500Z G4-B-06 size=1 app SELECT=3 captured statements=3 collection fetches=0",
+    "build\tBuild and test\t2026-12-02T13:33:43.6543616Z G4-B-06 size=5 app SELECT=3 captured statements=3 collection fetches=0",
+    "build\tBuild and test\t2026-12-02T13:33:43.7805702Z G4-B-06 size=20 app SELECT=3 captured statements=3 collection fetches=0",
+    "build\tBuild and test\t2026-12-02T13:33:43.9136716Z G4-B-06 size=50 app SELECT=3 captured statements=3 collection fetches=0",
+    "build\tBuild and test\t2026-12-02T13:33:44.1024726Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.578 s -- in org.example.OrderQueryCountIntegrationTest",
+    "build\tBuild and test\t2026-12-02T13:33:44.1578070Z [INFO] Tests run: 193, Failures: 0, Errors: 0, Skipped: 0",
+    "build\tBuild and test\t2026-12-02T13:33:44.8750671Z [INFO] BUILD SUCCESS"
+  ]
+}

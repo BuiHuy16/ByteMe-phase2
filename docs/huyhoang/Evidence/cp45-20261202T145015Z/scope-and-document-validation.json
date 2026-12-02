@@ -1,0 +1,159 @@
+{
+  "timestamp": "2026-12-02T15:00:05.017149+00:00",
+  "unchanged_old_files": {
+    "checked": 1394,
+    "mismatches": []
+  },
+  "root_refs_preserved": true,
+  "original_worktrees": {
+    "/home/hoang/ByteMe-phase2-worktrees/g4-d": {
+      "head_preserved": true,
+      "status_preserved": true,
+      "source_hashes_preserved": true
+    },
+    "/home/hoang/ByteMe-phase2/target/deferred-20261201T103453Z/compatibility-CD": {
+      "head_preserved": true,
+      "status_preserved": true,
+      "source_hashes_preserved": true
+    }
+  },
+  "docs": {
+    "README.md": {
+      "before_sha256": "385ef2ec1894d6e5e8bb4baa4b2e0776568a54e9fe0b8bc5f0e30abef628332a",
+      "after_sha256": "ef215938a55d5cfd15bae688602a97b3bb0926e196a0b4400e8de303640d1d57",
+      "historical_suffix_preserved": true,
+      "broken_current_links": []
+    },
+    "IMPLEMENTATION_EXECUTION_LOG.md": {
+      "before_sha256": "c11488d8f7ce791f278a80c1a141d3b10b47b2774081e94c4d4055f83e385bf5",
+      "after_sha256": "5a36e464843a6735c5035ae9ba53d3c8f03a2b166870aeac474ec9bb52f2162d",
+      "historical_suffix_preserved": true,
+      "broken_current_links": [],
+      "unique_task_count": 69,
+      "task_ownership_official_tracker_criteria_dependencies_preserved": true
+    },
+    "05_IMPLEMENTATION_READINESS_GATE.md": {
+      "before_sha256": "319efa8eccf19b9d0dedb756336d8d51c2edf90af5861bbfddef75e4d8089b8c",
+      "after_sha256": "0a78e7e85b06fe82f23cecaf83cfdc1bf0eb3dccf3d515c9518f6242d3a38253",
+      "historical_suffix_preserved": true,
+      "broken_current_links": [],
+      "unique_task_count": 69,
+      "task_ownership_official_tracker_criteria_dependencies_preserved": true
+    },
+    "04_RISK_AND_BLOCKER_REGISTER.md": {
+      "before_sha256": "f726bbe08db1ebd37a5eef6ac31bfc1bb5b4802e652e95c36d80ff1f6256f966",
+      "after_sha256": "49e59003cb5723ea89fca348f7ac807f14aea306c1b78990b34dab006ffd2477",
+      "historical_suffix_preserved": true,
+      "broken_current_links": []
+    },
+    "06_OPEN_DECISION_REGISTER.md": {
+      "before_sha256": "a1e3b90e902a5378e77fe707a6832f9027815d0b570a137abddc2769b3750440",
+      "after_sha256": "da2a6e87815aa66f6d2250784fee2da5709511ed12f381cf8fd549f94cf273e6",
+      "historical_suffix_preserved": true,
+      "broken_current_links": []
+    },
+    "Evidence/EVIDENCE_INDEX.md": {
+      "before_sha256": "98f250ee4f3995bd26cd318fceed75dbfd9d42ce506c95633b78c93b2940c090",
+      "after_sha256": "b3503b7d2f8aba0fafcbd943c05ef81bf3763e33bbe9e10bad220ca833f53c24",
+      "historical_suffix_preserved": true,
+      "broken_current_links": []
+    },
+    "G7/03_REQUIREMENTS_TRACEABILITY_MATRIX.md": {
+      "before_sha256": "afde95118460fcfeee734344fa2712c2b5b71e319b53877fb5c6de1d2c12a82e",
+      "after_sha256": "d3e92d6a6f67737b861bf9bee2725111512f78597ec810d9efdb188cce3ae80a",
+      "historical_suffix_preserved": true,
+      "broken_current_links": [],
+      "unique_task_count": 69,
+      "task_ownership_official_tracker_criteria_dependencies_preserved": true
+    },
+    "Reviews/G4-C_DEPENDENCY_BOUNDARIES_REVIEW.md": {
+      "before_sha256": "b983c497e81167fb7bc59873985f167db74b5f1b80dfa48d3257b9984864aadb",
+      "after_sha256": "d34268cef471cc042856ea6fb9a56167768a9a2b1182ad0577852bde0721dee6",
+      "historical_suffix_preserved": true,
+      "broken_current_links": []
+    },
+    "G4-D/04_IMPLEMENTATION_PLAN.md": {
+      "before_sha256": "221a069d0ff2c4062de3c41541bd2865d4d23b9712e510318318ef8f1418116e",
+      "after_sha256": "ae40c9e4bafd9c17b7b59c86bc44d78e06292eb5a7a86bd650242a6e4f6a35d7",
+      "historical_suffix_preserved": true,
+      "broken_current_links": []
+    },
+    "G4-D/05_SECURITY_TEST_SPECIFICATION.md": {
+      "before_sha256": "a2fd2ec91c0f409e9ba65fb583daa817d821d288d89abd32a284f821150b605c",
+      "after_sha256": "a770a5a4d36d7c9f8ec78ac3e953ee1060a7a1c938842615b5993ef23e0c8b81",
+      "historical_suffix_preserved": true,
+      "broken_current_links": []
+    },
+    "G4-D/06_AUTH_REGRESSION_AND_INTEGRATION.md": {
+      "before_sha256": "b7ac0e42a1ec25b3583e5b3b50e02ef5e23bcfba348f9e1c0c2aa901151bb1ed",
+      "after_sha256": "69e0d4cda237e7ad5d5bd98bfeac445d05508b525457c3a81fd24615030a6c5c",
+      "historical_suffix_preserved": true,
+      "broken_current_links": []
+    },
+    "G4-D/07_PR_REVIEW_CHECKLIST.md": {
+      "before_sha256": "fcf296489061b4360eb1402992a82306f15def928438e3b050b80a755a71f658",
+      "after_sha256": "5a49c3829cf20c768b4178142a942570e044ac85052ce8697e53152b4d6de65e",
+      "historical_suffix_preserved": true,
+      "broken_current_links": []
+    },
+    "G5/01_FULL_REGRESSION_PLAN.md": {
+      "before_sha256": "fc958ab08c0f79cb40e5420f7772a5d7adc13d06ae4745d7226ab93ec7688f20",
+      "after_sha256": "35de7c03669ed435efae0896ef70e805172a8b5e57a49b88b05499a285aa16c0",
+      "historical_suffix_preserved": true,
+      "broken_current_links": []
+    },
+    "G6/02_CORRECTNESS_EVALUATION.md": {
+      "before_sha256": "e4d83fd9c34eaf983baceb7c70356282450cbb2f5bf709a00a74683ee8668b3c",
+      "after_sha256": "1632a94b9e1ff9df51267d7e1a5e8fb187c4661c7fd94ae3318c138f4a90b103",
+      "historical_suffix_preserved": true,
+      "broken_current_links": []
+    },
+    "G7/01_ARCHITECTURE_IMPROVEMENT_REPORT.md": {
+      "before_sha256": "3c31cd353b131707e35b5d4b6fb75b4451ab8a2edcf26aa1f44bdf97478aa183",
+      "after_sha256": "11313218ed3e7dad9b27b93408f7ac658094e44345bdaafa0715a7bd048d0bf6",
+      "historical_suffix_preserved": true,
+      "broken_current_links": []
+    },
+    "G7/04_QUALITY_ATTRIBUTE_ASSESSMENT.md": {
+      "before_sha256": "1150ee259fdb51d56e37cc66d2a33a60550ea0d1f3598bb66e883b84f51dac1a",
+      "after_sha256": "4a27103c052ef10df3131f588daa370837442226bc41acd8b999ed03ffdccd85",
+      "historical_suffix_preserved": true,
+      "broken_current_links": []
+    },
+    "G7/07_FINAL_ACCEPTANCE_CHECKLIST.md": {
+      "before_sha256": "e8f8c4a0588651066f623bd8254e165270a667ba978f6c9c5b760c52c80eefa7",
+      "after_sha256": "1bd363348433c07b3288a88ce835a66d8b147d249d889b14092500c17eaf8f61",
+      "historical_suffix_preserved": true,
+      "broken_current_links": []
+    },
+    "FINAL_REVIEW_AND_INTEGRATION_HANDOFF.md": {
+      "before_sha256": "e52b34c78aa84473ca20395730331b22efabb372cdca251f92a4ee78491def3e",
+      "after_sha256": "b1f91afab64c56ebbb8b314c2dea57dd1b912e0bdfac88bb5a28ff2cb32c2cd2",
+      "historical_suffix_preserved": true,
+      "broken_current_links": []
+    },
+    "07_CODING_EXECUTION_PLAYBOOK.md": {
+      "before_sha256": "1553dcd6aea0b5d5f2c1c662a224809191b8d7f335077acc15b4651e2b23e18b",
+      "after_sha256": "a99bc7d56c33d1edc334a7d807bdf6927beff157d6201fb607888723cc19a670",
+      "historical_suffix_preserved": true,
+      "broken_current_links": []
+    }
+  },
+  "candidate_source_unchanged_since_final_verify": true,
+  "diff_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "root_canonical_and_code_diff_exit_code": 0,
+  "historical_manifests": {
+    "cp2-20261202T132446Z": {
+      "entries": 23,
+      "mismatches": []
+    },
+    "cp3-20261202T140351Z": {
+      "entries": 21,
+      "mismatches": []
+    }
+  },
+  "original_root_surefire_reports_preserved": true
+}

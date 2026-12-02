@@ -1,0 +1,90 @@
+{
+  "task_id" : "G4-A-01",
+  "source_sha" : "245eed60314e270817459235d09be359ea44c758",
+  "working_tree_patch_sha256" : "0cd4512c04ea0c889a313230598fffdc805de48465fbf5c237f0b5b25f91b176",
+  "profile" : "TARGET_LOCK_CONTENTION",
+  "case" : "[4] kind=FOOD_ADMIN_DELETE",
+  "classification" : "LOCAL_VERIFIED_PRODUCTION_ROUTE_CONFLICT",
+  "application_nowait_acceptance" : false,
+  "elapsed_budget_approval" : "PENDING_OD01",
+  "harness_failures" : [ ],
+  "events" : [ {
+    "actor" : "holder",
+    "event" : "HOLDER_READY",
+    "elapsed_ns" : 56285202,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "contender",
+    "event" : "CALL foodRepository.findAllByIdForUpdate",
+    "elapsed_ns" : 75938156,
+    "connection_id" : 11,
+    "transaction_active" : true
+  }, {
+    "actor" : "contender",
+    "event" : "SQL select f1_0.id,f1_0.category_id,f1_0.description,f1_0.image_url,f1_0.name,f1_0.price,f1_0.status,f1_0.stock_quantity from foods f1_0 where f1_0.id in (?) order by f1_0.id for update nowait",
+    "elapsed_ns" : 79095947,
+    "connection_id" : 11,
+    "transaction_active" : true
+  }, {
+    "actor" : "contender",
+    "event" : "ROLLBACK",
+    "elapsed_ns" : 88481359,
+    "connection_id" : 11,
+    "transaction_active" : true
+  } ],
+  "observations" : {
+    "contender_exception_types" : [ "org.springframework.dao.PessimisticLockingFailureException", "org.hibernate.PessimisticLockException", "java.sql.SQLException vendor=3572 state=HY000" ],
+    "before" : {
+      "foods" : [ {
+        "id" : 1,
+        "stock_quantity" : 10,
+        "status" : "ACTIVE",
+        "name" : "Phở bò tái",
+        "price" : 65000.00
+      }, {
+        "id" : 2,
+        "stock_quantity" : 10,
+        "status" : "ACTIVE",
+        "name" : "Phở gà",
+        "price" : 60000.00
+      } ],
+      "carts" : [ {
+        "user_id" : 4,
+        "food_id" : 1,
+        "quantity" : 2
+      } ],
+      "orders" : [ ],
+      "items" : [ ]
+    },
+    "kind" : "FOOD_ADMIN_DELETE",
+    "response" : {
+      "status" : 409,
+      "code" : "CONCURRENT_UPDATE",
+      "cacheControl" : "no-store",
+      "body" : "{\"status\":409,\"code\":\"CONCURRENT_UPDATE\",\"message\":\"Dữ liệu đang được cập nhật đồng thời, vui lòng thử lại.\",\"path\":\"/api/foods/1\",\"fieldErrors\":[]}"
+    },
+    "after" : {
+      "foods" : [ {
+        "id" : 1,
+        "stock_quantity" : 10,
+        "status" : "ACTIVE",
+        "name" : "Phở bò tái",
+        "price" : 65000.00
+      }, {
+        "id" : 2,
+        "stock_quantity" : 10,
+        "status" : "ACTIVE",
+        "name" : "Phở gà",
+        "price" : 60000.00
+      } ],
+      "carts" : [ {
+        "user_id" : 4,
+        "food_id" : 1,
+        "quantity" : 2
+      } ],
+      "orders" : [ ],
+      "items" : [ ]
+    }
+  }
+}

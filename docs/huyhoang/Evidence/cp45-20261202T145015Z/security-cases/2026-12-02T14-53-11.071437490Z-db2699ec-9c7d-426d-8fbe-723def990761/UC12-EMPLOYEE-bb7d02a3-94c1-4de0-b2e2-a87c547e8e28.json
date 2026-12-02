@@ -1,0 +1,15 @@
+{
+  "task" : "G4-D-01",
+  "id" : "UC12",
+  "caller" : "EMPLOYEE",
+  "method" : "DELETE",
+  "path" : "/api/cart/items/1",
+  "expectedStatus" : 403,
+  "actualStatus" : 403,
+  "controllerInvocations" : 0,
+  "cacheControl" : "no-store",
+  "sourceSha" : "245eed60314e270817459235d09be359ea44c758",
+  "patchSha256" : "0cd4512c04ea0c889a313230598fffdc805de48465fbf5c237f0b5b25f91b176",
+  "classification" : "OBSERVED_EXPECTATION_MATCH",
+  "limitations" : "Real production filter chains, mocked JWT decoding/services; not persistence/ownership/integrated acceptance; Huy review pending"
+}

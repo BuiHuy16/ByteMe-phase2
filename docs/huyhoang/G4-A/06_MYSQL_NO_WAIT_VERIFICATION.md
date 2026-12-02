@@ -1,3 +1,46 @@
+# Application-level NOWAIT proof record
+
+**Cập nhật hiện hành:** 2026-12-02T10:59:38.480275+00:00 · main `553e9fc35c6509f7980d8749931a00402bbc375b`.
+
+**Mục đích:** Phân biệt capability/repository/gateway/production route proof
+
+**Phạm vi / Task IDs:** Actual measured evidence, provisional threshold · A03; A06 / A08; OD01.
+
+**Source of truth:** [TASK_TRACKER](../../phase2/TASK_TRACKER.md), [GIT_WORKFLOW](../../phase2/GIT_WORKFLOW.md), [ADRs và QAS](../../phase2/03_ARCHITECTURE_DECISIONS.md). [Execution ledger](../IMPLEMENTATION_EXECUTION_LOG.md) giữ các chiều trạng thái độc lập; tài liệu này không thay official acceptance.
+
+## Current implementation và evidence boundary
+
+A đã vào main qua f81378c → c63ece3 trước B; branch tên chuẩn `feature/g4-a-pessimistic-locking` vẫn b10fbe6 không phải actual implementation head. [A08-full-regression.json](../Evidence/deferred-20261201T103453Z/A08-full-regression.json) ghi 164/164 PASS trên base b10fbe6 +patch SHA f4385276 …;13/13 archived source hashes khớp f81378c. Main hiện A+B khác3 shared files do B, nên old A PASS không là new integrated proof. A09 DONE theo canonical PR6one-time decisionbasis; A01 …08 TODO, OD01/ A03 scope chưa có disposition riêng rõ ràng. Không cần implement lại A; cần review/reconciliation/official integrated verification.
+
+## Bốn tầng proof
+
+1. PF20capability: directJDBC/MySQL 8.4.13 vendor 3572, independentconnections/manual rollback; chỉ DB primitive, không Springapphint/HTTP proof.
+2. Repository/Hibernate: real Cart/Food/Order queries/hint0 generate `FOR UPDATE NOWAIT`, typed cause MySQL 3572→Hibernate PessimisticLock Exception→Spring PessimisticLockingFailureException; no silentdefaultwait.
+3. A03 test-only transactional gateway: contenderwritesmarker trước lock conflict, Springproxyrollsback marker; actualMVCadvice409 CONCURRENT_UPDATE /no-store. Path `/repository-probe/{kind}` chỉ test fixture, không claim production endpoint.
+4. A08 `realMutationRoutesMapHeldLocksTo409AndRollback`: real Cart/Food/admin/Orderentryroutes with heldlocks, rollback/final DB; later stage production proof không bị A03 test gateway thaythế.
+
+## Corrected A03 measurements (UTC01/12, exact JSON)
+
+| Kind | Contender elapsed ms | Holder lock-held ms | Holder/contenderconnection | HTTP | Raw artifact |
+|---|---|---|---|---|---|
+| CART | 276.104467 | 3201.308419 | 10 / 11 | 409 | docs/huyhoang/Evidence/deferred-20261201T103453Z/ A03 -measurement-correction-cases/CART-624a7156-068e-41bf-90ef-66deb30c7f51.json |
+| FOOD | 9.678674 | 3200.311209 | 10 / 11 | 409 | docs/huyhoang/Evidence/deferred-20261201T103453Z/ A03 -measurement-correction-cases/FOOD-9f91c261-ef7a-46c2-a6d8-732477dea74e.json |
+| ORDER | 11.979768 | 3200.299305 | 10 / 11 | 409 | docs/huyhoang/Evidence/deferred-20261201T103453Z/ A03 -measurement-correction-cases/ORDER-c48a7ecd-92c8-4088-a97c-f0385766737f.json |
+
+Run metadata: [A03-measurement-correction.json](../Evidence/deferred-20261201T103453Z/A03-measurement-correction.json);9 selected tests(Arch5+repository 4) PASS. SQL/cause/Cache-Control/rollback marker ở case JSON và XML. Contender measurement chạy qua proxy getters; positive elapsed/distinctconnectionassertions ngăn giá trị default 0. Initial A02 - A03 -proof 9 tests PASS nhưng0ns/connection0 là invalid measurement, không dùng cho elapsed acceptance; giữ [A03-initial-measurement-limitation.json](../Evidence/deferred-20261201T103453Z/A03-initial-measurement-limitation.json).
+
+## Provisional budget và acceptance
+
+<1000mscontender/>3000msholder là engineeringtarget đề xuất, không numericSLO được approvedADR ghi. Measurementboundarywarmconnection/ngay trước lock statement; record end-to-end riêng. Các observation ở trên đạtprovisionaltarget, không tựapproveOD01. Huy reviewer phải record budget và A03 test-only scope disposition; A08 production route proof làadditionalstage. Nếuactualhintignored/waits default/typed failure 500, stopADRreview; không native SQL/global timeout/isolation/retryworkaround. Official G5 rerun trên integrated source.
+
+
+## Lịch sử — SUPERSEDED cho current-state claims
+
+Snapshot sau đây được giữ nguyên để traceability. Các câu “current/main/latest/READY” trong snapshot chỉ nói về nguồn/ngày ghi bên trong (30/11–01/12/2026), **không áp dụng cho trạng thái hiện hành ở trên**. Các artifact raw và execution reports lịch sử không bị sửa.
+
+<details>
+<summary>Nội dung trước reconciliation 02/12/2026</summary>
+
 # MySQL NO_WAIT runtime proof
 
 > **Actual A implementation:** [A full report](../Evidence/deferred-20261201T103453Z/A08-full-regression.json):164PASS,0fail/error/skip; [patch](../Evidence/deferred-20261201T103453Z/A08-full-regression.patch), [45eligibleC1](../Evidence/deferred-20261201T103453Z/G5-provisional-C1-campaign.json). Existing methods now include repository locks,CartService.getItemsForCheckoutLocked,FoodService.reserveStocks/releaseStocks and locked Order mutations. Full source signatures above older PLANNED sections are current only on A feature branch. SQL NOWAIT,PRIMARY range/no-filesort plan,Cart/Order→FoodASC,validate-all-before-mutate,rollback and real API409 proven in local scope; no official latency/benchmark acceptance. Initial measurement0ns was invalid,corrected via proxy getters; use A03-measurement-correction/A08 artifacts. [Ledger](../IMPLEMENTATION_EXECUTION_LOG.md) records provisional successors,deferred Huy review and rework/retest impact. Official plan/ADR unchanged.
@@ -64,3 +107,5 @@ NO-GO A-04/A-05 khi A-03 thiếu approved budget, hint bị ignore, contender ch
 Reviewer Huy phải công nhận scope repo-runtime + actual advice mapping khi xét A-03 exit theo acceptance; nếu yêu cầu interpretation là production mutation HTTP route tại A-03, ghi dependency conflict cần owner/ADR-plan clarification, không tự đảo task order hoặc làm A-04/A-05 trước khi A-03 đạt. Đây là stop condition cụ thể, không architecture change tự thực hiện.
 
 PLANNED test helper names, chỉ nested trong `OrderConcurrencyIntegrationTest.java` mới: `LockProbeGateway` (public static, non-final, Spring-managed proxy) với `void probeCart(long userId)`, `void probeFoods(Collection<Long> foodIds)`, `void probeOrder(long orderId)`; mỗi method public `@Transactional` dùng real repository lookup tương ứng và không catch lock exception. `LockProbeController` (test-only standalone MockMvc adapter) nhận gateway **proxy** bằng constructor. Không tự `new LockProbeGateway` rồi gọi trực tiếp. Test holder khóa đúng Cart.id đã đọc từ fixture trong khi repository lookup theo userId; record cả hai IDs để tránh khóa nhầm row. Helper marker update cùng transactional datasource/connection trước contender lookup, final fresh read phải thấy marker rollback. Các tên/signatures này là proposed test implementation, không existing source và không endpoint production.
+
+</details>

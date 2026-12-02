@@ -1,0 +1,106 @@
+diff --git a/src/main/java/org/example/repository/OrderRepository.java b/src/main/java/org/example/repository/OrderRepository.java
+index 1f696f8..0ff78a2 100644
+--- a/src/main/java/org/example/repository/OrderRepository.java
++++ b/src/main/java/org/example/repository/OrderRepository.java
+@@ -41,6 +41,11 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
+     @Query("select o.id " + FILTER + " order by o.createdAt desc, o.id desc")
+     List<Long> findPageIds(Long userId, Collection<OrderStatus> statuses, OrderType type, Pageable pageable);
+ 
++    default List<Long> findPageIds(Long userId, Collection<OrderStatus> statuses, OrderType type,
++                                   int page, int size) {
++        return findPageIds(userId, statuses, type, PageRequest.of(page, size));
++    }
++
+     @Query("select distinct o from Order o left join fetch o.items where o.id in :ids")
+     List<Order> findWithItemsByIdIn(Collection<Long> ids);
+ 
+diff --git a/src/main/java/org/example/service/OrderService.java b/src/main/java/org/example/service/OrderService.java
+index d1d8a53..6304205 100644
+--- a/src/main/java/org/example/service/OrderService.java
++++ b/src/main/java/org/example/service/OrderService.java
+@@ -9,7 +9,6 @@ import org.example.dto.OrderPage;
+ import org.example.entity.*;
+ import org.example.repository.OrderRepository;
+ import org.example.shared.api.Role;
+-import org.springframework.data.domain.PageRequest;
+ import org.springframework.stereotype.Service;
+ import org.springframework.transaction.annotation.Transactional;
+ 
+@@ -86,7 +85,7 @@ public class OrderService {
+         // Customers only see their own orders.
+         Long ownerId = role == Role.CUSTOMER ? userId : null;
+ 
+-        List<Long> pageIds = orders.findPageIds(ownerId, statuses, type, PageRequest.of(page, size));
++        List<Long> pageIds = orders.findPageIds(ownerId, statuses, type, page, size);
+         List<Order> fetched = pageIds.isEmpty()
+                 ? List.of()
+                 : orders.findWithItemsByIdIn(pageIds);
+diff --git a/src/test/java/org/example/OrderServiceTest.java b/src/test/java/org/example/OrderServiceTest.java
+index 55a4e5d..b70b157 100644
+--- a/src/test/java/org/example/OrderServiceTest.java
++++ b/src/test/java/org/example/OrderServiceTest.java
+@@ -19,7 +19,6 @@ import org.example.entity.*;
+ import org.example.repository.OrderRepository;
+ import org.example.service.OrderService;
+ import org.example.shared.api.Role;
+-import org.springframework.data.domain.PageRequest;
+ import static org.junit.jupiter.api.Assertions.*;
+ import static org.mockito.ArgumentMatchers.*;
+ import static org.mockito.Mockito.*;
+@@ -150,7 +149,7 @@ class OrderServiceTest {
+     }
+ 
+     @Test void customerListIsAlwaysScopedAndEmployeeDefaultsToActiveOrders() {
+-        when(orders.findPageIds(any(), any(), any(), any())).thenReturn(List.of(1001L));
++        when(orders.findPageIds(any(), any(), any(), anyInt(), anyInt())).thenReturn(List.of(1001L));
+         when(orders.findWithItemsByIdIn(List.of(1001L)))
+                 .thenReturn(List.of(order(OrderType.DINE_IN, OrderStatus.PENDING)));
+         when(orders.countMatching(any(), any(), any())).thenReturn(7L);
+@@ -158,16 +157,16 @@ class OrderServiceTest {
+         assertEquals(7L, page.totalElements());
+         assertEquals(1, page.content().size());
+         assertEquals(new BigDecimal("130000.00"), page.content().getFirst().totalAmount());
+-        verify(orders).findPageIds(4L, List.of(OrderStatus.values()), null, PageRequest.of(0, 20));
++        verify(orders).findPageIds(4L, List.of(OrderStatus.values()), null, 0, 20);
+         verify(orders).countMatching(4L, List.of(OrderStatus.values()), null);
+ 
+         var active = List.of(OrderStatus.PENDING, OrderStatus.CONFIRMED, OrderStatus.PROCESSING, OrderStatus.SHIPPING);
+         service.list(EMPLOYEE, Role.EMPLOYEE, null, null, 0, 20);
+-        verify(orders).findPageIds(null, active, null, PageRequest.of(0, 20));
++        verify(orders).findPageIds(null, active, null, 0, 20);
+         service.list(EMPLOYEE, Role.EMPLOYEE, OrderStatus.PENDING, OrderType.DINE_IN, 1, 5);
+-        verify(orders).findPageIds(null, List.of(OrderStatus.PENDING), OrderType.DINE_IN, PageRequest.of(1, 5));
++        verify(orders).findPageIds(null, List.of(OrderStatus.PENDING), OrderType.DINE_IN, 1, 5);
+         service.list(CUSTOMER, Role.CUSTOMER, OrderStatus.COMPLETED, OrderType.DELIVERY, 2, 100);
+-        verify(orders).findPageIds(4L, List.of(OrderStatus.COMPLETED), OrderType.DELIVERY, PageRequest.of(2, 100));
++        verify(orders).findPageIds(4L, List.of(OrderStatus.COMPLETED), OrderType.DELIVERY, 2, 100);
+ 
+         assertCode("VALIDATION_ERROR", () -> service.list(CUSTOMER, Role.CUSTOMER, null, null, -1, 20));
+         assertCode("VALIDATION_ERROR", () -> service.list(CUSTOMER, Role.CUSTOMER, null, null, 0, 0));
+@@ -181,7 +180,7 @@ class OrderServiceTest {
+         first.setId(1001L);
+         Order second = order(OrderType.DELIVERY, OrderStatus.CONFIRMED);
+         second.setId(1002L);
+-        when(orders.findPageIds(4L, List.of(OrderStatus.values()), null, PageRequest.of(0, 20)))
++        when(orders.findPageIds(4L, List.of(OrderStatus.values()), null, 0, 20))
+                 .thenReturn(List.of(1002L, 1001L));
+         when(orders.findWithItemsByIdIn(List.of(1002L, 1001L))).thenReturn(List.of(first, second));
+         when(orders.countMatching(4L, List.of(OrderStatus.values()), null)).thenReturn(2L);
+@@ -193,7 +192,7 @@ class OrderServiceTest {
+     }
+ 
+     @Test void emptyPageSkipsBulkFetchButStillCounts() {
+-        when(orders.findPageIds(4L, List.of(OrderStatus.values()), null, PageRequest.of(3, 20)))
++        when(orders.findPageIds(4L, List.of(OrderStatus.values()), null, 3, 20))
+                 .thenReturn(List.of());
+         when(orders.countMatching(4L, List.of(OrderStatus.values()), null)).thenReturn(47L);
+ 
+@@ -209,7 +208,7 @@ class OrderServiceTest {
+         first.setId(1001L);
+         Order second = order(OrderType.DINE_IN, OrderStatus.PENDING);
+         second.setId(1002L);
+-        when(orders.findPageIds(any(), any(), any(), any()))
++        when(orders.findPageIds(any(), any(), any(), anyInt(), anyInt()))
+                 .thenReturn(List.of(1001L, 1002L), List.of(1001L), List.of(1001L));
+         when(orders.findWithItemsByIdIn(List.of(1001L, 1002L))).thenReturn(List.of(first));
+         when(orders.findWithItemsByIdIn(List.of(1001L)))

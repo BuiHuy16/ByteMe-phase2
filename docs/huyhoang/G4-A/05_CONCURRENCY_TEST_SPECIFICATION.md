@@ -1,3 +1,71 @@
+# Executable concurrency test specification
+
+**Cập nhật hiện hành:** 2026-12-02T10:59:38.480275+00:00 · main `553e9fc35c6509f7980d8749931a00402bbc375b`.
+
+**Mục đích:** Đồng bộ fixture/observer/transactions/assertions với actual methods
+
+**Phạm vi / Task IDs:** Không tạo test code hoặc run tests · A01 /03/05/06/08; G5-03.
+
+**Source of truth:** [TASK_TRACKER](../../phase2/TASK_TRACKER.md), [GIT_WORKFLOW](../../phase2/GIT_WORKFLOW.md), [ADRs và QAS](../../phase2/03_ARCHITECTURE_DECISIONS.md). [Execution ledger](../IMPLEMENTATION_EXECUTION_LOG.md) giữ các chiều trạng thái độc lập; tài liệu này không thay official acceptance.
+
+## Current implementation và evidence boundary
+
+A đã vào main qua f81378c → c63ece3 trước B; branch tên chuẩn `feature/g4-a-pessimistic-locking` vẫn b10fbe6 không phải actual implementation head. [A08-full-regression.json](../Evidence/deferred-20261201T103453Z/A08-full-regression.json) ghi 164/164 PASS trên base b10fbe6 +patch SHA f4385276 …;13/13 archived source hashes khớp f81378c. Main hiện A+B khác3 shared files do B, nên old A PASS không là new integrated proof. A09 DONE theo canonical PR6one-time decisionbasis; A01 …08 TODO, OD01/ A03 scope chưa có disposition riêng rõ ràng. Không cần implement lại A; cần review/reconciliation/official integrated verification.
+
+## Common fixture/harness contract
+
+ OrderConcurrencyIntegrationTest dùng @SpringBootTest /Testcontainers MySQL, committed fixtures trước workers, stock 10/C1cartq7cho2customers, C2samecartq2, C4 admin set 20/checkoutq3. Workers gọi proxiedservice/HTTP, không new Service by pass transaction. Fresh DB state từ connection/transaction sau worker completion; expected injectedfailure tách targeted unexpected5xx.
+
+Observer `SmartInitializingSingleton` giữ originalAdvisedSpringproxies, addAdvice (0) để observe actual method entry/exit và delegate đúng 1 lần; ThreadLocal actor/scenario để chỉ gate test worker. Nó kiểm transaction active, transactionbound CONNECTION_ID, ghi COMMIT/ROLLBACK qua TransactionSynchronization, latches phối hợp. Không productionhook, không đổi lock/transaction behavior. `observerKeepsOriginalProxiesAndDelegatesReadExactlyOnce` kiểm premise.
+
+ BASELINE_READ_SCHEDULE đặt overlap tại old read; TARGET_LOCK_CONTENTION giữ actual rowlock tới contender completion. HTTPbarrier đơn lẻ không đủ. Contentionproof cần khácconnection, overlappingtransactionintervals, holderchưanhả, actual NOWAIT SQL/typed cause, final DB checks. Timeout chỉ harness guard, không elapsedSLO.
+
+## Actual test methods
+
+| File/line | Method | Requirement mapping | Available result |
+|---|---|---|---|
+| src/test/java/org/example/ OrderConcurrencyIntegrationTest.java:157 | c1DistinctCartsCannotCommitMoreUnitsThanInitialStock | A01 / A03 / A05 / A06 / A08 theo case; actual execution in A08 XML | PASS local snapshot; integrated G5 pending |
+| src/test/java/org/example/ OrderConcurrencyIntegrationTest.java:187 | c2SameCartCommitsAtMostOnceWithoutServerError | A01 / A03 / A05 / A06 / A08 theo case; actual execution in A08 XML | PASS local snapshot; integrated G5 pending |
+| src/test/java/org/example/ OrderConcurrencyIntegrationTest.java:210 | c4AdminAbsoluteAssignmentAndCheckoutHaveSerializableOutcome | A01 / A03 / A05 / A06 / A08 theo case; actual execution in A08 XML | PASS local snapshot; integrated G5 pending |
+| src/test/java/org/example/ OrderConcurrencyIntegrationTest.java:241 | laterFoodRejectionRollsBackEarlierReservation | A01 / A03 / A05 / A06 / A08 theo case; actual execution in A08 XML | PASS local snapshot; integrated G5 pending |
+| src/test/java/org/example/ OrderConcurrencyIntegrationTest.java:259 | clearFailureAfterOrderSaveRollsBackAllDatabaseEffects | A01 / A03 / A05 / A06 / A08 theo case; actual execution in A08 XML | PASS local snapshot; integrated G5 pending |
+| src/test/java/org/example/ OrderConcurrencyIntegrationTest.java:276 | holderContenderSkeletonUsesIndependentConnectionsAndBoundedRelease | A01 / A03 / A05 / A06 / A08 theo case; actual execution in A08 XML | PASS local snapshot; integrated G5 pending |
+| src/test/java/org/example/ OrderConcurrencyIntegrationTest.java:318 | observerKeepsOriginalProxiesAndDelegatesReadExactlyOnce | A01 / A03 / A05 / A06 / A08 theo case; actual execution in A08 XML | PASS local snapshot; integrated G5 pending |
+| src/test/java/org/example/ OrderConcurrencyIntegrationTest.java:336 | preIntegrationC1CampaignHasEligibleTransactionOverlap | A01 / A03 / A05 / A06 / A08 theo case; actual execution in A08 XML | PASS local snapshot; integrated G5 pending |
+| src/test/java/org/example/ OrderConcurrencyIntegrationTest.java:341 | reversedMultiFoodCartsHaveConsistentStockAndNoDeadlock | A01 / A03 / A05 / A06 / A08 theo case; actual execution in A08 XML | PASS local snapshot; integrated G5 pending |
+| src/test/java/org/example/ OrderConcurrencyIntegrationTest.java:399 | concurrentCancellationReleasesStockAtMostOnce | A01 / A03 / A05 / A06 / A08 theo case; actual execution in A08 XML | PASS local snapshot; integrated G5 pending |
+| src/test/java/org/example/ RepositoryNowaitIntegrationTest.java:59 | lockingQueriesReturnAscendingDistinctFoodsAndMissingOptionals | A01 / A03 / A05 / A06 / A08 theo case; actual execution in A08 XML | PASS local snapshot; integrated G5 pending |
+| src/test/java/org/example/ RepositoryNowaitIntegrationTest.java:85 | actualRepositoriesFailFastRollbackAndMapTo409 | A01 / A03 / A05 / A06 / A08 theo case; actual execution in A08 XML | PASS local snapshot; integrated G5 pending |
+| src/test/java/org/example/ FoodBatchStockTest.java:22 | laterRowFailureDoesNotMutateEarlierManagedRow | A01 / A03 / A05 / A06 / A08 theo case; actual execution in A08 XML | PASS local snapshot; integrated G5 pending |
+| src/test/java/org/example/ FoodBatchStockTest.java:31 | reserveLocksSortedIdsOnceAndReturnsImmutableSnapshots | A01 / A03 / A05 / A06 / A08 theo case; actual execution in A08 XML | PASS local snapshot; integrated G5 pending |
+| src/test/java/org/example/ FoodBatchStockTest.java:38 | releasePermitsInactiveButOverflowDoesNotPartiallyMutate | A01 / A03 / A05 / A06 / A08 theo case; actual execution in A08 XML | PASS local snapshot; integrated G5 pending |
+| src/test/java/org/example/ FoodBatchStockTest.java:45 | invalidQuantityRejectedBeforeDatabaseAccessAndEmptyBatchIsNoop | A01 / A03 / A05 / A06 / A08 theo case; actual execution in A08 XML | PASS local snapshot; integrated G5 pending |
+| src/test/java/org/example/ OrderMutationBatchTest.java:23 | cancellationAggregatesRepeatedFoodAndLocksOrderBeforeOneRelease | A01 / A03 / A05 / A06 / A08 theo case; actual execution in A08 XML | PASS local snapshot; integrated G5 pending |
+| src/test/java/org/example/ OrderMutationBatchTest.java:28 | releaseFailureLeavesStatusAndCancellationTimestampUnchanged | A01 / A03 / A05 / A06 / A08 theo case; actual execution in A08 XML | PASS local snapshot; integrated G5 pending |
+| src/test/java/org/example/ OrderMutationBatchTest.java:32 | quantityAggregationOverflowRejectsBeforeFoodMutation | A01 / A03 / A05 / A06 / A08 theo case; actual execution in A08 XML | PASS local snapshot; integrated G5 pending |
+
+## Case assertions và classification
+
+- C1: consumed committed≤initial, exactstockconservation/cartwinnerloser/header items; stock≥0 không đủ.
+- C2:≤1 order/consumption; actualoverlaploser409, requests auth commit later EMPTY_CART 400 đúng.
+- C4: finalserialset hoặc committed actor state; không dùng C1formula với absolute assignment.
+- Rollback: later Food missing/inactive/insufficient no earlier managedmutation; clearfailureaftersave restoresstock/header/items/cart; cancellation overflow/status unchanged on failure.
+- Reversedcarts: two food input orders khác nhau, observed SQL/plan và final state; no absolute deadlockguarantee.
+- BEFOREexpectedRED phải do invariant/security outcome, không compile error/mocktrick; unexpected PASS không épRED. Initial observer/timer defects labelled harness, preserve both runs.
+- Eligibleviolation vẫn FAIL ED eligible attempt, không gọiINVALID để bỏ denominator; invalid setup/missingoverlap/infra giữ riêng vàbổsungnewIDs tới≥45 eligible. INCONCLUSIVE khi thiếu premise/evidence.
+
+## Future execution/acceptance
+
+Full verify trên integrated source đã có @RepeatedTest (45), có thể dùng case evidence đó nếu đầy đủ; không rerun 45 vô cớ. Exact CP6 trong [playbook](../07_CODING_EXECUTION_PLAYBOOK.md). Minimum 45 actual eligible/0oversell/lost update/targeted5xx và C2/C4/rollback/API guards đúng; raw/source/patch/log preserved; Huy review. Source class name `preIntegrationC1CampaignHasEligibleTransactionOverlap` giữ nguyên dù được reuse trên official G5 source; official scope do run manifest/entryconditions, không renamecode trong docsphase.
+
+
+## Lịch sử — SUPERSEDED cho current-state claims
+
+Snapshot sau đây được giữ nguyên để traceability. Các câu “current/main/latest/READY” trong snapshot chỉ nói về nguồn/ngày ghi bên trong (30/11–01/12/2026), **không áp dụng cho trạng thái hiện hành ở trên**. Các artifact raw và execution reports lịch sử không bị sửa.
+
+<details>
+<summary>Nội dung trước reconciliation 02/12/2026</summary>
+
 # Đặc tả kiểm thử concurrency
 
 > **Actual A implementation:** [A full report](../Evidence/deferred-20261201T103453Z/A08-full-regression.json):164PASS,0fail/error/skip; [patch](../Evidence/deferred-20261201T103453Z/A08-full-regression.patch), [45eligibleC1](../Evidence/deferred-20261201T103453Z/G5-provisional-C1-campaign.json). Existing methods now include repository locks,CartService.getItemsForCheckoutLocked,FoodService.reserveStocks/releaseStocks and locked Order mutations. Full source signatures above older PLANNED sections are current only on A feature branch. SQL NOWAIT,PRIMARY range/no-filesort plan,Cart/Order→FoodASC,validate-all-before-mutate,rollback and real API409 proven in local scope; no official latency/benchmark acceptance. Initial measurement0ns was invalid,corrected via proxy getters; use A03-measurement-correction/A08 artifacts. [Ledger](../IMPLEMENTATION_EXECUTION_LOG.md) records provisional successors,deferred Huy review and rework/retest impact. Official plan/ADR unchanged.
@@ -85,3 +153,5 @@ Expected RED = compiled valid test violates approved invariant under proven sche
 ### Denominator 45 rounds (G5-03)
 
 Predeclare round IDs and protocol. Eligible round requires fixture valid, actors/transactions independent, actual transaction intervals overlap with required schedule, responses+final DB recorded. **Genuine violations remain eligible failures**, never relabel invalid to exclude. Setup/timeouts/missing events are separate invalid/inconclusive attempts with reason; retain all attempts, add new IDs until≥45 eligible overlapping rounds, report attempted/eligible/invalid/inconclusive/violations/5xx counts. PASS criterion requires eligible≥45 AND violations0 AND targeted5xx0; missing data cannot reduce denominator silently. Official3×15 C2/C4 and performance remain G6 gates, local45 does not replace them.
+
+</details>

@@ -1,3 +1,75 @@
+# Actual pessimistic locking design
+
+**Cập nhật hiện hành:** 2026-12-02T10:59:38.480275+00:00 · main `553e9fc35c6509f7980d8749931a00402bbc375b`.
+
+**Mục đích:** Map approved locks sang source/query/SQL và failure contracts
+
+**Phạm vi / Task IDs:** Repository/query boundaries · A02 /03/04/05.
+
+**Source of truth:** [TASK_TRACKER](../../phase2/TASK_TRACKER.md), [GIT_WORKFLOW](../../phase2/GIT_WORKFLOW.md), [ADRs và QAS](../../phase2/03_ARCHITECTURE_DECISIONS.md). [Execution ledger](../IMPLEMENTATION_EXECUTION_LOG.md) giữ các chiều trạng thái độc lập; tài liệu này không thay official acceptance.
+
+## Current implementation và evidence boundary
+
+A đã vào main qua f81378c → c63ece3 trước B; branch tên chuẩn `feature/g4-a-pessimistic-locking` vẫn b10fbe6 không phải actual implementation head. [A08-full-regression.json](../Evidence/deferred-20261201T103453Z/A08-full-regression.json) ghi 164/164 PASS trên base b10fbe6 +patch SHA f4385276 …;13/13 archived source hashes khớp f81378c. Main hiện A+B khác3 shared files do B, nên old A PASS không là new integrated proof. A09 DONE theo canonical PR6one-time decisionbasis; A01 …08 TODO, OD01/ A03 scope chưa có disposition riêng rõ ràng. Không cần implement lại A; cần review/reconciliation/official integrated verification.
+## Actual repository contract
+
+JPA concern ở repository, service không import JPA/DB library. Lock không skip-locked: missing row khác contention. Hints ở từng query, không global DB timeout. Các snippets dưới từ main hiện hành, không còn PLANNED.
+
+`src/main/java/org/example/repository/CartRepository.java:18–21`
+
+```java
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @QueryHints(@QueryHint(name = "jakarta.persistence.lock.timeout", value = "0"))
+    @Query("select c from Cart c where c.userId = :userId")
+    Optional<Cart> findByUserIdForUpdate(Long userId);
+```
+
+`src/main/java/org/example/repository/FoodRepository.java:20–23`
+
+```java
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @QueryHints(@QueryHint(name = "jakarta.persistence.lock.timeout", value = "0"))
+    @Query("select f from Food f where f.id in :ids order by f.id asc")
+    List<Food> findAllByIdForUpdate(Collection<Long> ids);
+```
+
+`src/main/java/org/example/repository/OrderRepository.java:25–28`
+
+```java
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @QueryHints(@QueryHint(name = "jakarta.persistence.lock.timeout", value = "0"))
+    @Query("select o from Order o where o.id = :id")
+    Optional<Order> findByIdForUpdate(Long id);
+```
+## Method signatures và input/output
+
+| Method | Contract |
+|---|---|
+| Optional<Cart> findByUserIdForUpdate (Long userId ) | PESSIMISTIC_WRITE /hint0, khóa Cart trước materializeitems; absent giữ empty cart semantics |
+| List<Food> findAllByIdForUpdate (Collection<Long> ids) | JPQL ORDER BYf.id; distinct keys sort trước gọi; emptyshortcircuit; thiếu row→service FOOD_NOT_FOUND |
+| Optional<Order> findByIdForUpdate (Long id) | Lookup mutation trên state đã khóa; không đổi B-owned FILTER/page/fetch/count |
+| Map<Long, Integer> getItemsForCheckoutLocked (long userId ) | CartService write-capable REQUIRED; LinkedHashMap snapshot, same caller transaction |
+| Map<Long, FoodDto > reserveStocks (Map<Long, Integer>) | Validate quantities/all rows/active/stock trước decrement; immutable snapshots keyedIDs |
+| void releaseStocks (Map<Long, Integer>) | Validate all/missing/positive/overflow trước increment; inactive Food vẫn release; caller groups repeated IDs |
+
+Source: CartService :93–99; FoodService :129–176; OrderService :create/cancel/ updateStatus / moveTo. Empty batch no IN query, no partial managed-state mutation on lastvalidationfailure. Cart item order giữ gốc trong OrderItem s, Food lock order riêng ASC.
+
+## SQL và lock acquisition evidence
+
+ A03 corrected cases lưu actual `... for update nowait` cho Cart/Food/Order và MySQL 3572→Hibernate PessimisticLock Exception→Spring PessimisticLockingFailureException. A08 case SQL/EXPLAIN cho Food batch dùng PRIMARY/range, không filesort trong fixture. Input sort, JPQLORDERBY, generated SQL và observedqueryplan là các lớp evidence khác nhau: không nói sorted Java tự chứng minh mọi physical lock order hoặc optimizerplan bất biến.
+
+## Failure/acceptance
+
+Typedlockfailurepropagate→outer rollback→409 CONCURRENT_UPDATE /no-store; no automatic retry/native fallback/global timeout/SERIALIZABLE/version column. Nếu dialectignoresNOWAIT hoặc queryplan/acquisition order khác làm proof không đủ, giữ FAIL / INCONCLUSIVE vàreviewADR001. C/B integration phải preserve queryannotations; official G5 rerun.
+
+
+## Lịch sử — SUPERSEDED cho current-state claims
+
+Snapshot sau đây được giữ nguyên để traceability. Các câu “current/main/latest/READY” trong snapshot chỉ nói về nguồn/ngày ghi bên trong (30/11–01/12/2026), **không áp dụng cho trạng thái hiện hành ở trên**. Các artifact raw và execution reports lịch sử không bị sửa.
+
+<details>
+<summary>Nội dung trước reconciliation 02/12/2026</summary>
+
 # Thiết kế pessimistic locking
 
 > **Actual A implementation:** [A full report](../Evidence/deferred-20261201T103453Z/A08-full-regression.json):164PASS,0fail/error/skip; [patch](../Evidence/deferred-20261201T103453Z/A08-full-regression.patch), [45eligibleC1](../Evidence/deferred-20261201T103453Z/G5-provisional-C1-campaign.json). Existing methods now include repository locks,CartService.getItemsForCheckoutLocked,FoodService.reserveStocks/releaseStocks and locked Order mutations. Full source signatures above older PLANNED sections are current only on A feature branch. SQL NOWAIT,PRIMARY range/no-filesort plan,Cart/Order→FoodASC,validate-all-before-mutate,rollback and real API409 proven in local scope; no official latency/benchmark acceptance. Initial measurement0ns was invalid,corrected via proxy getters; use A03-measurement-correction/A08 artifacts. [Ledger](../IMPLEMENTATION_EXECUTION_LOG.md) records provisional successors,deferred Huy review and rework/retest impact. Official plan/ADR unchanged.
@@ -61,3 +133,5 @@ Batch helper rỗng phải short-circuit không phát query `IN ()`; checkout em
 Service chỉ gọi repository contract/DTO/domain data; JPA LockModeType/QueryHint/EntityManager/flush không import vào service. Không dùng việc thêm sorted list ở Java để khẳng định physical lock order: review SQL ORDER BY và plan PK range/current-read trên MySQL. Nếu query plan dùng filesort hay thứ tự acquisition không đủ chứng cứ, ghi INCONCLUSIVE và review cách đáp ứng ADR-001; không tự native SQL/FORCE INDEX/schema change.
 
 Tests: A-SIG kiểm method/result shape, A-ASC query/input ordering và reversed carts, A-VALIDATE kiểm tất cả entity chưa mutate trước khi validation cuối fail. A-RB DB rollback không thay A-VALIDATE managed-state observation. GO A-02 chỉ sau A-01 acceptance; A-04/A-05 chỉ sau A-02/A-03 và approved elapsed budget.
+
+</details>

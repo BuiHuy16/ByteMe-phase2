@@ -1,3 +1,39 @@
+# Local regression record và integrated acceptance plan
+
+**Cập nhật hiện hành:** 2026-12-02T10:59:38.480275+00:00 · main `553e9fc35c6509f7980d8749931a00402bbc375b`.
+
+**Mục đích:** Gắn164/45kết quả đúng source, chuẩn bị official verification
+
+**Phạm vi / Task IDs:** Historical PASS not current integrated PASS · A08; G5-01/03; G6-12.
+
+**Source of truth:** [TASK_TRACKER](../../phase2/TASK_TRACKER.md), [GIT_WORKFLOW](../../phase2/GIT_WORKFLOW.md), [ADRs và QAS](../../phase2/03_ARCHITECTURE_DECISIONS.md). [Execution ledger](../IMPLEMENTATION_EXECUTION_LOG.md) giữ các chiều trạng thái độc lập; tài liệu này không thay official acceptance.
+
+## Current implementation và evidence boundary
+
+A đã vào main qua f81378c → c63ece3 trước B; branch tên chuẩn `feature/g4-a-pessimistic-locking` vẫn b10fbe6 không phải actual implementation head. [A08-full-regression.json](../Evidence/deferred-20261201T103453Z/A08-full-regression.json) ghi 164/164 PASS trên base b10fbe6 +patch SHA f4385276 …;13/13 archived source hashes khớp f81378c. Main hiện A+B khác3 shared files do B, nên old A PASS không là new integrated proof. A09 DONE theo canonical PR6one-time decisionbasis; A01 …08 TODO, OD01/ A03 scope chưa có disposition riêng rõ ràng. Không cần implement lại A; cần review/reconciliation/official integrated verification.
+
+## Actual local results
+
+[A08-full-regression.json](../Evidence/deferred-20261201T103453Z/A08-full-regression.json): full 164 tests,0fail/errors/skips; complete patch SHA `f4385276d280994deaea66985771495c31e6ce724eda4b1186faf0642b711ad6`. [G5-provisional-C1-campaign.json](../Evidence/deferred-20261201T103453Z/G5-provisional-C1-campaign.json):45 attempts/45 eligible/45 PASS,0 invalid/inconclusive/oversell/lost update/targeted5xx; all 45 artifact SHA256 checks pass in current reconciliation. C2/C4/reversed/rollback/cancel cases be long same A suite but not 45 official benchmark rounds.
+
+Earlier A04 - A07 target 58/1 failure stale per food assertion and A05 - A07 focused 45 PASS retained; no source failure concealed or test skipped. A03 initial0nsmeasurement invalid retained/corrected. LaterB08narrative records A+B target 135/full 175 at ce68896; no independent new raw 175 found, do not substitute old A 164 XML.
+
+## Official integrated verification procedure
+
+Use CP6 /[G5fullrunbook](../G5/01_FULL_REGRESSION_PLAN.md) onlyafterfourG4merges/reviews. Capture full head/source/dirty patch, Java 21 process/tool versions/test inventory; run full verify once with case source properties. Verify required classes/methods from source, not fixed 164/175/187 totals. Reuse fullsuite 45 eligible evidence if complete; focused rerun only with reason. C1/C2/C4 fresh DB/overlap/rollback, B query/pagination, CArch/Auth, D matrix/probe/context, Huyblackbox/Docker/cleanup required. All failures/skips classified/preserved, noP0beforefreeze.
+
+## Acceptance/remaining work
+
+Local technical proof PASS; actual integrated A+B+C+D proof pending; HuyOD01/ A03 scope/owned review and canonical A01 …08reconciliationpending. No claim all interleavings/deadlockimpossibility/official performance. Huy freeze after G5 full set, Hoàng reviews; G6 performance independent.
+
+
+## Lịch sử — SUPERSEDED cho current-state claims
+
+Snapshot sau đây được giữ nguyên để traceability. Các câu “current/main/latest/READY” trong snapshot chỉ nói về nguồn/ngày ghi bên trong (30/11–01/12/2026), **không áp dụng cho trạng thái hiện hành ở trên**. Các artifact raw và execution reports lịch sử không bị sửa.
+
+<details>
+<summary>Nội dung trước reconciliation 02/12/2026</summary>
+
 # Regression và acceptance A
 
 > **Actual A implementation:** [A full report](../Evidence/deferred-20261201T103453Z/A08-full-regression.json):164PASS,0fail/error/skip; [patch](../Evidence/deferred-20261201T103453Z/A08-full-regression.patch), [45eligibleC1](../Evidence/deferred-20261201T103453Z/G5-provisional-C1-campaign.json). Existing methods now include repository locks,CartService.getItemsForCheckoutLocked,FoodService.reserveStocks/releaseStocks and locked Order mutations. Full source signatures above older PLANNED sections are current only on A feature branch. SQL NOWAIT,PRIMARY range/no-filesort plan,Cart/Order→FoodASC,validate-all-before-mutate,rollback and real API409 proven in local scope; no official latency/benchmark acceptance. Initial measurement0ns was invalid,corrected via proxy getters; use A03-measurement-correction/A08 artifacts. [Ledger](../IMPLEMENTATION_EXECUTION_LOG.md) records provisional successors,deferred Huy review and rework/retest impact. Official plan/ADR unchanged.
@@ -49,3 +85,5 @@ Main source không đổi so với snapshot30/11; [preflight report](../Evidence
 GO/NO-GO theo [per-task gate](../05_IMPLEMENTATION_READINESS_GATE.md), approval pending ở [decision register](../06_OPEN_DECISION_REGISTER.md). Reviewer cần test-only isolation, exact transaction timeline, approved no-wait budget, actual outer rollback, source/Surefire provenance; không đồng nhất baseline90 pass với correctness sau implementation.
 
 Các lệnh Maven ở phần lịch sử/spec giả định Java21. Hardening xác nhận host default17: khi thực thi phải dùng per-command `env JAVA_HOME="$TASK_JDK" PATH="$TASK_JDK/bin:$PATH" ./mvnw ...` theo playbook; kiểm version ở một invocation không tự đổi JVM của invocation sau. Không thay global profile/config.
+
+</details>

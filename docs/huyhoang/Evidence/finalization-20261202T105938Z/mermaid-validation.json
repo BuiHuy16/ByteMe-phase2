@@ -1,0 +1,133 @@
+{
+  "kind": "DOCUMENTATION_SYNTAX_VALIDATION_ONLY",
+  "started_utc": "2026-12-02T11:45:06.562Z",
+  "ended_utc": "2026-12-02T11:45:06.863Z",
+  "node": "v20.20.2",
+  "mermaid_version": "11.17.2",
+  "results": [
+    {
+      "file": "docs/huyhoang/03_TASK_DEPENDENCY_AND_CRITICAL_PATH.md",
+      "line": 15,
+      "scope": "CURRENT",
+      "result": "PARSE_OK"
+    },
+    {
+      "file": "docs/huyhoang/03_TASK_DEPENDENCY_AND_CRITICAL_PATH.md",
+      "line": 130,
+      "scope": "HISTORICAL_SUPERSEDED",
+      "result": "PARSE_OK"
+    },
+    {
+      "file": "docs/huyhoang/G4-A/03_LOCK_ORDER_AND_TRANSACTION_DESIGN.md",
+      "line": 25,
+      "scope": "CURRENT",
+      "result": "PARSE_OK"
+    },
+    {
+      "file": "docs/huyhoang/G4-A/03_LOCK_ORDER_AND_TRANSACTION_DESIGN.md",
+      "line": 35,
+      "scope": "CURRENT",
+      "result": "PARSE_OK"
+    },
+    {
+      "file": "docs/huyhoang/G4-A/03_LOCK_ORDER_AND_TRANSACTION_DESIGN.md",
+      "line": 91,
+      "scope": "HISTORICAL_SUPERSEDED",
+      "result": "PARSE_OK"
+    },
+    {
+      "file": "docs/huyhoang/G4-A/03_LOCK_ORDER_AND_TRANSACTION_DESIGN.md",
+      "line": 103,
+      "scope": "HISTORICAL_SUPERSEDED",
+      "result": "PARSE_OK"
+    },
+    {
+      "file": "docs/huyhoang/G4-D/02_FAIL_CLOSED_SECURITY_DESIGN.md",
+      "line": 22,
+      "scope": "CURRENT",
+      "result": "PARSE_OK"
+    },
+    {
+      "file": "docs/huyhoang/G4-D/02_FAIL_CLOSED_SECURITY_DESIGN.md",
+      "line": 102,
+      "scope": "HISTORICAL_SUPERSEDED",
+      "result": "PARSE_OK"
+    },
+    {
+      "file": "docs/huyhoang/G7/02_ARCHITECTURE_DIAGRAMS.md",
+      "line": 13,
+      "scope": "CURRENT",
+      "result": "PARSE_OK"
+    },
+    {
+      "file": "docs/huyhoang/G7/02_ARCHITECTURE_DIAGRAMS.md",
+      "line": 24,
+      "scope": "CURRENT",
+      "result": "PARSE_OK"
+    },
+    {
+      "file": "docs/huyhoang/G7/02_ARCHITECTURE_DIAGRAMS.md",
+      "line": 41,
+      "scope": "CURRENT",
+      "result": "PARSE_OK"
+    },
+    {
+      "file": "docs/huyhoang/G7/02_ARCHITECTURE_DIAGRAMS.md",
+      "line": 54,
+      "scope": "CURRENT",
+      "result": "PARSE_OK"
+    },
+    {
+      "file": "docs/huyhoang/G7/02_ARCHITECTURE_DIAGRAMS.md",
+      "line": 71,
+      "scope": "CURRENT",
+      "result": "PARSE_OK"
+    },
+    {
+      "file": "docs/huyhoang/G7/02_ARCHITECTURE_DIAGRAMS.md",
+      "line": 92,
+      "scope": "CURRENT",
+      "result": "PARSE_OK"
+    },
+    {
+      "file": "docs/huyhoang/G7/02_ARCHITECTURE_DIAGRAMS.md",
+      "line": 104,
+      "scope": "CURRENT",
+      "result": "PARSE_OK"
+    },
+    {
+      "file": "docs/huyhoang/G7/02_ARCHITECTURE_DIAGRAMS.md",
+      "line": 120,
+      "scope": "CURRENT",
+      "result": "PARSE_OK"
+    },
+    {
+      "file": "docs/huyhoang/G7/02_ARCHITECTURE_DIAGRAMS.md",
+      "line": 146,
+      "scope": "HISTORICAL_SUPERSEDED",
+      "result": "PARSE_OK"
+    },
+    {
+      "file": "docs/huyhoang/G7/02_ARCHITECTURE_DIAGRAMS.md",
+      "line": 168,
+      "scope": "HISTORICAL_SUPERSEDED",
+      "result": "PARSE_OK"
+    },
+    {
+      "file": "docs/huyhoang/G7/02_ARCHITECTURE_DIAGRAMS.md",
+      "line": 183,
+      "scope": "HISTORICAL_SUPERSEDED",
+      "result": "PARSE_OK"
+    },
+    {
+      "file": "docs/huyhoang/G7/02_ARCHITECTURE_DIAGRAMS.md",
+      "line": 204,
+      "scope": "HISTORICAL_SUPERSEDED",
+      "result": "PARSE_OK"
+    }
+  ],
+  "total": 20,
+  "failures": [],
+  "result": "PASS",
+  "limitations": "Syntax parse only; no visual render review, no application runtime/architecture proof"
+}

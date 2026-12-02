@@ -1,3 +1,111 @@
+# Evidence index — reconciledsource/patch/results
+
+**Cập nhật hiện hành:** 2026-12-02T14:07:12.511296+00:00 · local main `553e9fc`; observed remote main `245eed60314e270817459235d09be359ea44c758`.
+
+**Mục đích:** Index actual artifacts with integrity and scope
+
+**Phạm vi / Task IDs:** No raw reports/manifests overwritten · G3–G7;69tasktraceability.
+
+**Source of truth:** [TASK_TRACKER](../../phase2/TASK_TRACKER.md), [GIT_WORKFLOW](../../phase2/GIT_WORKFLOW.md), [ADRs và QAS](../../phase2/03_ARCHITECTURE_DECISIONS.md). [Execution ledger](../IMPLEMENTATION_EXECUTION_LOG.md) giữ các chiều trạng thái độc lập; tài liệu này không thay official acceptance.
+
+
+
+
+## CP3–CP5 — actual execution 2026-12-02T14:58:54.981679+00:00
+
+**CP3 đủ điều kiện local execution; CP4/D05 và CP5/D06 LOCAL_VERIFIED. D07 REVIEW_READY, chờ Bùi Công Huy review và quyền publish/integration.** Hoàng đã trực tiếp chấp thuận technical content của C head `0e8f9d015acd39582e4ac7523132fee6789a3090` / merged main `245eed60314e270817459235d09be359ea44c758` trong cuộc hội thoại này. [Human decision nguyên văn](cp45-20261202T145015Z/human-C-reviewer-decision.json) là post-merge decision, không GitHub approval và không approval thay Huy. C05/C06 source/CI/ownership handoff đã được review và được Hoàng chấp thuận; canonical tracker chưa sửa/publish.
+
+Tested candidate = base **245eed60314e270817459235d09be359ea44c758 + complete D patch `591312005d509829844721a2fe42c8aaa77cf06c4d09eb82816a62bde9a5da14`**, không có D commit SHA mới. Candidate tại `/home/hoang/ByteMe-phase2/target/cp45-20261202T145015Z/candidate`; dirty D branch/worktree b10fbe6 và root main553e9fc giữ nguyên. Chỉ production terminal fallback `.denyAll()`, D-owned Auth @Import/test-only scope setup, và D-owned FailClosedAuthorizationTest thay đổi. C-owned assertions/fixtures giữ byte-equivalent sau khi loại đúng D additions; không sửa A/B/C production hoặc rules.
+
+**Final full Maven verify: 275/275 PASS,0 failures/errors/skips, exit0** trên corrected patch, UTC 2026-12-02T14:55:07.590689+00:00 → 2026-12-02T14:58:28.189436+00:00. D82 = matrix72 + registered unlisted4 + invalid bearer3 + context isolation1 + public health/docs2. Boundary context chỉ có publicAuth/protectedApi, không scopeFixturePolicy; Auth scope echo200/error500/JSON400 PASS. Arch7/Auth8/concurrency61/NOWAIT4/query8 và toàn bộ21 suites PASS; B page1/5/20/50 đều3SELECT/3captured/0collection fetch. Đây là local assembled A+B+C+D candidate, **không merged D, official G5, freeze hoặc benchmark acceptance**.
+
+Evidence: [final run](cp45-20261202T145015Z/attempt-02/run.json), [final patch](cp45-20261202T145015Z/attempt-02/complete-D-candidate.patch), [ownership](cp45-20261202T145015Z/final-ownership-and-results.json), [manifest](cp45-20261202T145015Z/SHA256SUMS). First verify275PASS cũng được giữ nguyên; hai infrastructure invocation fields của first run không measurement-grade do constant. [D-owned correction](cp45-20261202T145015Z/measurement-correction.json) thêm actual counter/reset/assertion; full verify được chạy lại trên patch mới, không che failure hoặc rewrite raw evidence.
+
+Các current-state claims trước block này được supersede theo đúng source/time; historical failures và old164/187/193 proofs giữ nguyên scope. **Next gate:** Huy review exact final patch/raw XML/security cases; authorized publication/safe D source transition/D merge sau approval. CP6 chờ D merge + required official gates; CP7 chờ freeze/JAR/official AFTER inputs; CP8 final acceptance chờ actual G5/G6. Không tự commit/push/merge/rebase hoặc tạo human approvals.
+
+## CP3 — snapshot trước human decision, SUPERSEDED cho acceptance state
+
+**BLOCKED_EXTERNAL — thiếu reviewer approval/accepted C handoff record; không phải C chưa merge.** Local main và cached origin/main giữ `553e9fc35c6509f7980d8749931a00402bbc375b`; live remote main `245eed60314e270817459235d09be359ea44c758` đã merge PR #8 lúc **2026-12-02T13:40:21Z**, C head `0e8f9d015acd39582e4ac7523132fee6789a3090`. Ancestry A `f81378c` → A+B `553e9fc` → C `0e8f9d0` → remote main `245eed6` được kiểm exit 0 trong isolated bare repository. Không fetch/update refs hoặc checkout trong workspace đang dùng.
+
+Hai CI runs **46892404047 / 46893357420** trên đúng C head đều **193/193 PASS**, 0 failures/errors/skips, BUILD SUCCESS (Architecture7/AuthIntegration8/concurrency61/NOWAIT4/query8; size1/5/20/50 đều3 SELECT/3 statements/0 collection fetch). Đây là **CI-observed C-head evidence**, không new local test run, không D-integrated/G5 evidence, không raw XML package hoặc approval. C01…06 source có đủ commits; latest tracker vẫn TODO; C07 IN_REVIEW dù merge đã có. PR8 reviews=[], comments=[], reviewDecision rỗng; không tìm thấy alternative approval trong latest tracked C06/C07 records. Không suy merge/CI thành acceptance.
+
+Latest tracker trên remote main đã ghi **B09 DONE** với project-owner confirmation Hoàng approved PR7; GitHub review metadata được waived riêng cho PR7 theo record đó. Đây là existing decision, không approval do AI tạo và không áp dụng cho C. CP2 26/26 và B-R01 FIX_CONFIRMED_BY_TEST giữ đúng scope cũ.
+
+D worktree vẫn base `b10fbe6`, dirty terminal denyAll + untracked FailClosedAuthorizationTest; detached CD worktree giữ nguyên. D05 patch SHA256 `19848a4b0d4902c4fde8654ad88ae489603dac54ad43c7f110f7a6bf22a35c3f` đúng provenance, **git apply --check exit0** trên bản sao AuthIntegrationTest từ `245eed6`, **không apply**. C giữ D-owned JSON scope method; sáu A/B shared source/test blobs kiểm tra khớp CP2 source. Đây là static compatibility, chưa D runtime integration.
+
+**Owner actions:** Huy cung cấp/đối soát C05/C06 handoff và actual C reviewer decision (nếu ngoài GitHub, ghi authorized decision basis như policy cho phép), reconcile C07 merge/status qua quy trình chính thức; Hoàng thực hiện review từ exact source/CI và ghi human decision, không để AI tự approve. Sau gate: bảo toàn D changes, dùng đúng `245eed6` hoặc successor đã revalidated; CP4 D05 → CP5 D06/review. Không tự rebase/commit/push/merge. CP6–8 còn chờ D review/merge, official G5, freeze/AFTER và acceptance thật.
+
+Evidence: [source/patch checks](cp3-20261202T140351Z/readiness-source-checks.json), [PR8](cp3-20261202T140351Z/PR8.json), [CI metadata](cp3-20261202T140351Z/CI-46893357420.json), [CI excerpts](cp3-20261202T140351Z/CI-46893357420-test-excerpts.json), [latest tracker snapshot](cp3-20261202T140351Z/observed-source/docs/phase2/TASK_TRACKER.md), [SHA256SUMS](cp3-20261202T140351Z/SHA256SUMS). Các prose/snapshot 8d4dc39/C chưa merge hoặc B09 pending trong phần trước-CP3 dưới đây là **SUPERSEDED**, chỉ còn historical source scope. CP3 không chạy application tests/benchmark, không có source/test/config/schema edits.
+
+## CP2 — runtime verification ngày 02/12/2026
+
+**FIX_CONFIRMED_BY_TEST — TECHNICAL_CLOSURE_RECOMMENDED; official acceptance không thay đổi.** Tested SHA `553e9fc35c6509f7980d8749931a00402bbc375b`, chứa A `f81378c`, merge A `c63ece3`, fix B-R01 `ce68896` và B `3398fb1`. Chạy một lần trong Git-archive isolation, inputs khớp commit, Java 21/Maven Wrapper/MySQL Testcontainers: **26 tests, 0 failures, 0 errors, 0 skipped, exit 0** (ArchitectureTest 5, OrderServiceTest 13, OrderQueryCountIntegrationTest 8). UTC 13:25:29.940709–13:26:25.789124.
+
+Page sizes **1/5/20/50** đều **3 application SELECT / 3 captured statements / 0 collection fetches**. ID-only pagination, bulk fetch không paginate, explicit count, ordering, scope/filter, empty page và zero/multi-item DTO được assertions xác minh. SQL strings không được test in ra; SQL evidence là runtime assertions + source excerpts + raw XML/counts, không phải raw SQL transcript. ArchUnit 5 rules PASS, không suy hai rules bổ sung của C đã chạy. A mutation methods/locking contracts được static-compare và service regression PASS; chưa chạy lại A concurrency/NOWAIT hay full regression.
+
+Commands, timestamps, tool versions, source manifest, XML và kết quả: [run.json](cp2-20261202T132446Z/run.json), [raw console](cp2-20261202T132446Z/maven-console.log), [SQL evidence](cp2-20261202T132446Z/sql-evidence.json), [A/B compatibility](cp2-20261202T132446Z/AB-static-compatibility.json), [SHA256 manifest](cp2-20261202T132446Z/SHA256SUMS). Giữ PR7 review/CI và B09 official reconciliation riêng; C chưa tích hợp, D-05 vẫn chờ prerequisite. Các kết luận pending runtime B-R01 trong historical sections là trạng thái trước CP2.
+
+## Current reconciliation result
+
+New read-only audit [machine-readableartifactinventory](finalization-20261202T105938Z/evidence-reconciliation.json) includes 746 historicalnon-Markdown artifacts: exact path/type/SHA256/source/patch/harness identity when recorded/UTC/tasks/criterion/result/scope/limitations. Nullmetadata means NOT_RECORDED/NOT_IDENTIFIED, not false precision; inspect original run/final provenance/execution record before acceptance. Current source hashes also recorded, not new application execution.
+
+FourhistoricalSHA256SUMS manifests:511+1+77+153=742 entries,0 mismatches;45campaignroundhashes0mismatch. A13 archived hashes match published f81378c 13/13; main 3 shared files( OrderService / OrderRepository / OrderServiceTest )changed by B→ REVERIFICATION_REQUIRED for integrated claims. D2 hashes match dirty D source. This checks identity/integrity, not human approval/runtime on new head.
+
+## Run packages: actual result/identity/date
+
+| Run | Metadata | UTCstart | Base SHA | Complete patch SHA256 | Raw totals | Patch hash check | Classification | Applicability |
+|---|---|---|---|---|---|---|---|---|
+| A02 - A03 -proof | [runJSON](deferred-20261201T103453Z/A02-A03-proof.json) | 2026-12-01T10:36:05.724514+00:00 | b10fbe6c7706f525ee5ef47a4c79fe71b0cbc72c | 4119135e5a78b8f0aac28f36d021590ab7d13249a09733fdb78e96314e83e304 | 9 tests/0fail/0 errors/0 skips | PASS | Pre-integration/local snapshot | Exact old source only; integrated REVERIFICATION_REQUIRED |
+| A03 -measurement-correction | [runJSON](deferred-20261201T103453Z/A03-measurement-correction.json) | 2026-12-01T10:37:36.863725+00:00 | b10fbe6c7706f525ee5ef47a4c79fe71b0cbc72c | 2cb9ccf355d5955aa03c3481c3393afcd6c413c3f74cffe111dd093c1af2b3cd | 9 tests/0fail/0 errors/0 skips | PASS | Pre-integration/local snapshot | Exact old source only; integrated REVERIFICATION_REQUIRED |
+| A04 - A07 -targeted | [runJSON](deferred-20261201T103453Z/A04-A07-targeted.json) | 2026-12-01T10:40:28.091576+00:00 | b10fbe6c7706f525ee5ef47a4c79fe71b0cbc72c | f65720ee6ccb05b1d5e4ce42d4d3a32902213de88ca73aa10b7f511495514e69 | 58 tests/1fail/0 errors/0 skips | PASS | Pre-integration/local snapshot | Exact old source only; integrated REVERIFICATION_REQUIRED |
+| A05 - A07 -focused-retest | [runJSON](deferred-20261201T103453Z/A05-A07-focused-retest.json) | 2026-12-01T10:42:58.442471+00:00 | b10fbe6c7706f525ee5ef47a4c79fe71b0cbc72c | 4a8fd28b43d85805c7a11bc30bfe9d927dd07705b3013bfffde820b2c3d0404c | 45 tests/0fail/0 errors/0 skips | PASS | Pre-integration/local snapshot | Exact old source only; integrated REVERIFICATION_REQUIRED |
+| A08 -full-regression | [runJSON](deferred-20261201T103453Z/A08-full-regression.json) | 2026-12-01T10:44:12.760546+00:00 | b10fbe6c7706f525ee5ef47a4c79fe71b0cbc72c | f4385276d280994deaea66985771495c31e6ce724eda4b1186faf0642b711ad6 | 164 tests/0fail/0 errors/0 skips | PASS | Pre-integration/local snapshot | Exact old source only; integrated REVERIFICATION_REQUIRED |
+| D02 - D04 -authorization | [runJSON](deferred-20261201T103453Z/D02-D04-authorization.json) | 2026-12-01T10:36:24.777760+00:00 | b10fbe6c7706f525ee5ef47a4c79fe71b0cbc72c | b13ed478591705f96f39b1f6c3fd81ee316547f923642c34b3e15217585f2c2a | 111 tests/0fail/0 errors/0 skips | PASS | Pre-integration/local snapshot | Exact old source only; integrated REVERIFICATION_REQUIRED |
+| D05 -CD-compatibility | [runJSON](deferred-20261201T103453Z/D05-CD-compatibility.json) | 2026-12-01T10:38:11.528194+00:00 | 8d4dc396650f660e146fa557a70c9606e6368292 | 468c8588eb6ba805a65217a590a5d3a0c5e5af879920f730d784bef8ca9f33bb | 104 tests/0fail/0 errors/0 skips | PASS | Detachedcompatibility | Exact old source only; integrated REVERIFICATION_REQUIRED |
+| D06 -CD-full-regression | [runJSON](deferred-20261201T103453Z/D06-CD-full-regression.json) | 2026-12-01T10:45:01.651771+00:00 | 8d4dc396650f660e146fa557a70c9606e6368292 | 468c8588eb6ba805a65217a590a5d3a0c5e5af879920f730d784bef8ca9f33bb | 187 tests/0fail/0 errors/0 skips | PASS | Detachedcompatibility | Exact old source only; integrated REVERIFICATION_REQUIRED |
+| D06 -standalone-full | [runJSON](deferred-20261201T103453Z/D06-standalone-full.json) | 2026-12-01T10:48:21.284828+00:00 | b10fbe6c7706f525ee5ef47a4c79fe71b0cbc72c | b13ed478591705f96f39b1f6c3fd81ee316547f923642c34b3e15217585f2c2a | 169 tests/1fail/0 errors/0 skips | PASS | Pre-integration/local snapshot | Exact old source only; integrated REVERIFICATION_REQUIRED |
+
+
+Each run metadata references sibling `.patch`, `.log`, `-surefire/TEST-<FQCN>.xml`, `-cases/` wherepresent. Raw XML totals/source must match metadata; expectedRED/harness failure not general PASS. Initial A03 zero elapsed run retained as INVALID_MEASUREMENT, corrected measurements from getter run; A unit stale assertion failure retained; D standalone 169/1 FAIL notconcealedbyCD187 PASS.
+
+## Evidence taxonomy / what may be claimed
+
+| Type | Actual examples | Applicable conclusion |
+|---|---|---|
+| Historical baseline | G1/G2/IntelBEFOREartifacts, PF14baseline90 | Old source baseline only;90 not current test inventory |
+| BEFORE reproduction | PF21 B01 / C01; D01 test-first 79/3RED; A01 old read harness | Correct failure premise at old snapshot; no AFTER acceptance |
+| Static verification | ce68896 diff/current OrderService /repository, live Git refs/ancestry | B sourcefix/mechanism/code identity, no runtime closure |
+| Local runtime | A164/ A03 corrected/D111 | Specific base+dirty patch/harness only |
+| Detachedcompatibility | C39 selected/CD104/CD187 | C/D snapshot compatible, notA+B+C+D official |
+| Pre-integration | A45 eligiblecampaign/Afull | Correctnessobservation/eligibility on recorded A patch |
+| Official integrated | NoA+B+C+D/G5rawartifactavailablehere | PENDING, need actual new source/full gates/review |
+| Frozen benchmark | Official BEFORE exists; official AFTER frozen group absent | AFTER performance INCONCLUSIVE, minimum PENDING |
+| Human approval/decision | G3 project decision; A09 / B07 / B08 canonicaldecisionbasis | Scope/date-specific records; notinventedGitHubapproval |
+
+## B new head evidence boundary — owner full suite và independent CP2
+
+`docs/phase2/evidence/G4-B-08_REBASE_INTEGRATION.md` records ce68896 target 135/full 175/Arch5/query 8/3SELECT. Treatas **RECORDED_OWNER_EVIDENCE**, not new independent raw current head PASS. Root`target/surefire-reports`sum 164/ OrderService 10/no query class, stale old A. Raw exact new head 175 package/PR7actualreview/CI not found in inspected relevant sources; CP2 không tái tạo full 175; chỉ thu ba targeted suites. Trạng thái trước CP2 là static-only. Nay CP2 có independent raw 26/26 trên main 553e9fc; B-R01 FIX_CONFIRMED_BY_TEST. Raw full 175 và PR7 review/CI vẫn là separate missing inputs.
+
+## Immutable historical reports / superseded current-state labels
+
+`Evidence/PREFLIGHT_EXECUTION_REPORT.md`, `../VALIDATION_REPORT.md`, `../DOCUMENTATION_HARDENING_REPORT.md` are **historical execution/audit reports** from 30/11–01/12; bytes preserved. Their“current/latest/main”phrases referonlyrecordedsource/time and are SUPERSEDED for 02/12 status. New current documentation validation livesin[completionreport](../FINAL_DOCUMENTATION_COMPLETION_REPORT.md), notoverwrittenoldreports. Historical raw manifests kept unchanged; evidencefilesduplicatehashesareindexednotdeleted.
+
+## Closure / missing inputs
+
+B full regression/PR review record (CP2 targeted raw đã có), CnewA+Bbase+handoff+merge, Dsame-source integration, official G5/freeze/JAR/AFTER/comparability/minimum/rehearsal/package/receipt. [Gapregister](EVIDENCE_GAP_REGISTER.md) assignsowners/closure; [collectionprotocol](EVIDENCE_COLLECTION_GUIDE.md) governsnewruns. No AFTERmetric/approval/receipt wascreated.
+
+
+CP2 phân loại **LOCAL_RUNTIME_VERIFICATION / A+B_TARGETED**, không official A+B+C+D/G5 hoặc frozen benchmark. Historical finalization manifests giữ nguyên: hashes của năm documentation files sau CP2 khác snapshot finalization là thay đổi có chủ đích, không raw evidence corruption. Các preparation attempts trước successful export không chạy application tests; xem run package.
+
+CP3 package **STATIC_READINESS + OBSERVED_CI + MERGE_RECORD**, không application test execution mới. CI raw XML chưa tải; selected log lines giữ nguyên prefix/timestamps và ghi rõ selection. [Command record](cp3-20261202T140351Z/github-commands.json); remote source snapshots chỉ là evidence copy, không edit canonical docs. CP2/historical manifests giữ nguyên.
+
+## Lịch sử — SUPERSEDED cho current-state claims
+
+Snapshot sau đây được giữ nguyên để traceability. Các câu “current/main/latest/READY” trong snapshot chỉ nói về nguồn/ngày ghi bên trong (30/11–01/12/2026), **không áp dụng cho trạng thái hiện hành ở trên**. Các artifact raw và execution reports lịch sử không bị sửa.
+
+<details>
+<summary>Nội dung trước reconciliation 02/12/2026</summary>
+
 # Evidence index và provenance
 
 ## Current deferred-review run `deferred-20261201T103453Z`
@@ -127,3 +235,5 @@ Evidence run [executionmetadata](hardening-20261201T061747Z/execution.json),[pre
 |PF22/PF23 / staticbytecode |A-03 compatibility |MySQLDialect/Springtranslationlocalartifactinspection;[ledger](hardening-20261201T061747Z/execution.json) |Notruntimeapp generatedSQLproof |
 
 ExistingE-BRANCH-B/Cparagraphsngày30/11“rawpending”làhistorical;PF17/PF21 bổ sungrawđộc lập. Integratedpost-mergeevidence/appA03/Dnewgates/G5freeze/officialAFTER vẫnPENDING. ExploratoryPF18logs khôngcaptureexecutiontimestamp,nêuNOT_CAPTURED,khôngtimedproof;PF22/23làrecordedstaticcommands. HashmanifestSHA256SUMS cho rawrun tạo sau validation,khôngbămthamchiếutới filechưa có nhưproof.
+
+</details>

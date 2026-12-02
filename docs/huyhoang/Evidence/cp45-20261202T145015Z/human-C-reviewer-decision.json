@@ -1,0 +1,14 @@
+{
+  "reviewer": "Nguyễn Văn Huy Hoàng",
+  "role": "G4-C human reviewer",
+  "source": "Direct user statement in current conversation",
+  "recorded_utc": "2026-12-02T14:50:16.049413+00:00",
+  "reviewed_head": "0e8f9d015acd39582e4ac7523132fee6789a3090",
+  "merged_main": "245eed60314e270817459235d09be359ea44c758",
+  "decision": "APPROVED_TECHNICAL_CONTENT_POST_MERGE",
+  "verbatim": "Tôi là Nguyễn Văn Huy Hoàng, reviewer phụ trách G4-C.\n\nTôi đã đọc technical review package và xác nhận chấp thuận nội dung kỹ thuật G4-C trên reviewed head `0e8f9d015acd39582e4ac7523132fee6789a3090` và merged main `245eed60314e270817459235d09be359ea44c758`.\n\nĐây là human reviewer decision tại thời điểm hiện tại, không phải approval trước merge.",
+  "GitHub_review_submitted": false,
+  "Huy_D_reviewer_approval": false,
+  "official_tracker_changed": false,
+  "scope": "Opens authorized local D05/D06 candidate work after reviewed C05/C06 handoff; does not publish/merge D or grant G5 acceptance."
+}

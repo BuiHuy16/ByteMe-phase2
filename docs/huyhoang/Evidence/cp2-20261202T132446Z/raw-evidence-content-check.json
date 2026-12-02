@@ -1,0 +1,34 @@
+{
+  "checks": [
+    {
+      "file": "maven-console.log",
+      "indicators_found": []
+    },
+    {
+      "file": "surefire-reports/TEST-org.example.ArchitectureTest.xml",
+      "indicators_found": []
+    },
+    {
+      "file": "surefire-reports/TEST-org.example.OrderQueryCountIntegrationTest.xml",
+      "indicators_found": []
+    },
+    {
+      "file": "surefire-reports/TEST-org.example.OrderServiceTest.xml",
+      "indicators_found": []
+    },
+    {
+      "file": "surefire-reports/org.example.ArchitectureTest.txt",
+      "indicators_found": []
+    },
+    {
+      "file": "surefire-reports/org.example.OrderQueryCountIntegrationTest.txt",
+      "indicators_found": []
+    },
+    {
+      "file": "surefire-reports/org.example.OrderServiceTest.txt",
+      "indicators_found": []
+    }
+  ],
+  "scope": "Pattern indicators for private key material and bearer JWT; not a claim exhaustive secret scan",
+  "raw_reports_modified": false
+}
