@@ -56,7 +56,7 @@ Người có thẩm quyền quyết định dự án đã chấp thuận nguyên
 | G4-B-06 | G4-B | Query-count acceptance | Prove non-empty page 3 app SELECT/captured total ≤4 và no N+1 | Bùi Công Huy | Nguyễn Văn Huy Hoàng | 2026-11-30 | 2026-12-01 | P0 | G4-B-04, G4-B-05 | Query-count report | Count hằng ở size 1/5/20/50; SQL không lặp `order_id=?` theo N | TODO |
 | G4-B-07 | G4-B | Cross-review G4-A | Review lock graph, conflict semantics và shared-file ownership trước A merge | Bùi Công Huy | Nguyễn Văn Huy Hoàng | 2026-12-01 | 2026-12-02 | P0 | G4-A-08 | G4-A PR review | Blocking findings resolved; approval recorded without editing A-owned methods | DONE |
 | G4-B-08 | G4-B | Rebase and integration tests | Rebase B sau A merge, resolve shared imports/methods và rerun targeted A+B | Bùi Công Huy | Nguyễn Văn Huy Hoàng | 2026-12-02 | 2026-12-02 | P0 | G4-B-06, G4-A-09 | Rebasing/integration evidence | A locks preserved; A+B targeted/impacted regression pass; no scope drift | DONE |
-| G4-B-09 | G4-B | PR review and merge | Mở/finalize PR B, xử lý review và merge | Bùi Công Huy | Nguyễn Văn Huy Hoàng | 2026-12-02 | 2026-12-02 | P0 | G4-B-08 | Merged G4-B PR | Reviewer approves; query/pagination/API gates pass; merge SHA recorded | IN_PROGRESS |
+| G4-B-09 | G4-B | PR review and merge | Mở/finalize PR B, xử lý review và merge | Bùi Công Huy | Nguyễn Văn Huy Hoàng | 2026-12-02 | 2026-12-02 | P0 | G4-B-08 | Merged G4-B PR | Reviewer approves; query/pagination/API gates pass; merge SHA recorded | DONE |
 
 ### Local dependency evidence G4-B
 
@@ -70,7 +70,7 @@ Local dependency gate chỉ cho phép triển khai tuần tự các task G4-B tr
 - G4-B-06: rebased local commit `d2fee67` (trước rebase `eaf2597`); MySQL query-count suite pass 8/8 và xác nhận page size 1/5/20/50 đều đúng 3 application SELECT, 3 captured statements, 0 collection fetch. G4-B-07 được mở local dependency gate; G4-B-06 vẫn `TODO` cho đến khi đủ điều kiện push/evidence/review của Git workflow.
 - G4-B-07: cross-review PR #6 đã thực hiện tại head `f81378c`, không sửa A-owned methods và technical review không phát hiện lỗi correctness rõ ràng. Nhóm đã disposition các finding workflow/tài liệu/evidence bằng ngoại lệ một lần cho PR #6; task `DONE` theo decision basis này, không có và không tuyên bố GitHub approval.
 - G4-B-08: branch đã rebase sạch lên merge SHA A `c63ece3`, head mới `ce68896`; targeted A+B pass 135/135, `mvn verify` pass 175/175, A locks/409/concurrency và B query budget/architecture boundaries được giữ. Task `DONE`; evidence tại [G4-B-08 evidence](evidence/G4-B-08_REBASE_INTEGRATION.md).
-- G4-B-09: preparation bắt đầu với [draft PR title/body/checklist](evidence/G4-B-09_PR_PREPARATION.md), status `IN_PROGRESS`. Còn bắt buộc push theo ủy quyền, CI trên PR head thực tế, reviewer approval thật, xử lý finding mới nếu có, merge và ghi merge SHA; ngoại lệ PR #6 không áp dụng cho PR B.
+- G4-B-09: PR #7 đã được Hoàng review/approve theo xác nhận trực tiếp của project owner ngày 02/12/2026; xác nhận này là decision basis được chấp nhận và không yêu cầu thêm GitHub review metadata. Hai check `CI / build` đều `SUCCESS`; PR merge lúc 16:22:15 UTC+07 bởi `huyhoang021105`, merge SHA `553e9fc35c6509f7980d8749931a00402bbc375b`. Task `DONE`; chi tiết tại [G4-B-09 evidence](evidence/G4-B-09_PR_PREPARATION.md).
 
 ## 4. G4-C — Dependency boundaries
 
@@ -82,17 +82,19 @@ Local dependency gate chỉ cho phép triển khai tuần tự các task G4-B tr
 | G4-C-04 | G4-C | Map repository failures in services | Map duplicate/general repository exceptions tại `RegisterService`/`LoginService` sang service exceptions hiện hữu | Bùi Công Huy | Nguyễn Văn Huy Hoàng | 2026-11-28 | 2026-11-28 | P0 | G4-C-03 | Service exception mapping | Duplicate/general errors giữ type/cause semantics; validation/login behavior không đổi | TODO |
 | G4-C-05 | G4-C | Auth regression and API behavior | Cập nhật/chạy Auth unit, web và MySQL integration cases cho duplicate/persistence paths; chỉ sửa C-owned methods | Bùi Công Huy | Nguyễn Văn Huy Hoàng | 2026-11-29 | 2026-11-30 | P0 | G4-C-04 | Auth regression evidence | Duplicate vẫn `409 ACCOUNT_CONFLICT`; no-store/payload policy giữ nguyên; DB message không lộ; D-owned test blocks không đổi | TODO |
 | G4-C-06 | G4-C | Architecture and combined gate | Chạy ArchUnit AFTER, Auth regression và impacted targeted gates trên branch đã cập nhật | Bùi Công Huy | Nguyễn Văn Huy Hoàng | 2026-12-01 | 2026-12-01 | P0 | G4-C-01, G4-C-05 | Architecture/Auth gate report | 0 `repository → service`, 0 cycle; Auth tests pass; không chạm file/method A/B/D | TODO |
-| G4-C-07 | G4-C | Rebase, PR review and merge | Sau B merge, rebase C lên integrated A+B, rerun gates, review và merge trước D | Bùi Công Huy | Nguyễn Văn Huy Hoàng | 2026-12-02 | 2026-12-02 | P0 | G4-C-06, G4-B-09 | Merged G4-C PR | Reviewer approves; A/B behavior preserved; merge SHA và architecture evidence recorded để D rebase | TODO |
+| G4-C-07 | G4-C | Rebase, PR review and merge | Sau B merge, rebase C lên integrated A+B, rerun gates, review và merge trước D | Bùi Công Huy | Nguyễn Văn Huy Hoàng | 2026-12-02 | 2026-12-02 | P0 | G4-C-06, G4-B-09 | Merged G4-C PR | Reviewer approves; A/B behavior preserved; merge SHA và architecture evidence recorded để D rebase | IN_REVIEW |
 
 ### Local dependency evidence G4-C
 
 Local dependency gate chỉ cho phép triển khai tuần tự các task G4-C trên cùng branch trước khi push; đây không phải status mới và không làm thay đổi progress summary. Predecessor đủ local gate khi có commit gắn Task ID và acceptance kỹ thuật đã được kiểm tra. Status chỉ chuyển theo Update rules và Git workflow hiện hành; review trước merge cùng thứ tự A → B → C → D giữ nguyên.
 
-- G4-C-01: local commit `be286ed`; targeted `ArchitectureTest` chạy 7 tests với đúng 2 failure BEFORE, chứng minh một cycle `repository → service → repository` và hai reverse imports từ `MySqlAccountRepository` tới service exceptions, không exclude production package. G4-C-02 được mở local dependency gate; G4-C-01 vẫn `TODO` cho đến khi đủ điều kiện push/evidence/review của Git workflow.
-- G4-C-02: local commit `098a757`; targeted `RepositoryExceptionTest` pass 2/2, chứng minh repository exceptions là unchecked, giữ cause, không import service/controller và không chứa HTTP concern. G4-C-03 được mở local dependency gate; G4-C-02 vẫn `TODO` cho đến khi đủ điều kiện push/evidence/review của Git workflow.
-- G4-C-03: local commit `91e7ad7`; targeted repository tests pass 8/8 và `ArchitectureTest` pass 7/7, chứng minh `MySqlAccountRepository` còn 0 service import, 0 top-level cycle, vẫn nhận diện MySQL duplicate code/constraints và giữ cause/mapping. G4-C-04 được mở local dependency gate; G4-C-03 vẫn `TODO` cho đến khi đủ điều kiện push/evidence/review của Git workflow.
-- G4-C-04: local commit `dfb9817`; targeted service/web tests pass 14/14 và `ArchitectureTest` pass 7/7, chứng minh duplicate/general repository failures được map sang existing service exceptions với cause/message giữ nguyên, validation/hash/login behavior không đổi, 0 reverse import và 0 cycle. G4-C-05 được mở local dependency gate; G4-C-04 vẫn `TODO` cho đến khi đủ điều kiện push/evidence/review của Git workflow.
-- G4-C-05: local commit `8216dea`; targeted repository/service/web tests pass 24/24, MySQL duplicate/concurrency tests pass 2/2 và `ArchitectureTest` pass 7/7, chứng minh concurrent duplicate giữ cause tới MySQL 1062, HTTP duplicate vẫn `409 ACCOUNT_CONFLICT`/`no-store`, generic persistence failure vẫn `500 INTERNAL_ERROR`/`no-store`, không lộ DB message và không sửa D-owned blocks. G4-C-06 được mở local dependency gate; G4-C-05 vẫn `TODO` cho đến khi đủ điều kiện push/evidence/review của Git workflow.
+- G4-C-01: rebased commit `c8fb9d0` (trước rebase: `be286ed`); `ArchitectureTest` BEFORE có đúng 2 failure, chứng minh một cycle và hai reverse imports. Local technical gate đạt; status giữ `TODO` theo Git workflow cho đến review/merge workstream.
+- G4-C-02: rebased commit `32c787f` (trước rebase: `098a757`); `RepositoryExceptionTest` pass 2/2, repository exceptions giữ cause và không chứa service/controller/HTTP concern. Local technical gate đạt; status giữ `TODO`.
+- G4-C-03: rebased commit `0f024ed` (trước rebase: `91e7ad7`); repository tests pass 8/8 và architecture pass 7/7, còn 0 service import và 0 cycle. Local technical gate đạt; status giữ `TODO`.
+- G4-C-04: rebased commit `4762771` (trước rebase: `dfb9817`); service/web pass 14/14 và architecture pass 7/7, mapping semantics được giữ. Local technical gate đạt; status giữ `TODO`.
+- G4-C-05: rebased commit `a7d7283` (trước rebase: `8216dea`); targeted pass 24/24, MySQL duplicate/concurrency pass 2/2 và architecture pass 7/7; Auth API/error behavior được giữ, không sửa D-owned blocks. Local technical gate đạt; status giữ `TODO`.
+- G4-C-06: rebased commit `7133c3f` (trước rebase: `8d4dc39`); gate chính xác được chạy lại ngày 02/12/2026 và pass 39/39, xác nhận 0 reverse import, 0 cycle, Auth/duplicate/concurrency/no-wait không regression. Technical prerequisite cho G4-C-07 đạt; status giữ `TODO` đến review/merge workstream; evidence tại [G4-C-06 gate](evidence/G4-C-06_ARCHITECTURE_COMBINED_GATE.md).
+- G4-C-07: branch đã rebase lên PR #7 merge SHA `553e9fc35c6509f7980d8749931a00402bbc375b`; conflict chỉ ở ba file coordination docs và đã hợp nhất quy tắc local gate B/C, không có conflict application code. Integration A+B+C pass 171/171; `mvn verify` pass 193/193 và tạo JAR; architecture 0 cycle/0 reverse import, query budget 3 SELECT ≤4, concurrency 61/61 và NOWAIT 4/4. Task `IN_REVIEW`, chưa approval/merge; evidence và draft PR tại [G4-C-07 evidence](evidence/G4-C-07_REBASE_PR_PREPARATION.md).
 
 ## 5. G4-D — Fail-closed authorization boundary
 
@@ -223,19 +225,19 @@ Nominal critical path:
 |---|---:|---:|---:|---:|---:|---:|---:|
 | G3 | 4 | 0 | 0 | 0 | 0 | 4 | 100% |
 | G4-A | 9 | 8 | 0 | 0 | 0 | 1 | 11.1% |
-| G4-B | 9 | 6 | 1 | 0 | 0 | 2 | 22.2% |
-| G4-C | 7 | 7 | 0 | 0 | 0 | 0 | 0% |
+| G4-B | 9 | 6 | 0 | 0 | 0 | 3 | 33.3% |
+| G4-C | 7 | 6 | 0 | 1 | 0 | 0 | 0% |
 | G4-D | 7 | 7 | 0 | 0 | 0 | 0 | 0% |
 | G5 | 7 | 7 | 0 | 0 | 0 | 0 | 0% |
 | G6 | 13 | 13 | 0 | 0 | 0 | 0 | 0% |
 | G7 | 13 | 13 | 0 | 0 | 0 | 0 | 0% |
-| **Total** | **69** | **61** | **1** | **0** | **0** | **7** | **10.1%** |
+| **Total** | **69** | **60** | **0** | **1** | **0** | **8** | **11.6%** |
 
 ### By member
 
 | Member | Total | TODO | IN_PROGRESS | IN_REVIEW | BLOCKED | DONE | Completion |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Bùi Công Huy | 39 | 34 | 1 | 0 | 0 | 4 | 10.3% |
+| Bùi Công Huy | 39 | 33 | 0 | 1 | 0 | 5 | 12.8% |
 | Nguyễn Văn Huy Hoàng | 30 | 27 | 0 | 0 | 0 | 3 | 10.0% |
 
 ### Update rules

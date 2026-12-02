@@ -52,17 +52,17 @@ B-R01 is resolved: Spring Data pagination construction remains inside `OrderRepo
 
 Detailed evidence: [`docs/phase2/evidence/G4-B-08_REBASE_INTEGRATION.md`](G4-B-08_REBASE_INTEGRATION.md).
 
-### Review checklist and remaining conditions
+### Completion record — 02/12/2026
 
-- [ ] Push the rebased branch only when explicitly authorized; because history was rebased, use the repository's approved safe push procedure.
-- [ ] Confirm PR diff/base uses `main` at or after `c63ece3` and PR head matches the published rebased commit.
-- [ ] Obtain CI success on the published PR head.
-- [ ] Obtain an actual reviewer review/approval for G4-B-09; the PR #6 exception does not waive this requirement.
-- [ ] Resolve any new technical blocker without changing ADR-002 or G4-C/G4-D scope.
-- [ ] After merge, record the G4-B PR number, merge SHA and final CI/review evidence in the Task Tracker.
+- Project owner xác nhận trực tiếp Hoàng đã review và approve PR #7. Xác nhận này được chấp nhận làm decision basis cho G4-B-09; không yêu cầu thêm GitHub review metadata.
+- Hai check `CI / build` của PR #7 đều kết thúc với `SUCCESS`.
+- PR #7 được `huyhoang021105` merge vào `main` lúc `2026-12-02T09:22:15Z` (`16:22:15` UTC+07).
+- Merge SHA: `553e9fc35c6509f7980d8749931a00402bbc375b`.
+- Query/pagination/API gates vẫn theo evidence G4-B-08: targeted 135/135, Maven verify 175/175, query count 8/8 với 3 SELECT cho page size 1/5/20/50.
+
+G4-B-09 đáp ứng acceptance criteria và chuyển `DONE`.
 
 ### Explicit non-claims
 
-- The recorded PR #6 workflow exception is not a GitHub approval and does not create one.
-- These integration tests are not an official AFTER benchmark claim.
-- No push, PR creation, approval or merge was performed while preparing this text.
+- Xác nhận trực tiếp của project owner là decision basis, không được mô tả thành GitHub review metadata.
+- Các integration tests này không phải official AFTER benchmark claim.
