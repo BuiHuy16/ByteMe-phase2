@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import static com.tngtech.archunit.base.DescribedPredicate.describe;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
+import static com.tngtech.archunit.library.dependencies.SlicesRuleDefinition.slices;
 
 class ArchitectureTest {
     private static final JavaClasses CLASSES = new ClassFileImporter()
@@ -44,6 +45,20 @@ class ArchitectureTest {
         noClasses().that().resideInAPackage("..repository..")
                 .should().dependOnClassesThat().resideInAPackage("..controller..")
                 .because("Tầng repository không phụ thuộc vào controller")
+                .check(CLASSES);
+    }
+
+    @Test void repositoriesDoNotDependOnServices() {
+        noClasses().that().resideInAPackage("..repository..")
+                .should().dependOnClassesThat().resideInAPackage("..service..")
+                .because("repository không được phụ thuộc ngược vào service (ADR-003)")
+                .check(CLASSES);
+    }
+
+    @Test void topLevelPackagesAreFreeOfCycles() {
+        slices().matching("org.example.(*)..")
+                .should().beFreeOfCycles()
+                .because("các package top-level phải không có cycle (ADR-003)")
                 .check(CLASSES);
     }
 

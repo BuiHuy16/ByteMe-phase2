@@ -1,5 +1,6 @@
 package org.example;
 
+import java.sql.SQLException;
 import java.util.*;
 import java.util.concurrent.*;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -94,16 +95,33 @@ class AuthIntegrationTest {
     }
     @Test void duplicateEmailAndPhoneAre409() throws Exception {
         send("/api/auth/register",registration("duplicate@integration.example","0911111103"),201);
-        send("/api/auth/register",registration("DUPLICATE@integration.example","0911111104"),409);
-        send("/api/auth/register",registration("other@integration.example","0911111103"),409);
+        var emailConflict=send("/api/auth/register",registration("DUPLICATE@integration.example","0911111104"),409);
+        var phoneConflict=send("/api/auth/register",registration("other@integration.example","0911111103"),409);
+        for(var conflict:List.of(emailConflict,phoneConflict)) {
+            String response=conflict.getResponse().getContentAsString();
+            assertEquals("ACCOUNT_CONFLICT",json.readTree(response).path("code").asText());
+            String lower=response.toLowerCase(Locale.ROOT);
+            assertFalse(lower.contains("duplicate entry"));assertFalse(lower.contains("uq_users_"));assertFalse(lower.contains("sql"));
+        }
     }
     @Test void databaseUniqueProtectsConcurrentInserts() throws Exception {
         var input=new NewCustomer("Race sample","race@integration.example","0911111105",passwords.hash("Sample-Test-Password"));
         var gate=new CountDownLatch(1);
         try(var pool=Executors.newFixedThreadPool(2)) {
-            Callable<Boolean> insert=()->{gate.await();try { repository.createCustomer(input);return true; }catch(DuplicateAccountException e) { return false; }};
+            Callable<DuplicateAccountRecordException> insert=()->{gate.await();try { repository.createCustomer(input);return null; }catch(DuplicateAccountRecordException e) { return e; }};
             var a=pool.submit(insert);var b=pool.submit(insert);gate.countDown();
-            assertNotEquals(a.get(10,TimeUnit.SECONDS),b.get(10,TimeUnit.SECONDS));
+            var first=a.get(10,TimeUnit.SECONDS);var second=b.get(10,TimeUnit.SECONDS);
+            assertTrue((first==null) != (second==null));
+            var duplicate=first==null?second:first;
+            assertNotNull(duplicate);assertNotNull(duplicate.getCause());
+            boolean mysqlDuplicate=false;
+            for(Throwable cause=duplicate;cause!=null;cause=cause.getCause()) {
+                if(cause instanceof SQLException sql && sql.getErrorCode()==1062
+                        && (sql.getMessage().contains("uq_users_email") || sql.getMessage().contains("uq_users_phone"))) {
+                    mysqlDuplicate=true;break;
+                }
+            }
+            assertTrue(mysqlDuplicate,"duplicate exception must retain the MySQL 1062 constraint cause");
         }
         assertEquals(1,db.queryForObject("SELECT COUNT(*) FROM users WHERE email=?",Integer.class,input.email()));
     }
