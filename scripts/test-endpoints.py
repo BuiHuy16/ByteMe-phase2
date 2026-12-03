@@ -344,6 +344,58 @@ def run():
     for attempt in range(11):
         http("Email login limit attempt " + str(attempt + 1), "POST", "/api/auth/token", 401 if attempt < 10 else 429,
              {"email": f"{RUN}_quota@example.test", "password": "WrongPassword123"})
+    verify_g5_02_role_matrix(original, secondary, secondary_body, order_id)
+
+
+def verify_g5_02_role_matrix(original, secondary, secondary_body, order_id):
+    """Probe all production route patterns with four callers without changing fixtures."""
+    global GROUP
+    GROUP = "G5-02 role matrix"
+    absent = "9223372036854775807"
+    operations = [
+        ("UC01", "POST", "/api/auth/register", original, {409}, "public"),
+        ("UC02", "POST", "/api/auth/token", {"email": original["email"], "password": PASSWORD}, {200}, "public"),
+        ("UC03", "GET", "/api/foods", None, {200}, "public"),
+        ("UC04", "GET", f"/api/foods/{secondary}", None, {200}, "public"),
+        ("UC05", "GET", f"/api/foods/search?q={RUN}", None, {200}, "public"),
+        ("UC06", "POST", "/api/foods", {}, {400}, "admin"),
+        ("UC07", "PUT", f"/api/foods/{absent}", secondary_body, {404}, "admin"),
+        ("UC08", "DELETE", f"/api/foods/{absent}", None, {404}, "admin"),
+        ("UC09", "GET", "/api/cart", None, {200}, "customer"),
+        ("UC10", "POST", "/api/cart/items", {"foodId": absent, "quantity": 1}, {400, 404}, "customer"),
+        ("UC11", "PUT", f"/api/cart/items/{absent}", {"quantity": 1}, {404}, "customer"),
+        ("UC12", "DELETE", f"/api/cart/items/{absent}", None, {404}, "customer"),
+        ("UC13", "POST", "/api/orders", DINE, {400}, "customer"),
+        ("UC14", "GET", f"/api/orders/{order_id}", None, {200}, "customer employee"),
+        ("UC15", "DELETE", f"/api/orders/{order_id}", None, {409}, "customer"),
+        ("UC16", "POST", f"/api/orders/{absent}/confirm", None, {404}, "employee"),
+        ("UC17", "PUT", f"/api/orders/{absent}/status", {"status": "CONFIRMED"}, {404}, "employee"),
+        ("UC18", "GET", "/api/orders", None, {200}, "customer employee"),
+    ]
+    for operation, method, path, body, allowed_statuses, permitted in operations:
+        for role, token in (("anonymous", None), ("customer", TOKENS["a"]),
+                            ("employee", TOKENS["employee"]), ("admin", TOKENS["admin"])):
+            expected = allowed_statuses if permitted == "public" or role in permitted.split() else {401 if role == "anonymous" else 403}
+            status, value, headers, _ = request(method, path, body, token)
+            code = value.get("code") if isinstance(value, dict) else None
+            denied = expected == {401} or expected == {403}
+            valid = status in expected
+            if denied:
+                valid = (valid and code == ("UNAUTHENTICATED" if status == 401 else "FORBIDDEN")
+                         and value.get("path") == path and headers.get("Cache-Control") == "no-store"
+                         and (status != 401 or headers.get("WWW-Authenticate") == "Bearer"))
+            check(f"{operation} {role}", valid, f"HTTP {sorted(expected)}" + (" security error contract" if denied else ""),
+                  f"HTTP {status} {code or ''} cache={headers.get('Cache-Control')}")
+    for role, token in (("anonymous", None), ("customer", TOKENS["a"]),
+                        ("employee", TOKENS["employee"]), ("admin", TOKENS["admin"])):
+        path = "/phase2-unlisted/probe"
+        status, value, headers, _ = request("GET", path, token=token)
+        expected = 401 if role == "anonymous" else 403
+        code = value.get("code") if isinstance(value, dict) else None
+        check(f"UNLISTED {role}", status == expected and code == ("UNAUTHENTICATED" if expected == 401 else "FORBIDDEN")
+              and value.get("path") == path and headers.get("Cache-Control") == "no-store"
+              and (expected != 401 or headers.get("WWW-Authenticate") == "Bearer"),
+              f"HTTP {expected} security error contract", f"HTTP {status} {code or ''} cache={headers.get('Cache-Control')}")
 
 
 def cleanup():
@@ -384,7 +436,8 @@ if __name__ == "__main__":
         except Exception as error:
             fatal = (fatal or "") + " Cleanup: " + type(error).__name__
         passed = sum(value["pass"] for value in RESULTS)
-        output = {"run": RUN, "baseUrl": BASE, "timestamp": datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=7))).isoformat(),
+        output = {"run": RUN, "baseUrl": BASE, "sourceSha": os.environ.get("BYTEME_SOURCE_SHA"),
+                  "timestamp": datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=7))).isoformat(),
                   "passed": passed, "failed": len(RESULTS) - passed, "cleanupVerified": cleaned, "fatal": fatal, "results": RESULTS}
         (ROOT / ".local").mkdir(exist_ok=True)
         (ROOT / ".local/endpoint-test-results.json").write_text(json.dumps(output, indent=2, ensure_ascii=False), encoding="utf-8")
