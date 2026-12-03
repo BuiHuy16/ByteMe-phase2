@@ -1,17 +1,17 @@
 # Open decisions và actual dispositions
 
-**Cập nhật hiện hành:** 2026-12-02T14:07:12.511296+00:00 · local main `553e9fc`; observed remote main `245eed60314e270817459235d09be359ea44c758`.
+**Cập nhật OD01/A03:** 04/12/2026 (UTC+07) · `main` tại PR #9 merge SHA `213db40d4ce0defcada211cb69872353cfab3a85`. Các hàng khác giữ nguyên phạm vi/thời điểm ghi nhận riêng, không được cập nhật bằng quyết định OD01/A03.
 
 **Mục đích:** Không nhầm approved constraints với approval thực tế còn thiếu
 
-**Phạm vi / Task IDs:** Không approve business/security/threshold decisions · OD01…08; A03 scope; B-R01; DR01.
+**Phạm vi / Task IDs:** Ghi quyết định thật của Huy cho OD01/A03; không suy quyết định này thành approval cho OD03…08, B-R01 hoặc DR01.
 
 **Source of truth:** [TASK_TRACKER](../phase2/TASK_TRACKER.md), [GIT_WORKFLOW](../phase2/GIT_WORKFLOW.md), [ADRs và QAS](../phase2/03_ARCHITECTURE_DECISIONS.md). [Execution ledger](IMPLEMENTATION_EXECUTION_LOG.md) giữ các chiều trạng thái độc lập; tài liệu này không thay official acceptance.
 
-| ID | Problem/requirement | Current evidence/state | Options | Recommendation (not approval) | Requiredapprover | B locking tasks/impact | Status | Evidence |
+| ID | Problem/requirement | Current evidence/state | Options | Decision / recommendation | Required approver | A locking tasks/impact | Status | Evidence |
 |---|---|---|---|---|---|---|---|---|
-| OD01 | Elapsed budget số cho A03 | Provisionalcontender<1000ms/holder>3000ms; hint0semanticalreadyapproved | Giữprovisionaltarget hoặc alternativecójustification/hardware noise; không tự đổi acceptance | Đề xuấtgiữmeasurementboundarytrướcSQL/warmconnection; Huy record disposition | Huy reviewer; authorityifADRchange | A03 proof acceptance; upstreamformalreconciliation, not direct D code gate | HUMAN_APPROVAL_PENDING | A03 -measurement-correction.json/cases; initial0nsinvalidretained |
-| OD02 / A03 proof scope | Test-onlyrealrepogateway vsproductionHTTPstage | Repository proof corrected; laterA08realmutationroutesalsoobserved | PlanstagedproofA03+later A06 / A08, hoặc requestadditionalproofwithdependencyimpact; no native/global timeout fallback | Giữ actual scope labels, Huyrecordexitinterpretation | Huy reviewer/projectauthorityifADRchange | A03 individualexitrecord | CONSTRAINT_RESOLVED; SCOPE_DISPOSITION_PENDING | RepositoryNowaitIntegrationTest + OrderConcurrencyIntegrationTest realMutationRoutesMapHeldLocksTo409AndRollback |
+| OD01 | Elapsed budget số cho A03 | Corrected Cart/Food/Order contender 276.104/9.679/11.980 ms; holder 3201/3200/3200 ms | Giữ ngưỡng đề xuất hoặc chọn ngưỡng khác có justification/hardware noise | Huy chấp thuận contender **<1.000 ms**, holder giữ lock **>3.000 ms**, giữ ranh giới đo hiện tại: warm connection, timer ngay trước locking repository call; đây là technical verification threshold, không phải API latency SLO | Bùi Công Huy, xác nhận trực tiếp 04/12/2026 | A03 proof acceptance; không đổi ADR-001/no-wait semantics | APPROVED_BY_HUY | [corrected run](Evidence/deferred-20261201T103453Z/A03-measurement-correction.json), [case Cart](Evidence/deferred-20261201T103453Z/A03-measurement-correction-cases/CART-624a7156-068e-41bf-90ef-66deb30c7f51.json), [initial invalid measurement](Evidence/deferred-20261201T103453Z/A03-initial-measurement-limitation.json) |
+| OD02 / A03 proof scope | Test-only real repository gateway vs production HTTP stage | A03 repository/Hibernate/MySQL + transactional test adapter/GlobalErrors pass; A08 production mutation-route cases pass | Staged proof A03→A08 hoặc yêu cầu production HTTP proof ngay A03 | Huy chấp thuận **staged proof**: A03 dùng repository/Hibernate/MySQL thật qua test adapter; A08 kiểm production mutation routes. Không gọi test adapter là production route, không miễn A08 | Bùi Công Huy, xác nhận trực tiếp 04/12/2026 | A03 scope disposition, A08 production-route handoff | SCOPE_ACCEPTED_BY_HUY | [A03 test](../../src/test/java/org/example/RepositoryNowaitIntegrationTest.java), [A08 test](../../src/test/java/org/example/OrderConcurrencyIntegrationTest.java), [A08 run](Evidence/deferred-20261201T103453Z/A08-full-regression.json) |
 | OD03 | Deterministicoverlap observer | Original proxy kept; adviceindex0; independenttx/connections,45 eligible rounds | Existing test-only observer vs insufficientHTTPbarrier; productionhookout of scope | Keep verified test-onlyinstrumentation, no newproductionhook | Hoàng owner/Huy review | A01 / A08 /G5 03 technical review | LOCAL_VERIFIED; REVIEW_DEFERRED | A08 raw reports/campaign-overlap-audit.json |
 | OD04 / B-R01 | Business DB library boundary | CP2 26/26 exact main553e9fc, unchanged rules, repository wrapper | Technical closure verified vs prohibited rule weakening | FIX_CONFIRMED_BY_TEST; technical closure recommended, existing PR7 acceptance separate | Huy owner/Hoàng reviewer | B review; no remaining B-R01 runtime blocker in CP2 scope | TECHNICALLY_VERIFIED | Evidence/cp2-20261202T132446Z/run.json |
 | OD05 | Shared Auth ownership/A→B→C→D | Contractapproved; D05 patch tested CD only; C human decision received; final D candidate275PASS, same-source Auth/boundary isolation proof | Method-scoped D setup vs prohibitedwholefileoverwrite/production allow list | Use prepared patch after C ready handoff, verify context isolation | Huy C owner/D reviewer; Hoàng D owner/C reviewer | D05 /06/07, C07 | LOCAL_VERIFIED; D_REVIEW_MERGE_PENDING | PlansC/D, D05 -owned-auth-blocks.patch, CD187 |
@@ -20,9 +20,15 @@
 | OD08 | Freeze/minimum/claim boundary | No reviewed freeze/official AFTER group | Freeze only after all gates; minimumNOT_METlimitedreport if shortfall | Keep canonical rule, record real freeze/minimum decision later | Huy freeze/run owner/Hoàng review | G507/G6/G7 | CONSTRAINT_RESOLVED; ACTUAL_RECORD_PENDING | ROADMAP/GIT_WORKFLOW, G6 runbook |
 | DR01 (discrepancy, not approval) | PR7 merge versus older local tracker | Latest remote245eed6 records B09 DONE with accepted project-owner confirmation; local tracker older | Preserve existing record and source scope | Reconciled from actual published decision; do not extend PR7 exception to C | Huy owner/Hoàng reviewer | B09 predecessor no longer missing on remote | RESOLVED_BY_EXISTING_RECORD | CP3 observed-source/docs/phase2/TASK_TRACKER.md |
 
+**Decision basis OD01/A03:** Bùi Công Huy xác nhận hai nội dung này trực tiếp trong cuộc hội thoại ngày 04/12/2026 và chấp thuận nghiệm thu các task G4-A-01…08 nếu từng acceptance criterion có evidence đầy đủ. [TASK_TRACKER](../phase2/TASK_TRACKER.md) ghi kết quả đối chiếu từng task và M2. Lần đo đầu `0 ns`/connection `0` vẫn là invalid measurement; chỉ corrected run được dùng cho ngưỡng. A08 full run trên A source và PR #9 CI trên integrated source không thay official G5 verification.
+
+Các đoạn lịch sử còn ghi OD01/A03 `PENDING` là trạng thái tại thời điểm cũ, được thay thế bởi decision basis trên. Quyết định này không đổi ADR-001, production code hoặc API contract.
+
 
 
 ## Current execution — CP3–CP5 (2026-12-02T14:58:54.981679+00:00)
+
+Snapshot lịch sử tại thời điểm ghi; trạng thái hiện hành của G4 và OD01/A03 nằm ở bảng đầu tài liệu và `TASK_TRACKER.md`.
 
 C technical approval đã được **Nguyễn Văn Huy Hoàng trực tiếp xác nhận sau merge**: [actual decision](Evidence/cp45-20261202T145015Z/human-C-reviewer-decision.json). CP3 mở local execution; official tracker không sửa. CP4/D05 và CP5/D06 đã LOCAL_VERIFIED trên **base245eed6 + D patch `591312005d509829844721a2fe42c8aaa77cf06c4d09eb82816a62bde9a5da14`**: [full verify275/275 PASS,0failure/error/skip,exit0](Evidence/cp45-20261202T145015Z/attempt-02/run.json), [reviewable final patch](Evidence/cp45-20261202T145015Z/attempt-02/complete-D-candidate.patch). Candidate ở `/home/hoang/ByteMe-phase2/target/cp45-20261202T145015Z/candidate`, không D commit/merge mới; dirty D/root refs giữ nguyên.
 
@@ -46,7 +52,7 @@ Evidence: [source/patch checks](Evidence/cp3-20261202T140351Z/readiness-source-c
 
 ## Quy tắc áp dụng
 
-Routine implementation đúng approved scope không cần approval mới từ AI. Actual review/task acceptance phải có người/decisionbasis/date/evidence; recommendation này không tạo APPROVED. PR6exception được canonical record chốt A09 / B07 / B08 theo phạm vi một lần, không ký OD01numericbudget hoặc waive C/D/PR7review. UC18 giữ CUSTOMER+EMPLOYEE nguồn đã duyệt; không đưa AI chọn policy mới. Nếu actual unknown cycle cần cross-owner ref actor/security by pass, stop và mở review ADR thay vì sửa rule.
+Routine implementation đúng approved scope không cần approval mới từ AI. Actual review/task acceptance phải có người/decisionbasis/date/evidence; recommendation không tạo APPROVED. PR6 exception chỉ chốt A09/B07/B08 theo phạm vi một lần; OD01/A03 được Huy chấp thuận riêng ngày 04/12/2026 ở đầu tài liệu, không suy thành waiver cho C/D/PR7 review. UC18 giữ CUSTOMER+EMPLOYEE nguồn đã duyệt; không đưa AI chọn policy mới. Nếu actual unknown cycle cần cross-owner refactor/security bypass, dừng và mở review ADR thay vì sửa rule.
 
 
 ## Lịch sử — SUPERSEDED cho current-state claims
