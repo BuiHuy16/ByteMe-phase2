@@ -117,8 +117,8 @@ class FailClosedAuthorizationTest {
         Files.createDirectories(OUTPUT);
         json.writerWithDefaultPrettyPrinter().writeValue(OUTPUT.resolve("D-CONTEXT-ISOLATION.json").toFile(),
                 Map.of("securityChainBeans", new TreeSet<>(chains.keySet()), "scopeFixturePolicyPresent", false,
-                       "sourceSha", System.getProperty("byteme.source.sha"),
-                       "patchSha256", System.getProperty("byteme.patch.sha256")));
+                       "sourceSha", System.getProperty("byteme.source.sha", "UNRECORDED"),
+                       "patchSha256", System.getProperty("byteme.patch.sha256", "UNRECORDED")));
     }
     @ParameterizedTest @ValueSource(strings = {"/actuator/health", "/swagger-ui/index.html"})
     void publicInfrastructureRemainsReachableThroughProductionChain(String path) throws Exception {
