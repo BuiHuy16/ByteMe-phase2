@@ -1,0 +1,89 @@
+{
+  "base": "245eed60314e270817459235d09be359ea44c758",
+  "complete_patch_sha256": "591312005d509829844721a2fe42c8aaa77cf06c4d09eb82816a62bde9a5da14",
+  "tested_input_files": 103,
+  "inputs_unchanged_during_final_verify": true,
+  "C_Auth_except_exact_D_additions_byte_equivalent": true,
+  "C_original_Auth_sha256": "716d8726dcc97e089f5195e0f98b15ba02a7a23f365d9970b72d9cfb56ad93a3",
+  "security_case_groups": {
+    "MATRIX": 72,
+    "D-INVALID": 3,
+    "D-UNLISTED": 4,
+    "D-INFRA": 2
+  },
+  "context_isolation": [
+    {
+      "sourceSha": "245eed60314e270817459235d09be359ea44c758",
+      "securityChainBeans": [
+        "protectedApi",
+        "publicAuth"
+      ],
+      "scopeFixturePolicyPresent": false,
+      "patchSha256": "591312005d509829844721a2fe42c8aaa77cf06c4d09eb82816a62bde9a5da14"
+    }
+  ],
+  "zero_invocation_unlisted_and_invalid_bearer": true,
+  "infrastructure_invocations_measured": true,
+  "query_counts": [
+    {
+      "page_size": 1,
+      "application_selects": 3,
+      "captured_statements": 3,
+      "collection_fetches": 0
+    },
+    {
+      "page_size": 5,
+      "application_selects": 3,
+      "captured_statements": 3,
+      "collection_fetches": 0
+    },
+    {
+      "page_size": 20,
+      "application_selects": 3,
+      "captured_statements": 3,
+      "collection_fetches": 0
+    },
+    {
+      "page_size": 50,
+      "application_selects": 3,
+      "captured_statements": 3,
+      "collection_fetches": 0
+    }
+  ],
+  "SQL_limitation": "Existing test asserts captured SQL shape; strings are not printed. Raw XML/log/counts/assertion source, no invented SQL transcript.",
+  "final_complete_patch_check": {
+    "argv": [
+      "git",
+      "apply",
+      "--check",
+      "--verbose",
+      "--unsafe-paths",
+      "--directory=/home/hoang/ByteMe-phase2/target/cp45-20261202T145015Z/patch-check",
+      "/home/hoang/ByteMe-phase2/docs/huyhoang/Evidence/cp45-20261202T145015Z/attempt-02/complete-D-candidate.patch"
+    ],
+    "cwd": "/tmp",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "Checking patch /home/hoang/ByteMe-phase2/target/cp45-20261202T145015Z/patch-check/src/main/java/org/example/config/SecurityConfiguration.java...\nChecking patch /home/hoang/ByteMe-phase2/target/cp45-20261202T145015Z/patch-check/src/test/java/org/example/AuthIntegrationTest.java...\nChecking patch /home/hoang/ByteMe-phase2/target/cp45-20261202T145015Z/patch-check/src/test/java/org/example/FailClosedAuthorizationTest.java...\n"
+  },
+  "full_verify_totals": {
+    "tests": 275,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "jar": {
+    "path": "/home/hoang/ByteMe-phase2/target/cp45-20261202T145015Z/candidate/target/application.jar",
+    "sha256": "adc48fb3e06576c6e841f2e90333e155905006f982c36e9d5dd38d525390dc35",
+    "classification": "UNFROZEN_LOCAL_CANDIDATE_BUILD_NOT_OFFICIAL_G6"
+  },
+  "checkpoints": {
+    "CP3": "MET_FOR_AUTHORIZED_LOCAL_EXECUTION — actual Hoàng human post-merge decision recorded",
+    "CP4": "LOCAL_VERIFIED",
+    "CP5": "D06_LOCAL_VERIFIED; D07_REVIEW_READY_NOT_PUBLISHED",
+    "CP6": "BLOCKED_EXTERNAL — Huy D review, authorized D publication/CI/merge and official prerequisites",
+    "CP7": "BLOCKED_EXTERNAL — no reviewed freeze/official AFTER inputs",
+    "CP8": "REPORTS_UPDATED_WITH_LOCAL_CANDIDATE_SCOPE; final acceptance pending actual G5/G6/review/package/submission"
+  },
+  "first_run_limitation": "First full verify275PASS preserved; infrastructure invocation fields used constants. Corrected D-only measurement then full verify again; see measurement-correction.json."
+}

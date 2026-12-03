@@ -1,3 +1,55 @@
+# Reviewed freeze readiness và manifest contract
+
+**Cập nhật hiện hành:** 2026-12-02T10:59:38.480275+00:00 · main `553e9fc35c6509f7980d8749931a00402bbc375b`.
+
+**Mục đích:** Đủ criteria/provenance trước official AFTER
+
+**Phạm vi / Task IDs:** Huy freeze owner, Hoàng reviewer; no actual freeze record here · G5-07 review; G5-01/03/06.
+
+**Source of truth:** [TASK_TRACKER](../../phase2/TASK_TRACKER.md), [GIT_WORKFLOW](../../phase2/GIT_WORKFLOW.md), [ADRs và QAS](../../phase2/03_ARCHITECTURE_DECISIONS.md). [Execution ledger](../IMPLEMENTATION_EXECUTION_LOG.md) giữ các chiều trạng thái độc lập; tài liệu này không thay official acceptance.
+
+## Current state
+
+A/B merged, C/D pending, official G5 not run, no actual reviewed freeze/JAR treatment record. Planned 04/12 date không tự freeze. `target/application.jar` nếu tồn tại không được hash rồi mặc định là frozen artifact.
+
+## Mandatory check list (actual proof pending)
+
+- [ ] FourmergedG4SHAs/order A→B→C→D và real review/decisionbasis đúng scope; B09 /C/Dstatusreconciliation handled authorized.
+- [ ] G5-01 full integrated inventory/XML/log/source pass;0fail/errors/unexplainedskips.
+- [ ] G5-02 API 18 operations/public roles/payload/errors/Cduplicatecontract+cleanup verified byHuy, Hoàng reviews.
+- [ ] G5-03≥45eligibleC1actualoverlap/nooversell/lost update/targeted5xx; C2/C4/rollback/reversed/cancel/final DB + actual NOWAIT typed 409/no-store/no autoretry.
+- [ ] G5-04sizes1/5/20/50 captured≤4/3appnonempty, page/filter/owner/items/total/snapshot unchanged.
+- [ ] CArch0reverse/0 cycle/full production imports/Auth regression preserved; Bbusinesslibraryban passes unchanged.
+- [ ] D72 matrix/registered 3 roles 403+an on 401/counter 0/error headers/context isolation/publicnuances/ownership preserved.
+- [ ] G5-05 Docker build/readiness/smoke/OpenAPI/security/cleanup/config locks checked by owner; no secret leakage.
+- [ ] G5-06 all findings disposition/retest/noP0; actual no-fix-needed only if justified by completed runs.
+- [ ] Actual reviewer/owner sign-off and known accepted limitations; OD01/ A03 proof scope disposition explicit, no invented approval.
+
+## Freeze manifest và exact future commands
+
+Manifest includes full application SHA/executabletree andseparateddocsSHA, fourmergeSHAs, clean/reviewed diff state, source/build/toolchain timestamps, JAR filename/size/SHA256, schema/workload/dataset/configuration locks, test report/case/manifests checksums, all gate IDs/results/skips, accepted limitations/owner/reviewer/date. Build must be exact reviewed source, not old jar.
+
+```bash
+git rev-parse HEAD
+git status --short
+env JAVA_HOME="$TASK_JDK" PATH="$TASK_JDK/bin:$PATH" ./mvnw --batch-mode --no-transfer-progress verify
+sha256sum target/application.jar
+```
+
+Reuse completed exact-source verify/build artifact if valid; don'trepeatwithoutneed. HistoricalpreflightJDK21.0.12.1 not same as benchmark locked 21.0.13; Huybundlebuildmustuseexactlockedtoolchain/binary checksums. KeeponehardwareIntelgroup/config; onlyreviewedapplicationtreatmentchangesacrossBEFORE→AFTER.
+
+## Reject/closure
+
+AnyP0/missing gate/unreviewedchange/mixedsource/provenance/unknown skip→no freeze. HuyrecordsactualM4decision, Hoàng reviews; noofficialtrackerchangehere. CP7 suppliesfreeze/G6 handoff. New appchangeafterfreeze triggersnewSHA/JAR/refreeze/groupequivalence; no deadlinewaiver ormanifestbackfillfromtemplate.
+
+
+## Lịch sử — SUPERSEDED cho current-state claims
+
+Snapshot sau đây được giữ nguyên để traceability. Các câu “current/main/latest/READY” trong snapshot chỉ nói về nguồn/ngày ghi bên trong (30/11–01/12/2026), **không áp dụng cho trạng thái hiện hành ở trên**. Các artifact raw và execution reports lịch sử không bị sửa.
+
+<details>
+<summary>Nội dung trước reconciliation 02/12/2026</summary>
+
 # Code Freeze review
 
 > **PRE-INTEGRATION VERIFICATION performed:** [A full](../Evidence/deferred-20261201T103453Z/A08-full-regression.json)164PASS; [campaign](../Evidence/deferred-20261201T103453Z/G5-provisional-C1-campaign.json)45attempts/45eligible/45PASS,0invalid/inconclusive/oversell/lostupdate/targeted5xx; all attempts retained. C2/C4,rollback and finalDB checks pass separately,not claimed as45official rounds. CD compatibility187PASS; D standalone sharedfixture gap preserved. RCA: test-proxy field measurements fixed via getters; stale per-food release unit assertion replaced by exactbatch; no test skipped or rules disabled. Mandatory official G5 rerun on merged A+B+C+D remains; no freeze/JARchecksum approval yet.
@@ -44,3 +96,5 @@ Bất kỳ P0, missing runtime gate, evidence khác SHA, unreviewed change hoặ
 OD08 giữ approved all G5gates/four merges/no P0/fullappSHA/JARchecksum. Template/baselinePF14/capabilityPF20/branchC39 pass đều **không** đủ freeze. Huy owner,Hoàng review;currentreadinessBLOCKED. Need reviewer-approved A-03 budget+appproof,deterministicC1evidence≥45 eligible,BCintegrationfix/gates,D18/probe/contextgates và Docker/API/cleanup.
 
 Nếu nguồnJDKpreflight21.0.12.1 khác benchmarklock21.0.13,không dùng preflighttoolchain làm AFTERcompatibletreatmentmanifest. Huybuildlockedbundle sau freeze,verifyexacttoolchain/hardware/comparator;no officialAFTER ở hardening. Stop on missingproof/mixedSHA/JAR/unknownskips,không tựđổiacceptance theo hạn04/12.
+
+</details>

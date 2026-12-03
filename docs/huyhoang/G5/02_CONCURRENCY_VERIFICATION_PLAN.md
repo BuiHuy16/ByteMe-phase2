@@ -1,3 +1,59 @@
+# Official concurrency campaign contract
+
+**Cập nhật hiện hành:** 2026-12-02T10:59:38.480275+00:00 · main `553e9fc35c6509f7980d8749931a00402bbc375b`.
+
+**Mục đích:** Định nghĩa eligible attempts, full invariants và reproducible evidence
+
+**Phạm vi / Task IDs:** Actual integrated source; no new campaign run here · G5-03; A08; G6-12.
+
+**Source of truth:** [TASK_TRACKER](../../phase2/TASK_TRACKER.md), [GIT_WORKFLOW](../../phase2/GIT_WORKFLOW.md), [ADRs và QAS](../../phase2/03_ARCHITECTURE_DECISIONS.md). [Execution ledger](../IMPLEMENTATION_EXECUTION_LOG.md) giữ các chiều trạng thái độc lập; tài liệu này không thay official acceptance.
+
+## Local record và official entry
+
+Archived `Evidence/deferred-20261201T103453Z/G5-provisional-C1-campaign.json` ghi 45 attempts/45 eligible/45 PASS, all 45 hashes match,0oversell/lost update/targeted5xx trên A patch f4385276 …base b10fbe6. Nó không official G5 vì chưa A+B+C+D. Integratedcampaign cần fourmerges/required review và exact source/raw case collection.
+
+## Fixture và execution
+
+Existing `OrderConcurrencyIntegrationTest` uses committed fixtures, independent workers/proxiedtransactions, transactionboundconnectionIDs, latches/observer andcompletionevents. C1 stock 10/twocartsq7, C2samecartq2, C4 initial 10/admin absolute 20/checkout 3; final state đọc fresh transaction sau workers quiescent. Repeated method `preIntegrationC1CampaignHasEligibleTransactionOverlap` @RepeatedTest (45) có trong full verify; reuse actual eligible cases nếu đầy đủ. Tên method không tự quyết định official scope; entry/source/run manifest quyết định.
+
+```bash
+# Future focused campaign only when full integrated run did not already provide complete proof,
+# or a documented source/harness change requires retest:
+env JAVA_HOME="$TASK_JDK" PATH="$TASK_JDK/bin:$PATH" ./mvnw --batch-mode --no-transfer-progress '-Dtest=OrderConcurrencyIntegrationTest#preIntegrationC1CampaignHasEligibleTransactionOverlap' test
+```
+
+All attempts giữ uniqueIDs/source+patch/JVM/protocol hash/UTC. Không dùng workload reset trên user DB; Testcontainers dedicated DB hoặc authorized disposable namespace. HTTPbarrier alone không chứng minh transaction overlap: cần actortransactionstart/completion intervals intersect, distinct actualconnections, contender NOWAIT SQL while holder vẫn giữ row, observed typed failure/commit/rollback time line.
+
+## Eligibility và classification
+
+| Label | Definition | Denominator / next action |
+|---|---|---|
+| Eligible PASS | Fixture committed, distincttx/connections, actualoverlap, outcomes/fresh DB/invariants complete và đúng | Count trong≥45 eligible |
+| Eligible FAIL | Premise đủ nhưng invariant/targeted unexpected5xx/security/businesscontract vi phạm | Count eligible failure, giữ nguyên; không chuyểnINVALID để đẹp rate |
+| INVALID | Setup/namespace/source/worker harness premise sai đã được chứng minh | Giữ attempt/raw reason, không dùng như proof; bổsung uniqueattempts sau scopedfix |
+| INCONCLUSIVE | Thiếu overlap/connection/time line/final DB/provenance nên chưa kết luận | Giữ missing proof rõ ràng; collect valid attempts, không PASS |
+| Infrastructure blocked | Docker/network/image/worker không hoàn tất | Preserve/diagnose; stop cleanup khi worker chưa quiescent |
+
+## Required assertions
+
+C1: stock final=initial−sum(committedneworderqty), sum≤initial, nooversell/lost update, failed cart retained, order header/items đúng, stock≥0. C2:≤1 new order/stock consumption, cart clear once; actualoverlaploser409 CONCURRENT_UPDATE, request sau commit EMPTY_CART 400 hợp lệ. C4: both success final 17/20; nếu conflict, expected state dựa committed actors; không ápC1conservation với admin absolute assignment.
+
+C2/C4/rollback/reversedcarts/concurrent cancellation phải chạy existing methods trong suite; cancellation release once/group quantities/overflow/status rollback; later Food rejection/clear failure restoreallDBeffects. A03 NOWAIT actualrepo/hint/current read/typed 409/no-store và marker rollback không bị thay bằng JDBCcapability. Expected injectedfault500 tách khỏi unexpectedtargetedconcurrency5xx.
+
+Fresh DB checks scoped fixture: foodsstock/status, orders header/user/state/timestamps, order_items qty/prices/names/orphans, carts/itemswinnerloser; all after workers completed. Giữ query SQL/params dạng sanitized IDs, không fullcredential. Cleanup chỉ fixtures/owned namespace; never reset official evidence DB.
+
+## Acceptance / remaining
+
+≥45 eligible C1,0invariantviolation/targeted5xx; otherrequiredcases/final DB correct và raw proof/source identity/reviewer. Counts attempted/eligible/pass/fail/invalid/inconclusive phải reconcile; không discardfailure. Protocol G2.3C1 6/15 và IntelBEFORE0/45 khác nhau, không tính100%improvement. Finite 45 rounds không chứng minh mọi interleaving/no-deadlock. G6 official 3×15C2/C4 comparison vẫn cần separate comparableInteldata.
+
+
+## Lịch sử — SUPERSEDED cho current-state claims
+
+Snapshot sau đây được giữ nguyên để traceability. Các câu “current/main/latest/READY” trong snapshot chỉ nói về nguồn/ngày ghi bên trong (30/11–01/12/2026), **không áp dụng cho trạng thái hiện hành ở trên**. Các artifact raw và execution reports lịch sử không bị sửa.
+
+<details>
+<summary>Nội dung trước reconciliation 02/12/2026</summary>
+
 # Concurrency verification tích hợp
 
 > **PRE-INTEGRATION VERIFICATION performed:** [A full](../Evidence/deferred-20261201T103453Z/A08-full-regression.json)164PASS; [campaign](../Evidence/deferred-20261201T103453Z/G5-provisional-C1-campaign.json)45attempts/45eligible/45PASS,0invalid/inconclusive/oversell/lostupdate/targeted5xx; all attempts retained. C2/C4,rollback and finalDB checks pass separately,not claimed as45official rounds. CD compatibility187PASS; D standalone sharedfixture gap preserved. RCA: test-proxy field measurements fixed via getters; stale per-food release unit assertion replaced by exactbatch; no test skipped or rules disabled. Mandatory official G5 rerun on merged A+B+C+D remains; no freeze/JARchecksum approval yet.
@@ -54,3 +110,5 @@ Raw per-round requests/status/code/timestamps/lock events/final DB/invariants; s
 Áp dụng commonprotocol/9 casecontracts/BASELINE_READ_SCHEDULE vsTARGET_LOCK_CONTENTION trong A test spec.45C1 eligible rounds phải có committedfixture,independenttx/connections,actualoverlap,timeline,HTTP outcomes vàfreshfinalDB. Genuineviolation vẫn là eligiblefailure;không phân loại invalid để loại khỏi denominator. Invalidsetup/timeouts/missingoverlap lưu riêng,giữall attempts và bổ sungnewroundIDs tới≥45 eligible.
 
 Report attempted/eligible/invalid/inconclusive/violations/targeted5xx và source/protocol/evidencehash. Zero violations chỉ meaningful khi đủeligible và source/protocol đúng;không soG2.3 6/15→official0/45 thành100%improvement vì khácprotocol. PF20 independentJDBCcapability chỉ chứng minh primitives,không làm45 round application evidence hoặc A-01 hookPASS. Stop/quarantine disposableDB nếu worker chưaquiescent;không cleanupfixture khi worker còn chạy.
+
+</details>

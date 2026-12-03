@@ -1,3 +1,41 @@
+# Reproducible evidence collection và immutability
+
+**Cập nhật hiện hành:** 2026-12-02T10:59:38.480275+00:00 · main `553e9fc35c6509f7980d8749931a00402bbc375b`.
+
+**Mục đích:** Tạo new run packages đúng scope không sửa rawhistory
+
+**Phạm vi / Task IDs:** Future collection only; docsvalidationartifactsseparate · G4 verification/G5/G6/G7.
+
+**Source of truth:** [TASK_TRACKER](../../phase2/TASK_TRACKER.md), [GIT_WORKFLOW](../../phase2/GIT_WORKFLOW.md), [ADRs và QAS](../../phase2/03_ARCHITECTURE_DECISIONS.md). [Execution ledger](../IMPLEMENTATION_EXECUTION_LOG.md) giữ các chiều trạng thái độc lập; tài liệu này không thay official acceptance.
+
+## Current and historical classifications
+
+Use index taxonomy: baseline/BEFORE/static/local runtime/detachedcompatibility/preintegration/official integrated/frozen benchmark/human approval. Every artifact needs path/type/hash/source+complete patch/harness hash/UTC/tasks/criterion/result/scope/limitations; unknownfieldmustbeNOT_RECORDED/ PENDING, notguessedfrommtime. SHA checks prove bytes, not execution/acceptance.
+
+## New runtime package protocol (future phase only)
+
+1. Select ready actual source/work tree; record full head/base/branch/live-refobservation/executabletree/dirty tracked+untracked patch identity. Complete patch must include untracked tests, notgitdiffalone. Preserve existing user work; no Git mutation without authorization.
+2. Assignunique runID/UTC directory, tasks/requirements/harness protocol and expected inventory from source. Capture Java/Maven/Docker/MySQL versions/image ids and actual input locks without credentials. D fixture context isolation/registered handler premises explicit.
+3. Maven per-command Java 21 and real evidence properties; redirectsanitizedconsole, recordstart/end/exit. Before another run, copy immutable rawSurefireXML/text/case JSON/SQL/timelines/final DB/cleanup state. ExpectedRED/invalid measurement/harness failure must retain full reason/source, no“greenonly”archives.
+4. Case fields: task/requirement/method/path/caller fixture IDs/expected actual status/counters/headers schema/outcomes/transactionconnectionevents/DB invariants/proof premises/cleanupclassification; exclude Authorization/token/password/private keys/connectionpassword. Nulltelemetrymeansunavailable, not0.
+5. SHA256 manifest coverscompleteartifacts, excludeitselffromselfhash. Cross check run JSON patch SHA againstexactpatchfile, testcase counts/raw XML totals, every case hash/campaigndenominator. Do noted it raw JSON/XMLtosatisfyreport.
+6. Preserve all attempts, invalid/in compatible/failures. Source or harness change→new run ID+reason, focused/impacted gates and full if required; afterfreezeappchange→review/regression/refreeze/same treatment group.
+7. Update index/RTM/ledgerwithactualartifactlinkandscope; attachrealreviewdecisionseparately. No approval/CI/receiptinferencefrompresenceoffileorpassingtests.
+
+## Evidence grade vs documentation-only validation
+
+This documentation phase emitsread-onlyreconciliation/coverage/links/Mermaid/scope artifacts under `Evidence/finalization-20261202T105938Z/`; they do not claim application tests/benchmark/new gate PASS. All old manifests/raw reports and historical execution reports remain byte-identical. Updatedindex/gap/guide aremutableknowledgeprojections; old versions retained in superseded sections/Git.
+
+ B08 recorded 135/175remainsprosenarrativeuntilrawexactsourceprovided; rootstale164XMLcannotbereused. Official G5 requires integrated source, frozen AFTER requires actual reviewed JAR/hardware/configequivalenceandminimum>=3; conditionalincident/no-incidentandreceipt require true execution/window, not templates. [Playbook](../07_CODING_EXECUTION_PLAYBOOK.md)provides commands and prompts.
+
+
+## Lịch sử — SUPERSEDED cho current-state claims
+
+Snapshot sau đây được giữ nguyên để traceability. Các câu “current/main/latest/READY” trong snapshot chỉ nói về nguồn/ngày ghi bên trong (30/11–01/12/2026), **không áp dụng cho trạng thái hiện hành ở trên**. Các artifact raw và execution reports lịch sử không bị sửa.
+
+<details>
+<summary>Nội dung trước reconciliation 02/12/2026</summary>
+
 # Hướng dẫn thu thập evidence
 
 > **Executed example:** [commands/timestamps/exits](implementation-20261201T080424Z/execution.json),[provenance](implementation-20261201T080424Z/provenance.json),[review ledger](../IMPLEMENTATION_EXECUTION_LOG.md). Uncommitted test implementations được định danh bằng source patch + SHA256 và harness hash,không bằng baseSHA đơn lẻ. D patch chỉ nằm D worktree, không pretend A source có D file. Always preserve failed/harness attempts and use unique output directory; mock security tests không chứng minh database/NOWAIT acceptance.
@@ -59,3 +97,5 @@ Schema bắt buộc mỗi evidence: evidence_id,related_task_ids,source_sha,work
 Metadata baseline/compatibility/actualapptest/officialbenchmark làkhácloại. Vendor3572vàmanualDialectconversion không apphint0generatedSQL/outerrollback/HTTP409;mocktest khôngSQLproof. ExistingBEFORE/G2artifacts chỉbaseline theo source/datecủa chúng. Khôngcopy nóvà đổi nhãnAFTER. Freshuniqueoutdir,mỗi runarchiveXML trước nextMaveninvocation;retainfailedruns và exactcodeSHA. Thu rawlog rồiredactJWT/privatekeys/passwords/BCrypt vàXMLproperties;recordredactionpolicy,giữcount/failurestackstructure. No `env`dump hoặc full Dockerinspect.Config.Env.
 
 Mỗi round/case record requirement/task/TestID,fixture,actors,tx/connection IDs,timeline,request/status/code,exceptionchain,DBbefore/after,side effects,timeout/cleanup,eligibility và PASS/FAIL/INCONCLUSIVE. Checksumrawfiles để review;summary/Markdown có thể cập nhật nhưng không sửaraw results/hashhistory. Reviewer approval/date phải do người có quyền xác nhận,không tựtạo từtestexit0.
+
+</details>

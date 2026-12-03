@@ -1,3 +1,56 @@
+# Actual security test specification
+
+**Cập nhật hiện hành:** 2026-12-02T10:59:38.480275+00:00 · main `553e9fc35c6509f7980d8749931a00402bbc375b`.
+
+**Mục đích:** Map actual 79 invocations/headers/context và missing proof
+
+**Phạm vi / Task IDs:** MVCsecurityboundary, not crypto/persistence acceptance · D01 /03/04/05/06.
+
+**Source of truth:** [TASK_TRACKER](../../phase2/TASK_TRACKER.md), [GIT_WORKFLOW](../../phase2/GIT_WORKFLOW.md), [ADRs và QAS](../../phase2/03_ARCHITECTURE_DECISIONS.md). [Execution ledger](../IMPLEMENTATION_EXECUTION_LOG.md) giữ các chiều trạng thái độc lập; tài liệu này không thay official acceptance.
+
+
+## Current execution — CP3–CP5 (2026-12-02T14:58:54.981679+00:00)
+
+C technical approval đã được **Nguyễn Văn Huy Hoàng trực tiếp xác nhận sau merge**: [actual decision](../Evidence/cp45-20261202T145015Z/human-C-reviewer-decision.json). CP3 mở local execution; official tracker không sửa. CP4/D05 và CP5/D06 đã LOCAL_VERIFIED trên **base245eed6 + D patch `591312005d509829844721a2fe42c8aaa77cf06c4d09eb82816a62bde9a5da14`**: [full verify275/275 PASS,0failure/error/skip,exit0](../Evidence/cp45-20261202T145015Z/attempt-02/run.json), [reviewable final patch](../Evidence/cp45-20261202T145015Z/attempt-02/complete-D-candidate.patch). Candidate ở `/home/hoang/ByteMe-phase2/target/cp45-20261202T145015Z/candidate`, không D commit/merge mới; dirty D/root refs giữ nguyên.
+
+D82 gồm72 matrix +4 unlisted/counter0 +3 invalid bearer +1 context isolation (chỉ2 production chains) +2 public health/docs với actual counter. Arch7/Auth8/A concurrency61/NOWAIT4/Bquery8 PASS cùng source; C-owned persistence assertions/fixtures không đổi. First run275PASS được giữ, infrastructure counter metadata được sửa bằng D-only test change rồi full rerun: [correction](../Evidence/cp45-20261202T145015Z/measurement-correction.json).
+
+**D07 REVIEW_READY — chờ Huy review/approval và quyền publish/integration. CP6/7/8 không được mở như official execution:** D chưa merge, chưa có official G5/freeze/AFTER/final acceptance. Không performance improvement claim. [Ledger](../IMPLEMENTATION_EXECUTION_LOG.md) / [D handoff](../G4-D/07_PR_REVIEW_CHECKLIST.md) giữ detailed provenance, owner actions và [checksums](../Evidence/cp45-20261202T145015Z/SHA256SUMS). Các status prose trước execution này là historical snapshots; không dùng để kết luận C còn thiếu approval hoặc D05 chưa implement.
+
+## Current state và source scope
+
+Main 553e9fc có A+B, protectedApi vẫn `.anyRequest().authenticated()`. D work tree `/home/hoang/ByteMe-phase2-worktrees/g4-d` ở b10fbe6 có dirty one-line`.denyAll()` và untracked FailClosedAuthorizationTest;2 source hashes match archived D provenance. D01 …04 local verified, không cần viết lại. [D selectedrun](../Evidence/deferred-20261201T103453Z/D02-D04-authorization.json):79D+32 regression=111 PASS. [Dstandalonefull](../Evidence/deferred-20261201T103453Z/D06-standalone-full.json):168 PASS /1 FAIL. [DetachedCDfull](../Evidence/deferred-20261201T103453Z/D06-CD-full-regression.json):187/187 PASS trên C 8d4dc39 +patch 468c85 …, không A+B+C+D accepted. C05 / C06 handoff/ C07 integration còn external; all official D rows TODO.
+
+## Actual suite/fixtures
+
+`/home/hoang/ByteMe-phase2-worktrees/g4-d/src/test/java/org/example/FailClosedAuthorizationTest.java`: @WebMvcTest actual Auth/Food/Cart/Order controllers, @Import SecurityConfiguration + UnlistedProbe, @MockitoSpyBean controllers, @MockitoBean services/ JwtDecoder / LoginRateLimiter. Roles use mockdecoderJwt with numeric actor IDs; real converter/filters execute, not `.with(user())` by pass. Counter/mock reset per case, registered handler assertion. Validpayloads supplied; mock responses chieflyauthorizationdelegation, notfullbusinesspayloadcontract.
+
+| Method | Invocations | Premise / assertions | Applicable criterion |
+|---|---:|---|---|
+| approvedOperationsPreserveRolePolicy |72 |18×4; approved status, actual controller 1 allow/0deny, service 1 allow/no interactions deny, actor verification selected operations/Locationcreate |QAS-D2, D03 |
+| registeredUnlistedRouteMustNeverInvokeController |4 |probe handler registered, outside all matchers; anonymous 401/valid C/E/A403, counter 0, JSON/no-store/401 Bearer |QAS-D1/D3, D04 |
+| invalidBearerNeverReachesControllerInProtectedChain |3 |GET/cart, probe, Food withdecoderBadJwt;401/headers/body/0 controller/services |QAS-D3, D04 |
+
+`denied` assertsstatus/code/path/no-store and401WWW-AuthenticateBearer. It doesnotasserteverymessage/field/newfieldabsence; final coverage review required forfullcontractclaims. @Repeated/parameterizedcounts are invocations, not 79 separate methods.
+
+## Shared Auth fixture integration
+
+Actual method `AuthIntegrationTest.strictJsonIsLimitedToAuthButErrorBodyIsShared`: outside Auth JSON coercion/unknown field allowed→echo 200; unrelated controller exception→generic 500 INTERNAL_ERROR; trailing Auth JSON→400. D denyAll breaks reachability without test policy; standalone failure expected 200 got 403. D05 ScopeSecuritySetup exact echo/error paths only in AuthIntegrationTest @Import, default JWT converter acceptable becausefixturedoesnotconsume AuthenticatedUser. It must not enter FailClosedAuthorizationTest or production. C-owned duplicate/persistence/race fixture untouched. [Detailedrunbook](06_AUTH_REGRESSION_AND_INTEGRATION.md).
+
+## Coverage gaps / execution / acceptance
+
+Inventory 72 raw cases in matrix; infra/docs/health/wrong method/precedence/exact body fields mapped to existing tests or add minimal D-owned cases in future if needed. Public Auth invalid bearer existing Auth integration covers nuance; D79 contains invalid Food bearer. Real crypto/claim negative cases remain existing Adapters/Auth suite, no exhaustedJWTsecurityclaim.
+
+Future CP5 runsD/C/Auth/Arch+impacted A/B same head, with source/base+complete patch/JVM/UTC/exit/raw XML/case JSON and context isolation. Existing old D 111/CD187/standalone 168+1 retained. PASS needs all required criteria,0unexplainedfailure/skip, no probe calls/no existing permission drift. Stop on context by pass/production exception proposal. No newtestsrunhere.
+
+
+## Lịch sử — SUPERSEDED cho current-state claims
+
+Snapshot sau đây được giữ nguyên để traceability. Các câu “current/main/latest/READY” trong snapshot chỉ nói về nguồn/ngày ghi bên trong (30/11–01/12/2026), **không áp dụng cho trạng thái hiện hành ở trên**. Các artifact raw và execution reports lịch sử không bị sửa.
+
+<details>
+<summary>Nội dung trước reconciliation 02/12/2026</summary>
+
 # Đặc tả security tests
 
 > **Actual D implementation:** D branch terminal denyAll and79cases PASS; existing32 regressionPASS. Full D standalone has1 known Auth-scope fixture failure among169tests; no security weakening to hide it. [D05-owned patch](../Evidence/deferred-20261201T103453Z/D05-owned-auth-blocks.patch) grants authentication only to the two JSON/global-error fixture routes in a test-only chain; separate FailClosedAuthorizationTest still uses production chains and denies all roles on registered unlisted route. [Detached C+D full](../Evidence/deferred-20261201T103453Z/D06-CD-full-regression.json):187PASS; includes actual C architecture/Auth source. Shared patch awaits correct C integration base,not copied into D feature prematurely. [Ledger](../IMPLEMENTATION_EXECUTION_LOG.md) separates local proof,review deferred and official integration.
@@ -67,3 +120,5 @@ Các case IDs là PLANNED, không claim existing JUnit methods. Mỗi case recor
 Expected RED không phải bắt test compile lỗi hoặc cố tình mock insecure chain. Baseline PASS phải lưu và kiểm premise, không chỉnh asserted contract chỉ để đỏ. Sau D-02, context/header/hook defects phân loại test harness, không tự nới production matcher. Any unlisted controller invocation với target policy hoặc changed current-route permissions là P0 security blocker.
 
 Các lệnh Maven ở phần lịch sử/spec giả định Java21. Hardening xác nhận host default17: khi thực thi phải dùng per-command `env JAVA_HOME="$TASK_JDK" PATH="$TASK_JDK/bin:$PATH" ./mvnw ...` theo playbook; kiểm version ở một invocation không tự đổi JVM của invocation sau. Không thay global profile/config.
+
+</details>

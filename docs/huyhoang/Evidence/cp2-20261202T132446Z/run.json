@@ -1,0 +1,222 @@
+{
+  "checkpoint": "CP2",
+  "task_scope": "B-R01 runtime verification / G4-B technical review",
+  "tested_sha": "553e9fc35c6509f7980d8749931a00402bbc375b",
+  "source_inputs_manifest": "baseline-and-source-manifest.json",
+  "cwd": "/home/hoang/ByteMe-phase2/target/cp2-20261202T132446Z/source",
+  "argv": [
+    "./mvnw",
+    "--batch-mode",
+    "--no-transfer-progress",
+    "-Dstyle.color=never",
+    "-Dtest=ArchitectureTest,OrderServiceTest,OrderQueryCountIntegrationTest",
+    "test"
+  ],
+  "JAVA_HOME": "/home/hoang/ByteMe-phase2/target/hardening-20261201T061747Z/jdk21",
+  "source_diff": "EMPTY for all tested inputs; unused Windows wrapper excluded",
+  "persistent_configuration_changes": false,
+  "logging_overrides": false,
+  "database_scope": "Existing MySQL Testcontainers fixture only; no shared/user database",
+  "start_utc": "2026-12-02T13:25:29.940709+00:00",
+  "end_utc": "2026-12-02T13:26:25.789124+00:00",
+  "exit_code": 0,
+  "status": "PASS",
+  "official_acceptance": "UNCHANGED / NOT_GRANTED",
+  "suites": [
+    {
+      "class": "org.example.ArchitectureTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_seconds": "3.519",
+      "xml": "surefire-reports/TEST-org.example.ArchitectureTest.xml",
+      "testcases": [
+        {
+          "name": "servicesDoNotDependOnControllers",
+          "class": "org.example.ArchitectureTest",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "businessLayerDoesNotUseWebFrameworkOrDatabaseLibraries",
+          "class": "org.example.ArchitectureTest",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "businessLayerDoesNotCallJpaSpecificRepositoryMethods",
+          "class": "org.example.ArchitectureTest",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "repositoriesDoNotDependOnControllers",
+          "class": "org.example.ArchitectureTest",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "controllersGoThroughServices",
+          "class": "org.example.ArchitectureTest",
+          "failure": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "class": "org.example.OrderQueryCountIntegrationTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_seconds": "35.689",
+      "xml": "surefire-reports/TEST-org.example.OrderQueryCountIntegrationTest.xml",
+      "testcases": [
+        {
+          "name": "listContractPreservesZeroAndMultiItemOrderDtos",
+          "class": "org.example.OrderQueryCountIntegrationTest",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "listContractPreservesScopedFiltersStablePagesAndTotals",
+          "class": "org.example.OrderQueryCountIntegrationTest",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "pageIdQueryAppliesScopeFiltersStableOrderAndNoImplicitCount",
+          "class": "org.example.OrderQueryCountIntegrationTest",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "bulkFetchReturnsDistinctRootsIncludingZeroItemOrderWithoutLazySelects",
+          "class": "org.example.OrderQueryCountIntegrationTest",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "orderListMustUseAtMostFourSelects(int)[1]",
+          "class": "org.example.OrderQueryCountIntegrationTest",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "orderListMustUseAtMostFourSelects(int)[2]",
+          "class": "org.example.OrderQueryCountIntegrationTest",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "orderListMustUseAtMostFourSelects(int)[3]",
+          "class": "org.example.OrderQueryCountIntegrationTest",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "orderListMustUseAtMostFourSelects(int)[4]",
+          "class": "org.example.OrderQueryCountIntegrationTest",
+          "failure": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "class": "org.example.OrderServiceTest",
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_seconds": "1.453",
+      "xml": "surefire-reports/TEST-org.example.OrderServiceTest.xml",
+      "testcases": [
+        {
+          "name": "confirmIsPendingToConfirmedOnly",
+          "class": "org.example.OrderServiceTest",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "ownershipIsCheckedBeforeAnyMutation",
+          "class": "org.example.OrderServiceTest",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "customerCanOnlyCancelPendingAndStockIsRestoredOnceInSortedBatch",
+          "class": "org.example.OrderServiceTest",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "checkoutUsesServerPricesInCartOrderAndClearsCartLast",
+          "class": "org.example.OrderServiceTest",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "customerListIsAlwaysScopedAndEmployeeDefaultsToActiveOrders",
+          "class": "org.example.OrderServiceTest",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "emptyCartOrFoodFailureNeverSavesOrClears",
+          "class": "org.example.OrderServiceTest",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "appliesOrderTypeRulesBeforeCallingCart",
+          "class": "org.example.OrderServiceTest",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "listRestoresPageIdOrderBeforeMappingAndCounting",
+          "class": "org.example.OrderServiceTest",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "everyStatusTransitionMatchesServingTypeAndConfirmationMetadata",
+          "class": "org.example.OrderServiceTest",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "deliveryKeepsTrimmedRecipientAndBlankNoteBecomesNull",
+          "class": "org.example.OrderServiceTest",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "listRejectsMissingUnexpectedAndDuplicateFetchedOrders",
+          "class": "org.example.OrderServiceTest",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "emptyPageSkipsBulkFetchButStillCounts",
+          "class": "org.example.OrderServiceTest",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "missingCartIsEmptyCartAndDoesNotTouchFoodsOrOrders",
+          "class": "org.example.OrderServiceTest",
+          "failure": null,
+          "error": null
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "tests": 26,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

@@ -1,0 +1,12 @@
+245eed60314e270817459235d09be359ea44c758 553e9fc35c6509f7980d8749931a00402bbc375b 0e8f9d015acd39582e4ac7523132fee6789a3090 Merge pull request #8 from BuiHuy16/feature/g4-c-dependency-boundaries
+0e8f9d015acd39582e4ac7523132fee6789a3090 7133c3f333fc10b9c21e5e8b35b4664bd7fd623c docs(boundaries): record integration evidence [G4-C-07]
+7133c3f333fc10b9c21e5e8b35b4664bd7fd623c a7d72835385f851e08a244b58a6bc9d98d5fd4bb docs(boundaries): record architecture verification evidence [G4-C-06]
+a7d72835385f851e08a244b58a6bc9d98d5fd4bb 4762771fed0ef0f96a3476c48409e44219774428 test(boundaries): verify auth persistence regression [G4-C-05]
+4762771fed0ef0f96a3476c48409e44219774428 0f024ed25e01df8342e21c714249d5dcbac02099 refactor(boundaries): translate repository exceptions at service boundary [G4-C-04]
+0f024ed25e01df8342e21c714249d5dcbac02099 32c787fc741a35814b66e2503fb1f36ba4d1d6e1 refactor(boundaries): remove repository dependency on service exceptions [G4-C-03]
+32c787fc741a35814b66e2503fb1f36ba4d1d6e1 c8fb9d0f072663c10a48deee6d60f5be70f4518a feat(boundaries): introduce repository-local exceptions [G4-C-02]
+c8fb9d0f072663c10a48deee6d60f5be70f4518a 553e9fc35c6509f7980d8749931a00402bbc375b test(boundaries): expose repository dependency violations [G4-C-01]
+553e9fc35c6509f7980d8749931a00402bbc375b c63ece37afc96606c3d6fd536b6aee68b424eeec 3398fb1c5b6cb832ace1aa1f8183b3f5f959487f Merge pull request #7 from BuiHuy16/feature/g4-b-two-step-fetching
+3398fb1c5b6cb832ace1aa1f8183b3f5f959487f ce68896154d41a3961c68760232c3b26612623d9 docs(data-access): record integration evidence and prepare review [G4-B-08]
+ce68896154d41a3961c68760232c3b26612623d9 d2fee672a118f663ad48972ed7c4aba3ff41f730 fix(data-access): keep pagination construction in repository
+d2fee672a118f663ad48972ed7c4aba3ff41f730 a172946ebd9a4df275343156dd9747eeea8ab8ee test(data-access): enforce bounded query count [G4-B-06]

@@ -1,3 +1,48 @@
+# Emergency submission support và receipt verification
+
+**Cập nhật hiện hành:** 2026-12-02T10:59:38.480275+00:00 · main `553e9fc35c6509f7980d8749931a00402bbc375b`.
+
+**Mục đích:** Preserveacceptedcontentvàcontinuitykhiupload/accessincident
+
+**Phạm vi / Task IDs:** No actualincident/receipt/closure invented · G7-13; review G7-12.
+
+**Source of truth:** [TASK_TRACKER](../../phase2/TASK_TRACKER.md), [GIT_WORKFLOW](../../phase2/GIT_WORKFLOW.md), [ADRs và QAS](../../phase2/03_ARCHITECTURE_DECISIONS.md). [Execution ledger](../IMPLEMENTATION_EXECUTION_LOG.md) giữ các chiều trạng thái độc lập; tài liệu này không thay official acceptance.
+
+## Current entry/ownership
+
+G7-13dependsapprovedG7-11 package; HuyownsG7-12officialsubmission, Hoàng supports/reviewsreceipt. Deadline 09/12/2026; repository không chốt actual destination/cutoffhour/account/recoverycontact, cần Huy/project authority cung cấp, không tự bịa. No approved package/actualsubmissionincidentobserved; procedure complete, task execution PENDING, chưaNOT_APPLICABLE/no-incidentclosure.
+
+## Preparation và package verification
+
+Huy provides approved package filename/size/SHA256/source+JAR manifest/reviewer decision/destination/access/cutoff. Both review inventory/OpenAPI/ADRs/reports/evidence/reproduction/checksums/no-secrets; no private keys/token/password included. Read-only future checks:
+
+```bash
+sha256sum APPROVED_SUBMISSION_PACKAGE.zip
+python3 -m zipfile -t APPROVED_SUBMISSION_PACKAGE.zip
+```
+
+Actual filename thay PENDING placeholder; not current evidence. Keep old approved package and manifest. Anyrepackrequirescontentreview/new checksum, no executable/report/acceptance claim change without review.
+
+## Incident detection/escalation/recovery
+
+1. Record UTC/local time/operator/destination/approved checksum/attempt/error phase/sanitized log; no password/token/accountsessionretention.
+2. Distinguishnetwork/upload quota/auth access/filecorruption/deadline/systemreceiptissue. Preserve failed attempts, notnewapplicationfixroutine.
+3. Huychoosesauthorizedfallbackchannelperprojectrules; if unknown, seekactualauthoritythroughuser-authorized channel. Hoàng không tự email/message/publish/uploadhộchưa có explicit instruction. No tools send messages in this documentation phase.
+4. Retry transport only with same approved checksum and destination rules; avoidduplicate/submissionoverwritecontrarypolicy. No silentpackagecontentswap/localAorDpatchasfrozenreplacement.
+5. Ifdeadlineapproachesandnoapprovedfallback, recordrisk/escalationrequest, don'tfakeon-timereceipt. Acceptedlimitationsreporthonestly; noacceptancereduction.
+
+## Receipt verification và closure
+
+Actualreceipt/link must show correct artifact/time/identity/destination; checksum if platform supports, otherwise verify down loaded artifact or record limitation. Bothmembersrecordreadability/package comparison. Huyupdatesactualofficialsubmissionrecordthroughauthorizedworkflow; Hoàngclosesincidentwithtrueevents/results. No-incidentclosureonlyafterrealwindow/submissioncompleted, linksactualreceipt/run record. Final report must separate package prepared/upload attempt/receiptverified/official acceptance.
+
+
+## Lịch sử — SUPERSEDED cho current-state claims
+
+Snapshot sau đây được giữ nguyên để traceability. Các câu “current/main/latest/READY” trong snapshot chỉ nói về nguồn/ngày ghi bên trong (30/11–01/12/2026), **không áp dụng cho trạng thái hiện hành ở trên**. Các artifact raw và execution reports lịch sử không bị sửa.
+
+<details>
+<summary>Nội dung trước reconciliation 02/12/2026</summary>
+
 # Emergency submission support
 
 ## Preparation after local implementation
@@ -38,3 +83,5 @@ Không có unauthorized content change, mọi action có log/review và submissi
 Pre-draft được cập nhật với [preflight](../Evidence/PREFLIGHT_EXECUTION_REPORT.md):main 90/90baselinepass;B latest26 tests/1architecturefailure (PageRequest source boundary);C selected39/39 pass;NOWAITJDBCcapability/errorconversion/rollback trênMySQL8.4.13. Đây là observations có source/provenance,không fourmergedADRs hoặc officialAFTER. Không ghi cảbốn cải tiếnPASS,tăngsecurity/performance tổng thể hoặc approvedreview cá nhân từ dữ liệu này.
 
 G7 primary dependencies giữ [taskcards](../02_CURRENT_STATE_AND_GAP_ANALYSIS.md)/[per-taskgate](../05_IMPLEMENTATION_READINESS_GATE.md). Input/output/recovery contracts ở [playbook](../07_CODING_EXECUTION_PLAYBOOK.md);đổi PLANNED refs thành existingartifacts chỉ khi thực sự có. Final claims phải linkrequirement→task→ADR→design→actualsource/test→rawapplicableevidence→criterionresult. Demo/rehearsal/submission task cần actualexecution/receipt hoặc no-incidentclosure,không templates/sign-off giả. Knownlimitations:context/testharness applicationwiring chưaverify,newlocks/denyAll chưaimplement,B-R01 chưafix,integrated/freeze/AFTER chưa có;rolepolicy/ownership không bị sửa tronghardening.
+
+</details>

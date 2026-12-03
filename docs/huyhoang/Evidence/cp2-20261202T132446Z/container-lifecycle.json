@@ -1,0 +1,37 @@
+{
+  "observed_utc": "2026-12-02T13:28:32.319722+00:00",
+  "ps_command": [
+    "docker",
+    "ps",
+    "--format",
+    "{{.ID}} {{.Image}} {{.Names}}"
+  ],
+  "ps_exit_code": 0,
+  "existing_running_container_ids": [
+    "03e6a1658dc4",
+    "16f1b653baa4",
+    "2710680e2dc5",
+    "38414a3f2612",
+    "5286b35f711c",
+    "550f9eeef88f",
+    "5edfad5c5795",
+    "6c106e1a4228",
+    "851d4e45994b",
+    "9d7b47233734",
+    "ad237514a632"
+  ],
+  "existing_containers_still_running": true,
+  "new_running_container_ids": [],
+  "testcontainers_running_command": [
+    "docker",
+    "ps",
+    "--filter",
+    "label=org.testcontainers=true",
+    "--format",
+    "{{.ID}} {{.Image}}"
+  ],
+  "testcontainers_exit_code": 0,
+  "testcontainers_remaining": [],
+  "cleanup_method": "Original @Container lifecycle / Testcontainers Ryuk; no manual docker stop/rm/volume command",
+  "shared_database_operations": false
+}

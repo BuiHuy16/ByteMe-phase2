@@ -1,0 +1,349 @@
+{
+  "scope": "Private key/bearer JWT indicators only, not exhaustive secret audit; raw files unmodified",
+  "checks": [
+    {
+      "path": "maven-console.log",
+      "indicators": []
+    },
+    {
+      "path": "surefire-reports/TEST-org.example.FoodServiceTest.xml",
+      "indicators": []
+    },
+    {
+      "path": "surefire-reports/TEST-org.example.ArchitectureTest.xml",
+      "indicators": []
+    },
+    {
+      "path": "surefire-reports/org.example.service.AuthServiceExceptionMappingTest.txt",
+      "indicators": []
+    },
+    {
+      "path": "surefire-reports/TEST-org.example.OrderQueryCountIntegrationTest.xml",
+      "indicators": []
+    },
+    {
+      "path": "surefire-reports/org.example.AuthWebAndServiceTest.txt",
+      "indicators": []
+    },
+    {
+      "path": "surefire-reports/org.example.FailClosedAuthorizationTest.txt",
+      "indicators": []
+    },
+    {
+      "path": "surefire-reports/org.example.OrderQueryCountIntegrationTest.txt",
+      "indicators": []
+    },
+    {
+      "path": "surefire-reports/TEST-org.example.FoodCartSecurityTest.xml",
+      "indicators": []
+    },
+    {
+      "path": "surefire-reports/TEST-org.example.LoginIpFilterTest.xml",
+      "indicators": []
+    },
+    {
+      "path": "surefire-reports/org.example.AuthIntegrationTest.txt",
+      "indicators": []
+    },
+    {
+      "path": "surefire-reports/TEST-org.example.AdaptersTest.xml",
+      "indicators": []
+    },
+    {
+      "path": "surefire-reports/TEST-org.example.RateLimiterTest.xml",
+      "indicators": []
+    },
+    {
+      "path": "surefire-reports/org.example.FoodBatchStockTest.txt",
+      "indicators": []
+    },
+    {
+      "path": "surefire-reports/org.example.FoodCartSecurityTest.txt",
+      "indicators": []
+    },
+    {
+      "path": "surefire-reports/TEST-org.example.repository.MySqlAccountRepositoryTest.xml",
+      "indicators": []
+    },
+    {
+      "path": "surefire-reports/TEST-org.example.DatabaseDesignTests.xml",
+      "indicators": []
+    },
+    {
+      "path": "surefire-reports/org.example.repository.MySqlAccountRepositoryTest.txt",
+      "indicators": []
+    },
+    {
+      "path": "surefire-reports/TEST-org.example.OrderMutationBatchTest.xml",
+      "indicators": []
+    },
+    {
+      "path": "surefire-reports/TEST-org.example.OrderWebTest.xml",
+      "indicators": []
+    },
+    {
+      "path": "surefire-reports/org.example.AdaptersTest.txt",
+      "indicators": []
+    },
+    {
+      "path": "surefire-reports/TEST-org.example.AuthIntegrationTest.xml",
+      "indicators": []
+    },
+    {
+      "path": "surefire-reports/TEST-org.example.repository.RepositoryExceptionTest.xml",
+      "indicators": []
+    },
+    {
+      "path": "surefire-reports/TEST-org.example.FoodBatchStockTest.xml",
+      "indicators": []
+    },
+    {
+      "path": "surefire-reports/org.example.RateLimiterTest.txt",
+      "indicators": []
+    },
+    {
+      "path": "surefire-reports/org.example.OrderConcurrencyIntegrationTest.txt",
+      "indicators": []
+    },
+    {
+      "path": "surefire-reports/TEST-org.example.FailClosedAuthorizationTest.xml",
+      "indicators": []
+    },
+    {
+      "path": "surefire-reports/org.example.DatabaseDesignTests.txt",
+      "indicators": []
+    },
+    {
+      "path": "surefire-reports/TEST-org.example.OrderIntegrationTest.xml",
+      "indicators": []
+    },
+    {
+      "path": "surefire-reports/org.example.OrderWebTest.txt",
+      "indicators": []
+    },
+    {
+      "path": "surefire-reports/TEST-org.example.service.AuthServiceExceptionMappingTest.xml",
+      "indicators": []
+    },
+    {
+      "path": "surefire-reports/TEST-org.example.OrderConcurrencyIntegrationTest.xml",
+      "indicators": []
+    },
+    {
+      "path": "surefire-reports/org.example.repository.RepositoryExceptionTest.txt",
+      "indicators": []
+    },
+    {
+      "path": "surefire-reports/TEST-org.example.OrderServiceTest.xml",
+      "indicators": []
+    },
+    {
+      "path": "surefire-reports/org.example.LoginIpFilterTest.txt",
+      "indicators": []
+    },
+    {
+      "path": "surefire-reports/org.example.OrderServiceTest.txt",
+      "indicators": []
+    },
+    {
+      "path": "surefire-reports/TEST-org.example.RepositoryNowaitIntegrationTest.xml",
+      "indicators": []
+    },
+    {
+      "path": "surefire-reports/org.example.ArchitectureTest.txt",
+      "indicators": []
+    },
+    {
+      "path": "surefire-reports/org.example.RepositoryNowaitIntegrationTest.txt",
+      "indicators": []
+    },
+    {
+      "path": "surefire-reports/TEST-org.example.AuthWebAndServiceTest.xml",
+      "indicators": []
+    },
+    {
+      "path": "surefire-reports/org.example.OrderIntegrationTest.txt",
+      "indicators": []
+    },
+    {
+      "path": "surefire-reports/org.example.FoodServiceTest.txt",
+      "indicators": []
+    },
+    {
+      "path": "surefire-reports/org.example.OrderMutationBatchTest.txt",
+      "indicators": []
+    },
+    {
+      "path": "attempt-02/maven-console.log",
+      "indicators": []
+    },
+    {
+      "path": "attempt-02/surefire-reports/TEST-org.example.FoodServiceTest.xml",
+      "indicators": []
+    },
+    {
+      "path": "attempt-02/surefire-reports/TEST-org.example.ArchitectureTest.xml",
+      "indicators": []
+    },
+    {
+      "path": "attempt-02/surefire-reports/org.example.service.AuthServiceExceptionMappingTest.txt",
+      "indicators": []
+    },
+    {
+      "path": "attempt-02/surefire-reports/TEST-org.example.OrderQueryCountIntegrationTest.xml",
+      "indicators": []
+    },
+    {
+      "path": "attempt-02/surefire-reports/org.example.AuthWebAndServiceTest.txt",
+      "indicators": []
+    },
+    {
+      "path": "attempt-02/surefire-reports/org.example.FailClosedAuthorizationTest.txt",
+      "indicators": []
+    },
+    {
+      "path": "attempt-02/surefire-reports/org.example.OrderQueryCountIntegrationTest.txt",
+      "indicators": []
+    },
+    {
+      "path": "attempt-02/surefire-reports/TEST-org.example.FoodCartSecurityTest.xml",
+      "indicators": []
+    },
+    {
+      "path": "attempt-02/surefire-reports/TEST-org.example.LoginIpFilterTest.xml",
+      "indicators": []
+    },
+    {
+      "path": "attempt-02/surefire-reports/org.example.AuthIntegrationTest.txt",
+      "indicators": []
+    },
+    {
+      "path": "attempt-02/surefire-reports/TEST-org.example.AdaptersTest.xml",
+      "indicators": []
+    },
+    {
+      "path": "attempt-02/surefire-reports/TEST-org.example.RateLimiterTest.xml",
+      "indicators": []
+    },
+    {
+      "path": "attempt-02/surefire-reports/org.example.FoodBatchStockTest.txt",
+      "indicators": []
+    },
+    {
+      "path": "attempt-02/surefire-reports/org.example.FoodCartSecurityTest.txt",
+      "indicators": []
+    },
+    {
+      "path": "attempt-02/surefire-reports/TEST-org.example.repository.MySqlAccountRepositoryTest.xml",
+      "indicators": []
+    },
+    {
+      "path": "attempt-02/surefire-reports/TEST-org.example.DatabaseDesignTests.xml",
+      "indicators": []
+    },
+    {
+      "path": "attempt-02/surefire-reports/org.example.repository.MySqlAccountRepositoryTest.txt",
+      "indicators": []
+    },
+    {
+      "path": "attempt-02/surefire-reports/TEST-org.example.OrderMutationBatchTest.xml",
+      "indicators": []
+    },
+    {
+      "path": "attempt-02/surefire-reports/TEST-org.example.OrderWebTest.xml",
+      "indicators": []
+    },
+    {
+      "path": "attempt-02/surefire-reports/org.example.AdaptersTest.txt",
+      "indicators": []
+    },
+    {
+      "path": "attempt-02/surefire-reports/TEST-org.example.AuthIntegrationTest.xml",
+      "indicators": []
+    },
+    {
+      "path": "attempt-02/surefire-reports/TEST-org.example.repository.RepositoryExceptionTest.xml",
+      "indicators": []
+    },
+    {
+      "path": "attempt-02/surefire-reports/TEST-org.example.FoodBatchStockTest.xml",
+      "indicators": []
+    },
+    {
+      "path": "attempt-02/surefire-reports/org.example.RateLimiterTest.txt",
+      "indicators": []
+    },
+    {
+      "path": "attempt-02/surefire-reports/org.example.OrderConcurrencyIntegrationTest.txt",
+      "indicators": []
+    },
+    {
+      "path": "attempt-02/surefire-reports/TEST-org.example.FailClosedAuthorizationTest.xml",
+      "indicators": []
+    },
+    {
+      "path": "attempt-02/surefire-reports/org.example.DatabaseDesignTests.txt",
+      "indicators": []
+    },
+    {
+      "path": "attempt-02/surefire-reports/TEST-org.example.OrderIntegrationTest.xml",
+      "indicators": []
+    },
+    {
+      "path": "attempt-02/surefire-reports/org.example.OrderWebTest.txt",
+      "indicators": []
+    },
+    {
+      "path": "attempt-02/surefire-reports/TEST-org.example.service.AuthServiceExceptionMappingTest.xml",
+      "indicators": []
+    },
+    {
+      "path": "attempt-02/surefire-reports/TEST-org.example.OrderConcurrencyIntegrationTest.xml",
+      "indicators": []
+    },
+    {
+      "path": "attempt-02/surefire-reports/org.example.repository.RepositoryExceptionTest.txt",
+      "indicators": []
+    },
+    {
+      "path": "attempt-02/surefire-reports/TEST-org.example.OrderServiceTest.xml",
+      "indicators": []
+    },
+    {
+      "path": "attempt-02/surefire-reports/org.example.LoginIpFilterTest.txt",
+      "indicators": []
+    },
+    {
+      "path": "attempt-02/surefire-reports/org.example.OrderServiceTest.txt",
+      "indicators": []
+    },
+    {
+      "path": "attempt-02/surefire-reports/TEST-org.example.RepositoryNowaitIntegrationTest.xml",
+      "indicators": []
+    },
+    {
+      "path": "attempt-02/surefire-reports/org.example.ArchitectureTest.txt",
+      "indicators": []
+    },
+    {
+      "path": "attempt-02/surefire-reports/org.example.RepositoryNowaitIntegrationTest.txt",
+      "indicators": []
+    },
+    {
+      "path": "attempt-02/surefire-reports/TEST-org.example.AuthWebAndServiceTest.xml",
+      "indicators": []
+    },
+    {
+      "path": "attempt-02/surefire-reports/org.example.OrderIntegrationTest.txt",
+      "indicators": []
+    },
+    {
+      "path": "attempt-02/surefire-reports/org.example.FoodServiceTest.txt",
+      "indicators": []
+    },
+    {
+      "path": "attempt-02/surefire-reports/org.example.OrderMutationBatchTest.txt",
+      "indicators": []
+    }
+  ]
+}

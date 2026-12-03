@@ -1,0 +1,114 @@
+{
+  "task_id" : "G4-A-01",
+  "source_sha" : "245eed60314e270817459235d09be359ea44c758",
+  "working_tree_patch_sha256" : "0cd4512c04ea0c889a313230598fffdc805de48465fbf5c237f0b5b25f91b176",
+  "profile" : "TARGET_LOCK_CONTENTION",
+  "case" : "[2] kind=FOOD",
+  "classification" : "LOCAL_VERIFIED_PRODUCTION_ROUTE_CONFLICT",
+  "application_nowait_acceptance" : false,
+  "elapsed_budget_approval" : "PENDING_OD01",
+  "harness_failures" : [ ],
+  "events" : [ {
+    "actor" : "holder",
+    "event" : "HOLDER_READY",
+    "elapsed_ns" : 37222818,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "contender",
+    "event" : "CALL cartService.getItemsForCheckoutLocked",
+    "elapsed_ns" : 44873090,
+    "connection_id" : 11,
+    "transaction_active" : true
+  }, {
+    "actor" : "contender",
+    "event" : "CALL cartRepository.findByUserIdForUpdate",
+    "elapsed_ns" : 44977500,
+    "connection_id" : 11,
+    "transaction_active" : true
+  }, {
+    "actor" : "contender",
+    "event" : "SQL select c1_0.id,c1_0.user_id from carts c1_0 where c1_0.user_id=? for update nowait",
+    "elapsed_ns" : 45803490,
+    "connection_id" : 11,
+    "transaction_active" : true
+  }, {
+    "actor" : "contender",
+    "event" : "SQL select i1_0.cart_id,i1_0.id,i1_0.food_id,i1_0.quantity from cart_items i1_0 where i1_0.cart_id=? order by i1_0.id",
+    "elapsed_ns" : 47890980,
+    "connection_id" : 11,
+    "transaction_active" : true
+  }, {
+    "actor" : "contender",
+    "event" : "CALL foodRepository.findAllByIdForUpdate",
+    "elapsed_ns" : 50048731,
+    "connection_id" : 11,
+    "transaction_active" : true
+  }, {
+    "actor" : "contender",
+    "event" : "SQL select f1_0.id,f1_0.category_id,f1_0.description,f1_0.image_url,f1_0.name,f1_0.price,f1_0.status,f1_0.stock_quantity from foods f1_0 where f1_0.id in (?) order by f1_0.id for update nowait",
+    "elapsed_ns" : 51970061,
+    "connection_id" : 11,
+    "transaction_active" : true
+  }, {
+    "actor" : "contender",
+    "event" : "ROLLBACK",
+    "elapsed_ns" : 55953202,
+    "connection_id" : 11,
+    "transaction_active" : true
+  } ],
+  "observations" : {
+    "contender_exception_types" : [ "org.springframework.dao.PessimisticLockingFailureException", "org.hibernate.PessimisticLockException", "java.sql.SQLException vendor=3572 state=HY000" ],
+    "before" : {
+      "foods" : [ {
+        "id" : 1,
+        "stock_quantity" : 10,
+        "status" : "ACTIVE",
+        "name" : "Phở bò tái",
+        "price" : 65000.00
+      }, {
+        "id" : 2,
+        "stock_quantity" : 10,
+        "status" : "ACTIVE",
+        "name" : "Phở gà",
+        "price" : 60000.00
+      } ],
+      "carts" : [ {
+        "user_id" : 4,
+        "food_id" : 1,
+        "quantity" : 2
+      } ],
+      "orders" : [ ],
+      "items" : [ ]
+    },
+    "kind" : "FOOD",
+    "response" : {
+      "status" : 409,
+      "code" : "CONCURRENT_UPDATE",
+      "cacheControl" : "no-store",
+      "body" : "{\"status\":409,\"code\":\"CONCURRENT_UPDATE\",\"message\":\"Dữ liệu đang được cập nhật đồng thời, vui lòng thử lại.\",\"path\":\"/api/orders\",\"fieldErrors\":[]}"
+    },
+    "after" : {
+      "foods" : [ {
+        "id" : 1,
+        "stock_quantity" : 10,
+        "status" : "ACTIVE",
+        "name" : "Phở bò tái",
+        "price" : 65000.00
+      }, {
+        "id" : 2,
+        "stock_quantity" : 10,
+        "status" : "ACTIVE",
+        "name" : "Phở gà",
+        "price" : 60000.00
+      } ],
+      "carts" : [ {
+        "user_id" : 4,
+        "food_id" : 1,
+        "quantity" : 2
+      } ],
+      "orders" : [ ],
+      "items" : [ ]
+    }
+  }
+}

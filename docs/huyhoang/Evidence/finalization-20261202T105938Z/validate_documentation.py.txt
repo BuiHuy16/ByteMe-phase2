@@ -1,0 +1,124 @@
+import sys,json,re,os,html,urllib.parse,hashlib,subprocess,collections
+import datetime
+ROOT=Path(__file__).resolve().parents[4]
+DOC=ROOT/'docs/huyhoang'
+S=json.loads((Path(__file__).parent/'validation-baseline.json').read_text())
+AUD=DOC/'Evidence'/('documentation-recheck-'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ'))
+AUD.mkdir(exist_ok=False)
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def git(*args,cwd=ROOT):return subprocess.check_output(['git',*args],cwd=cwd,text=True).strip()
+TASKS=[]
+for line in (ROOT/'docs/phase2/TASK_TRACKER.md').read_text().splitlines():
+ if re.match(r'^\| G(?:3|4-[ABCD]|[567])-\d{2} \|',line):
+  cells=[v.strip() for v in line.strip('|').split('|')]
+  TASKS.append(dict(zip(['id','phase','name','description','owner','reviewer','start','due','priority','deps','deliverable','ac','official'],cells)))
+T={t['id']:t for t in TASKS}
+
+PRESERVED={'docs/huyhoang/Evidence/PREFLIGHT_EXECUTION_REPORT.md','docs/huyhoang/VALIDATION_REPORT.md','docs/huyhoang/DOCUMENTATION_HARDENING_REPORT.md'}
+def current(p):return p.read_text().split('\n## Lịch sử —')[0]
+def norm(s):return re.sub(r'\s|`|\*','',html.unescape(s)).replace('&#124;','|')
+def rows(p):
+ out={}
+ for l in current(p).splitlines():
+  if re.match(r'^\| G(?:3|4-[ABCD]|[567])-\d{2} \|',l):
+   c=[x.strip() for x in l.strip('|').split('|')];out.setdefault(c[0],[]).append(c)
+ return out
+coverage={};errors=[]
+for rel in ['01_TASK_OWNERSHIP_MATRIX.md','02_CURRENT_STATE_AND_GAP_ANALYSIS.md','05_IMPLEMENTATION_READINESS_GATE.md','IMPLEMENTATION_EXECUTION_LOG.md','G7/03_REQUIREMENTS_TRACEABILITY_MATRIX.md']:
+ rr=rows(DOC/rel);missing=sorted(set(T)-set(rr));duplicate=[k for k,v in rr.items() if len(v)!=1];extra=sorted(set(rr)-set(T));coverage[rel]={'unique':len(rr),'missing':missing,'duplicate':duplicate,'extra':extra}
+ if missing or duplicate or extra:errors.append('coverage:'+rel)
+# Verify owners/AC/dependencies copied unchanged modulo whitespace presentation.
+acissues=[]
+for id,rr in rows(DOC/'01_TASK_OWNERSHIP_MATRIX.md').items():
+ c=rr[0];tt=T[id]
+ for field,j in [('owner',2),('reviewer',3),('deliverable',4),('ac',5),('deps',6),('official',7)]:
+  if norm(c[j])!=norm(tt[field]):acissues.append({'task':id,'field':field,'expected':tt[field],'actual':c[j]})
+if acissues:errors.append('canonical_projection_mismatch')
+edges={t['id']:re.findall(r'G(?:3|4-[ABCD]|[567])-\d{2}',t['deps']) for t in TASKS};unknown=sorted({d for ds in edges.values() for d in ds if d not in T});visiting=set();done=set();cycles=[]
+def visit(n):
+ if n in visiting:cycles.append(n);return
+ if n in done:return
+ visiting.add(n)
+ for v in edges[n]:visit(v)
+ visiting.remove(n);done.add(n)
+for n in edges:visit(n)
+if unknown or cycles:errors.append('dependency_graph')
+# All existing Markdown links, including retained historical sections/reports, checked for file existence.
+links=[];badlinks=[]
+for f in sorted(DOC.rglob('*.md')):
+ s=f.read_text()
+ # Strip fenced code robustly before parsing Markdown links.
+ s=re.sub(r'```[^\n]*\n[\s\S]*?```','',s)
+ for m in re.finditer(r'\[[^\]\n]*\]\((<[^>]+>|[^\n]*?)\)',s):
+  raw=m.group(1).strip();raw=raw[1:-1] if raw.startswith('<') and raw.endswith('>') else raw
+  if re.match(r'\w+://|mailto:|#',raw):continue
+  target=urllib.parse.unquote(raw.split('#',1)[0]);target=target.split(' "')[0]
+  dest=Path(target) if target.startswith('/') else f.parent/target
+  item={'file':str(f.relative_to(ROOT)),'target':raw,'exists':dest.exists(),'scope':'HISTORICAL' if f.name in ['PREFLIGHT_EXECUTION_REPORT.md','VALIDATION_REPORT.md','DOCUMENTATION_HARDENING_REPORT.md'] or (s.find('## Lịch sử —')>=0 and m.start()>s.find('## Lịch sử —')) else 'CURRENT'}
+  links.append(item)
+  if not dest.exists():badlinks.append(item)
+if badlinks:errors.append('broken_relative_links')
+# Current source/test explicit literal file refs (family shorthand and future placeholders excluded).
+source_refs=[];badsource=[]
+for f in DOC.rglob('*.md'):
+ if str(f.relative_to(ROOT)) in PRESERVED:continue
+ s=current(f)
+ for x in re.findall(r'`([^`\n]+)`',s):
+  if '{' in x or '(' in x or ' ' in x or '*' in x:continue
+  y=x.split('#',1)[0];y=re.sub(r':\d+(?:[–-]\d+)?$','',y)
+  if not y.endswith('.java'):continue
+  if y.startswith('8d4dc39:'):
+   ok=subprocess.run(['git','cat-file','-e',y],cwd=ROOT,capture_output=True).returncode==0
+  elif y.startswith(('src/','/home/')):ok=(ROOT/y).is_file() if not y.startswith('/') else Path(y).is_file()
+  else:continue
+  item={'file':str(f.relative_to(ROOT)),'reference':x,'exists':ok};source_refs.append(item)
+  if not ok:badsource.append(item)
+if badsource:errors.append('invalid_source_reference')
+# Exact method inventory used by runbooks; C includes actual branch-only names, Ddirty file.
+checks=[]
+for path,methods in {
+'src/test/java/org/example/OrderConcurrencyIntegrationTest.java':['preIntegrationC1CampaignHasEligibleTransactionOverlap','c1DistinctCartsCannotCommitMoreUnitsThanInitialStock','c2SameCartCommitsAtMostOnceWithoutServerError','c4AdminAbsoluteAssignmentAndCheckoutHaveSerializableOutcome','realMutationRoutesMapHeldLocksTo409AndRollback','concurrentCancellationReleasesStockAtMostOnce'],
+'src/test/java/org/example/RepositoryNowaitIntegrationTest.java':['actualRepositoriesFailFastRollbackAndMapTo409','lockingQueriesReturnAscendingDistinctFoodsAndMissingOptionals'],
+'src/test/java/org/example/OrderWebTest.java':['lockConflictsAre409RetryableInsteadOf500'],
+'src/test/java/org/example/AuthIntegrationTest.java':['strictJsonIsLimitedToAuthButErrorBodyIsShared','duplicateEmailAndPhoneAre409','databaseUniqueProtectsConcurrentInserts'],
+'/home/hoang/ByteMe-phase2-worktrees/g4-d/src/test/java/org/example/FailClosedAuthorizationTest.java':['approvedOperationsPreserveRolePolicy','registeredUnlistedRouteMustNeverInvokeController','invalidBearerNeverReachesControllerInProtectedChain']}.items():
+ text=Path(path).read_text() if path.startswith('/') else (ROOT/path).read_text()
+ for method in methods:checks.append({'file':path,'method':method,'exists':bool(re.search(r'\b'+method+r'\s*\(',text))})
+for m in ['repositoriesDoNotDependOnServices','topLevelPackagesAreFreeOfCycles']:
+ s=git('show','8d4dc39:src/test/java/org/example/ArchitectureTest.java');checks.append({'file':'8d4dc39:src/test/java/org/example/ArchitectureTest.java','method':m,'exists':bool(re.search(r'\b'+m+r'\s*\(',s))})
+if not all(x['exists'] for x in checks):errors.append('missing_actual_method')
+# 72 rows/case paths and expected outcomes independently check raw JSON.
+s=current(DOC/'G4-D/03_ENDPOINT_ROLE_MATRIX.md');mr=[l for l in s.splitlines() if re.match(r'^\| UC\d{2} \|',l)]
+if len(mr)!=72:errors.append('role_matrix_72')
+prompts=current(DOC/'07_CODING_EXECUTION_PLAYBOOK.md');cps=re.findall(r'^## Checkpoint (\d+) —',prompts,re.M)
+if cps!=[str(i) for i in range(1,9)]:errors.append('checkpoints')
+# Protected executable/config/canonical/context bytes and every historical non-MD artifact unchanged.
+changedprotected=[k for k,h in S['protected'].items() if not (ROOT/k).is_file() or sha(ROOT/k)!=h]
+rawchanged=[k for k,h in S['raw'].items() if (not k.endswith('.md') or k in PRESERVED) and (not (ROOT/k).is_file() or sha(ROOT/k)!=h)]
+preservedreports=[k for k in PRESERVED if sha(ROOT/k)!=S['docs'][k]['sha256_exact']]
+work=[]
+for loc,b in S['worktrees'].items():
+ cur={str(p.relative_to(loc)):sha(p) for p in (Path(loc)/'src').rglob('*') if p.is_file()}
+ work.append({'location':loc,'head_unchanged':git('rev-parse','HEAD',cwd=loc)==b['head'],'status_unchanged':git('status','--short',cwd=loc)==b['status'],'all_source_bytes_unchanged':cur==b['files']})
+refs=git('show-ref')==S['refs'];head=git('rev-parse','HEAD')==S['head'];tracked=git('diff','--name-only').splitlines();outscope=[p for p in tracked if not p.startswith('docs/huyhoang/')]
+if changedprotected or rawchanged or preservedreports or outscope or not refs or not head or not all(all(x[k] for k in ['head_unchanged','status_unchanged','all_source_bytes_unchanged']) for x in work):errors.append('scope_or_immutability')
+# Every retained historical snapshot is byte-identical, disambiguated from current section.
+histfails=[]
+for name,old in S['docs'].items():
+ f=ROOT/name
+ if name in PRESERVED:continue
+ marker='<summary>Nội dung trước reconciliation 02/12/2026</summary>\n\n'
+ if marker not in f.read_text():histfails.append(name);continue
+ history=f.read_text().split(marker,1)[1].rsplit('\n\n</details>',1)[0].rstrip()
+ if hashlib.sha256(history.encode()).hexdigest()!=old['sha256_rstrip']:histfails.append(name)
+if histfails:errors.append('history_not_retained')
+# Current obsolete claims must not stand unqualified; retained histories explicitly exempt.
+stalecandidates=[]
+for f in DOC.rglob('*.md'):
+ if str(f.relative_to(ROOT)) in PRESERVED:continue
+ text=current(f)
+ for line in text.splitlines():
+  if any(v in line for v in ['B-R01 stillpresent','B-R01 chưafix','Main chưa locks/batch','A-01/D-01 là hai task duy nhất','chưa có denyAll']):stalecandidates.append({'file':str(f.relative_to(ROOT)),'line':line})
+if stalecandidates:errors.append('stale_unqualified_claim')
+res={'observed_utc':S['observed_utc'],'validated_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'kind':'DOCUMENTATION_VALIDATION_ONLY','application_tests_run':False,'main_sha':S['head'],'coverage':coverage,'primary_count':sum('Hoàng' in t['owner'] for t in TASKS),'reviewer_count':sum('Hoàng' in t['reviewer'] for t in TASKS),'canonical_projection_mismatches':acissues,'dependencies':{'nodes':len(T),'edges':sum(map(len,edges.values())),'unknown':unknown,'cycles':cycles},'markdown_links':{'checked':len(links),'broken':badlinks,'external_links':'NOT_NETWORK_VERIFIED'},'source_references':{'checked':len(source_refs),'invalid':badsource},'actual_method_references':checks,'authorization_matrix_rows':len(mr),'checkpoints':cps,'scope':{'protected_file_count':len(S['protected']),'changed_protected':changedprotected,'changed_historical_raw':rawchanged,'changed_preserved_reports':preservedreports,'history_not_retained':histfails,'tracked_outside_scope':outscope,'refs_unchanged':refs,'head_unchanged':head,'worktrees':work},'stale_current_candidates':stalecandidates,'errors':errors,'result':'PASS' if not errors else 'FAIL','limitations':['Markdown links checked local existence; external HTTP availability not fetched','Method reference check covers exact executable runbook methods and literal Java refs, not Java compile','Historical raw artifacts preserved and scoped; null source/harness timestamps remain NOT_RECORDED','No application tests/builds/benchmark/database/Git integration executed','Mermaid parser result separate']}
+(AUD/'documentation-validation.json').write_text(json.dumps(res,ensure_ascii=False,indent=2));print(json.dumps({'result':res['result'],'coverage':coverage,'canonical_mismatches':acissues[:4],'links_checked':len(links),'badlinks':badlinks[:15],'invalidsource':badsource[:10],'role_rows':len(mr),'checkpoints':cps,'errors':errors,'preservedreports':preservedreports,'history_not_retained':histfails},ensure_ascii=False,indent=2))

@@ -1,0 +1,230 @@
+diff --git a/src/main/java/org/example/repository/AccountRepositoryException.java b/src/main/java/org/example/repository/AccountRepositoryException.java
+new file mode 100644
+index 0000000..52d4d7b
+--- /dev/null
++++ b/src/main/java/org/example/repository/AccountRepositoryException.java
+@@ -0,0 +1,7 @@
++package org.example.repository;
++
++public class AccountRepositoryException extends RuntimeException {
++    public AccountRepositoryException(Throwable cause) {
++        super(cause);
++    }
++}
+diff --git a/src/main/java/org/example/repository/DuplicateAccountRecordException.java b/src/main/java/org/example/repository/DuplicateAccountRecordException.java
+new file mode 100644
+index 0000000..023304e
+--- /dev/null
++++ b/src/main/java/org/example/repository/DuplicateAccountRecordException.java
+@@ -0,0 +1,7 @@
++package org.example.repository;
++
++public class DuplicateAccountRecordException extends AccountRepositoryException {
++    public DuplicateAccountRecordException(Throwable cause) {
++        super(cause);
++    }
++}
+diff --git a/src/main/java/org/example/repository/MySqlAccountRepository.java b/src/main/java/org/example/repository/MySqlAccountRepository.java
+index 018d36e..9ade6c1 100644
+--- a/src/main/java/org/example/repository/MySqlAccountRepository.java
++++ b/src/main/java/org/example/repository/MySqlAccountRepository.java
+@@ -7,8 +7,6 @@ import org.springframework.transaction.annotation.Transactional;
+ import org.example.dto.*;
+ import org.example.entity.AccountStatus;
+ import org.example.entity.User;
+-import org.example.service.AccountPersistenceException;
+-import org.example.service.DuplicateAccountException;
+ import org.example.shared.api.Role;
+ 
+ @Repository
+@@ -25,7 +23,7 @@ public class MySqlAccountRepository implements AccountRepository {
+         try {
+             return userRepository.existsByEmailOrPhone(email, phone);
+         } catch (RuntimeException e) {
+-            throw new AccountPersistenceException(e);
++            throw new AccountRepositoryException(e);
+         }
+     }
+ 
+@@ -45,9 +43,9 @@ public class MySqlAccountRepository implements AccountRepository {
+             for (Throwable cause = e; cause != null; cause = cause.getCause()) {
+                 if (cause instanceof SQLException sql && sql.getErrorCode() == 1062
+                     && (sql.getMessage().contains("uq_users_email") || sql.getMessage().contains("uq_users_phone")))
+-                    throw new DuplicateAccountException();
++                    throw new DuplicateAccountRecordException(e);
+             }
+-            throw new AccountPersistenceException(e);
++            throw new AccountRepositoryException(e);
+         }
+     }
+ 
+@@ -57,7 +55,7 @@ public class MySqlAccountRepository implements AccountRepository {
+         try {
+             return userRepository.findByEmail(email).map(row -> new AccountCredential(map(row), row.getPasswordHash()));
+         } catch (RuntimeException e) {
+-            throw new AccountPersistenceException(e);
++            throw new AccountRepositoryException(e);
+         }
+     }
+ 
+diff --git a/src/main/java/org/example/service/LoginService.java b/src/main/java/org/example/service/LoginService.java
+index ff9539b..82f727c 100644
+--- a/src/main/java/org/example/service/LoginService.java
++++ b/src/main/java/org/example/service/LoginService.java
+@@ -1,9 +1,11 @@
+ package org.example.service;
+ 
++import java.util.Optional;
+ import java.util.UUID;
+ import org.example.dto.*;
+ import org.example.entity.AccountStatus;
+ import org.example.repository.AccountRepository;
++import org.example.repository.AccountRepositoryException;
+ import org.example.shared.api.AuthenticatedUser;
+ import org.springframework.stereotype.Service;
+ 
+@@ -24,7 +26,12 @@ public class LoginService {
+     public LoginResult login(LoginCommand command) {
+         String email = AuthValidation.email(command.email());
+         AuthValidation.password(command.password(), "password", 1);
+-        var found = repository.findCredentialByEmail(email);
++        Optional<AccountCredential> found;
++        try {
++            found = repository.findCredentialByEmail(email);
++        } catch (AccountRepositoryException e) {
++            throw new AccountPersistenceException(e);
++        }
+         boolean matched = passwords.matches(command.password(), found.map(AccountCredential::passwordHash).orElse(dummyHash));
+         if (found.isEmpty() || !matched) throw new AuthFailure("INVALID_CREDENTIALS", "Email hoặc mật khẩu không chính xác.");
+         AccountRecord user = found.get().account();
+diff --git a/src/main/java/org/example/service/RegisterService.java b/src/main/java/org/example/service/RegisterService.java
+index 7b3f9e9..a82c835 100644
+--- a/src/main/java/org/example/service/RegisterService.java
++++ b/src/main/java/org/example/service/RegisterService.java
+@@ -5,6 +5,8 @@ import java.util.List;
+ import org.example.dto.*;
+ import org.example.entity.AccountStatus;
+ import org.example.repository.AccountRepository;
++import org.example.repository.AccountRepositoryException;
++import org.example.repository.DuplicateAccountRecordException;
+ import org.example.common.ApiError;
+ import org.example.shared.api.Role;
+ import org.springframework.stereotype.Service;
+@@ -27,10 +29,33 @@ public class RegisterService {
+         AuthValidation.password(command.confirmPassword(), "confirmPassword", 8);
+         if (!Objects.equals(command.password(), command.confirmPassword()))
+             throw new AuthFailure("PASSWORD_MISMATCH", "Mật khẩu xác nhận không khớp.", List.of(new ApiError.FieldError("confirmPassword", "Phải trùng password.")));
+-        if (repository.existsByEmailOrPhone(email, phone)) throw new DuplicateAccountException();
+-        AccountRecord result = repository.createCustomer(new NewCustomer(name, email, phone, passwords.hash(command.password())));
++        boolean duplicate;
++        try {
++            duplicate = repository.existsByEmailOrPhone(email, phone);
++        } catch (DuplicateAccountRecordException e) {
++            throw duplicateAccount(e);
++        } catch (AccountRepositoryException e) {
++            throw new AccountPersistenceException(e);
++        }
++        if (duplicate) throw new DuplicateAccountException();
++
++        var input = new NewCustomer(name, email, phone, passwords.hash(command.password()));
++        AccountRecord result;
++        try {
++            result = repository.createCustomer(input);
++        } catch (DuplicateAccountRecordException e) {
++            throw duplicateAccount(e);
++        } catch (AccountRepositoryException e) {
++            throw new AccountPersistenceException(e);
++        }
+         if (result.role() != Role.CUSTOMER || result.status() != AccountStatus.ACTIVE)
+             throw new AccountPersistenceException(new IllegalStateException("Repository vi phạm createCustomer"));
+         return result;
+     }
++
++    private static DuplicateAccountException duplicateAccount(DuplicateAccountRecordException cause) {
++        var failure = new DuplicateAccountException();
++        failure.initCause(cause);
++        return failure;
++    }
+ }
+diff --git a/src/test/java/org/example/ArchitectureTest.java b/src/test/java/org/example/ArchitectureTest.java
+index 9e29686..bee54f1 100644
+--- a/src/test/java/org/example/ArchitectureTest.java
++++ b/src/test/java/org/example/ArchitectureTest.java
+@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
+ 
+ import static com.tngtech.archunit.base.DescribedPredicate.describe;
+ import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
++import static com.tngtech.archunit.library.dependencies.SlicesRuleDefinition.slices;
+ 
+ class ArchitectureTest {
+     private static final JavaClasses CLASSES = new ClassFileImporter()
+@@ -47,6 +48,20 @@ class ArchitectureTest {
+                 .check(CLASSES);
+     }
+ 
++    @Test void repositoriesDoNotDependOnServices() {
++        noClasses().that().resideInAPackage("..repository..")
++                .should().dependOnClassesThat().resideInAPackage("..service..")
++                .because("repository không được phụ thuộc ngược vào service (ADR-003)")
++                .check(CLASSES);
++    }
++
++    @Test void topLevelPackagesAreFreeOfCycles() {
++        slices().matching("org.example.(*)..")
++                .should().beFreeOfCycles()
++                .because("các package top-level phải không có cycle (ADR-003)")
++                .check(CLASSES);
++    }
++
+     @Test void servicesDoNotDependOnControllers() {
+         noClasses().that().resideInAPackage("..service..")
+                 .should().dependOnClassesThat().resideInAPackage("..controller..")
+diff --git a/src/test/java/org/example/AuthIntegrationTest.java b/src/test/java/org/example/AuthIntegrationTest.java
+index 2f6b887..ef1714b 100644
+--- a/src/test/java/org/example/AuthIntegrationTest.java
++++ b/src/test/java/org/example/AuthIntegrationTest.java
+@@ -1,5 +1,6 @@
+ package org.example;
+ 
++import java.sql.SQLException;
+ import java.util.*;
+ import java.util.concurrent.*;
+ import com.fasterxml.jackson.databind.ObjectMapper;
+@@ -94,16 +95,33 @@ class AuthIntegrationTest {
+     }
+     @Test void duplicateEmailAndPhoneAre409() throws Exception {
+         send("/api/auth/register",registration("duplicate@integration.example","0911111103"),201);
+-        send("/api/auth/register",registration("DUPLICATE@integration.example","0911111104"),409);
+-        send("/api/auth/register",registration("other@integration.example","0911111103"),409);
++        var emailConflict=send("/api/auth/register",registration("DUPLICATE@integration.example","0911111104"),409);
++        var phoneConflict=send("/api/auth/register",registration("other@integration.example","0911111103"),409);
++        for(var conflict:List.of(emailConflict,phoneConflict)) {
++            String response=conflict.getResponse().getContentAsString();
++            assertEquals("ACCOUNT_CONFLICT",json.readTree(response).path("code").asText());
++            String lower=response.toLowerCase(Locale.ROOT);
++            assertFalse(lower.contains("duplicate entry"));assertFalse(lower.contains("uq_users_"));assertFalse(lower.contains("sql"));
++        }
+     }
+     @Test void databaseUniqueProtectsConcurrentInserts() throws Exception {
+         var input=new NewCustomer("Race sample","race@integration.example","0911111105",passwords.hash("Sample-Test-Password"));
+         var gate=new CountDownLatch(1);
+         try(var pool=Executors.newFixedThreadPool(2)) {
+-            Callable<Boolean> insert=()->{gate.await();try { repository.createCustomer(input);return true; }catch(DuplicateAccountException e) { return false; }};
++            Callable<DuplicateAccountRecordException> insert=()->{gate.await();try { repository.createCustomer(input);return null; }catch(DuplicateAccountRecordException e) { return e; }};
+             var a=pool.submit(insert);var b=pool.submit(insert);gate.countDown();
+-            assertNotEquals(a.get(10,TimeUnit.SECONDS),b.get(10,TimeUnit.SECONDS));
++            var first=a.get(10,TimeUnit.SECONDS);var second=b.get(10,TimeUnit.SECONDS);
++            assertTrue((first==null) != (second==null));
++            var duplicate=first==null?second:first;
++            assertNotNull(duplicate);assertNotNull(duplicate.getCause());
++            boolean mysqlDuplicate=false;
++            for(Throwable cause=duplicate;cause!=null;cause=cause.getCause()) {
++                if(cause instanceof SQLException sql && sql.getErrorCode()==1062
++                        && (sql.getMessage().contains("uq_users_email") || sql.getMessage().contains("uq_users_phone"))) {
++                    mysqlDuplicate=true;break;
++                }
++            }
++            assertTrue(mysqlDuplicate,"duplicate exception must retain the MySQL 1062 constraint cause");
+         }
+         assertEquals(1,db.queryForObject("SELECT COUNT(*) FROM users WHERE email=?",Integer.class,input.email()));
+     }
