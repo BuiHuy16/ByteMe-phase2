@@ -1,3 +1,5 @@
+> **Current verified publication — 2026-12-07T13:29:09.045897+00:00:** [PR #11](https://github.com/BuiHuy16/ByteMe-phase2/pull/11), payload commit `c75371012edc51282ef03512fb2184808457b497`; remote413/413 blob bytes and sealed G5 337/CP2 23/CP45 404/preparation28/v2 7/decision5 manifests verified. Final receipt extends scope to417 paths (406+11). G5-02/04 human **APPROVE** by Nguyễn Văn Huy Hoàng on07/12/2026, exact scope/findings preserved. Publication **PUBLISHED**, integration/official acceptance pending. Current responsibility classes **A36/B5/C0/D2/F26=69**; primary A18/B3/D2/F7=30, reviewer A18/B2/F19=39. Official36, technical41, human review/disposition obligations20;33 formally unfinished. No independent technical task remains currently permitted. [Publication receipt](Evidence/closure-20261207-publication-receipt/publication-receipt.md). Older snapshots below retain historical states. Huy G5-01/03/06 acceptance, G5-05/07 and freeze/AFTER/G6/G7 remain external; do not repeat completed reviews/tests.
+
 > **Current closure checkpoint — 2026-12-07T13:25:29.520679+00:00:** Nguyễn Văn Huy Hoàng explicitly **APPROVE**d G5-02 and G5-04 on reviewed head `5579c9c392f11e09af4f499491f7cf8b8fef289f` with all recorded P2/P3 limitations retained. [Authoritative session decision record](Evidence/closure-20261207-approvals/human-decisions.json). Explicit authorization now covers exact scoped staging/commit/non-force push/PR on `docs/hoang-verification-handoff`; publication is pending remote verification at this checkpoint. Official tracker remains unchanged. Earlier pending-decision/publication statements below are historical. No tests/reviews/benchmark were rerun. Counts remain 30 primary/39 reviewer, 36 official/41 technical, A36/C5/D2/F26 until publication is verified; two human decisions are now complete. Huy acceptance of G5-01/03/06, G5-05, G5-07/freeze and later G6/G7 gates remain external.
 
 > **Incremental completion 2026-12-06T16:47:30.897085+00:00:** G5-02/04 technical reviews complete (RECOMMEND_APPROVAL), actual Hoàng decision pending; G7-01/08 permitted pre-drafts complete, final external inputs pending. Current classification **A36/C5/D2/F26 =69**, E0. Official completion36 unchanged; technical deliverables41 (primary21/reviewer20). No independent next action remains in currently allowed scope;33 formal responsibilities still need publication/human decisions/final gates. [Delta evidence](Evidence/independent-20261206T163633Z-e393f3/analysis/responsibility-delta.json). Earlier audit snapshot counts are historical except the four current task records/rows updated here.
@@ -54,12 +56,12 @@ Documentation status refers to final task deliverable, not whether a template ex
 | [G4-D-05](#g4-d-05) | PRIMARY | Integrate shared Auth test ownership | DONE | COMPLETE | INTEGRATED_VERIFIED | VERIFIED | MERGED | ACCEPTED | A |
 | [G4-D-06](#g4-d-06) | PRIMARY | Targeted and combined authorization gate | DONE | COMPLETE | INTEGRATED_VERIFIED | VERIFIED | MERGED | ACCEPTED | A |
 | [G4-D-07](#g4-d-07) | PRIMARY | Rebase, PR review and merge | DONE | COMPLETE | INTEGRATED_VERIFIED | VERIFIED | MERGED | ACCEPTED | A |
-| [G5-01](#g5-01) | PRIMARY | Combined full regression | TODO | COMPLETE | INTEGRATED_VERIFIED | VERIFIED | LOCAL_ONLY | REVIEW_READY | C |
-| [G5-02](#g5-02) | REVIEWER | Black-box API and authorization verification | TODO | COMPLETE | LOCAL_VERIFIED | VERIFIED | LOCAL_ONLY | REVIEW_READY | C |
-| [G5-03](#g5-03) | PRIMARY | Concurrency invariant verification | TODO | COMPLETE | INTEGRATED_VERIFIED | VERIFIED | LOCAL_ONLY | REVIEW_READY | C |
-| [G5-04](#g5-04) | REVIEWER | Query/pagination verification | TODO | COMPLETE | LOCAL_VERIFIED | VERIFIED | LOCAL_ONLY | REVIEW_READY | C |
+| [G5-01](#g5-01) | PRIMARY | Combined full regression | TODO | COMPLETE | INTEGRATED_VERIFIED | VERIFIED | PUBLISHED | REVIEW_READY | B |
+| [G5-02](#g5-02) | REVIEWER | Black-box API and authorization verification | TODO | COMPLETE | LOCAL_VERIFIED | VERIFIED | PUBLISHED | APPROVED | B |
+| [G5-03](#g5-03) | PRIMARY | Concurrency invariant verification | TODO | COMPLETE | INTEGRATED_VERIFIED | VERIFIED | PUBLISHED | REVIEW_READY | B |
+| [G5-04](#g5-04) | REVIEWER | Query/pagination verification | TODO | COMPLETE | LOCAL_VERIFIED | VERIFIED | PUBLISHED | APPROVED | B |
 | [G5-05](#g5-05) | REVIEWER | Docker and contract verification | TODO | DRAFT | BLOCKED | MISSING | UNKNOWN | NOT_REVIEWED | F |
-| [G5-06](#g5-06) | PRIMARY | Fix and focused retest | TODO | COMPLETE | NO_FIX_NEEDED | VERIFIED | LOCAL_ONLY | REVIEW_READY | C |
+| [G5-06](#g5-06) | PRIMARY | Fix and focused retest | TODO | COMPLETE | NO_FIX_NEEDED | VERIFIED | PUBLISHED | REVIEW_READY | B |
 | [G5-07](#g5-07) | REVIEWER | Acceptance review and Code Freeze | TODO | DRAFT | BLOCKED | MISSING | UNKNOWN | NOT_REVIEWED | F |
 | [G6-01](#g6-01) | REVIEWER | Build AFTER bundle | TODO | DRAFT | BLOCKED | MISSING | UNKNOWN | NOT_REVIEWED | F |
 | [G6-02](#g6-02) | REVIEWER | Verify locks and comparability | TODO | DRAFT | BLOCKED | MISSING | UNKNOWN | NOT_REVIEWED | F |
@@ -74,14 +76,14 @@ Documentation status refers to final task deliverable, not whether a template ex
 | [G6-11](#g6-11) | REVIEWER | Quantitative BEFORE/AFTER evaluation | TODO | DRAFT | BLOCKED | MISSING | UNKNOWN | NOT_REVIEWED | F |
 | [G6-12](#g6-12) | PRIMARY | Correctness and ADR evaluation | TODO | STALE | BLOCKED | PARTIAL | MERGED | NOT_REVIEWED | F |
 | [G6-13](#g6-13) | REVIEWER | Publish evaluation evidence | TODO | DRAFT | BLOCKED | MISSING | UNKNOWN | NOT_REVIEWED | F |
-| [G7-01](#g7-01) | PRIMARY | Pre-draft architecture improvement report | TODO | DRAFT | IMPLEMENTED | PARTIAL | LOCAL_ONLY | REVIEW_DEFERRED | D |
+| [G7-01](#g7-01) | PRIMARY | Pre-draft architecture improvement report | TODO | DRAFT | IMPLEMENTED | PARTIAL | PUBLISHED | REVIEW_DEFERRED | D |
 | [G7-02](#g7-02) | PRIMARY | Prepare ADR/diagram/evidence traceability | TODO | STALE | BLOCKED | PARTIAL | MERGED | NOT_REVIEWED | F |
 | [G7-03](#g7-03) | PRIMARY | Finalize architecture report | TODO | STALE | BLOCKED | PARTIAL | MERGED | NOT_REVIEWED | F |
 | [G7-04](#g7-04) | REVIEWER | Finalize experiment report and charts | TODO | DRAFT | BLOCKED | MISSING | UNKNOWN | NOT_REVIEWED | F |
 | [G7-05](#g7-05) | PRIMARY | Quality attribute conclusions | TODO | STALE | BLOCKED | PARTIAL | MERGED | NOT_REVIEWED | F |
 | [G7-06](#g7-06) | REVIEWER | Finalize README and architecture docs | TODO | DRAFT | BLOCKED | MISSING | UNKNOWN | NOT_REVIEWED | F |
 | [G7-07](#g7-07) | REVIEWER | Reproduction and deployment guide | TODO | DRAFT | BLOCKED | MISSING | UNKNOWN | NOT_REVIEWED | F |
-| [G7-08](#g7-08) | PRIMARY | Prepare demo and Q&A | TODO | DRAFT | IMPLEMENTED | PARTIAL | LOCAL_ONLY | REVIEW_DEFERRED | D |
+| [G7-08](#g7-08) | PRIMARY | Prepare demo and Q&A | TODO | DRAFT | IMPLEMENTED | PARTIAL | PUBLISHED | REVIEW_DEFERRED | D |
 | [G7-09](#g7-09) | PRIMARY | Final acceptance and requirements audit | TODO | STALE | BLOCKED | PARTIAL | MERGED | NOT_REVIEWED | F |
 | [G7-10](#g7-10) | REVIEWER | Demo/Q&A rehearsal and corrections | TODO | DRAFT | BLOCKED | MISSING | UNKNOWN | NOT_REVIEWED | F |
 | [G7-11](#g7-11) | REVIEWER | Build final release/submission package | TODO | DRAFT | BLOCKED | MISSING | UNKNOWN | NOT_REVIEWED | F |
@@ -897,14 +899,14 @@ All effort ranges below are estimated **remaining Hoàng active hours**, not mea
 | Actual tests/verification | [ArchitectureTest.java](https://github.com/BuiHuy16/ByteMe-phase2/blob/2e1d54b1daedc2babb0fef9b64d557f4df8852cb/src/test/java/org/example/ArchitectureTest.java); [FailClosedAuthorizationTest.java](https://github.com/BuiHuy16/ByteMe-phase2/blob/2e1d54b1daedc2babb0fef9b64d557f4df8852cb/src/test/java/org/example/FailClosedAuthorizationTest.java) |
 | Evidence / authority | [clean tested identity](Evidence/g5-20261206T082051Z-6df3d9/source/identity.json); [337-file manifest](Evidence/g5-20261206T082051Z-6df3d9/SHA256SUMS); [21 suites275 raw reconciliation](Evidence/g5-20261206T082051Z-6df3d9/analysis/full-regression.json); [actual argv/exit/source](Evidence/g5-20261206T082051Z-6df3d9/reports/run.json) |
 | Tested/reviewed source identity | 2e1d54b1daedc2babb0fef9b64d557f4df8852cb |
-| Publication / integration | LOCAL_ONLY / VERIFIED_ON_INTEGRATED_MAIN; evidence not published.  |
+| Publication / integration | PUBLISHED / NOT_MERGED; [PR #11](https://github.com/BuiHuy16/ByteMe-phase2/pull/11), verified payload `c75371012edc51282ef03512fb2184808457b497`. |
 | Actual reviewer decision | No actual reviewer decision found; PENDING. |
 | Documentation / execution / evidence / review | COMPLETE / INTEGRATED_VERIFIED / VERIFIED / REVIEW_READY |
 | Official tracker / dependency | **TODO** (unchanged) / G4-A-09, G4-B-09, G4-C-07, G4-D-07 |
-| Missing requirement / current blocker | Local evidence is complete but unpublished; Huy acceptance absent. |
-| Remaining action | Huy review exact full-suite package; obtain authorized publication/PR of existing immutable evidence and record acceptance; do not rerun unchanged source. |
+| Missing requirement / current blocker | Huy acceptance pending; publication verified. |
+| Remaining action | Huy reviews published task evidence and records actual decision; Hoàng responds to findings. |
 | Responsible person / effort | Hoàng for assigned role; Huy retains his owner/reviewer inputs / 0.25–0.5 h |
-| Audit verdict / remaining group | **C** / Group3 |
+| Audit verdict / remaining group | **B** / Group3 |
 
 ### G5-02
 
@@ -914,19 +916,19 @@ All effort ranges below are estimated **remaining Hoàng active hours**, not mea
 | Primary owner / required reviewer | Bùi Công Huy / Nguyễn Văn Huy Hoàng |
 | Official requirement / acceptance | Verify 18 endpoints, public routes, role permissions, success/error contracts, G4-C Auth behavior và fail-closed fallback / **18/18 behavior unchanged ngoài approved conflicts; unlisted route denied; duplicate account contract giữ nguyên; cleanup pass** |
 | Required deliverable | Black-box result + role-matrix evidence + cleanup |
-| Actual deliverable | TECHNICAL_REVIEW_COMPLETE_PENDING_HUMAN_DECISION; RECOMMEND_APPROVAL with explicit nonblocking provenance/retention findings. No human approval/posting or owner implementation edit. |
+| Actual deliverable | Technical review and actual scoped human APPROVE decision complete and published; findings preserved. |
 | Actual implementation/source | [SecurityConfiguration.java](https://github.com/BuiHuy16/ByteMe-phase2/blob/2e1d54b1daedc2babb0fef9b64d557f4df8852cb/src/main/java/org/example/config/SecurityConfiguration.java) |
 | Actual tests/verification | [Owner black-box harness](https://github.com/BuiHuy16/ByteMe-phase2/blob/5579c9c392f11e09af4f499491f7cf8b8fef289f/scripts/test-endpoints.py) |
 | Evidence / authority | [Published owner summary](https://github.com/BuiHuy16/ByteMe-phase2/blob/5579c9c392f11e09af4f499491f7cf8b8fef289f/docs/phase2/evidence/G5-02/SUMMARY.md); [Owner272 JSON](https://github.com/BuiHuy16/ByteMe-phase2/blob/5579c9c392f11e09af4f499491f7cf8b8fef289f/docs/phase2/evidence/G5-02/black-box-results.json); [Completed technical review](Reviews/G5-02_BLACK_BOX_TECHNICAL_REVIEW.md); [Read-only review checks](Evidence/independent-20261206T163633Z-e393f3/analysis/g5-02-review-checks.json) |
 | Tested/reviewed source identity | 2e1d54b1daedc2babb0fef9b64d557f4df8852cb |
-| Publication / integration | LOCAL_ONLY / NOT_COMPLETE. Owner evidence PUBLISHED on test/huy-g5, no PR/merge; Hoàng review deliverable not yet recorded. |
-| Actual reviewer decision | Technical recommendation RECOMMEND_APPROVAL; actual Hoàng human decision NOT_SUPPLIED. |
-| Documentation / execution / evidence / review | COMPLETE / LOCAL_VERIFIED / VERIFIED / REVIEW_READY |
+| Publication / integration | PUBLISHED / NOT_MERGED; [PR #11](https://github.com/BuiHuy16/ByteMe-phase2/pull/11), verified payload `c75371012edc51282ef03512fb2184808457b497`. |
+| Actual reviewer decision | Nguyễn Văn Huy Hoàng APPROVE,2026-12-07; reviewed5579c9c, retained P2/P3 limitations; session human decision published; not a GitHub review. |
+| Documentation / execution / evidence / review | COMPLETE / LOCAL_VERIFIED / VERIFIED / APPROVED |
 | Official tracker / dependency | **TODO** (unchanged) / G4-A-09, G4-B-09, G4-C-07, G4-D-07 |
-| Missing requirement / current blocker | Hoàng actual human decision and authorized review publication; owner G5-05/07 provenance remains separate. |
-| Remaining action | Hoàng reads prepared comment and supplies actual decision; publish exact technical review through authorized workflow, then Huy handles owner PR/status closure. |
+| Missing requirement / current blocker | Owner integration and official workflow reconciliation pending; human decision and publication complete. |
+| Remaining action | Huy integrates owner evidence and reconciles official acceptance; Hoàng responds only to new findings or source drift. |
 | Responsible person / effort | Hoàng for assigned role; Huy retains his owner/reviewer inputs / 0.25–0.5 h |
-| Audit verdict / remaining group | **C** / Group3 |
+| Audit verdict / remaining group | **B** / Group3 |
 
 ### G5-03
 
@@ -941,14 +943,14 @@ All effort ranges below are estimated **remaining Hoàng active hours**, not mea
 | Actual tests/verification | [OrderConcurrencyIntegrationTest.java](https://github.com/BuiHuy16/ByteMe-phase2/blob/2e1d54b1daedc2babb0fef9b64d557f4df8852cb/src/test/java/org/example/OrderConcurrencyIntegrationTest.java); [RepositoryNowaitIntegrationTest.java](https://github.com/BuiHuy16/ByteMe-phase2/blob/2e1d54b1daedc2babb0fef9b64d557f4df8852cb/src/test/java/org/example/RepositoryNowaitIntegrationTest.java) |
 | Evidence / authority | [clean tested identity](Evidence/g5-20261206T082051Z-6df3d9/source/identity.json); [337-file manifest](Evidence/g5-20261206T082051Z-6df3d9/SHA256SUMS); [45/45 current campaign](Evidence/g5-20261206T082051Z-6df3d9/analysis/campaign-summary.json); [C2/C4/mandatory DB assertions](Evidence/g5-20261206T082051Z-6df3d9/analysis/database-invariants.json); [approved NOWAIT audit](Evidence/g5-20261206T082051Z-6df3d9/analysis/nowait-verification.json) |
 | Tested/reviewed source identity | 2e1d54b1daedc2babb0fef9b64d557f4df8852cb |
-| Publication / integration | LOCAL_ONLY / VERIFIED_ON_INTEGRATED_MAIN; evidence not published.  |
+| Publication / integration | PUBLISHED / NOT_MERGED; [PR #11](https://github.com/BuiHuy16/ByteMe-phase2/pull/11), verified payload `c75371012edc51282ef03512fb2184808457b497`. |
 | Actual reviewer decision | No actual reviewer decision found; PENDING. |
 | Documentation / execution / evidence / review | COMPLETE / INTEGRATED_VERIFIED / VERIFIED / REVIEW_READY |
 | Official tracker / dependency | **TODO** (unchanged) / G4-A-09, G4-B-09, G4-C-07, G4-D-07 |
-| Missing requirement / current blocker | Same local-only package; reviewer acceptance absent. |
-| Remaining action | Huy review all45 raw↔XML/sidecar overlap/DB proofs and NOWAIT; publish existing package through authorized workflow; record decision. |
+| Missing requirement / current blocker | Huy acceptance pending; publication verified. |
+| Remaining action | Huy reviews published task evidence and records actual decision; Hoàng responds to findings. |
 | Responsible person / effort | Hoàng for assigned role; Huy retains his owner/reviewer inputs / 0.25–0.5 h |
-| Audit verdict / remaining group | **C** / Group3 |
+| Audit verdict / remaining group | **B** / Group3 |
 
 ### G5-04
 
@@ -958,19 +960,19 @@ All effort ranges below are estimated **remaining Hoàng active hours**, not mea
 | Primary owner / required reviewer | Bùi Công Huy / Nguyễn Văn Huy Hoàng |
 | Official requirement / acceptance | Re-run query count, pagination, filtering, ordering và ownership / **Captured SELECT ≤4; contract/page assertions pass** |
 | Required deliverable | Data-access verification report |
-| Actual deliverable | TECHNICAL_REVIEW_COMPLETE_PENDING_HUMAN_DECISION; RECOMMEND_APPROVAL with explicit nonblocking provenance/retention findings. No human approval/posting or owner implementation edit. |
+| Actual deliverable | Technical review and actual scoped human APPROVE decision complete and published; findings preserved. |
 | Actual implementation/source | [OrderRepository.java](https://github.com/BuiHuy16/ByteMe-phase2/blob/2e1d54b1daedc2babb0fef9b64d557f4df8852cb/src/main/java/org/example/repository/OrderRepository.java); [OrderService.java](https://github.com/BuiHuy16/ByteMe-phase2/blob/2e1d54b1daedc2babb0fef9b64d557f4df8852cb/src/main/java/org/example/service/OrderService.java) |
 | Actual tests/verification | [OrderQueryCountIntegrationTest.java](https://github.com/BuiHuy16/ByteMe-phase2/blob/2e1d54b1daedc2babb0fef9b64d557f4df8852cb/src/test/java/org/example/OrderQueryCountIntegrationTest.java) |
 | Evidence / authority | [Published owner summary](https://github.com/BuiHuy16/ByteMe-phase2/blob/5579c9c392f11e09af4f499491f7cf8b8fef289f/docs/phase2/evidence/G5-04/SUMMARY.md); [Owner8 result](https://github.com/BuiHuy16/ByteMe-phase2/blob/5579c9c392f11e09af4f499491f7cf8b8fef289f/docs/phase2/evidence/G5-04/result.json); [same-source current XML corroboration](Evidence/g5-20261206T082051Z-6df3d9/reports/surefire-reports/TEST-org.example.OrderQueryCountIntegrationTest.xml); [Completed technical review](Reviews/G5-04_QUERY_PAGINATION_TECHNICAL_REVIEW.md); [Read-only review checks](Evidence/independent-20261206T163633Z-e393f3/analysis/g5-04-review-checks.json) |
 | Tested/reviewed source identity | e330be6a1aee43aa60df0ad6696b89a93e164ec2; main/test trees equal 2e1d54b1daedc2babb0fef9b64d557f4df8852cb |
-| Publication / integration | LOCAL_ONLY / NOT_COMPLETE. Owner evidence PUBLISHED on test/huy-g5, no PR/merge; Hoàng review deliverable not yet recorded. |
-| Actual reviewer decision | Technical recommendation RECOMMEND_APPROVAL; actual Hoàng human decision NOT_SUPPLIED. |
-| Documentation / execution / evidence / review | COMPLETE / LOCAL_VERIFIED / VERIFIED / REVIEW_READY |
+| Publication / integration | PUBLISHED / NOT_MERGED; [PR #11](https://github.com/BuiHuy16/ByteMe-phase2/pull/11), verified payload `c75371012edc51282ef03512fb2184808457b497`. |
+| Actual reviewer decision | Nguyễn Văn Huy Hoàng APPROVE,2026-12-07; reviewed5579c9c, retained P2/P3 limitations; session human decision published; not a GitHub review. |
+| Documentation / execution / evidence / review | COMPLETE / LOCAL_VERIFIED / VERIFIED / APPROVED |
 | Official tracker / dependency | **TODO** (unchanged) / G4-A-09, G4-B-09, G4-C-07, G4-D-07 |
-| Missing requirement / current blocker | Hoàng actual human decision and authorized review publication; owner G5-05/07 provenance remains separate. |
-| Remaining action | Hoàng reads prepared comment and supplies actual decision; publish exact technical review through authorized workflow, then Huy handles owner PR/status closure. |
+| Missing requirement / current blocker | Owner integration and official workflow reconciliation pending; human decision and publication complete. |
+| Remaining action | Huy integrates owner evidence and reconciles official acceptance; Hoàng responds only to new findings or source drift. |
 | Responsible person / effort | Hoàng for assigned role; Huy retains his owner/reviewer inputs / 0.25–0.5 h |
-| Audit verdict / remaining group | **C** / Group3 |
+| Audit verdict / remaining group | **B** / Group3 |
 
 ### G5-05
 
@@ -1007,14 +1009,14 @@ All effort ranges below are estimated **remaining Hoàng active hours**, not mea
 | Actual tests/verification | Actual G5-01/03 tests above; no fix/retest required |
 | Evidence / authority | [clean tested identity](Evidence/g5-20261206T082051Z-6df3d9/source/identity.json); [337-file manifest](Evidence/g5-20261206T082051Z-6df3d9/SHA256SUMS); [empty tested-scope defect register](Evidence/g5-20261206T082051Z-6df3d9/defects/register.json); [NO_FIX_NEEDED closure](Evidence/g5-20261206T082051Z-6df3d9/review/g5-06-closure.json) |
 | Tested/reviewed source identity | 2e1d54b1daedc2babb0fef9b64d557f4df8852cb |
-| Publication / integration | LOCAL_ONLY / VERIFIED_ON_INTEGRATED_MAIN; evidence not published.  |
+| Publication / integration | PUBLISHED / NOT_MERGED; [PR #11](https://github.com/BuiHuy16/ByteMe-phase2/pull/11), verified payload `c75371012edc51282ef03512fb2184808457b497`. |
 | Actual reviewer decision | No actual reviewer decision found; PENDING. |
 | Documentation / execution / evidence / review | COMPLETE / NO_FIX_NEEDED / VERIFIED / REVIEW_READY |
 | Official tracker / dependency | **TODO** (unchanged) / G4-A-09, G4-B-09, G4-C-07, G4-D-07 |
-| Missing requirement / current blocker | No Huy acceptance; whole-G5 closure cannot precede remaining owner gates. |
-| Remaining action | Huy review tested-scope NO_FIX_NEEDED/empty defect register and reconcile other G5 findings; publish closure, without inventing a fix. |
+| Missing requirement / current blocker | Huy acceptance pending; publication verified. |
+| Remaining action | Huy reviews published task evidence and records actual decision; Hoàng responds to findings. |
 | Responsible person / effort | Hoàng for assigned role; Huy retains his owner/reviewer inputs / 0.25–0.5 h |
-| Audit verdict / remaining group | **C** / Group3 |
+| Audit verdict / remaining group | **B** / Group3 |
 
 ### G5-07
 
@@ -1614,7 +1616,7 @@ All effort ranges below are estimated **remaining Hoàng active hours**, not mea
 
 G3-01/G3-03 are fulfilled through approved project decision28/11, not claimed as separate personal Hoàng reviews. G4-B-07 is fulfilled via the explicitly scoped PR6 workflow disposition. Other B obligations (8 tasks) are covered by published Hoàng PR7 approval confirmation; C01…07 (7 tasks) by actual post-merge human decision02/12 and later official reconciliation. These are **15 task obligations covered by actual human technical review decisions**, plus3 valid project/workflow dispositions =18 officially fulfilled reviewer obligations. They are two recorded review packages, not15 independently dated GitHub review events. PR7's Copilot quota COMMENTED event is not human approval; PR8 reviews=[] does not erase the recorded post-merge human decision. Dates not separately available per B task must not be fabricated; published confirmation is the evidence boundary.
 
-Pending human reviewer obligations21 =G5-02/04 technical reviews now complete/local-only (2 actual human decisions pending) +19 missing final owner/gate artifacts. Independent technical review was subsequently executed and is referenced in the current task cards; no human signature supplied.
+Current human reviewer/disposition coverage20: prior18 plus actual Hoàng G5-02/04 approvals on07/12/2026. Remaining19 reviews await final owner/gate inputs. Officially fulfilled reviewer count18 remains unchanged pending workflow reconciliation; no GitHub approval impersonated.
 
 <details>
 <summary>Previous four task records before independent completion — historical</summary>

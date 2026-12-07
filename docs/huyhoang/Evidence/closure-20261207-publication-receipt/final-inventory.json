@@ -1,0 +1,2106 @@
+{
+  "original_v2_count": 406,
+  "final_count": 417,
+  "added_paths_vs_v2": [
+    "docs/huyhoang/Evidence/closure-20261207-approvals/HUY_HANDOFF.txt",
+    "docs/huyhoang/Evidence/closure-20261207-approvals/PR_BODY.md",
+    "docs/huyhoang/Evidence/closure-20261207-approvals/SHA256SUMS",
+    "docs/huyhoang/Evidence/closure-20261207-approvals/final-inventory.json",
+    "docs/huyhoang/Evidence/closure-20261207-approvals/git-commands.txt",
+    "docs/huyhoang/Evidence/closure-20261207-approvals/human-decisions.json",
+    "docs/huyhoang/Evidence/closure-20261207-approvals/preflight.json",
+    "docs/huyhoang/Evidence/closure-20261207-publication-receipt/SHA256SUMS",
+    "docs/huyhoang/Evidence/closure-20261207-publication-receipt/final-inventory.json",
+    "docs/huyhoang/Evidence/closure-20261207-publication-receipt/publication-receipt.md",
+    "docs/huyhoang/Evidence/closure-20261207-publication-receipt/remote-validation.json"
+  ],
+  "initial_verified_payload_commit": "c75371012edc51282ef03512fb2184808457b497",
+  "self_hash_policy": "Inventory and manifest self hashes excluded; Git commit protects their bytes",
+  "files": [
+    {
+      "path": "docs/huyhoang/04_RISK_AND_BLOCKER_REGISTER.md",
+      "sha256": "5aeced833bb6c41d9dbc3dbb4d24f5233896eff602a1602c9e8c59d0a69a5012",
+      "bytes": 26935
+    },
+    {
+      "path": "docs/huyhoang/05_IMPLEMENTATION_READINESS_GATE.md",
+      "sha256": "4056282cb68560be7fb77f5e44c82b7459772c9e535b178c62be56407f6e000d",
+      "bytes": 55276
+    },
+    {
+      "path": "docs/huyhoang/Evidence/EVIDENCE_INDEX.md",
+      "sha256": "284a32c28a4477afc6a95f96a0cc6b69a9ce531ec27b4f963e3090637ab52526",
+      "bytes": 42354
+    },
+    {
+      "path": "docs/huyhoang/Evidence/closure-20261207-approvals/HUY_HANDOFF.txt",
+      "sha256": "be8c0d0a654358324ab67268739d04577903aa73192232871d8d4e43643e5087",
+      "bytes": 643
+    },
+    {
+      "path": "docs/huyhoang/Evidence/closure-20261207-approvals/PR_BODY.md",
+      "sha256": "a2e23da4e841af39ea88bbbcf372923e02e2a62c12f8f7093c2caf83da02db54",
+      "bytes": 2007
+    },
+    {
+      "path": "docs/huyhoang/Evidence/closure-20261207-approvals/SHA256SUMS",
+      "sha256": "d58767e80b45d424acb62d805be937d169a639f70bd23b484cedde07a1cb0c88",
+      "bytes": 410
+    },
+    {
+      "path": "docs/huyhoang/Evidence/closure-20261207-approvals/final-inventory.json",
+      "sha256": "799b4931250d63c6f3e3cee0a4f25e5574d96267d5417d36ae28cd52fc7f4d2a",
+      "bytes": 105636
+    },
+    {
+      "path": "docs/huyhoang/Evidence/closure-20261207-approvals/git-commands.txt",
+      "sha256": "dd5cfa9e346ed21725e7f122651081bc6ba0db4f73d765f2de50065219aa5c65",
+      "bytes": 727
+    },
+    {
+      "path": "docs/huyhoang/Evidence/closure-20261207-approvals/human-decisions.json",
+      "sha256": "162b79bca8c4ffe6f11b04316f5d5787f632e3440a07edfe4f7db554867742f4",
+      "bytes": 3203
+    },
+    {
+      "path": "docs/huyhoang/Evidence/closure-20261207-approvals/preflight.json",
+      "sha256": "e948e77dd3bd8867853cda26598ea97ad85f2a0a1a73e7e405df43a9bf0c96e8",
+      "bytes": 482
+    },
+    {
+      "path": "docs/huyhoang/Evidence/closure-20261207-publication-receipt/SHA256SUMS",
+      "sha256": null,
+      "bytes": null
+    },
+    {
+      "path": "docs/huyhoang/Evidence/closure-20261207-publication-receipt/final-inventory.json",
+      "sha256": null,
+      "bytes": null
+    },
+    {
+      "path": "docs/huyhoang/Evidence/closure-20261207-publication-receipt/publication-receipt.md",
+      "sha256": "36bebb724992531518bc8a1075a65c59b5893cd47a2531a1491ef9d7ef714033",
+      "bytes": 3139
+    },
+    {
+      "path": "docs/huyhoang/Evidence/closure-20261207-publication-receipt/remote-validation.json",
+      "sha256": "d26c456d90d70d1ccd2aa3abb848edd86978d32e7662a978e5182f1adfabc724",
+      "bytes": 814
+    },
+    {
+      "path": "docs/huyhoang/Evidence/cp2-20261202T132446Z/maven-console.log",
+      "sha256": "5d4b0856e1e1b2e70f25f2d63a81e992c77007cbc0d232c6a51a5ba41591c2da",
+      "bytes": 45354
+    },
+    {
+      "path": "docs/huyhoang/Evidence/cp45-20261202T145015Z/attempt-02/maven-console.log",
+      "sha256": "20a18220d8c045839c986fbed4abe5be304d2f070bb04b61415d3a302e6baf00",
+      "bytes": 198803
+    },
+    {
+      "path": "docs/huyhoang/Evidence/cp45-20261202T145015Z/maven-console.log",
+      "sha256": "6777ce655b9df84461e0ecad59d824cff787d8734d1430fd491e321d6b8e5d9b",
+      "bytes": 199317
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/EXECUTION_RESULT.md",
+      "sha256": "e903ea33be2a67b1fa9db3af8912cabff2cc0bc6ef5748f1270274a794c54b19",
+      "bytes": 7197
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/SHA256SUMS",
+      "sha256": "7847f5d71f9fa71a29efb4012fe1b0da2901af29990292398e3b8950c2d58be2",
+      "bytes": 48727
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/campaign-summary.json",
+      "sha256": "2137b0ea7879ba14881b35c5d7d869e238e068052b50b4d196357d852650c242",
+      "bytes": 1210
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/database-invariants.json",
+      "sha256": "34da1c0fe3a7f9cc73e2db2d1fc74b5da20220ef25b8f00d9b482cc0bb2f06f0",
+      "bytes": 6231
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/expected-inventory.json",
+      "sha256": "da03e2d2fe90b37f50db05ad37d0114bc1dd122ff37dedc9cfe61b1a24de7ea1",
+      "bytes": 25880
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/full-regression.json",
+      "sha256": "6c23a4fc7f597361aa0e1b5df70c7eb5820a53da8a20a44594b385eb0bcf26a5",
+      "bytes": 65228
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/no-retry-verification.json",
+      "sha256": "1451c41edde0ac5c8b0f74b7c5484ccdd9291f58fa757ea419017806ed87d60a",
+      "bytes": 354
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/nowait-verification.json",
+      "sha256": "3ffc07699b71c680aaf18ff05f61e0cc6bd627baa424635e4031fad7904bb7e9",
+      "bytes": 2514
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/package-validation.json",
+      "sha256": "e5d3c8d82041c7da97ead0ae15712b1bbed36a0e3f6d9b1501a874cb0d68e5cb",
+      "bytes": 1357
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/query-counts.json",
+      "sha256": "52080ad0962737e71d4ae78dddcbad5c7957ff3e25af43ce15075c689071a033",
+      "bytes": 639
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/required-scenarios.json",
+      "sha256": "705b71ca08ac24b629a6b7ce7f33c1ff7b70ff51e1be2a7c489321f8c5a381c6",
+      "bytes": 39201
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/rounds/C1-001.json",
+      "sha256": "23c2e0e2c43cf5356cd192e40a49a07741c65e09b1867cd73ce0f7149ffa3a01",
+      "bytes": 2875
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/rounds/C1-002.json",
+      "sha256": "5e6ce0d9eb6ff72c810dbd7667f884c41d63a0bf07ce698950b9c5cc788cd6b9",
+      "bytes": 2875
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/rounds/C1-003.json",
+      "sha256": "b40be41c861b33c7bfba12e4c8b960a55848f9a90e014bff3aa846548adc6d32",
+      "bytes": 2878
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/rounds/C1-004.json",
+      "sha256": "dee9473ed827bca0a6c223152db7d1e478ba15a933286538e859e7600e733743",
+      "bytes": 2877
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/rounds/C1-005.json",
+      "sha256": "d459a65086b6eedd716ebd596d8ebe1f5aa06c99a72b227727fd24ca65ce3ea6",
+      "bytes": 2875
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/rounds/C1-006.json",
+      "sha256": "9e5dd02f9a93c4396095691a1e76197e8d1cdeb81db0e18baf57a0502eb526b4",
+      "bytes": 2874
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/rounds/C1-007.json",
+      "sha256": "a74d734673ab6a9cd71ca897c886c5c301dd2b666c3f891b523c7608c91408b2",
+      "bytes": 2874
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/rounds/C1-008.json",
+      "sha256": "59d9a7d8643c47bc5ac6be5cd2c0f61267fee0a8b88831c485ed6b01411b7931",
+      "bytes": 2874
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/rounds/C1-009.json",
+      "sha256": "edd913b017fb1fad099b16369e660cd8f61a8785126c1d92e0fe267c4aed0b76",
+      "bytes": 2874
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/rounds/C1-010.json",
+      "sha256": "fe3822da62761e138698db6bf5ede1842715865b368cb20310fa511c51d36d26",
+      "bytes": 2877
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/rounds/C1-011.json",
+      "sha256": "5c82858a688c33379e97522edd2d1a5661c84e035c0e50bf1967b401b0bdeb1f",
+      "bytes": 2877
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/rounds/C1-012.json",
+      "sha256": "e9a4aade011cee272b61ee5d92523898a88719639cd18fb8cfc26f8dd330374b",
+      "bytes": 2881
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/rounds/C1-013.json",
+      "sha256": "cf718427457e4ec7ed2d74752c210f96b1597c874b75d423b6e45c9d1aefd35f",
+      "bytes": 2877
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/rounds/C1-014.json",
+      "sha256": "75e0125f8cdab9e601afe458516785315925114c6eb30ed0b6e2cbc45b442e1d",
+      "bytes": 2877
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/rounds/C1-015.json",
+      "sha256": "bb6cb2bdcd0206a581b962c99bd973faf243569ca9a1cf845f338a3317fc90cd",
+      "bytes": 2877
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/rounds/C1-016.json",
+      "sha256": "0a9112f2b8aaade665a1d3d68ca61ebd6996d8e62b55e0028eede9fd91750690",
+      "bytes": 2877
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/rounds/C1-017.json",
+      "sha256": "5816bbfb6a7c0c55b8e7ce465a4dce8c34b4be2c2cb603ed2c946ff7120bc6c0",
+      "bytes": 2877
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/rounds/C1-018.json",
+      "sha256": "901d24a59d8ac1cf2267d12235d186b7f31479e1fe892c1082afd5e2dee8cbb3",
+      "bytes": 2877
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/rounds/C1-019.json",
+      "sha256": "2ed74d0b4d5789d57600262e9f436fd3fa9f26f850bc67126facd7d860c0e4c8",
+      "bytes": 2877
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/rounds/C1-020.json",
+      "sha256": "4c872a7b13ab6c865cbc11860ab3d4e774b4a5ba26f11240304737003e278209",
+      "bytes": 2877
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/rounds/C1-021.json",
+      "sha256": "b8157c8b87aa24410ed9485ee23fe788b98c5a01770574935b9c188135f676d4",
+      "bytes": 2877
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/rounds/C1-022.json",
+      "sha256": "d62ae69037ba45a16f9693b682ecef310dc02a446762e798df654871afd89a43",
+      "bytes": 2877
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/rounds/C1-023.json",
+      "sha256": "6eb4a38d354a86bf15f51e88cce83e46271db40425a9fa0a2d58b9c7f303ca81",
+      "bytes": 2877
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/rounds/C1-024.json",
+      "sha256": "3ccc2e2a86db15b1d6158e7ff3dfcf34f5f5a48a22235574a3676c22238ea5c2",
+      "bytes": 2877
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/rounds/C1-025.json",
+      "sha256": "048530005bb39c9fb8908f54b45c3349c9adfaca6afa7b0647f3b65e0f11a633",
+      "bytes": 2881
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/rounds/C1-026.json",
+      "sha256": "1f5c07099c22c2e835243f350887b322c4d6ca362f579b9dd916a053598e5ad2",
+      "bytes": 2877
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/rounds/C1-027.json",
+      "sha256": "bd9e9c8eeb85c664c85e0a71d9c58578b1616a026de2c3512743e080d51b8113",
+      "bytes": 2877
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/rounds/C1-028.json",
+      "sha256": "3602fd74f1e3e40ac209c768d8c49cfff2730c2ad2f6fa4c0a97dcb6fb7d3d39",
+      "bytes": 2877
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/rounds/C1-029.json",
+      "sha256": "6a2a356ec3319e3f337b201827d798e2c6eada0e355731592f7ddae255ba9ff9",
+      "bytes": 2877
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/rounds/C1-030.json",
+      "sha256": "f24c02323387ffe6d57e26ac66bffb610dd2f11991c4ba93b32f984b1b3515fc",
+      "bytes": 2877
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/rounds/C1-031.json",
+      "sha256": "983234ebdfb71c4b982554999d618c0ce89054c1eea704aafd68baf234913618",
+      "bytes": 2877
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/rounds/C1-032.json",
+      "sha256": "92a81a4832a282b90538fa97c5af7f88ea3e520fd792ffac19eeb42cb29a2936",
+      "bytes": 2877
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/rounds/C1-033.json",
+      "sha256": "55dc7256a7e5e7e5c2377b02b7afee2c6932c79ad212911f72e60f365c0b5a29",
+      "bytes": 2877
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/rounds/C1-034.json",
+      "sha256": "d47d0517007980003526f0c15b5c6eaa677f6eb7436d130a2d42360978e1a701",
+      "bytes": 2877
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/rounds/C1-035.json",
+      "sha256": "3cb38b456acd58c471938b61f987fe4c407c186fdf7fc38dd28a2b8e26294330",
+      "bytes": 2877
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/rounds/C1-036.json",
+      "sha256": "27edbb79e0d92cd8719bbad7e53b71d16f528969bfb6c69b6eac34b354c89763",
+      "bytes": 2877
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/rounds/C1-037.json",
+      "sha256": "aa1681e8dcad530f4ccc9f761d5389e44bf3618b64ec0473b6e49140ba4d5cad",
+      "bytes": 2877
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/rounds/C1-038.json",
+      "sha256": "1611aa0bd3765132b06505f8dd666dc32cdf3a9fd65851f7853b6e503f20ffc9",
+      "bytes": 2877
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/rounds/C1-039.json",
+      "sha256": "f771265f16b9a13bb4b3ae3b7f39351d11a7e829b94d5f974dec66c6771d6c13",
+      "bytes": 2877
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/rounds/C1-040.json",
+      "sha256": "637b7685e5c4e903b87d627a5650492b82f72bcce783f959273558e110fde344",
+      "bytes": 2877
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/rounds/C1-041.json",
+      "sha256": "9e542fe44fdbba1ec1a3214cd06a0349d33bab2d254858f13fac2530c9d4ff4a",
+      "bytes": 2877
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/rounds/C1-042.json",
+      "sha256": "80ab4ec93d11552bfe19813af7d3654824999aa004955680a2ff7a1e0956c889",
+      "bytes": 2877
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/rounds/C1-043.json",
+      "sha256": "1b4223e88fc80ddca540eb4dff2ee7a5af26e6c004d07befc2dd390e1eb32296",
+      "bytes": 2877
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/rounds/C1-044.json",
+      "sha256": "9c72b10540195a20857a87d593514242afd1b5a8a033f8ebc2722cc263803c5b",
+      "bytes": 2877
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/rounds/C1-045.json",
+      "sha256": "f37af0250c8a85411922f9c56d779fa7692be944bb33e9e4b6c53cf95e4c814a",
+      "bytes": 2877
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/rtm-results.json",
+      "sha256": "ea854dbd45c6535f11c5a0fa917cc1c7b46a1164b936d007ed38324706d2a272",
+      "bytes": 21395
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/secret-scan.json",
+      "sha256": "48953b9262b4875d34114a4aa698aa9973496447432df4ece271562c79b38a39",
+      "bytes": 155
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/security-boundary.json",
+      "sha256": "fc5dfc2bdcb6db82b8b0bda420ac6209d78a76a6a982da82601d7d7b9e4d5826",
+      "bytes": 23280
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/tools/g5-analyze.py",
+      "sha256": "081d87e84880b9cb91f55a9aceddb0b9d2a4e5b24fc96fda54ec8600cb96c4ff",
+      "bytes": 11044
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/tools/g5-execute.py",
+      "sha256": "aa638c4877ac45a5e9e30851b6829008ac12659dc2240428f029c2c4ddb34ca3",
+      "bytes": 3093
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/tools/g5-finish-analysis.py",
+      "sha256": "a875d401e64a4c87af0e29f6b047843470f2e01c4fc0b5689789d4fa0245c2a6",
+      "bytes": 8549
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/tools/g5-inventory.py",
+      "sha256": "6879391648a587e2104671f8ec077e115912b593bd709b91823a7ba582494539",
+      "bytes": 1867
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/tools/g5-preflight.py",
+      "sha256": "b9fc56c721236fade2c5b7a4f4ed7d623e1fb06bece14960795628018348a015",
+      "bytes": 3979
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/tools/g5-run-probe.py",
+      "sha256": "5ac2fd9837839e427d1ee8a4064b8fd15084f2795fc4e3fac89427ce832b4d61",
+      "bytes": 1324
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/tools/g5-validate-package.py",
+      "sha256": "75f5de3573f2a71d440f5ce307da9ea250dcc65b4e054e685c8ed2d34417dbd2",
+      "bytes": 3734
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/defects/register.json",
+      "sha256": "4e80a75b968615f2bb2b9494ad462f369938753b07e847906e98efe5f64af6b6",
+      "bytes": 738
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/G5EnvironmentProbe.java",
+      "sha256": "62af27c0788098e41ee02da80b9830a180af83fc9bbd962208c407888a98c9a8",
+      "bytes": 1553
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/classpath.command.json",
+      "sha256": "c85bc3fdec6fb84ecfff89fa1cb607f55a0c8770a7c94ba8831349c9c2b515d7",
+      "bytes": 444
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/classpath.log",
+      "sha256": "83f15a807c99897da7b7c3dd8cc3b4f7e4cf41a51fb7e4dab7be0cf41762af73",
+      "bytes": 812
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/cleanup-verification.json",
+      "sha256": "020877799f684296a74fc12a7ce2d0b7b16770ce807f49afddd140be469c4087",
+      "bytes": 261
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/containers-after.log",
+      "sha256": "c228d0816f3a4ea77438cefbb8aadd060e20f95e181ef52b4791ae17428fa453",
+      "bytes": 982
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/containers-before.command.json",
+      "sha256": "c12f07d62e747ae70bf502109d0a504871288538d976f6b8d232eb8b3193a057",
+      "bytes": 264
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/containers-before.log",
+      "sha256": "6101e01801dae20f63385f2e9b3208c254c1ddebd92542e1d0b7eceaf2646720",
+      "bytes": 896
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/containers-final.log",
+      "sha256": "6101e01801dae20f63385f2e9b3208c254c1ddebd92542e1d0b7eceaf2646720",
+      "bytes": 896
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/context.command.json",
+      "sha256": "2863e8ce043907babd69ed8a7ae936a04cb96d77c0d31ac3bb594108607bafe8",
+      "bytes": 281
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/context.log",
+      "sha256": "90fd61af222a5cb6b9722773acfbb263a1012cf715ccc33a10b900f415c44d2b",
+      "bytes": 28
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/cpu.command.json",
+      "sha256": "16375ef3613c88ed0dfb5b6685e802b15274831879b798370fa80b6356225238",
+      "bytes": 227
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/cpu.log",
+      "sha256": "aa67a169b0bba217aa0aa88a65346920c84c42447c36ba5f7ea65f422c1fe5d8",
+      "bytes": 2
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/dependencies.command.json",
+      "sha256": "95729b87ea5315a26c6df73d340e06b8808688116ae5270fec193bd6fc381f87",
+      "bytes": 274
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/dependencies.log",
+      "sha256": "0f3ad30736d064ad0ab5b5661930214f984439272c0aaaf4c32d381ec0f12b93",
+      "bytes": 10800
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/disk.command.json",
+      "sha256": "45c20e483be793b012e3803bbce2a9b5ddaa851a2fea333f6502c5deba8b1fe8",
+      "bytes": 219
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/disk.log",
+      "sha256": "796f727b0a27e01363bcdbe44c4592ef8c70d300c07cead2db18b3007a81a172",
+      "bytes": 89
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/docker.command.json",
+      "sha256": "0176a5475058e89683ad6f2bd133b0273bb770df1840855133e4c66a810226fe",
+      "bytes": 216
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/docker.log",
+      "sha256": "28ce21512e8b8a2f9651423694c735a6a215384bcb88a4d086abc4a308f1e14d",
+      "bytes": 700
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/effective-pom.command.json",
+      "sha256": "a537c5988e27f50d775869080495df7354ebf20cd6afdea1cd5197246a2065f5",
+      "bytes": 399
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/effective-pom.log",
+      "sha256": "8c36cad5a79088c75e0a92e320a08833969eef76b53b5ed0fc88054567b96a1f",
+      "bytes": 3637
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/effective-pom.xml",
+      "sha256": "2902726cc172187cdfdd83d65051eb16c1d0ea0dbbbe80c26da2e928b00275a5",
+      "bytes": 308498
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/identity.command.json",
+      "sha256": "ace2b36286f1db211fbcaca5298bcdab24be642772f3e4c769254d36e625359c",
+      "bytes": 197
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/identity.log",
+      "sha256": "f963ee7f01c7da9e2f3696230016af3f9afefe197acceb3c1dcb226f47ff001a",
+      "bytes": 159
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/java.command.json",
+      "sha256": "dfc3154fb9f8f557ad2e6ca2ded6715eb8b2342825fee6998a447882989b3881",
+      "bytes": 215
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/java.log",
+      "sha256": "5b4412738541184e84f6b2d7520d4f4a7c2a455f60650491464c61adcbbbdeb0",
+      "bytes": 205
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/maven.command.json",
+      "sha256": "7b4b0ee36a7781d71089c1418f6f184a1d7ea226caa929d648499555820f9ad9",
+      "bytes": 218
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/maven.log",
+      "sha256": "3858c73d7d4e02953c304fb2b5412943832d5d4d805c89d51119838511f21ee3",
+      "bytes": 379
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/memory.command.json",
+      "sha256": "7cce493dee72a7db116f45b6cefbbe642af0bbfd328b9d44f040d16dc9ca38e3",
+      "bytes": 209
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/memory.log",
+      "sha256": "f8e75972de9cf1a25f378ef18700dc7da569a5eb42bca90e52a21135f5398023",
+      "bytes": 207
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/mysql-testcontainers.json",
+      "sha256": "df5dad54d77def58a6894f2e6e8e476aed78604a0b389825db890a4b8c78b0cd",
+      "bytes": 567
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/override-names.json",
+      "sha256": "a35ab09da80b4aeae0d0fcc28c88ea84abdeae2456eee13d8537c0a66149b720",
+      "bytes": 17
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/ports.command.json",
+      "sha256": "7289e86c9953a74e353e0e071455f8de8c77c87170a8e09e860057895d5202e5",
+      "bytes": 209
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/ports.log",
+      "sha256": "548686adea98d9f3c5953a4946e99920663f2efa483e3c8b16e1557fd0464b40",
+      "bytes": 2698
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/pr10.command.json",
+      "sha256": "c048720fe504776f1775204144fa2fa5aa357b6a62c32084399beb22507c3d16",
+      "bytes": 301
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/pr10.log",
+      "sha256": "08b6eb2fa41b5235d40ef1481fb86ca5a564c99bc548be780470f5a56f2d7148",
+      "bytes": 240
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/pr9.command.json",
+      "sha256": "b1fe98fb64e7a0cd2793b78374303f6a5e9077a79959a70699d6a4c6bf15d613",
+      "bytes": 300
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/pr9.log",
+      "sha256": "d4e02b5f897e475370f770fd580fd0cc98ffcde58b07683a830e01422f41dc3f",
+      "bytes": 238
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/preflight-gate.json",
+      "sha256": "7758a2bd94b9a5ca00de5409804c462ac46887ae1ae6c6cfd29076b40cd8aaea",
+      "bytes": 1073
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/probe-javac.command.json",
+      "sha256": "76aad7c8470dd819d5ee22e052acb2d46e8d6a374dc148ad62d95e7c38ee50df",
+      "bytes": 14664
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/probe-javac.log",
+      "sha256": "32a54b22d3774b3a881105a6d91bf37c8ba167a2677dfdde29530ed62a93cebd",
+      "bytes": 480
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/probe-runtime.command.json",
+      "sha256": "d28a8a1c4c02c1cedf530828dbaedc0a4f786a22593c682f85a05cd21c659252",
+      "bytes": 14757
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/probe-runtime.log",
+      "sha256": "72b4a23bb52aceacc6314f3311fcca080bb4edbec8cf30bed5c45c8c6003019d",
+      "bytes": 3083
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/remote.command.json",
+      "sha256": "939c3f11f3183472211d68517c3556d0cb3d08d31dfe5c68cb68921bd79886f7",
+      "bytes": 252
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/remote.log",
+      "sha256": "a33ad627c9ceeb566a9abe2e68df0148dcc953b07e730c0d302d64bd77100c73",
+      "bytes": 57
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/sandbox-docker-access.json",
+      "sha256": "0273eb419f1e2cdad9ed1e69c531b642d5d6dbe02cb2f6fab0dbbafee00d53fe",
+      "bytes": 271
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/sandbox-docker-access.log",
+      "sha256": "ade00d93f904d6a6e57a55c14b612c1f5b35b9c46a1f2a02cf999a8c3493d760",
+      "bytes": 329
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/socket.command.json",
+      "sha256": "8f493954b0fd5b2faae9fab8201ba716fa07f949a9739515d4e0a7a64c74ff0d",
+      "bytes": 253
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/socket.log",
+      "sha256": "754a869bb1e8e8ae5d27e8aaf2e67b1c81fd69757b0cbf69ab68cb8655c08bab",
+      "bytes": 23
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/suite-mysql-observations.json",
+      "sha256": "3b3ce3285e1b04e19313b2daab7f1c23431a909bf5b2655f54e60dfe7c2825af",
+      "bytes": 3493
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/test-classpath.txt",
+      "sha256": "461853dd5e4db078276cd9ad4b5a7aeb21508b31ae2219543700080755d85610",
+      "bytes": 14312
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/_1__failure_INACTIVE-8c581fb7-379d-4536-b858-c6d5b4a7da17.json",
+      "sha256": "83e74d3af78018a0e68990cf941dfe97462190f35bea4d42dfc4c5740f28f1a8",
+      "bytes": 3370
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/_1__kind_CART-f6f90ae6-5f35-4da2-9771-863d43535fcb.json",
+      "sha256": "ccdf2a968dab07163167c6f3882e46786a2f3ad7a9b0839c4f88430776b868b2",
+      "bytes": 2861
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/_2__failure_INSUFFICIENT-45ba8ec7-6826-4965-a950-7aa79b13ceef.json",
+      "sha256": "30839cbf517f08eece296dfd0d2f62e93453e4a90f5432d37930c52dd7bcfea1",
+      "bytes": 3370
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/_2__kind_FOOD-8ac5e821-4be2-4732-b6de-932890290f03.json",
+      "sha256": "65194e32472bcb12c7104d252c1c0ecfa671be5d50daad00fb91d2e000cf3f43",
+      "bytes": 3627
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/_3__kind_FOOD_ADMIN_UPDATE-bfa69260-264d-4c9a-bb22-18e8ecb26e5b.json",
+      "sha256": "8ea6381abe808435f4e21ae6273f8fe11fbc8897f665045807f93090850c2014",
+      "bytes": 3427
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/_4__kind_FOOD_ADMIN_DELETE-4dac6ad0-bd3d-42c1-bfaa-1f9e1717fc66.json",
+      "sha256": "d9c6033638cc287950a1d4cc02fe13630edae039e0df775b163425511454a229",
+      "bytes": 2812
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/_5__kind_ORDER_CANCEL-9b84c7ed-1d8e-4602-ba4a-218785fd03be.json",
+      "sha256": "0e0da36db1ba92369b7a8f65791d0383d6c2997be04b7876ed61c4ffcff3ab8b",
+      "bytes": 3254
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/_6__kind_ORDER_CONFIRM-8318ae0f-4d05-4dea-a66c-1540182a95c3.json",
+      "sha256": "535c3a539fc1bc11bb3982142804ed06b8f8d85592d9b5d4f263a0f20e59f6c4",
+      "bytes": 3264
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/c1DistinctCartsCannotCommitMoreUnitsThanInitialStock__-17a97061-af1d-4b15-bced-202a27e564b6.json",
+      "sha256": "13b56ab27664332cfbae4cb0091a0e278b1fce66c9126f3890bec1b0756c037c",
+      "bytes": 8139
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/c2SameCartCommitsAtMostOnceWithoutServerError__-41dceef7-cf70-41d9-bb9a-42598af85fad.json",
+      "sha256": "580c568112c5ae47a978fd429cdf638aabecd093ac3542d8bc7f24a80c2f1a9c",
+      "bytes": 7474
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/c4AdminAbsoluteAssignmentAndCheckoutHaveSerializableOutcome__-43c27360-cc0e-47a0-a432-9a3685e39838.json",
+      "sha256": "26fd81e81b8fab875d985d449ff612b1ccb6065a230c406085bbc77ccd8dff4e",
+      "bytes": 5471
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/clearFailureAfterOrderSaveRollsBackAllDatabaseEffects__-aac20378-93d0-4e68-9992-2be324447142.json",
+      "sha256": "31773f68937132fbef432f7edb7ab9b0a37041e3c78f57558bc965293259e897",
+      "bytes": 5352
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/concurrentCancellationReleasesStockAtMostOnce__-2c1d8f43-74fe-49aa-8a2f-68be18fbd957.json",
+      "sha256": "3264faa94340a5bce0fc2d2d0be384ff16059daa4b1af68d83852f7dd4d825ce",
+      "bytes": 5612
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/holderContenderSkeletonUsesIndependentConnectionsAndBoundedRelease__-09568378-4f46-4f7e-adf5-2b54e922b679.json",
+      "sha256": "e432001daa44fe5354d045541ef387205697d7c4a9f4921e4891fdc9ee622333",
+      "bytes": 4209
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/observerKeepsOriginalProxiesAndDelegatesReadExactlyOnce__-69d17ac5-ef46-41c4-9bab-abab9c215634.json",
+      "sha256": "2df749c21aea7c09e3fcc78ff54243aa08d6aa2e87d41c1f5e8c319a36ea7ee7",
+      "bytes": 1256
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/repetition_10_of_45-4ccec72b-a967-4f0c-9888-31e1bdcf9d38.json",
+      "sha256": "f4243898d7880d0bd7b8ba2cdd1be4b84eba5dc168c6a1edd9536156f66156b6",
+      "bytes": 8092
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/repetition_11_of_45-c5c5be4d-03af-40ee-9c3a-c1066d224909.json",
+      "sha256": "c00571065db25c5ab6991544ffc33a9a6034a115696d1baa89c1060e03ac7442",
+      "bytes": 8092
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/repetition_12_of_45-f2a59385-9247-4fdd-85b2-bffa93e694e9.json",
+      "sha256": "2bf0780bd495b6ba58d55d52c313e4d57586733263f2bd10f4db0f09317c6af1",
+      "bytes": 8111
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/repetition_13_of_45-01cad618-2213-4d37-8e03-8b6715c76aa3.json",
+      "sha256": "49fddc6a355a17d4eaec871873990476e42c8f0e81a9d7e5a50bbc0063eace5f",
+      "bytes": 8092
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/repetition_14_of_45-af7f64a0-0422-4100-90ed-65cc82aa4f26.json",
+      "sha256": "46d0225fd3e93da2f2717999842a733b1339d3d97bab0968cac76411eabef504",
+      "bytes": 8092
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/repetition_15_of_45-fd692d62-c6ae-4752-ab3c-18e2859abadf.json",
+      "sha256": "0cd9124950d033244de60a45854fca3d8f3c0d54b25f36c35ec2e306903c3173",
+      "bytes": 8092
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/repetition_16_of_45-32732476-66a7-40c8-b4fa-8fa2710fb2c3.json",
+      "sha256": "a23ca4c82417c81945a2eb8c5809d538d7baffecbce5e0af66d424eae661d6ba",
+      "bytes": 8092
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/repetition_17_of_45-4642291a-f96e-4a80-a732-9c0003aad6e7.json",
+      "sha256": "dda5284e0634e83a35ad7e94d6b2bd794535c667a114ec783ae996c64fbeb34f",
+      "bytes": 8092
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/repetition_18_of_45-3b84876d-c77e-4504-a45b-df94968f8e40.json",
+      "sha256": "716d9186c8631daaed6325d824a404e54692fea505bb2646646a98a0d8b75325",
+      "bytes": 8092
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/repetition_19_of_45-469f7082-0fdc-4b60-8773-823719ea1916.json",
+      "sha256": "6b02daf7e731ad50185c5a68bf5bfa7562e09340d4c3a4648a6d45a35f4ae8ee",
+      "bytes": 8092
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/repetition_1_of_45-422c4a20-1a19-41b1-83b7-91d70cf2ce77.json",
+      "sha256": "36da434597c1d1a30d22384b4c5a0a7f6d2cae49a4cd0f66fbbfbc1f3d4d5284",
+      "bytes": 8092
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/repetition_20_of_45-c33b6c7e-9d3d-469f-9778-86c6030d8a6f.json",
+      "sha256": "b9a09f9d95d94004d20079a286b86896034442091f8cf2ea2b777982c4709204",
+      "bytes": 8092
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/repetition_21_of_45-e16b1015-56d9-4134-b3dc-690859f76b51.json",
+      "sha256": "87b415f1c6a6da883a651c28353f80c9c7dc7a15bc33389ecc6e27a06c223e5d",
+      "bytes": 8092
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/repetition_22_of_45-e7022f38-7624-4c09-9357-e86539d62ee6.json",
+      "sha256": "6fb1f19487ea209e557681b8a92f0b44b8472899c25dbd14a13f76ca7775346a",
+      "bytes": 8092
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/repetition_23_of_45-6a9e434c-0289-4120-94b3-6ebcd76b0604.json",
+      "sha256": "2b43c5e7e470a14f072dd09360a6bd1624dfa049e82d2d6e04f8b0a3cc0074f2",
+      "bytes": 8092
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/repetition_24_of_45-5ca626da-9f8e-4695-8e93-8fa691200197.json",
+      "sha256": "ffd2dfefbde34d88fd59fb77ddabeb1efa9711454e38bbdc36313eaea0639ad5",
+      "bytes": 8092
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/repetition_25_of_45-3b522b55-5ec6-46ff-8413-318840d1c3f0.json",
+      "sha256": "a1d735240f0bb8bbf86f5615466e3eabec80cca1caa5d94fc8da670490ae5518",
+      "bytes": 8117
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/repetition_26_of_45-51d6cdb6-1016-4b8d-a820-3a48c126af40.json",
+      "sha256": "6b7186322b437f9e78b517e519657ab3826c812052aae1e68e202ce7f3a1de20",
+      "bytes": 8092
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/repetition_27_of_45-29030ced-7d48-4bdf-8b54-ca0afd9cfec7.json",
+      "sha256": "da2f3c12429d8eb82eb5ba661ab3272feca4ef3f04342a4c2ba67f759ceee24c",
+      "bytes": 8092
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/repetition_28_of_45-f4ef643b-d0d1-4bc7-b0d8-298da4a81e02.json",
+      "sha256": "b1c9aef8fe1caf5d35200e0e5f3d5a7401435ec4dbf2f437af91d373d8d12ecf",
+      "bytes": 8092
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/repetition_29_of_45-ebd92a55-32dd-467b-9abe-a775a664b078.json",
+      "sha256": "30d90fa3a90642f5a9439c5f48d568fdc88baca5a35f1719f78c756a88d686bd",
+      "bytes": 8092
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/repetition_2_of_45-8d6bc367-3ad2-490c-8322-b645c47b8845.json",
+      "sha256": "44788733f054f9636788cd6136d1e4989f0950773d0266761a10277067e90588",
+      "bytes": 8092
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/repetition_30_of_45-43cffcf9-df5b-49ca-841a-65886da3d937.json",
+      "sha256": "aee3ec6f7f6d5ab7567b96eda7fb99ebf045ca2d46debcbc1822c74fb5addfe8",
+      "bytes": 8092
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/repetition_31_of_45-4cd9330b-7e6e-42d1-a61a-895ab0f5edc9.json",
+      "sha256": "cb2db64873c73c39bfb17f21c1ce9058033442e2f3b737dac4b2eb2e85ad2b9f",
+      "bytes": 8092
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/repetition_32_of_45-ad44cc9e-9baa-4a48-a288-193cb4ac71f1.json",
+      "sha256": "31f783414448eac237aa4ccd586a1fbe4845e63ae9924b45957222007f323b07",
+      "bytes": 8092
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/repetition_33_of_45-f24f9e54-600f-43a8-b72a-2a9b6cf50a55.json",
+      "sha256": "9df36ba89e88093a1a5897bb546afd59d77a300caa0fbaae82a282bbf243283b",
+      "bytes": 8092
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/repetition_34_of_45-875c9e2c-b9fd-4d92-9949-ad952707fcce.json",
+      "sha256": "6835e87fd0b06c7484ea65a643aebeae7060da1550828adc1a1d38e1ecfd0431",
+      "bytes": 8092
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/repetition_35_of_45-20a57291-8465-4bf4-bf44-e9a7c3c94fee.json",
+      "sha256": "806acf9b94b6be320878f69ca20e53c1604aedcf4eac7388a20212b9eeb4335d",
+      "bytes": 8092
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/repetition_36_of_45-f59ba7dd-734b-4515-bf70-01d5c78f04fc.json",
+      "sha256": "fecce7c431bcab4651a38db6b5d63bb4f55551ed541d88ceb0a4086e9c0941f3",
+      "bytes": 8092
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/repetition_37_of_45-0c1e7eb2-39e4-47aa-8368-604e60f47bc9.json",
+      "sha256": "9958fb8912f943393174e4672c65c1e26e3e06cf494345a631ac01761830349c",
+      "bytes": 8092
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/repetition_38_of_45-1a3bfc94-6d74-42bc-a559-a33cac26d4f6.json",
+      "sha256": "c783775af120c171f5c74b7181328cb3d4f58f6685e2c6a1f0b6aab7600e7452",
+      "bytes": 8092
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/repetition_39_of_45-64863c16-278f-4119-8447-18ce3e2db0c8.json",
+      "sha256": "19958fb26198f16d9bcae34b02efcc2a364cee05003a2964db3c4f1c0a409b94",
+      "bytes": 8092
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/repetition_3_of_45-d7ecf265-1a15-4f43-aa54-8cc2b34adb88.json",
+      "sha256": "234aa05a69ac098eaa13ed7335463d687cc5c0a6acc734d4c68b8cad374ac989",
+      "bytes": 8110
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/repetition_40_of_45-407e71b2-c669-4fc5-9bbb-aa7e1b5d0884.json",
+      "sha256": "4a56d65755bfc9c1cd7500feb80debbd9e012be8eaa127f225671a6760d32e45",
+      "bytes": 8092
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/repetition_41_of_45-78df3cbd-2c73-4745-8df7-ea143024947e.json",
+      "sha256": "6a83eee63d56691b926968ba1662445e787a31e54cb87eb00d3f77475e9598e0",
+      "bytes": 8092
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/repetition_42_of_45-67063c1d-2f77-4146-82ed-d3e83b824022.json",
+      "sha256": "f9fcf90c6d7f5a047763be43d21591ac53f07c9ba23698adf353fad7cb710b6a",
+      "bytes": 8092
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/repetition_43_of_45-2ed8aab3-dade-460b-b115-8a7ca327d2f5.json",
+      "sha256": "673ee0cbf94331d5e0edcb28c86a3cb7119779a9732de51784a0b754e66dd92d",
+      "bytes": 8092
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/repetition_44_of_45-679c9187-67e3-477a-9529-4317cb7a6f3b.json",
+      "sha256": "fec5da37a11113b003635408c87c3a3b265cb88aeea61f1f30466c81dc3f927d",
+      "bytes": 8092
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/repetition_45_of_45-3cee8dd7-4e32-4dfc-b436-fc62949c8a43.json",
+      "sha256": "fb139e753266d4ddac7312fe5f6decd2fae2495f73862a5449e3c6d2a979e364",
+      "bytes": 8092
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/repetition_4_of_45-acf4ee33-de6b-4e4d-a459-114813551ab8.json",
+      "sha256": "e66537a0144fe94158c11d3d2d0fcba4873b84bf5b3d1533780aa3b1685546d9",
+      "bytes": 8104
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/repetition_5_of_45-70037961-9e37-4c47-aa94-068f152c027c.json",
+      "sha256": "946fb343bc0df4683fc40073e8ddac15ca98c37ec198419bf2ac9eb8d49652be",
+      "bytes": 8092
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/repetition_6_of_45-5bb77d84-ab0b-4730-8fcb-913ca19f11e3.json",
+      "sha256": "135ada6fd9833a207c067581b9826be6203a716811649026e8a36db7c89ae891",
+      "bytes": 8091
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/repetition_7_of_45-ecdc75c4-3697-4193-944f-74f03ab830e8.json",
+      "sha256": "559cac49389b49ad06d0647e117dec2f34999c9ce0e805f0230ef1d69aa6ec05",
+      "bytes": 8091
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/repetition_8_of_45-503e232b-3dfa-4336-9ee8-a31b185b64a1.json",
+      "sha256": "ce0087279cff3a06c06e140c00b61cbc74a46b43e92042c678a948705e8b7152",
+      "bytes": 8091
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/repetition_9_of_45-c5658f09-f4ec-4d1f-8c08-2c90fd2e98ff.json",
+      "sha256": "e56e68a32b13bde35e16dd43ab4592232999287a419b862f2de36aaa169069c6",
+      "bytes": 8091
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/reversedMultiFoodCartsHaveConsistentStockAndNoDeadlock__-bcbfb91c-5c71-4bd8-9182-aee41d1f1fb2.json",
+      "sha256": "9d7f5cb8e88b5bbc90160f16c124d7a29936f1c852371d587c08d3d20e70bea8",
+      "bytes": 8547
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/D-CONTEXT-ISOLATION.json",
+      "sha256": "7ecacbd4a604889f7c27a8367d6b35d81982e24101b26e2156a1d9f1c7a916e0",
+      "bytes": 246
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/D-INFRA-ANONYMOUS-03b7b171-91b8-488b-9b39-84334cc0b0c4.json",
+      "sha256": "73311964a63cc3fd13d7200e972dc09bd07fbdb9f12e158cef6d974cd91b306d",
+      "bytes": 618
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/D-INFRA-ANONYMOUS-df97e078-43a1-4a8a-a459-978ce8e0e9ec.json",
+      "sha256": "83932a64c23d48195aa01c32baf9e74683a94efb868c9e9df3ccf578191e8673",
+      "bytes": 624
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/D-INVALID-INVALID-7aa0aea1-d4ea-4bbe-9448-8620e873d49a.json",
+      "sha256": "2223612416ac126a8849e2d1e3fa0ab369989001b37440373a1c09f4e7fb4295",
+      "bytes": 574
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/D-INVALID-INVALID-7ec296f2-0a42-4b4c-a68c-884d5b18769d.json",
+      "sha256": "a20b91349dbdfa2666a150fe791ca1b9a72867a277bb0b0605d8383017170324",
+      "bytes": 573
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/D-INVALID-INVALID-d354e27a-ca13-43b0-aaff-84abd4d0cf9a.json",
+      "sha256": "ee55524fba934183598c88a0e46897dc04074d72e647410e71c648e5f5845c40",
+      "bytes": 586
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/D-UNLISTED-ADMIN-c8390d29-de61-4a61-8f40-7955b3a3043a.json",
+      "sha256": "8074eef23b0f62049b44faee24cf66e23958160995084412dc46bdb6ce3dac7d",
+      "bytes": 585
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/D-UNLISTED-ANONYMOUS-5413b2a8-fad3-42e2-a01e-1f959ec04e07.json",
+      "sha256": "ffbd77755494c3c71951be3fae755317c4d8378b4712a7d8cde4dab10b6531d3",
+      "bytes": 589
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/D-UNLISTED-CUSTOMER-6451e453-a534-490d-8517-46ec97eb3db3.json",
+      "sha256": "cd1a44c09115c9df5ce93db6b7008d99bebe211191f8daba201fcd9061419662",
+      "bytes": 588
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/D-UNLISTED-EMPLOYEE-e92b5953-cf97-44c1-b21b-8649080b2d7e.json",
+      "sha256": "037166164dcd60773d340e27fd24217364459a2741be9615307e38f4b62a699a",
+      "bytes": 588
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC01-ADMIN-64ded6b2-cfa2-4fd5-8b4a-6068b8bc0b76.json",
+      "sha256": "ccbc5f06267ddc67ef39d8fb617d82b6d358d1b347fc059c5c0c843feac15dbc",
+      "bytes": 576
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC01-ANONYMOUS-23e8a2ca-375d-4217-b834-ca61d6df2ca2.json",
+      "sha256": "a77191231ae514e9e9234d76f1af1869be5af1657272995ea1b221b244792f76",
+      "bytes": 580
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC01-CUSTOMER-cd8c8fb6-ba08-4248-86f2-da8f781c9a62.json",
+      "sha256": "cfdcae681ba5795248971e7a3bee7fee29fbf01176d7b2cb60341f44df298656",
+      "bytes": 579
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC01-EMPLOYEE-2455d3db-1040-4cca-a809-8953befcb36e.json",
+      "sha256": "d528727a99a2d89608bb79a417c8cb7c5f0296f928fbd39901940b2902f4014f",
+      "bytes": 579
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC02-ADMIN-d8d7b3ab-5b38-4dee-9a88-b258934926ef.json",
+      "sha256": "c165c036607d9f3c91faab7b5412be264ae3ec55073c1a470a197395b5a47193",
+      "bytes": 573
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC02-ANONYMOUS-50e9fed9-75ba-4794-85ea-a8b539eb70ed.json",
+      "sha256": "91dfa14c3bc009044703de42345a5de12522cb5ebaf3daa58732ecb468875357",
+      "bytes": 577
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC02-CUSTOMER-07b87619-ce7e-4688-b933-57f0021cc141.json",
+      "sha256": "4706cbcbfc697d64289bf29da2765d6f7f38177b70eec1aca28cb22f3aefbf28",
+      "bytes": 576
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC02-EMPLOYEE-0f92608f-08ab-40c2-8905-73682f4c8c33.json",
+      "sha256": "40876dd67aee7252fe274e4e3a6b50c10ca0f2bc46e01e6beabb295e17c748b5",
+      "bytes": 576
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC03-ADMIN-48c6a27d-cd15-46bf-889e-d9f61351621d.json",
+      "sha256": "1d51b8c4e99998087461e43ccd67032a4f578056e966f390bf3f7c6084212a3d",
+      "bytes": 605
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC03-ANONYMOUS-d952ad4a-f1aa-484f-8fe0-e6cbd1192525.json",
+      "sha256": "e61481dc1e364684ac3a4eeacf19986bfc136eb157e2257568d3895eff2bb44e",
+      "bytes": 609
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC03-CUSTOMER-d7a95833-2e2e-48bd-9d98-683406bad32f.json",
+      "sha256": "f6a7c4eb0519f6c920aa9c9f5061dcd52e33014a0d31c5a645a126ab5d090b24",
+      "bytes": 608
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC03-EMPLOYEE-0e7bedd1-e407-4ac3-83cb-e15d8ba53716.json",
+      "sha256": "e3a5a5f1f867903d1b1f8b30e32246f5543a82af25b3071dbd438d06f887608b",
+      "bytes": 608
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC04-ADMIN-d38883e1-d20d-4916-879d-d815f0384df1.json",
+      "sha256": "b0f8e963db511a61a8b9a213c67f040a6c3411f43a9254dceeac898579080dcc",
+      "bytes": 607
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC04-ANONYMOUS-e38149f1-91cd-4ce0-b39a-21a4eeabf2e4.json",
+      "sha256": "4b2da3df06977ad75f4f5bf80eb87f8f4cec2f4e37b3f2c594009fb3cad1b8dd",
+      "bytes": 611
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC04-CUSTOMER-eadc2ecc-ea43-4ea8-923d-3d93b6921d56.json",
+      "sha256": "7fdbe7a86d27f145227cac3b5dda144c73f37b2335ecddd9ee109191def6e387",
+      "bytes": 610
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC04-EMPLOYEE-50aa134a-6c2b-42d1-9509-ef1641a7e283.json",
+      "sha256": "80acbf8709b8a6ed6922ded8cbf3d829e7a7cc614785c3460a9447312b526f17",
+      "bytes": 610
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC05-ADMIN-7956d797-1696-4c8b-ba71-842bbc3fd7cb.json",
+      "sha256": "e2a6046583b8cf48a80af56e3918a7aec65ecd5479711703c9e76a7b0c8d53ad",
+      "bytes": 621
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC05-ANONYMOUS-3b921121-5480-4d8c-bb33-d3a1e4568424.json",
+      "sha256": "870a85174d84a63e0507d74cae480f85fe36769f5e3ab4968fa6cd0c565b168c",
+      "bytes": 625
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC05-CUSTOMER-a4bb1cfa-ff1f-4f70-b3d7-f74b24612a1f.json",
+      "sha256": "9caf279db9b7cdd81fc8feee6205d39e8b0284a3f5a18789d9f7340fe51ca061",
+      "bytes": 624
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC05-EMPLOYEE-9f3004f5-e6d8-434f-8ffe-dbe046136568.json",
+      "sha256": "ac7bda38547aa40e03b3a2d5b9783099a92febd5e8c53d7346357c89679e0361",
+      "bytes": 624
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC06-ADMIN-a60804ab-d356-45ed-86af-424e4bee079f.json",
+      "sha256": "fb5db4eb847e8241ecee8ebc6e6ab8058f6025068ddb513302525e330e143f89",
+      "bytes": 606
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC06-ANONYMOUS-64f2c1be-864c-4fac-84e9-5ea5a3fef18a.json",
+      "sha256": "38d2e6644e1c340f30c67687a04a072c7a3f1bed0d221973225e3da144655daa",
+      "bytes": 572
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC06-CUSTOMER-afa8f5b4-f172-4299-9cf2-f6edcbf72c8a.json",
+      "sha256": "85f46bb699afee8d2009dcd28dd08aa30bd3a0a4c78e079d2e3896e511e57fe4",
+      "bytes": 571
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC06-EMPLOYEE-ca9ba05c-41d4-468c-8ac3-a10d6bd0aa33.json",
+      "sha256": "711367de85634234b993c92b592676116cbd460eacdc6a1c00a48ab0ed1ac3ea",
+      "bytes": 571
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC07-ADMIN-bd050c2b-6ad4-4805-a050-d61430b8663c.json",
+      "sha256": "ef8645aa4c970f19e4405a400e3510163f592f21b861010cc4df4fe6845b5a35",
+      "bytes": 607
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC07-ANONYMOUS-b4d6e820-5818-47fa-9456-bbb9589b2f72.json",
+      "sha256": "e0ce9240d5e0b210f9684168f854a2b321a4c368efbd0bdba04398342d51bd4d",
+      "bytes": 573
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC07-CUSTOMER-f5a5f0a6-2e8e-43e4-81f1-7758c3560745.json",
+      "sha256": "681cfad35bfa1810203ae4f6a0c0ebe34e4180e52d683a209ddc83ff74539920",
+      "bytes": 572
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC07-EMPLOYEE-36bd181f-282b-4f03-92f8-46318a9d29bb.json",
+      "sha256": "3c8a9aefc682a8c19ef1ec2a64557e40981112b33e3a327a4c24e5024e809916",
+      "bytes": 572
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC08-ADMIN-54010b8e-91b6-4859-a2d2-3ce519bbc0ba.json",
+      "sha256": "399747349aecd6b37cc450d439bae3380732bdc372942b1ee7d6f96885f4676f",
+      "bytes": 610
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC08-ANONYMOUS-47e97128-5a5b-482d-beb4-f79c0d4d8228.json",
+      "sha256": "35569e73cf94ccaaecab890c15c6a909336fcf02df206e4c48a19b8a9753bd88",
+      "bytes": 576
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC08-CUSTOMER-2388b116-5d70-4e4f-9049-cf561785373d.json",
+      "sha256": "a5f886e496abfa72c37d8aeab8ec3846cfba9b5c345fdfcab1ca4eb973cc005e",
+      "bytes": 575
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC08-EMPLOYEE-b1705bf8-4ba7-4e97-9c15-1f05fb13b69f.json",
+      "sha256": "1b6ad6d9ea73da15f6e2b25d2e6d226ad012081003275ab1cfe63d0a7d5a55c0",
+      "bytes": 575
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC09-ADMIN-7ac6fc9b-e4a4-4c4e-b3c8-7dd4509340f7.json",
+      "sha256": "c535746edca1223c8c2f55da8e832cf28c0ea18bf7f9d2ff97069ba5ee43fb9d",
+      "bytes": 566
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC09-ANONYMOUS-f2749907-c63f-453d-922c-653c7530f3aa.json",
+      "sha256": "9a11091cafdba097ed1e756a97b55934f135ef398bd24b2291cea510bb8d4255",
+      "bytes": 570
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC09-CUSTOMER-936d9502-80cc-460f-8b54-487580bffd48.json",
+      "sha256": "df8998d3f4967fb6ee9ca89ef08d28a7da4dd207ecd17bf4aed7b67c4dab8794",
+      "bytes": 607
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC09-EMPLOYEE-a60bee97-00a8-4140-99b4-1300f9918b8b.json",
+      "sha256": "a875c67db94962ad5f937841e3e26f3dafa39ee77e2321e2baa36d3aec9d05ec",
+      "bytes": 569
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC10-ADMIN-2e75b567-0827-44c8-9bee-1adb4e5b5e00.json",
+      "sha256": "a11b3a8f772fc62015d9274b60af03410633124916b845fa6174bbe9f06548ba",
+      "bytes": 573
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC10-ANONYMOUS-2074381d-06f4-4255-a2bc-7d0a801d3144.json",
+      "sha256": "8299fc661c8880a9b5b8c08be94ba919079e75f86432b5d914148b7514d3d810",
+      "bytes": 577
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC10-CUSTOMER-f2760f61-cbbf-4e89-9fbf-9d5bac06ee11.json",
+      "sha256": "1cf3329f0a0f37365ab9d0673632c686813d9975d767550fcccbb7a5efe0096e",
+      "bytes": 614
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC10-EMPLOYEE-29a3b46e-a440-4b64-bfd5-6b2a95967038.json",
+      "sha256": "a336ff2857a014d6be0fdf6189b75edd0d63dba9f66c1b9f455c507f0c91d7b4",
+      "bytes": 576
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC11-ADMIN-077eaff3-bbd0-4e03-a539-e97b8f6c3655.json",
+      "sha256": "f82473d68c9a802d1e98efee2eea2e233f8bf61716ad8256e7f2750d38fcdfc7",
+      "bytes": 574
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC11-ANONYMOUS-1283ce7a-4bed-4c59-a137-d4b60a8c7e09.json",
+      "sha256": "9f7c97e5078b7be8764a56078f47d9a26f4987be7bb674580cef4abdb7c0adce",
+      "bytes": 578
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC11-CUSTOMER-123a0f9e-f2f2-4f52-8056-de8ee6c75ba0.json",
+      "sha256": "47c7f42e8de864e310073d72c9f10cb97fdcd07949d533489703c25a468f7d00",
+      "bytes": 615
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC11-EMPLOYEE-b6fa2bc0-7d79-4d8f-a7c5-e2a0e620fb44.json",
+      "sha256": "5e506f7a1614dcfbbdf10baebba224707cbee33c729c7f6e919bd52decd7caa5",
+      "bytes": 577
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC12-ADMIN-3441ca4b-becd-4e50-9005-52ada8064cb3.json",
+      "sha256": "b35d888dff04aef232c41ffbb7d254efaec99ce5b2b96659bb486857bad669bb",
+      "bytes": 577
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC12-ANONYMOUS-ba3f7782-4400-4fd1-b16e-7cdf29f0952a.json",
+      "sha256": "418eb832715dc4bdfb6156db0b7511ccb130eb8ee5980963b31a04ba6275d660",
+      "bytes": 581
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC12-CUSTOMER-b10841b5-31f3-4706-8415-727a65c502ab.json",
+      "sha256": "3dcd0ccbb2f69de5ed21d8802455b33aec159281d5ec5e39d90bf8ab63531213",
+      "bytes": 618
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC12-EMPLOYEE-eb1fd723-f58b-4a6b-a7d0-cbc99a73abf3.json",
+      "sha256": "89507f02656237e92ceb6e0aa6d19ce6ffa222a29f9973acddbade14bf69cb6c",
+      "bytes": 580
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC13-ADMIN-3b88f6ec-410d-48a9-a4a1-10746936faa3.json",
+      "sha256": "0a1de8e8a7141b0756aa4a164902a6d73b8a5e21d3412fc84e21822aeecd9452",
+      "bytes": 569
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC13-ANONYMOUS-a9c88454-447a-4383-bcf6-fa578145c6b6.json",
+      "sha256": "f1b142cbf0e470c8c0fbe97ffb309d956a78486e7f5980adb609a08d343126b8",
+      "bytes": 573
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC13-CUSTOMER-c81846de-234b-46df-a591-b6528a84ef70.json",
+      "sha256": "fd251df91e00d1c350711623ac1c6b6ac40c20ab1a18d6ce15c33c1154f95e3f",
+      "bytes": 572
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC13-EMPLOYEE-89c2ce99-0a7f-4fe2-8927-74dfd294abeb.json",
+      "sha256": "6caa77d4964402a6e23a438308fac5c254378d9d637aff9b4646d6b7b85acef8",
+      "bytes": 572
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC14-ADMIN-c2310880-7cda-42bc-9ac8-874911f81d8a.json",
+      "sha256": "37de6bedb2e4c8e57c31684666f07449170b9943f5adcb1fd7e6de09c59a9320",
+      "bytes": 573
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC14-ANONYMOUS-dff7b9ff-4e6b-469c-b8be-0b1c3f9ceda3.json",
+      "sha256": "9fb2f0c3fe6ad3f2fd26d5100221e524c9e0f79ecc2f57010d5595353266d3c7",
+      "bytes": 577
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC14-CUSTOMER-6623340d-4c06-428c-a1a1-c8b306601e25.json",
+      "sha256": "6ed11a9ab8ae3f8fc4fcaedc7222e253ff16f8567856745fadb387ba6034c723",
+      "bytes": 576
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC14-EMPLOYEE-9c498f94-c5a4-4d59-8e42-f99c00458dc4.json",
+      "sha256": "f6ff8fe717bd603908a9cd2e8a658502cd07b55ee8dc1961b215369e7f6dc982",
+      "bytes": 576
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC15-ADMIN-42bcc63a-1901-4ca0-85fd-72599788d0db.json",
+      "sha256": "898143fc5f9e4f5aa15456bc2df9e3d27f0507d9d090642bdcce4269404f81b7",
+      "bytes": 576
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC15-ANONYMOUS-b7159cc8-8a34-4f55-bd3b-17159efee43a.json",
+      "sha256": "608a927e28f19517725675f61ef23ce0935be4ca62a0e1296bc5fe3485bcf87c",
+      "bytes": 580
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC15-CUSTOMER-f00b4dfa-b00d-412c-bf37-60f845585802.json",
+      "sha256": "f2b890665cf03913c8ecbc827062b0eac300874b665e6df4af2d54564d568610",
+      "bytes": 579
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC15-EMPLOYEE-521fc61b-5294-4f0d-bc95-328613244013.json",
+      "sha256": "666cf1fa0d97d070d48da2bf45cd1a682c4d361beb1f31d59bc6c512ad46bf22",
+      "bytes": 579
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC16-ADMIN-7fa5ff76-0bbd-4098-acc3-ca4c29ad39c1.json",
+      "sha256": "48dadae4cd0c8be36c8e247874b104469004f961eca7ca1b58c377ced05aed68",
+      "bytes": 582
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC16-ANONYMOUS-1c559bcf-2576-4801-8aac-a444f411df3f.json",
+      "sha256": "2ffca75595fbb27493e7e9c74c03e8195438287a810109df98713e4ec9a54146",
+      "bytes": 586
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC16-CUSTOMER-0e71f7af-d94f-4357-b58c-7e9a71d79991.json",
+      "sha256": "c2a9c16891009e49fe3a6b174630ab74de28ba850da77532ec185617cabac43a",
+      "bytes": 585
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC16-EMPLOYEE-eabe19fe-0ab9-4974-81a5-4a50e7502a50.json",
+      "sha256": "f22062a8fc3d004e45117a520706b24328e7c102d75a8082d74c4efe55aef678",
+      "bytes": 585
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC17-ADMIN-decf3870-969e-403b-8c93-31dee7674955.json",
+      "sha256": "459bef163a92d074c734b3e864cc77913d65f765172ce12fc75e8de5b14017b2",
+      "bytes": 580
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC17-ANONYMOUS-f6d1d27d-eb66-43bd-8f12-9a9e2d5aa85c.json",
+      "sha256": "cf74502fcd7da263e3421472c5b562013572bf2079a80a19e3ba1e51ac53629e",
+      "bytes": 584
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC17-CUSTOMER-ddc8a81b-4c88-4e00-82fb-cbf9bf57034e.json",
+      "sha256": "e1262e7b60777cb7637bd6dd2c6cea39c1404317987778fc3bd0d353117fbc6e",
+      "bytes": 583
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC17-EMPLOYEE-3d1f0d69-b4d8-4c9a-a29f-371aa1d3e90b.json",
+      "sha256": "3d019daf206a4e5461653a475c2a1f99f9d09b3d7838fa8eb928644225138f7d",
+      "bytes": 583
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC18-ADMIN-fe3c0c42-4b09-4847-8bc3-6454cb455b1c.json",
+      "sha256": "06ecdc42582e7b60a70bcf7ebb92802606bdf8c1484022269b46554ad5d4da69",
+      "bytes": 568
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC18-ANONYMOUS-52cfb736-9c53-4e1f-b87d-b4e5a6919c8b.json",
+      "sha256": "03b0dba0895073003d7f3cd14d0462c94cc33dd0048aef1ddfd82ec948ed6d5a",
+      "bytes": 572
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC18-CUSTOMER-53880ab0-98ad-4f45-b151-e73d71cdf14c.json",
+      "sha256": "1490d3340d3003793ed581350b9a492e50a27301eaabf87b34159f5405feedb3",
+      "bytes": 571
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC18-EMPLOYEE-0b268838-6911-485c-988a-fafb68352b2b.json",
+      "sha256": "90af96205cfd41f718022c9e663c39bbb83d07ca3e1374dbcd2c3af2244d1cf6",
+      "bytes": 571
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/CART-3441f127-8721-4457-bf7e-d5411f174d23.json",
+      "sha256": "1d6884de82bb35b9c5b4b705658e14b61463d35200aa3a9e15ce8d64ea084d04",
+      "bytes": 1322
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/FOOD-5db392aa-061e-4060-8117-7c5df4d95789.json",
+      "sha256": "7b5aae7587117abc65a2ba13f688f9bc4a4e7869440b2ca5244c7da67bbb45b0",
+      "bytes": 1640
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/ORDER-481d6e54-2b24-44a4-b753-4d7165d55044.json",
+      "sha256": "4beb805769ca32d9b6bd2d9f2651897576636d17ffff5f3a657320c229e4eeeb",
+      "bytes": 2038
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/food-batch-explain-1eaba912-d44a-4eb1-b4df-b94b5f89ae95.json",
+      "sha256": "3942b302f530d4cbd84a186b7b7d7103a6b07eb172e63f8e9a5c6069037b7c77",
+      "bytes": 977
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/reports/command.json",
+      "sha256": "dbd76013e64247cce9688d7fb39e7538bffa0ab36985b4bb89bcf1766cdf6fc1",
+      "bytes": 806
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/reports/maven-console.log",
+      "sha256": "a287807f1f6342cfd61d38017c7f563010150673f234aec664238efc74ad1b38",
+      "bytes": 196737
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/reports/run.json",
+      "sha256": "d5fd4a227aa9886660a0edee69ee4dea81918db8239bcf66b1939dccf6b4cb85",
+      "bytes": 873
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/reports/surefire-reports/TEST-org.example.AdaptersTest.xml",
+      "sha256": "e8e10d44624be78ba0442e85af5d30b59fc749a4369a3cc379996f2ed9a3312c",
+      "bytes": 34039
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/reports/surefire-reports/TEST-org.example.ArchitectureTest.xml",
+      "sha256": "1bd6c5f1623982930fbdcc0c2b15afaecb21745c34b43f8073bcc57d48bba814",
+      "bytes": 34318
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/reports/surefire-reports/TEST-org.example.AuthIntegrationTest.xml",
+      "sha256": "ab5bda32de8e03d764830215422e26b73d759e9826b49eaa5df9797c65710db0",
+      "bytes": 70708
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/reports/surefire-reports/TEST-org.example.AuthWebAndServiceTest.xml",
+      "sha256": "edbd7d78d8cf4b5c1fd5ca8c64eefde38b55b742cc342f5c78824a2514fb29bd",
+      "bytes": 61314
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/reports/surefire-reports/TEST-org.example.DatabaseDesignTests.xml",
+      "sha256": "2e50cd292522cccd2d432aa26cbcdbe1d9c2ef73f490442bb28b0d8a7c3a91b7",
+      "bytes": 36405
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/reports/surefire-reports/TEST-org.example.FailClosedAuthorizationTest.xml",
+      "sha256": "3f5c9384169921bde614f97d7dadcab43431857d9bfdf114170c4966a44c546c",
+      "bytes": 47801
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/reports/surefire-reports/TEST-org.example.FoodBatchStockTest.xml",
+      "sha256": "949e3063432e5fb19bc81c81dbfec8bde6b503ce69ead5ae9d30aa3f65f783e8",
+      "bytes": 34630
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/reports/surefire-reports/TEST-org.example.FoodCartSecurityTest.xml",
+      "sha256": "8b3d32b6b5ed3feffe337a70ca0e5141dff807ab8c350d030f13d6f94fe17b39",
+      "bytes": 37038
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/reports/surefire-reports/TEST-org.example.FoodServiceTest.xml",
+      "sha256": "c3cbcf4a42bdf3e84506ff7db856481e4859d42b725094b6c928226aae40f0c0",
+      "bytes": 35043
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/reports/surefire-reports/TEST-org.example.LoginIpFilterTest.xml",
+      "sha256": "839e53f0b2fa7210c543c6a6d2e2fceee9c2f3f38072804c9a05b0dd03501aa5",
+      "bytes": 33963
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/reports/surefire-reports/TEST-org.example.OrderConcurrencyIntegrationTest.xml",
+      "sha256": "48880c5d11448d1efa6720534fdadc372da72d91d7bf3608767d8b51c4951bac",
+      "bytes": 111547
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/reports/surefire-reports/TEST-org.example.OrderIntegrationTest.xml",
+      "sha256": "25820ab7c1c566e93ec5b2989c37d0875ff172c6f4272f802b29f09bd25fe3db",
+      "bytes": 42245
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/reports/surefire-reports/TEST-org.example.OrderMutationBatchTest.xml",
+      "sha256": "1b7c48a8a769bb511ef857212593709e13b261aadbed0a3f1792e4f13ac2206e",
+      "bytes": 34247
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/reports/surefire-reports/TEST-org.example.OrderQueryCountIntegrationTest.xml",
+      "sha256": "d7c22fa5e290b3b4817d08e676d6c876a6c8f626819fee7f1bdb200e82a20e3a",
+      "bytes": 74615
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/reports/surefire-reports/TEST-org.example.OrderServiceTest.xml",
+      "sha256": "61990c1c4927c778c3962f2736cb4731289da256d0fd4b5b93ffb2082971fc45",
+      "bytes": 35429
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/reports/surefire-reports/TEST-org.example.OrderWebTest.xml",
+      "sha256": "a293b57aaa9614b214fe2994c55f051844b5c8b70f37b40647e0dc5d17c33074",
+      "bytes": 37298
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/reports/surefire-reports/TEST-org.example.RateLimiterTest.xml",
+      "sha256": "3762401b74492f34e2e68c05f202b3663358874815ba0eb57dcbdf3075de5747",
+      "bytes": 34038
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/reports/surefire-reports/TEST-org.example.RepositoryNowaitIntegrationTest.xml",
+      "sha256": "07771e160c7202319330d2123ac4fc26c0806b395b5a1f58d3ef320c95ce0f82",
+      "bytes": 43178
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/reports/surefire-reports/TEST-org.example.repository.MySqlAccountRepositoryTest.xml",
+      "sha256": "4e75e08671623d81fafd3264b6f04b5831019c70869ead908c006abaa41c9ec7",
+      "bytes": 35127
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/reports/surefire-reports/TEST-org.example.repository.RepositoryExceptionTest.xml",
+      "sha256": "9bd4109af9e4bb670e854f2c9877a82635a2fe2433f1121e89d3dc251ffe80e4",
+      "bytes": 33679
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/reports/surefire-reports/TEST-org.example.service.AuthServiceExceptionMappingTest.xml",
+      "sha256": "a2a9f44339da637cf4f5f271a4fd17fe90ffccff1adc4641176ee453e488936f",
+      "bytes": 34717
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/reports/surefire-reports/org.example.AdaptersTest.txt",
+      "sha256": "31385b9c196e6b01e991945d78f5cf54e48e5d781d52d71d3028d4a6ea010dce",
+      "bytes": 298
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/reports/surefire-reports/org.example.ArchitectureTest.txt",
+      "sha256": "1e72f2649cced4cc7e7e5936fe7207e836b18c963933ac358eee7a6bd1370ad2",
+      "bytes": 306
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/reports/surefire-reports/org.example.AuthIntegrationTest.txt",
+      "sha256": "fbc61964d1d14960d8a711d84f386f5c5019a1960a239ed0a5c0dc7be1ff09e0",
+      "bytes": 312
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/reports/surefire-reports/org.example.AuthWebAndServiceTest.txt",
+      "sha256": "f1b1a317977265a1317261373934bac545ad62ff66c60b48522cbfd57a565514",
+      "bytes": 317
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/reports/surefire-reports/org.example.DatabaseDesignTests.txt",
+      "sha256": "600e7ee35609f1793050e07232fd299622de3c959dc6e87d51f2a146f046f044",
+      "bytes": 313
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/reports/surefire-reports/org.example.FailClosedAuthorizationTest.txt",
+      "sha256": "3e6ad82cf2a540539bd2e27ef1c3306d64b84c7eb5e33b9c106ac03112e23d49",
+      "bytes": 329
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/reports/surefire-reports/org.example.FoodBatchStockTest.txt",
+      "sha256": "32f5ab197f0bac646dedb78159236ad6682a1429e296a9e62f60d3343450f846",
+      "bytes": 310
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/reports/surefire-reports/org.example.FoodCartSecurityTest.txt",
+      "sha256": "a499ed618ecacc73ab671dfc988ac5808a5938f8032f4fbcdb84b66116d7b051",
+      "bytes": 314
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/reports/surefire-reports/org.example.FoodServiceTest.txt",
+      "sha256": "51fd4062ce21c2013946c8f22e36cdb10189da70003d9238ea075255eefd0172",
+      "bytes": 305
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/reports/surefire-reports/org.example.LoginIpFilterTest.txt",
+      "sha256": "b51386ba3b75d97ccbc8d63ac49ff82b8ff5c8767674e0f428a8ff1a5b978805",
+      "bytes": 308
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/reports/surefire-reports/org.example.OrderConcurrencyIntegrationTest.txt",
+      "sha256": "6d6c4214d63966895787f41b4435f73f733eaee42a43f56493cbd0a37e92dbf9",
+      "bytes": 337
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/reports/surefire-reports/org.example.OrderIntegrationTest.txt",
+      "sha256": "88f0c5295db3a206502d5dd026049935a212dc2645415aaf03eb332482d83663",
+      "bytes": 315
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/reports/surefire-reports/org.example.OrderMutationBatchTest.txt",
+      "sha256": "a8c95ef06a16d510fabc81092303044407b6f84111fcabac618ffe90622c2be7",
+      "bytes": 318
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/reports/surefire-reports/org.example.OrderQueryCountIntegrationTest.txt",
+      "sha256": "6e05056b705875a854e194f7cf1e49720f672031b652c44a7b79bda7e8519d24",
+      "bytes": 334
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/reports/surefire-reports/org.example.OrderServiceTest.txt",
+      "sha256": "5c87f26a1b01aa264d0566253c9d6f50ef0ab049f85ba2e1c8d1586a4b6c3b8e",
+      "bytes": 307
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/reports/surefire-reports/org.example.OrderWebTest.txt",
+      "sha256": "68f7e293be46ee1edcbf6db3cdbe09f917a2ee92ae3244613377e87c96dc868f",
+      "bytes": 299
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/reports/surefire-reports/org.example.RateLimiterTest.txt",
+      "sha256": "5fa369fdc9753d7fcafa1edd4c5e7fd25daead05d8b32f1a35677718d300b275",
+      "bytes": 304
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/reports/surefire-reports/org.example.RepositoryNowaitIntegrationTest.txt",
+      "sha256": "05eac36715e5f5c27691c79d0ef5375c4be1c150720863fd279ecb94ab46ef78",
+      "bytes": 336
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/reports/surefire-reports/org.example.repository.MySqlAccountRepositoryTest.txt",
+      "sha256": "a0dbb210d9cd9a5eaa40637f446a2c3f392c3194b959ed3ac5981d4d0e4d331b",
+      "bytes": 348
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/reports/surefire-reports/org.example.repository.RepositoryExceptionTest.txt",
+      "sha256": "dd0195fb894147d5547b7c937aa92338b40e7aee0ab424dca99d5dbebf7f24b6",
+      "bytes": 342
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/reports/surefire-reports/org.example.service.AuthServiceExceptionMappingTest.txt",
+      "sha256": "9e5d740312180bdc32bb4e0efafe0b6cfe8c0d177638e66643a29227d84454a4",
+      "bytes": 352
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/review/REVIEWER_CHECKLIST.md",
+      "sha256": "d9f60762db6506471bea3fe6a406f1d4a6a96a8b53f058c2708a2c9708e5178e",
+      "bytes": 1343
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/review/g5-06-closure.json",
+      "sha256": "a61aa647c1446a9c445d13a4b1f6523b0df31a24df951e68a52e1f7e6e7b4f93",
+      "bytes": 926
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/review/task-results.json",
+      "sha256": "8b3080a94dbff4a2c7cd1375a0b8001801def5dceb0f9e03f327e182dd5581b8",
+      "bytes": 1009
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/source/ancestry.json",
+      "sha256": "cda59962e946b3a298b186bc78e618bcfdedc9165f81e55caad77c8b2ee4b8a1",
+      "bytes": 66
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/source/authority/03_ARCHITECTURE_DECISIONS.md",
+      "sha256": "4050dafb6d5de796f75b6373903e8edcbaf1920115700bfa020aebbc27ab3a7e",
+      "bytes": 63877
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/source/authority/06_OPEN_DECISION_REGISTER.md",
+      "sha256": "97b70ff16f8aff558e500aa578f0a816df60ed4a0efcd6feeaa87c7673f728c6",
+      "bytes": 22492
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/source/authority/GIT_WORKFLOW.md",
+      "sha256": "f837bb29867e5743f5dea9d8c229a25c31aadb1434baf1349bc947834b40c55e",
+      "bytes": 12705
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/source/authority/TASK_TRACKER.md",
+      "sha256": "69553f16af7897dfab6e0f0b243e02e118deeb63d3616ffd3358ca03efede616",
+      "bytes": 51601
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/source/g5-protocol-hashes.json",
+      "sha256": "7cd34281de5d52dc0f3f507ec55a9697ea908600b4d9b69af03f23564c652a47",
+      "bytes": 1045
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/source/identity.json",
+      "sha256": "ea03cbfd04d19ef5099bdac9b3af29420624f3c3de8df7452754c8108f630aa1",
+      "bytes": 405
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/source/input-hashes.json",
+      "sha256": "456e0d45ff260283c51974d895209acadb0a882b665267e8690ac269c22ae859",
+      "bytes": 13234
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/source/protocol/00_MASTER_EXECUTION_PLAN.md",
+      "sha256": "cb91dc438fdc2b49c1143bd1e0116d75028ca733f6e86d4b72e699732bb5d373",
+      "bytes": 11404
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/source/protocol/01_FULL_REGRESSION_PLAN.md",
+      "sha256": "344577e99db5f5aee16c4a6c45f93ca9c8aedbd7d67738173e9e97777446706a",
+      "bytes": 21992
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/source/protocol/02_CONCURRENCY_VERIFICATION_PLAN.md",
+      "sha256": "ce29750b491482e9da103f366857e9e216a450ad00894c21b8bae9a6dfcc4ee0",
+      "bytes": 24766
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/source/protocol/03_FIX_AND_RETEST_PROCEDURE.md",
+      "sha256": "c5f8e6846f312dde302ebed01879bf780dbfefd3db538cc7fef12294ee45bebd",
+      "bytes": 18209
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/source/protocol/04_CODE_FREEZE_REVIEW_CHECKLIST.md",
+      "sha256": "eade1892bd2952822e5cb961405afc7120c9e962c0a2a990f7a8109a475f526f",
+      "bytes": 14153
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/source/protocol/05_EVIDENCE_COLLECTION_SPECIFICATION.md",
+      "sha256": "35bb6a2b7de22d59d01f32697bb583cdb2581364501c4007e93f698120d7a299",
+      "bytes": 10032
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/source/protocol/06_TEST_INVENTORY_AND_TRACEABILITY.md",
+      "sha256": "a3c62c3ddca7c39dc522b1bf77af5cdef28d8edfb3ca6e6215d096a915f7513e",
+      "bytes": 27806
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/source/protocol/07_REVIEWER_HANDOFF.md",
+      "sha256": "a9c903addc01b5e5209bdb5496d78dc00deb05593f97cbf3e3b24f7c583b7e66",
+      "bytes": 6190
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/source/protocol/08_EXECUTION_PROMPTS.md",
+      "sha256": "b9882aadec6c533bf08db854a601a96767c713e13fea21b2ead589ad24b6fe42",
+      "bytes": 8684
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/source/protocol/09_DOCUMENTATION_VALIDATION.md",
+      "sha256": "41c247bb0e0fc084a65d6cc17d2575a51a95112a67edb2b106eea1022e2006d1",
+      "bytes": 6705
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/source/remote-final.json",
+      "sha256": "dd911a5392049fc661a8fcaaf72052001ec2cc16d62cba6d2c50ee5a8171897a",
+      "bytes": 252
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/source/root-status-after.txt",
+      "sha256": "49da4d11d38adecfe78cab3cd0f9869483fcf84669117868c62899e69ab91c63",
+      "bytes": 118323
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/source/root-status-before.txt",
+      "sha256": "097259a9bd799692003c6e1c74ccc0fbedc2a5ebb6f3ce1c14190d446951dcb5",
+      "bytes": 76122
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/source/status-after.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/source/status-before.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/source/working-tree.patch",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/source/worktrees-after.txt",
+      "sha256": "15abac0f7c838f7131d4fbcd043d921b7999136f1ef70b31ecaaa28703330254",
+      "bytes": 668
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/source/worktrees-before.txt",
+      "sha256": "351bab5042d3be041b22cb6cac0b6590c2856a794b190ba52cea70fc0636fcb0",
+      "bytes": 564
+    },
+    {
+      "path": "docs/huyhoang/Evidence/independent-20261206T163633Z-e393f3-publication-v2/SHA256SUMS",
+      "sha256": "679b9c2dba07f4f8b8ffb3e76ca56af6b91759f2dc45568488cefb070369f242",
+      "bytes": 664
+    },
+    {
+      "path": "docs/huyhoang/Evidence/independent-20261206T163633Z-e393f3-publication-v2/analysis/publication-validation.json",
+      "sha256": "52269d7764ffad6c481283638ed93d7c4142704a545e53e9b530a3fbd7e5210d",
+      "bytes": 925
+    },
+    {
+      "path": "docs/huyhoang/Evidence/independent-20261206T163633Z-e393f3-publication-v2/publication/COMMIT_MESSAGE.txt",
+      "sha256": "6f5cd88ce5216e7e5767ba3476407c561ece1a0157893675b50611146f0d3ee3",
+      "bytes": 643
+    },
+    {
+      "path": "docs/huyhoang/Evidence/independent-20261206T163633Z-e393f3-publication-v2/publication/HUY_HANDOFF.txt",
+      "sha256": "b24bba0f4e5f76bb2d6c49b9fa80c8c257b11f66144d29ffc0270d02b0b39626",
+      "bytes": 1016
+    },
+    {
+      "path": "docs/huyhoang/Evidence/independent-20261206T163633Z-e393f3-publication-v2/publication/PR_BODY.md",
+      "sha256": "0cd1c761813e7a54df0f7d670b1d1e5883b52a999c2e4137568dc8f36280fb1b",
+      "bytes": 1579
+    },
+    {
+      "path": "docs/huyhoang/Evidence/independent-20261206T163633Z-e393f3-publication-v2/publication/file-inventory.json",
+      "sha256": "102a5d06440758cb1b6b319adce5a7b54642be6d2b1adbf0cd2b7a35d9ea9f9b",
+      "bytes": 116290
+    },
+    {
+      "path": "docs/huyhoang/Evidence/independent-20261206T163633Z-e393f3-publication-v2/publication/git-commands.txt",
+      "sha256": "9062c97589260fefe27c6767e31fe4f1e27d64daa3e1b52c788bc62ea29d8c39",
+      "bytes": 4451
+    },
+    {
+      "path": "docs/huyhoang/Evidence/independent-20261206T163633Z-e393f3-publication-v2/publication/paths.txt",
+      "sha256": "0a47490c5c37431e73dbe4dcd924fe467da9ae39491a21b135f48999fe28cd95",
+      "bytes": 48483
+    },
+    {
+      "path": "docs/huyhoang/Evidence/independent-20261206T163633Z-e393f3/SHA256SUMS",
+      "sha256": "e45847e3c0a489a18c737f1e211e6986fd4714dd7c75a80b5acf7bef6235f827",
+      "bytes": 2869
+    },
+    {
+      "path": "docs/huyhoang/Evidence/independent-20261206T163633Z-e393f3/analysis/g5-02-review-checks.json",
+      "sha256": "c7b4b5292cf692a6e99d25ef7fe6089becba1a67a5b615d81b680bdc16fb41db",
+      "bytes": 11590
+    },
+    {
+      "path": "docs/huyhoang/Evidence/independent-20261206T163633Z-e393f3/analysis/g5-04-review-checks.json",
+      "sha256": "e3626ec40c3108c3fc75551063620565c476379e7034d395303c84465662cda6",
+      "bytes": 1899
+    },
+    {
+      "path": "docs/huyhoang/Evidence/independent-20261206T163633Z-e393f3/analysis/publication-validation.json",
+      "sha256": "3dabc904d6fa8b6832f368e2558f3e67134f1566de4c5cb52fcb2c6b65dca99a",
+      "bytes": 3625
+    },
+    {
+      "path": "docs/huyhoang/Evidence/independent-20261206T163633Z-e393f3/analysis/responsibility-delta.json",
+      "sha256": "41144a9010a6692c075b8f9ba11532a0666130cac3febdcab759a5ad2998363c",
+      "bytes": 813
+    },
+    {
+      "path": "docs/huyhoang/Evidence/independent-20261206T163633Z-e393f3/analysis/source-provenance.json",
+      "sha256": "979169cfa5b73a5c7cafe03d1c725cb6fcc75c9817fae50691324ce28be191cd",
+      "bytes": 2674
+    },
+    {
+      "path": "docs/huyhoang/Evidence/independent-20261206T163633Z-e393f3/analysis/tools/review.py",
+      "sha256": "60503927d8be4a860b3ed486b41437773c49c452425394ff20e7ffcc4fa027d9",
+      "bytes": 7279
+    },
+    {
+      "path": "docs/huyhoang/Evidence/independent-20261206T163633Z-e393f3/analysis/tools/validate.py",
+      "sha256": "898cd12122b45bcc9aa908d2ab5cdee118db1f0c4178e4424117b8574f36e00a",
+      "bytes": 4784
+    },
+    {
+      "path": "docs/huyhoang/Evidence/independent-20261206T163633Z-e393f3/analysis/validation.json",
+      "sha256": "59b21776de3ea0f3ee54d684323bb602999b65bc39989079cc9d7583dffccb36",
+      "bytes": 1935
+    },
+    {
+      "path": "docs/huyhoang/Evidence/independent-20261206T163633Z-e393f3/branch-tree.json",
+      "sha256": "4d75036a92291d0553a079fce1f9d5ba1cdcd6fbff94ddcc08b8ed0b2ee86519",
+      "bytes": 891712
+    },
+    {
+      "path": "docs/huyhoang/Evidence/independent-20261206T163633Z-e393f3/compare.json",
+      "sha256": "b5102c3f80b0ace3b86b60206adc5c66fbed4e6b37af7fcd64a661ca42cb6a54",
+      "bytes": 98558
+    },
+    {
+      "path": "docs/huyhoang/Evidence/independent-20261206T163633Z-e393f3/head-ci.json",
+      "sha256": "e83cfac35507982a40cfeb776ce85aa0367e7646f81fe857df4a6c841ea8a170",
+      "bytes": 33
+    },
+    {
+      "path": "docs/huyhoang/Evidence/independent-20261206T163633Z-e393f3/publication/COMMIT_MESSAGE.txt",
+      "sha256": "978382a3927f633c989e1df8d5e850d1c9e6da43b803fb904de0eadab1fe10aa",
+      "bytes": 420
+    },
+    {
+      "path": "docs/huyhoang/Evidence/independent-20261206T163633Z-e393f3/publication/HUY_HANDOFF.txt",
+      "sha256": "96411a1935a988db815d5fd13b5e2e72b557259fe8a7547af191b5b4a58c73ba",
+      "bytes": 793
+    },
+    {
+      "path": "docs/huyhoang/Evidence/independent-20261206T163633Z-e393f3/publication/PR_BODY.md",
+      "sha256": "80ce6e95f9fa5fda70e352676f587e339a6b66f279741c796ad466f434956320",
+      "bytes": 1356
+    },
+    {
+      "path": "docs/huyhoang/Evidence/independent-20261206T163633Z-e393f3/publication/file-inventory.json",
+      "sha256": "ddd4155a2de4484f4be73218be2ab5039231e1d704daa70708c54e8e68eedeab",
+      "bytes": 134962
+    },
+    {
+      "path": "docs/huyhoang/Evidence/independent-20261206T163633Z-e393f3/publication/git-commands.txt",
+      "sha256": "5b3c16691bddc836d176af12883742ca31ffa83bfb4f739eea500fe858779342",
+      "bytes": 3266
+    },
+    {
+      "path": "docs/huyhoang/Evidence/independent-20261206T163633Z-e393f3/publication/paths.txt",
+      "sha256": "1fbcba521ec63eb4207af81995251005c0f4a56108d05a2a01cbb8ee1977f806",
+      "bytes": 47678
+    },
+    {
+      "path": "docs/huyhoang/Evidence/independent-20261206T163633Z-e393f3/remote.txt",
+      "sha256": "1210d0ff4f4392300b20b24f90c7f91798fa75a749ddc5b37ab6d7f4975bac07",
+      "bytes": 121
+    },
+    {
+      "path": "docs/huyhoang/Evidence/independent-20261206T163633Z-e393f3/retrieval-original/docs/phase2/evidence/G5-02/black-box-run.log",
+      "sha256": "b3273f20dc998c093430773cbfe004b1e76745bdebe372decb28026d4b3e6355",
+      "bytes": 11147
+    },
+    {
+      "path": "docs/huyhoang/Evidence/independent-20261206T163633Z-e393f3/review-source/docs/phase2/TASK_TRACKER.md",
+      "sha256": "18a0e54d0c9b539f9665e04262ec579427225c33e3527726ccc2affea03991a8",
+      "bytes": 52682
+    },
+    {
+      "path": "docs/huyhoang/Evidence/independent-20261206T163633Z-e393f3/review-source/docs/phase2/evidence/G5-02/SUMMARY.md",
+      "sha256": "9e736005fd2f84777645104832b1a7b81fba6def6f3e15cd1d87e00159b2b175",
+      "bytes": 2853
+    },
+    {
+      "path": "docs/huyhoang/Evidence/independent-20261206T163633Z-e393f3/review-source/docs/phase2/evidence/G5-02/black-box-results.json",
+      "sha256": "d729e8145894b8c8068cd60615108730abb4f89d2bcd0ed2af29475f0797c63a",
+      "bytes": 48996
+    },
+    {
+      "path": "docs/huyhoang/Evidence/independent-20261206T163633Z-e393f3/review-source/docs/phase2/evidence/G5-02/black-box-run.log",
+      "sha256": "77f2befa6c237fa8d0db098298ae96e037e6567355a82347b66968dc3e2ebf60",
+      "bytes": 22290
+    },
+    {
+      "path": "docs/huyhoang/Evidence/independent-20261206T163633Z-e393f3/review-source/docs/phase2/evidence/G5-04/SUMMARY.md",
+      "sha256": "4b2eca3e08a1c49d1745b0165996a1f75796bc1016be6bdea70e260fad9dc5f4",
+      "bytes": 1879
+    },
+    {
+      "path": "docs/huyhoang/Evidence/independent-20261206T163633Z-e393f3/review-source/docs/phase2/evidence/G5-04/result.json",
+      "sha256": "5b086d37c43f17e96e3d2e524700b259b006d24555f4c09efcd150278e643a9b",
+      "bytes": 1466
+    },
+    {
+      "path": "docs/huyhoang/Evidence/independent-20261206T163633Z-e393f3/review-source/docs/phase2/evidence/G5-04/surefire-report.txt",
+      "sha256": "3eae11e177ec664ebaa2ec34af040049ed72357da47b6d187d4bd4062327e121",
+      "bytes": 334
+    },
+    {
+      "path": "docs/huyhoang/Evidence/independent-20261206T163633Z-e393f3/review-source/docs/phase2/evidence/G5-04/targeted-run-summary.log",
+      "sha256": "2d4c62545c8e09ca7e2a1818159bc8ff93e8c149c15007bdb2ccb6ee9336b0d7",
+      "bytes": 537
+    },
+    {
+      "path": "docs/huyhoang/Evidence/independent-20261206T163633Z-e393f3/review-source/scripts/test-endpoints.py",
+      "sha256": "648d3c1e300d98ec0609174d18cf70dcc4ee4a031054226a1b2325906d95cd7a",
+      "bytes": 29280
+    },
+    {
+      "path": "docs/huyhoang/FINAL_OWNERSHIP_COMPLETION_AUDIT.md",
+      "sha256": "11fd2199aa8afea9f2e32d06453d3d3cf638b6f5117a2dfd4a86facfb29a19da",
+      "bytes": 25638
+    },
+    {
+      "path": "docs/huyhoang/FINAL_REVIEW_AND_INTEGRATION_HANDOFF.md",
+      "sha256": "36f8c3f728c2df7be3dda0f747d3ca8338564facb013b2a60ffcaaf9e661d14d",
+      "bytes": 18093
+    },
+    {
+      "path": "docs/huyhoang/FINAL_TASK_COMPLETION_MATRIX.md",
+      "sha256": "fbc64d0e9a326f59a45b0faa0b57ab3b656d61bb0d16812796271eb00a28bc3f",
+      "bytes": 203928
+    },
+    {
+      "path": "docs/huyhoang/G5/00_MASTER_EXECUTION_PLAN.md",
+      "sha256": "4d04dfcbe7b7614ec9ca62576344cc42a0a5ba81b3362aee9dc9520c6b89dd0b",
+      "bytes": 12267
+    },
+    {
+      "path": "docs/huyhoang/G5/01_FULL_REGRESSION_PLAN.md",
+      "sha256": "91db4f00a8c6e4317947c267b163008abd5946546e0f4053ce626894796a892c",
+      "bytes": 22855
+    },
+    {
+      "path": "docs/huyhoang/G5/02_CONCURRENCY_VERIFICATION_PLAN.md",
+      "sha256": "39c45f51d781a2a638ec76c2e5a1c58b2c60a36e0c1d2dba1c19e57f38cbfcda",
+      "bytes": 25629
+    },
+    {
+      "path": "docs/huyhoang/G5/03_FIX_AND_RETEST_PROCEDURE.md",
+      "sha256": "5729feacd5aeb102840972d0fc7df9e08c8251be5e6efa87a16e04c314d583cc",
+      "bytes": 19072
+    },
+    {
+      "path": "docs/huyhoang/G5/04_CODE_FREEZE_REVIEW_CHECKLIST.md",
+      "sha256": "e1c9b7826b51a4f2699ea19cb4c75acfbf00949f2d597117e594b0070c3ed00a",
+      "bytes": 15016
+    },
+    {
+      "path": "docs/huyhoang/G5/05_EVIDENCE_COLLECTION_SPECIFICATION.md",
+      "sha256": "35bb6a2b7de22d59d01f32697bb583cdb2581364501c4007e93f698120d7a299",
+      "bytes": 10032
+    },
+    {
+      "path": "docs/huyhoang/G5/06_TEST_INVENTORY_AND_TRACEABILITY.md",
+      "sha256": "c1600bc09be5207f038b7e9aee95b37f135593274ac75c550620538b46881340",
+      "bytes": 31229
+    },
+    {
+      "path": "docs/huyhoang/G5/07_REVIEWER_HANDOFF.md",
+      "sha256": "4e07460bc48b4fc1a5c66fbb2bfebf34107b7a4c257189c7790034efa1b9911c",
+      "bytes": 14951
+    },
+    {
+      "path": "docs/huyhoang/G5/08_EXECUTION_PROMPTS.md",
+      "sha256": "b9882aadec6c533bf08db854a601a96767c713e13fea21b2ead589ad24b6fe42",
+      "bytes": 8684
+    },
+    {
+      "path": "docs/huyhoang/G5/09_DOCUMENTATION_VALIDATION.md",
+      "sha256": "41c247bb0e0fc084a65d6cc17d2575a51a95112a67edb2b106eea1022e2006d1",
+      "bytes": 6705
+    },
+    {
+      "path": "docs/huyhoang/G6/01_BENCHMARK_INCIDENT_PROCEDURE.md",
+      "sha256": "e8ca4ab0c2dba7b7b01a91b5cfbb4ad3890ed331673daa45581553d181514fb7",
+      "bytes": 11679
+    },
+    {
+      "path": "docs/huyhoang/G6/02_CORRECTNESS_EVALUATION.md",
+      "sha256": "8adea7f6407df4c56e7cfcb0c9dbedab4cc088984bcda14ceeaf581efe7974f9",
+      "bytes": 13781
+    },
+    {
+      "path": "docs/huyhoang/G6/03_ADR_ACCEPTANCE_MATRIX.md",
+      "sha256": "363e75286c958b97edc814de1c50958031ef420a80f8d23467aa7ecb4e0e404d",
+      "bytes": 15018
+    },
+    {
+      "path": "docs/huyhoang/G7/01_ARCHITECTURE_IMPROVEMENT_REPORT.md",
+      "sha256": "52b891d89203ba66cee6cb5254dbea8b8aca228a2a5afab85a9c42c05b0f4098",
+      "bytes": 38451
+    },
+    {
+      "path": "docs/huyhoang/G7/03_REQUIREMENTS_TRACEABILITY_MATRIX.md",
+      "sha256": "2e35dd02fc8c472da1277e988360a8bca399dbef5d22efc7f25d8b3c3e398ac6",
+      "bytes": 138370
+    },
+    {
+      "path": "docs/huyhoang/G7/05_DEMO_SCRIPT.md",
+      "sha256": "09ddd3d6f539c82de7a2cf89c5b46685222cd826407415557d72ef3fffe2b990",
+      "bytes": 23523
+    },
+    {
+      "path": "docs/huyhoang/G7/06_DEFENSE_QA.md",
+      "sha256": "f5e88122352248e67b88c11da9322621bb77f590fa597917d7b139494c9c048a",
+      "bytes": 22036
+    },
+    {
+      "path": "docs/huyhoang/IMPLEMENTATION_EXECUTION_LOG.md",
+      "sha256": "39d6249daf06d5fddc402b3d4d2aa1c72f5d5961948f7896d572304846707a06",
+      "bytes": 85410
+    },
+    {
+      "path": "docs/huyhoang/README.md",
+      "sha256": "e65b2e946f96aaabb90367084bc5aed31176df5daf8be7472c4417e96f912eff",
+      "bytes": 23976
+    },
+    {
+      "path": "docs/huyhoang/REMAINING_WORK_AND_EXECUTION_PROMPTS.md",
+      "sha256": "04a8602bfd7ab1a5bbbb324f68469d739fdfb961a52145a42b8987ed08431e28",
+      "bytes": 32916
+    },
+    {
+      "path": "docs/huyhoang/Reviews/G5-02_BLACK_BOX_TECHNICAL_REVIEW.md",
+      "sha256": "9ff9beb3bc435f0c910f6867b60b350626a47dc54ef8ea7e10a95bc3c3768c48",
+      "bytes": 11223
+    },
+    {
+      "path": "docs/huyhoang/Reviews/G5-04_QUERY_PAGINATION_TECHNICAL_REVIEW.md",
+      "sha256": "c7893f8584bd9aa0b3e6d19da542b12f948bc41b683fed9fc059be69445dddfb",
+      "bytes": 10795
+    }
+  ]
+}
