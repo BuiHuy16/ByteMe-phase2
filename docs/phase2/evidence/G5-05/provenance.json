@@ -1,0 +1,22 @@
+﻿{
+    "source_sha":  "4571318cfcd17a217cae60bbd326750b0a5e0930",
+    "production_tree":  "2f000eb414c4c45ebfb005a3cccbec3402535811",
+    "test_tree":  "167368709a9d6fe477ff49284044a46ac8fc46b6",
+    "project":  "byteme-g505-20261208",
+    "backend_port":  18085,
+    "mysql_port":  13385,
+    "docker_version":  "29.9.1",
+    "backend_image_id":  "sha256:064e4ddefbc8906536e475c6e45e7c991c12fe508efca338bbcc3093557be2a8",
+    "mysql_image_id":  "sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902",
+    "application_jar_sha256":  "4d561c09bc9ddd11358d858a175302cbbe608dae74a2a41c9f5e965b3ce70dbd",
+    "tracked_config_sha256":  {
+                                  "compose.yaml":  "f42e6e47f8870fa72edb2879e1fc407ae1fb5f7bf676043b944977b812a4b637",
+                                  "src/main/resources/static/openapi.yaml":  "91a6846a71242aa5e37d6de59a4c743a5c97a482a526d3baf86b86c1c0e0bb02",
+                                  "Dockerfile":  "f05c3f6628cb8ef786e5ac254c15f11f2a194610676dfc77c9302ab784df10e0",
+                                  "src/main/resources/application.yml":  "0120e11f7bf133d0b8059210a1426b21ce5da6e67261f8424f2ecaecdf90d903"
+                              },
+    "local_key_files_gitignored":  true,
+    "build_command":  "docker compose up --build -d",
+    "smoke_command":  "python docs/phase2/evidence/G5-05/smoke.py",
+    "note":  "No production/test/config files modified; no key bytes retained in evidence."
+}
