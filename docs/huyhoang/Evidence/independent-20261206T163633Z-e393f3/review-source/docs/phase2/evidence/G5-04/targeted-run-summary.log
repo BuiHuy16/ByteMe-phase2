@@ -1,0 +1,8 @@
+G4-B-06 size=1 app SELECT=3 captured statements=3 collection fetches=0
+G4-B-06 size=5 app SELECT=3 captured statements=3 collection fetches=0
+G4-B-06 size=20 app SELECT=3 captured statements=3 collection fetches=0
+G4-B-06 size=50 app SELECT=3 captured statements=3 collection fetches=0
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 64.14 s -- in org.example.OrderQueryCountIntegrationTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Finished at: 2026-12-04T01:04:49+07:00

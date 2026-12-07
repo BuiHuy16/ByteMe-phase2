@@ -1,0 +1,20 @@
+worktree /home/hoang/ByteMe-phase2
+HEAD 553e9fc35c6509f7980d8749931a00402bbc375b
+branch refs/heads/main
+
+worktree /home/hoang/ByteMe-phase2-worktrees/g4-d
+HEAD b10fbe6c7706f525ee5ef47a4c79fe71b0cbc72c
+branch refs/heads/feature/g4-d-fail-closed-authorization
+
+worktree /home/hoang/ByteMe-phase2-worktrees/huyhoang-publish
+HEAD 2e1d54b1daedc2babb0fef9b64d557f4df8852cb
+branch refs/heads/feature/huyhoang-g4d-20261203-002408
+
+worktree /home/hoang/ByteMe-phase2/target/deferred-20261201T103453Z/compatibility-CD
+HEAD 8d4dc396650f660e146fa557a70c9606e6368292
+detached
+
+worktree /tmp/g5-20261206T082051Z-6df3d9-source
+HEAD 2e1d54b1daedc2babb0fef9b64d557f4df8852cb
+detached
+

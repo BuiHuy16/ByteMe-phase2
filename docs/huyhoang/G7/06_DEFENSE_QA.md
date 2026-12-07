@@ -1,3 +1,33 @@
+# G7-08 defense Q&A — current evidence-bound answers
+
+Updated 2026-12-06T16:44:59.450801+00:00. **PERMITTED_PRE_DRAFT_COMPLETE / NOT_REHEARSED / HUMAN_REVIEW_PENDING**. Use with [demo script](05_DEMO_SCRIPT.md) and [architecture pre-draft](01_ARCHITECTURE_IMPROVEMENT_REPORT.md). Current integrated reference2e1d54b; actual G5 package337 verified. Final AFTER numbers/frozen source/rehearsal remain external inputs.
+
+| Question | Prepared evidence-bound answer |
+|---|---|
+| Why pessimistic locking? | Approved narrow fix serializes current Cart/Food/Order decisions without schema/version migration. Outer transaction retains atomicity. Lock contention causes visible409 and must be evaluated with committed throughput; no claim optimal for all workloads. |
+| Does @Transactional alone solve oversell? | No. Stale concurrent reads can both commit logical overconsumption. Real row locks plus same-writer protocol and fresh DB assertions matter. Current C1 stock10/two carts7 yields one order/stock3,45 eligible schedules pass. |
+| What proves real overlap? | Distinct transaction-bound JDBC/Hibernate connection IDs; holder after locking query, contender actual NOWAIT SQL and rollback before holder commit; latches and monotonic events. HTTP barrier or sleep alone is insufficient. Exact physical unlock/DB transaction IDs remain unavailable and documented. |
+| Actual NOWAIT? | Actual MySQL FOR UPDATE NOWAIT/vendor3572/typed Spring cause, marker rollback/409 CONCURRENT_UPDATE/no-store/no Retry-After; Cart/Food/Order contender4.191/3.516/3.016ms with holders>3200ms. Approved<1000/>3000 threshold is warm repository-call verification, not API SLO. |
+| Same cart and admin update? | C2 one order/quantity2/stock8, loser409 and sequentialEMPTY_CART400. C4 absolute assignment permits serial17/20 when both commit; observed scheduled admin commit20/checkout conflict/order0/cart3. Never apply C1 conservation across admin absolute assignment. |
+| Rollback versus validate-all-before-mutate? | Unit managed-row tests check no partial mutation before all validation; DB fault tests independently check outer rollback of header/items/stock/cart. A named injected500 is expected rollback proof, not an unexpected concurrency5xx. |
+| Does sorted locking forbid every deadlock? | No. Application graph Cart/Order→Food IDs ASC avoids inverse in-scope order, but FK/flush/physical locks can still deadlock. Typed conflict rollback is required. Concurrent CartCRUD/first-cart/distributed coordination are out of approved scope. |
+| Why no automatic retry? | No approved idempotency/retry contract; retry could change semantics or hide failure. Current source and event audit finds one contender Food SQL attempt per C1 round. Client can reread then issue a new request. |
+| What did two-step fetching prove? | Only ID query paginates; distinct left fetch includes zero-item roots; deterministic reassembly and count preserve scope/page/DTO. Sizes1/5/20/50 each3 SELECT, captured3≤4 and0 lazy collection fetch. This is query efficiency, not measured response-time improvement. |
+| Is B-R01 still open? | No: PageRequest construction moved to repository wrapper; business-layer rule unchanged. CP2 and current integrated G5 confirm it. Do not reopen from obsolete prose. |
+| What did boundary cleanup change? | Repository-local exceptions preserve causes; Register/Login map to outward service contracts. Current Arch7 has0 reverse dependency/0 cycles; duplicate409/general generic error behavior preserved. No claim whole application became hexagonal or productivity was measured. |
+| What does fail-closed mean here? | Existing18 explicit permissions remain; terminaldenyAll blocks unmatched routes. Current D82 includes72 role cases and registered unlisted handler with counter0, anonymous401/valid roles403; invalid bearer401. |
+| Why test-only security isolation? | Auth JSON/error fixture needs narrow test-only paths, but the boundary suite must use only production chains. Current context assertion excludes scopeFixturePolicy; no production allow-list was added for probe. |
+| Can live403 prove controller was not called? | Not alone. Huy black-box4 unlisted responses demonstrate live denial; separate registered D handler/counter test proves0 invocation. Cite both scopes explicitly. |
+| Who may list orders? | Approved source/OpenAPI: CUSTOMER own-scoped and EMPLOYEE; ADMIN has no implicit access. Employee-only README prose is a known documentation issue, not permission to change policy. |
+| Is G5 accepted or frozen? | No. Actual local275 tests and45 campaign pass;01/03/06 are REVIEW_READY/NO_FIX_NEEDED tested scope.02/04 technical review recommends approval. Actual human decisions/publication/G5-05/freeze are separate pending gates. |
+| What AFTER improvement can be claimed? | No official AFTER metrics yet. Locked BEFORE has3 Intel runs; require compatible runtime/hardware/config/workload/dataset and frozen treatment. Compare per-run statistics, no mixed CPU/SHA or pooled samples. Actual final NOT_MET still requires honest limited reports. |
+| How do we recover a demo failure? | Preserve current failed output/source, explain classification and use exact-source sealed evidence fallback. Do not alter expected outcome, edit raw evidence, or repeatedly run until green. |
+
+G7-01/08 preparation is complete on available data; Huy-owned quantitative/reproduction inputs and real rehearsal/approval records are pending. This text is prepared answers, not a transcript or successful rehearsal.
+
+<details>
+<summary>Historical pre-draft before independent completion06/12/2026 — superseded current-state claims</summary>
+
 # Defense Q&A bám actual source/evidence
 
 **Cập nhật hiện hành:** 2026-12-02T10:59:38.480275+00:00 · main `553e9fc35c6509f7980d8749931a00402bbc375b`.
@@ -189,5 +219,7 @@ Concurrent cart CRUD/first-cart race, broad clean architecture, food search/inde
 Pre-draft được cập nhật với [preflight](../Evidence/PREFLIGHT_EXECUTION_REPORT.md):main 90/90baselinepass;B latest26 tests/1architecturefailure (PageRequest source boundary);C selected39/39 pass;NOWAITJDBCcapability/errorconversion/rollback trênMySQL8.4.13. Đây là observations có source/provenance,không fourmergedADRs hoặc officialAFTER. Không ghi cảbốn cải tiếnPASS,tăngsecurity/performance tổng thể hoặc approvedreview cá nhân từ dữ liệu này.
 
 G7 primary dependencies giữ [taskcards](../02_CURRENT_STATE_AND_GAP_ANALYSIS.md)/[per-taskgate](../05_IMPLEMENTATION_READINESS_GATE.md). Input/output/recovery contracts ở [playbook](../07_CODING_EXECUTION_PLAYBOOK.md);đổi PLANNED refs thành existingartifacts chỉ khi thực sự có. Final claims phải linkrequirement→task→ADR→design→actualsource/test→rawapplicableevidence→criterionresult. Demo/rehearsal/submission task cần actualexecution/receipt hoặc no-incidentclosure,không templates/sign-off giả. Knownlimitations:context/testharness applicationwiring chưaverify,newlocks/denyAll chưaimplement,B-R01 chưafix,integrated/freeze/AFTER chưa có;rolepolicy/ownership không bị sửa tronghardening.
+
+</details>
 
 </details>

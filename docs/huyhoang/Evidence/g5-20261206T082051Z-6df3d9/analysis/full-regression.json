@@ -1,0 +1,1878 @@
+{
+  "source_sha": "2e1d54b1daedc2babb0fef9b64d557f4df8852cb",
+  "result": "PASS",
+  "class_count": 21,
+  "expected_method_count": 140,
+  "totals": {
+    "tests": 275,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "inventory_deltas": [],
+  "missing_classes": [],
+  "suites": [
+    {
+      "class": "org.example.AdaptersTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "xml": "reports/surefire-reports/TEST-org.example.AdaptersTest.xml",
+      "cases": [
+        {
+          "name": "bcryptRoundTripAndUtf8Limit",
+          "class": "org.example.AdaptersTest",
+          "time_seconds": "0.247",
+          "result": "PASS"
+        },
+        {
+          "name": "signedTokenContainsServerIdentityAndExpiresExactly",
+          "class": "org.example.AdaptersTest",
+          "time_seconds": "0.089",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "class": "org.example.ArchitectureTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "xml": "reports/surefire-reports/TEST-org.example.ArchitectureTest.xml",
+      "cases": [
+        {
+          "name": "servicesDoNotDependOnControllers",
+          "class": "org.example.ArchitectureTest",
+          "time_seconds": "0.09",
+          "result": "PASS"
+        },
+        {
+          "name": "repositoriesDoNotDependOnServices",
+          "class": "org.example.ArchitectureTest",
+          "time_seconds": "0.011",
+          "result": "PASS"
+        },
+        {
+          "name": "topLevelPackagesAreFreeOfCycles",
+          "class": "org.example.ArchitectureTest",
+          "time_seconds": "0.197",
+          "result": "PASS"
+        },
+        {
+          "name": "businessLayerDoesNotUseWebFrameworkOrDatabaseLibraries",
+          "class": "org.example.ArchitectureTest",
+          "time_seconds": "0.006",
+          "result": "PASS"
+        },
+        {
+          "name": "businessLayerDoesNotCallJpaSpecificRepositoryMethods",
+          "class": "org.example.ArchitectureTest",
+          "time_seconds": "0.037",
+          "result": "PASS"
+        },
+        {
+          "name": "repositoriesDoNotDependOnControllers",
+          "class": "org.example.ArchitectureTest",
+          "time_seconds": "0.004",
+          "result": "PASS"
+        },
+        {
+          "name": "controllersGoThroughServices",
+          "class": "org.example.ArchitectureTest",
+          "time_seconds": "0.003",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "class": "org.example.AuthIntegrationTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "xml": "reports/surefire-reports/TEST-org.example.AuthIntegrationTest.xml",
+      "cases": [
+        {
+          "name": "protectedUnknownRouteRejectsInvalidJwt",
+          "class": "org.example.AuthIntegrationTest",
+          "time_seconds": "0.077",
+          "result": "PASS"
+        },
+        {
+          "name": "registerThenLoginAgainstRealMysql",
+          "class": "org.example.AuthIntegrationTest",
+          "time_seconds": "0.314",
+          "result": "PASS"
+        },
+        {
+          "name": "databaseUniqueProtectsConcurrentInserts",
+          "class": "org.example.AuthIntegrationTest",
+          "time_seconds": "0.094",
+          "result": "PASS"
+        },
+        {
+          "name": "duplicateEmailAndPhoneAre409",
+          "class": "org.example.AuthIntegrationTest",
+          "time_seconds": "0.112",
+          "result": "PASS"
+        },
+        {
+          "name": "seedRolesAndAccountStatuses",
+          "class": "org.example.AuthIntegrationTest",
+          "time_seconds": "0.759",
+          "result": "PASS"
+        },
+        {
+          "name": "validationDoesNotCreatePrivilegedOrMalformedAccounts",
+          "class": "org.example.AuthIntegrationTest",
+          "time_seconds": "0.023",
+          "result": "PASS"
+        },
+        {
+          "name": "loginEmailQuotaAndPublicBearerBehaviour",
+          "class": "org.example.AuthIntegrationTest",
+          "time_seconds": "1.01",
+          "result": "PASS"
+        },
+        {
+          "name": "strictJsonIsLimitedToAuthButErrorBodyIsShared",
+          "class": "org.example.AuthIntegrationTest",
+          "time_seconds": "0.023",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "class": "org.example.AuthWebAndServiceTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "xml": "reports/surefire-reports/TEST-org.example.AuthWebAndServiceTest.xml",
+      "cases": [
+        {
+          "name": "registerServiceDuplicateAccount",
+          "class": "org.example.AuthWebAndServiceTest",
+          "time_seconds": "0.007",
+          "result": "PASS"
+        },
+        {
+          "name": "webPersistenceFailureKeepsGenericContractWithoutLeakingDatabaseCause",
+          "class": "org.example.AuthWebAndServiceTest",
+          "time_seconds": "0.031",
+          "result": "PASS"
+        },
+        {
+          "name": "loginServiceAccountLocked",
+          "class": "org.example.AuthWebAndServiceTest",
+          "time_seconds": "0.006",
+          "result": "PASS"
+        },
+        {
+          "name": "loginServiceInvalidCredentials",
+          "class": "org.example.AuthWebAndServiceTest",
+          "time_seconds": "0.005",
+          "result": "PASS"
+        },
+        {
+          "name": "registerServiceSuccess",
+          "class": "org.example.AuthWebAndServiceTest",
+          "time_seconds": "0.004",
+          "result": "PASS"
+        },
+        {
+          "name": "webLoginEndpoint",
+          "class": "org.example.AuthWebAndServiceTest",
+          "time_seconds": "0.016",
+          "result": "PASS"
+        },
+        {
+          "name": "webRegisterEndpoint",
+          "class": "org.example.AuthWebAndServiceTest",
+          "time_seconds": "0.01",
+          "result": "PASS"
+        },
+        {
+          "name": "webDuplicateAccountKeepsConflictContractWithoutLeakingDatabaseCause",
+          "class": "org.example.AuthWebAndServiceTest",
+          "time_seconds": "0.011",
+          "result": "PASS"
+        },
+        {
+          "name": "registerServicePasswordMismatch",
+          "class": "org.example.AuthWebAndServiceTest",
+          "time_seconds": "0.005",
+          "result": "PASS"
+        },
+        {
+          "name": "loginServiceSuccess",
+          "class": "org.example.AuthWebAndServiceTest",
+          "time_seconds": "0.005",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "class": "org.example.DatabaseDesignTests",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "xml": "reports/surefire-reports/TEST-org.example.DatabaseDesignTests.xml",
+      "cases": [
+        {
+          "name": "sampleDataCannotBeLoadedTwice",
+          "class": "org.example.DatabaseDesignTests",
+          "time_seconds": "0.231",
+          "result": "PASS"
+        },
+        {
+          "name": "cartLinesAndReferencesStayConsistent",
+          "class": "org.example.DatabaseDesignTests",
+          "time_seconds": "0.057",
+          "result": "PASS"
+        },
+        {
+          "name": "demoPasswordsAreBcryptHashes",
+          "class": "org.example.DatabaseDesignTests",
+          "time_seconds": "1.355",
+          "result": "PASS"
+        },
+        {
+          "name": "orderTypeIsExplicitAndSupportedPaymentsAreAccepted",
+          "class": "org.example.DatabaseDesignTests",
+          "time_seconds": "0.045",
+          "result": "PASS"
+        },
+        {
+          "name": "namesAndAccountIdentifiersCannotBeDuplicated",
+          "class": "org.example.DatabaseDesignTests",
+          "time_seconds": "0.023",
+          "result": "PASS"
+        },
+        {
+          "name": "changingTheMenuPreservesOrderSnapshotsAndTotals",
+          "class": "org.example.DatabaseDesignTests",
+          "time_seconds": "0.019",
+          "result": "PASS"
+        },
+        {
+          "name": "sampleDataHasExpectedCountsAndHistoricalTotals",
+          "class": "org.example.DatabaseDesignTests",
+          "time_seconds": "0.254",
+          "result": "PASS"
+        },
+        {
+          "name": "schemaCanBeRerunWithoutChangingData",
+          "class": "org.example.DatabaseDesignTests",
+          "time_seconds": "0.133",
+          "result": "PASS"
+        },
+        {
+          "name": "totalsFollowItemChangesWithoutUpdatingTheHeader",
+          "class": "org.example.DatabaseDesignTests",
+          "time_seconds": "0.021",
+          "result": "PASS"
+        },
+        {
+          "name": "invalidUserEnumsAndMissingOrderTypeAreRejected",
+          "class": "org.example.DatabaseDesignTests",
+          "time_seconds": "0.022",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "class": "org.example.FailClosedAuthorizationTest",
+      "tests": 82,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "xml": "reports/surefire-reports/TEST-org.example.FailClosedAuthorizationTest.xml",
+      "cases": [
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[1]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.052",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[2]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.014",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[3]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.013",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[4]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.014",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[5]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.019",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[6]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.011",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[7]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.01",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[8]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.012",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[9]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.016",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[10]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.012",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[11]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.012",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[12]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.009",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[13]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.017",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[14]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.009",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[15]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.01",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[16]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.01",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[17]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.015",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[18]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.009",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[19]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.01",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[20]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.011",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[21]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.013",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[22]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.008",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[23]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.009",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[24]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.026",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[25]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.011",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[26]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.018",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[27]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.011",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[28]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.014",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[29]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.012",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[30]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.011",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[31]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.011",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[32]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.012",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[33]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.01",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[34]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.017",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[35]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.009",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[36]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.01",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[37]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.01",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[38]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.018",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[39]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.01",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[40]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.013",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[41]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.008",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[42]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.016",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[43]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.008",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[44]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.009",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[45]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.007",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[46]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.009",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[47]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.008",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[48]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.007",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[49]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.008",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[50]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.031",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[51]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.008",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[52]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.008",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[53]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.007",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[54]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.01",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[55]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.01",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[56]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.007",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[57]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.007",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[58]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.009",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[59]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.008",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[60]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.008",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[61]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.009",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[62]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.008",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[63]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.009",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[64]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.007",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[65]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.008",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[66]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.006",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[67]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.016",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[68]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.007",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[69]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.007",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[70]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.017",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[71]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.009",
+          "result": "PASS"
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[72]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.012",
+          "result": "PASS"
+        },
+        {
+          "name": "invalidBearerNeverReachesControllerInProtectedChain(String)[1]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.011",
+          "result": "PASS"
+        },
+        {
+          "name": "invalidBearerNeverReachesControllerInProtectedChain(String)[2]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.008",
+          "result": "PASS"
+        },
+        {
+          "name": "invalidBearerNeverReachesControllerInProtectedChain(String)[3]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.008",
+          "result": "PASS"
+        },
+        {
+          "name": "registeredUnlistedRouteMustNeverInvokeController(String)[1]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.012",
+          "result": "PASS"
+        },
+        {
+          "name": "registeredUnlistedRouteMustNeverInvokeController(String)[2]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.008",
+          "result": "PASS"
+        },
+        {
+          "name": "registeredUnlistedRouteMustNeverInvokeController(String)[3]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.007",
+          "result": "PASS"
+        },
+        {
+          "name": "registeredUnlistedRouteMustNeverInvokeController(String)[4]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.008",
+          "result": "PASS"
+        },
+        {
+          "name": "boundaryContextUsesOnlyProductionSecurityChains",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.011",
+          "result": "PASS"
+        },
+        {
+          "name": "publicInfrastructureRemainsReachableThroughProductionChain(String)[1]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.012",
+          "result": "PASS"
+        },
+        {
+          "name": "publicInfrastructureRemainsReachableThroughProductionChain(String)[2]",
+          "class": "org.example.FailClosedAuthorizationTest",
+          "time_seconds": "0.008",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "class": "org.example.FoodBatchStockTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "xml": "reports/surefire-reports/TEST-org.example.FoodBatchStockTest.xml",
+      "cases": [
+        {
+          "name": "invalidQuantityRejectedBeforeDatabaseAccessAndEmptyBatchIsNoop",
+          "class": "org.example.FoodBatchStockTest",
+          "time_seconds": "0.002",
+          "result": "PASS"
+        },
+        {
+          "name": "releasePermitsInactiveButOverflowDoesNotPartiallyMutate",
+          "class": "org.example.FoodBatchStockTest",
+          "time_seconds": "0.002",
+          "result": "PASS"
+        },
+        {
+          "name": "laterRowFailureDoesNotMutateEarlierManagedRow(String)[1]",
+          "class": "org.example.FoodBatchStockTest",
+          "time_seconds": "0.002",
+          "result": "PASS"
+        },
+        {
+          "name": "laterRowFailureDoesNotMutateEarlierManagedRow(String)[2]",
+          "class": "org.example.FoodBatchStockTest",
+          "time_seconds": "0.002",
+          "result": "PASS"
+        },
+        {
+          "name": "laterRowFailureDoesNotMutateEarlierManagedRow(String)[3]",
+          "class": "org.example.FoodBatchStockTest",
+          "time_seconds": "0.002",
+          "result": "PASS"
+        },
+        {
+          "name": "reserveLocksSortedIdsOnceAndReturnsImmutableSnapshots",
+          "class": "org.example.FoodBatchStockTest",
+          "time_seconds": "0.002",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "class": "org.example.FoodCartSecurityTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "xml": "reports/surefire-reports/TEST-org.example.FoodCartSecurityTest.xml",
+      "cases": [
+        {
+          "name": "invalidQuantitiesAndFoodIdsNeverReachCartService",
+          "class": "org.example.FoodCartSecurityTest",
+          "time_seconds": "0.465",
+          "result": "PASS"
+        },
+        {
+          "name": "onlyAdminCanWriteFoods",
+          "class": "org.example.FoodCartSecurityTest",
+          "time_seconds": "0.033",
+          "result": "PASS"
+        },
+        {
+          "name": "uniqueViolationIs409Conflict",
+          "class": "org.example.FoodCartSecurityTest",
+          "time_seconds": "0.066",
+          "result": "PASS"
+        },
+        {
+          "name": "foodAndCartErrorsUseTheSharedErrorBody",
+          "class": "org.example.FoodCartSecurityTest",
+          "time_seconds": "0.022",
+          "result": "PASS"
+        },
+        {
+          "name": "foodInputBeyondColumnLimitsIs400AndNeverReachesService",
+          "class": "org.example.FoodCartSecurityTest",
+          "time_seconds": "0.122",
+          "result": "PASS"
+        },
+        {
+          "name": "invalidPriceStockOrStatusIs400AndNeverReachesService",
+          "class": "org.example.FoodCartSecurityTest",
+          "time_seconds": "0.041",
+          "result": "PASS"
+        },
+        {
+          "name": "cartUsesJwtOwnerAndIgnoresSpoofedOwnerHeader",
+          "class": "org.example.FoodCartSecurityTest",
+          "time_seconds": "0.018",
+          "result": "PASS"
+        },
+        {
+          "name": "publicMenuWorksWithoutTokenButFoodWritesRequireAuthentication",
+          "class": "org.example.FoodCartSecurityTest",
+          "time_seconds": "0.017",
+          "result": "PASS"
+        },
+        {
+          "name": "onlyCustomersCanUseAnyCartEndpoint",
+          "class": "org.example.FoodCartSecurityTest",
+          "time_seconds": "0.02",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "class": "org.example.FoodServiceTest",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "xml": "reports/surefire-reports/TEST-org.example.FoodServiceTest.xml",
+      "cases": [
+        {
+          "name": "releaseStockRestoresEvenForInactiveFood",
+          "class": "org.example.FoodServiceTest",
+          "time_seconds": "0.001",
+          "result": "PASS"
+        },
+        {
+          "name": "reserveStockChecksAndDecrements",
+          "class": "org.example.FoodServiceTest",
+          "time_seconds": "0.003",
+          "result": "PASS"
+        },
+        {
+          "name": "deleteOnlyStopsSelling",
+          "class": "org.example.FoodServiceTest",
+          "time_seconds": "0.001",
+          "result": "PASS"
+        },
+        {
+          "name": "cartCanOnlyAddExistingActiveFood",
+          "class": "org.example.FoodServiceTest",
+          "time_seconds": "0.002",
+          "result": "PASS"
+        },
+        {
+          "name": "findByIdsReturnsDisplayInfoKeyedById",
+          "class": "org.example.FoodServiceTest",
+          "time_seconds": "0.001",
+          "result": "PASS"
+        },
+        {
+          "name": "createUsesDefaultsAndChecksNameAcrossWholeMenu",
+          "class": "org.example.FoodServiceTest",
+          "time_seconds": "0.002",
+          "result": "PASS"
+        },
+        {
+          "name": "updateWithoutStockOrStatusKeepsCurrentValues",
+          "class": "org.example.FoodServiceTest",
+          "time_seconds": "0.001",
+          "result": "PASS"
+        },
+        {
+          "name": "missingCategoryOrFoodIsNotFound",
+          "class": "org.example.FoodServiceTest",
+          "time_seconds": "0.002",
+          "result": "PASS"
+        },
+        {
+          "name": "searchEscapesLikeWildcardsAndRejectsBadKeywords",
+          "class": "org.example.FoodServiceTest",
+          "time_seconds": "0.002",
+          "result": "PASS"
+        },
+        {
+          "name": "updateChecksFoodCategoryAndNameOfOtherFoods",
+          "class": "org.example.FoodServiceTest",
+          "time_seconds": "0.002",
+          "result": "PASS"
+        },
+        {
+          "name": "checkoutErrorsNameTheFood",
+          "class": "org.example.FoodServiceTest",
+          "time_seconds": "0.002",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "class": "org.example.LoginIpFilterTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "xml": "reports/surefire-reports/TEST-org.example.LoginIpFilterTest.xml",
+      "cases": [
+        {
+          "name": "countsMalformedBodiesBeforeControllerAndDoesNotTrustForwardedIp",
+          "class": "org.example.LoginIpFilterTest",
+          "time_seconds": "0.008",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "class": "org.example.OrderConcurrencyIntegrationTest",
+      "tests": 61,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "xml": "reports/surefire-reports/TEST-org.example.OrderConcurrencyIntegrationTest.xml",
+      "cases": [
+        {
+          "name": "laterFoodRejectionRollsBackEarlierReservation(String)[1]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.667",
+          "result": "PASS"
+        },
+        {
+          "name": "laterFoodRejectionRollsBackEarlierReservation(String)[2]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.178",
+          "result": "PASS"
+        },
+        {
+          "name": "observerKeepsOriginalProxiesAndDelegatesReadExactlyOnce",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.153",
+          "result": "PASS"
+        },
+        {
+          "name": "c1DistinctCartsCannotCommitMoreUnitsThanInitialStock",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.418",
+          "result": "PASS"
+        },
+        {
+          "name": "reversedMultiFoodCartsHaveConsistentStockAndNoDeadlock",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.198",
+          "result": "PASS"
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[1]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.235",
+          "result": "PASS"
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[2]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.218",
+          "result": "PASS"
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[3]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.343",
+          "result": "PASS"
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[4]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.245",
+          "result": "PASS"
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[5]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.204",
+          "result": "PASS"
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[6]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.189",
+          "result": "PASS"
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[7]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.185",
+          "result": "PASS"
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[8]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.176",
+          "result": "PASS"
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[9]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.177",
+          "result": "PASS"
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[10]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.18",
+          "result": "PASS"
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[11]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.173",
+          "result": "PASS"
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[12]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.291",
+          "result": "PASS"
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[13]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.176",
+          "result": "PASS"
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[14]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.168",
+          "result": "PASS"
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[15]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.161",
+          "result": "PASS"
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[16]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.184",
+          "result": "PASS"
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[17]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.173",
+          "result": "PASS"
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[18]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.176",
+          "result": "PASS"
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[19]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.154",
+          "result": "PASS"
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[20]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.15",
+          "result": "PASS"
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[21]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.183",
+          "result": "PASS"
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[22]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.139",
+          "result": "PASS"
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[23]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.166",
+          "result": "PASS"
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[24]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.148",
+          "result": "PASS"
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[25]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.246",
+          "result": "PASS"
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[26]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.159",
+          "result": "PASS"
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[27]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.16",
+          "result": "PASS"
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[28]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.158",
+          "result": "PASS"
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[29]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.162",
+          "result": "PASS"
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[30]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.143",
+          "result": "PASS"
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[31]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.142",
+          "result": "PASS"
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[32]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.163",
+          "result": "PASS"
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[33]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.147",
+          "result": "PASS"
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[34]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.156",
+          "result": "PASS"
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[35]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.152",
+          "result": "PASS"
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[36]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.159",
+          "result": "PASS"
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[37]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.151",
+          "result": "PASS"
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[38]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.165",
+          "result": "PASS"
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[39]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.157",
+          "result": "PASS"
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[40]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.171",
+          "result": "PASS"
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[41]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.128",
+          "result": "PASS"
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[42]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.145",
+          "result": "PASS"
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[43]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.143",
+          "result": "PASS"
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[44]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.135",
+          "result": "PASS"
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[45]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.14",
+          "result": "PASS"
+        },
+        {
+          "name": "holderContenderSkeletonUsesIndependentConnectionsAndBoundedRelease",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.131",
+          "result": "PASS"
+        },
+        {
+          "name": "c4AdminAbsoluteAssignmentAndCheckoutHaveSerializableOutcome",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.171",
+          "result": "PASS"
+        },
+        {
+          "name": "realMutationRoutesMapHeldLocksTo409AndRollback(String)[1]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.115",
+          "result": "PASS"
+        },
+        {
+          "name": "realMutationRoutesMapHeldLocksTo409AndRollback(String)[2]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.138",
+          "result": "PASS"
+        },
+        {
+          "name": "realMutationRoutesMapHeldLocksTo409AndRollback(String)[3]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.139",
+          "result": "PASS"
+        },
+        {
+          "name": "realMutationRoutesMapHeldLocksTo409AndRollback(String)[4]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.135",
+          "result": "PASS"
+        },
+        {
+          "name": "realMutationRoutesMapHeldLocksTo409AndRollback(String)[5]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.163",
+          "result": "PASS"
+        },
+        {
+          "name": "realMutationRoutesMapHeldLocksTo409AndRollback(String)[6]",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.167",
+          "result": "PASS"
+        },
+        {
+          "name": "c2SameCartCommitsAtMostOnceWithoutServerError",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.166",
+          "result": "PASS"
+        },
+        {
+          "name": "concurrentCancellationReleasesStockAtMostOnce",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.15",
+          "result": "PASS"
+        },
+        {
+          "name": "clearFailureAfterOrderSaveRollsBackAllDatabaseEffects",
+          "class": "org.example.OrderConcurrencyIntegrationTest",
+          "time_seconds": "0.13",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "class": "org.example.OrderIntegrationTest",
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "xml": "reports/surefire-reports/TEST-org.example.OrderIntegrationTest.xml",
+      "cases": [
+        {
+          "name": "checkoutPersistsSnapshotsUpdatesStockAndClearsCart",
+          "class": "org.example.OrderIntegrationTest",
+          "time_seconds": "0.163",
+          "result": "PASS"
+        },
+        {
+          "name": "cancellationRestoresStockOfFoodThatStoppedSelling",
+          "class": "org.example.OrderIntegrationTest",
+          "time_seconds": "0.068",
+          "result": "PASS"
+        },
+        {
+          "name": "missingOrEmptyCartsDoNotCreateOrders",
+          "class": "org.example.OrderIntegrationTest",
+          "time_seconds": "0.052",
+          "result": "PASS"
+        },
+        {
+          "name": "cartCrudFeedsDeliveryCheckoutAndProtectsOtherOwners",
+          "class": "org.example.OrderIntegrationTest",
+          "time_seconds": "0.195",
+          "result": "PASS"
+        },
+        {
+          "name": "customerScopeEmployeeFiltersAndBothServingFlowsUseRealMysql",
+          "class": "org.example.OrderIntegrationTest",
+          "time_seconds": "0.214",
+          "result": "PASS"
+        },
+        {
+          "name": "cartWriteAndCheckoutRollBackTogether",
+          "class": "org.example.OrderIntegrationTest",
+          "time_seconds": "0.112",
+          "result": "PASS"
+        },
+        {
+          "name": "cartShowsFoodThatStoppedSellingButCannotAddIt",
+          "class": "org.example.OrderIntegrationTest",
+          "time_seconds": "0.073",
+          "result": "PASS"
+        },
+        {
+          "name": "cartTimestampsComeFromMysql",
+          "class": "org.example.OrderIntegrationTest",
+          "time_seconds": "0.109",
+          "result": "PASS"
+        },
+        {
+          "name": "employeeCancellationKeepsConfirmationAndRollsBackIfSavingFails",
+          "class": "org.example.OrderIntegrationTest",
+          "time_seconds": "0.089",
+          "result": "PASS"
+        },
+        {
+          "name": "userWithoutCartSeesEmptyCartAndReadsDoNotInsertRows",
+          "class": "org.example.OrderIntegrationTest",
+          "time_seconds": "0.083",
+          "result": "PASS"
+        },
+        {
+          "name": "cartClearFailureRollsBackHeaderItemsStockAndCart",
+          "class": "org.example.OrderIntegrationTest",
+          "time_seconds": "0.084",
+          "result": "PASS"
+        },
+        {
+          "name": "timestampsAreStoredAsUtcWallClock",
+          "class": "org.example.OrderIntegrationTest",
+          "time_seconds": "0.073",
+          "result": "PASS"
+        },
+        {
+          "name": "quantityOverflowDoesNotChangeCart",
+          "class": "org.example.OrderIntegrationTest",
+          "time_seconds": "0.054",
+          "result": "PASS"
+        },
+        {
+          "name": "unavailableOrMissingFoodRollsBackEarlierReservations",
+          "class": "org.example.OrderIntegrationTest",
+          "time_seconds": "0.076",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "class": "org.example.OrderMutationBatchTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "xml": "reports/surefire-reports/TEST-org.example.OrderMutationBatchTest.xml",
+      "cases": [
+        {
+          "name": "releaseFailureLeavesStatusAndCancellationTimestampUnchanged",
+          "class": "org.example.OrderMutationBatchTest",
+          "time_seconds": "0.002",
+          "result": "PASS"
+        },
+        {
+          "name": "cancellationAggregatesRepeatedFoodAndLocksOrderBeforeOneRelease",
+          "class": "org.example.OrderMutationBatchTest",
+          "time_seconds": "0.001",
+          "result": "PASS"
+        },
+        {
+          "name": "quantityAggregationOverflowRejectsBeforeFoodMutation",
+          "class": "org.example.OrderMutationBatchTest",
+          "time_seconds": "0.002",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "class": "org.example.OrderQueryCountIntegrationTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "xml": "reports/surefire-reports/TEST-org.example.OrderQueryCountIntegrationTest.xml",
+      "cases": [
+        {
+          "name": "listContractPreservesZeroAndMultiItemOrderDtos",
+          "class": "org.example.OrderQueryCountIntegrationTest",
+          "time_seconds": "0.432",
+          "result": "PASS"
+        },
+        {
+          "name": "listContractPreservesScopedFiltersStablePagesAndTotals",
+          "class": "org.example.OrderQueryCountIntegrationTest",
+          "time_seconds": "0.465",
+          "result": "PASS"
+        },
+        {
+          "name": "pageIdQueryAppliesScopeFiltersStableOrderAndNoImplicitCount",
+          "class": "org.example.OrderQueryCountIntegrationTest",
+          "time_seconds": "0.381",
+          "result": "PASS"
+        },
+        {
+          "name": "bulkFetchReturnsDistinctRootsIncludingZeroItemOrderWithoutLazySelects",
+          "class": "org.example.OrderQueryCountIntegrationTest",
+          "time_seconds": "0.323",
+          "result": "PASS"
+        },
+        {
+          "name": "orderListMustUseAtMostFourSelects(int)[1]",
+          "class": "org.example.OrderQueryCountIntegrationTest",
+          "time_seconds": "0.353",
+          "result": "PASS"
+        },
+        {
+          "name": "orderListMustUseAtMostFourSelects(int)[2]",
+          "class": "org.example.OrderQueryCountIntegrationTest",
+          "time_seconds": "0.312",
+          "result": "PASS"
+        },
+        {
+          "name": "orderListMustUseAtMostFourSelects(int)[3]",
+          "class": "org.example.OrderQueryCountIntegrationTest",
+          "time_seconds": "0.32",
+          "result": "PASS"
+        },
+        {
+          "name": "orderListMustUseAtMostFourSelects(int)[4]",
+          "class": "org.example.OrderQueryCountIntegrationTest",
+          "time_seconds": "0.331",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "class": "org.example.OrderServiceTest",
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "xml": "reports/surefire-reports/TEST-org.example.OrderServiceTest.xml",
+      "cases": [
+        {
+          "name": "confirmIsPendingToConfirmedOnly",
+          "class": "org.example.OrderServiceTest",
+          "time_seconds": "0.19",
+          "result": "PASS"
+        },
+        {
+          "name": "ownershipIsCheckedBeforeAnyMutation",
+          "class": "org.example.OrderServiceTest",
+          "time_seconds": "0.008",
+          "result": "PASS"
+        },
+        {
+          "name": "customerCanOnlyCancelPendingAndStockIsRestoredOnceInSortedBatch",
+          "class": "org.example.OrderServiceTest",
+          "time_seconds": "0.016",
+          "result": "PASS"
+        },
+        {
+          "name": "checkoutUsesServerPricesInCartOrderAndClearsCartLast",
+          "class": "org.example.OrderServiceTest",
+          "time_seconds": "0.005",
+          "result": "PASS"
+        },
+        {
+          "name": "customerListIsAlwaysScopedAndEmployeeDefaultsToActiveOrders",
+          "class": "org.example.OrderServiceTest",
+          "time_seconds": "0.014",
+          "result": "PASS"
+        },
+        {
+          "name": "emptyCartOrFoodFailureNeverSavesOrClears",
+          "class": "org.example.OrderServiceTest",
+          "time_seconds": "0.007",
+          "result": "PASS"
+        },
+        {
+          "name": "appliesOrderTypeRulesBeforeCallingCart",
+          "class": "org.example.OrderServiceTest",
+          "time_seconds": "0.002",
+          "result": "PASS"
+        },
+        {
+          "name": "listRestoresPageIdOrderBeforeMappingAndCounting",
+          "class": "org.example.OrderServiceTest",
+          "time_seconds": "0.003",
+          "result": "PASS"
+        },
+        {
+          "name": "everyStatusTransitionMatchesServingTypeAndConfirmationMetadata",
+          "class": "org.example.OrderServiceTest",
+          "time_seconds": "0.012",
+          "result": "PASS"
+        },
+        {
+          "name": "deliveryKeepsTrimmedRecipientAndBlankNoteBecomesNull",
+          "class": "org.example.OrderServiceTest",
+          "time_seconds": "0.002",
+          "result": "PASS"
+        },
+        {
+          "name": "listRejectsMissingUnexpectedAndDuplicateFetchedOrders",
+          "class": "org.example.OrderServiceTest",
+          "time_seconds": "0.004",
+          "result": "PASS"
+        },
+        {
+          "name": "emptyPageSkipsBulkFetchButStillCounts",
+          "class": "org.example.OrderServiceTest",
+          "time_seconds": "0.003",
+          "result": "PASS"
+        },
+        {
+          "name": "missingCartIsEmptyCartAndDoesNotTouchFoodsOrOrders",
+          "class": "org.example.OrderServiceTest",
+          "time_seconds": "0.003",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "class": "org.example.OrderWebTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "xml": "reports/surefire-reports/TEST-org.example.OrderWebTest.xml",
+      "cases": [
+        {
+          "name": "missingOrTooLongFieldsAre400WithFieldErrors",
+          "class": "org.example.OrderWebTest",
+          "time_seconds": "0.043",
+          "result": "PASS"
+        },
+        {
+          "name": "creationReturnsLocationAndServerCalculatedSnapshot",
+          "class": "org.example.OrderWebTest",
+          "time_seconds": "0.023",
+          "result": "PASS"
+        },
+        {
+          "name": "allThreeStatusEndpointsCallTheCorrectUseCase",
+          "class": "org.example.OrderWebTest",
+          "time_seconds": "0.015",
+          "result": "PASS"
+        },
+        {
+          "name": "unauthenticatedAndWrongRolesNeverReachService",
+          "class": "org.example.OrderWebTest",
+          "time_seconds": "0.026",
+          "result": "PASS"
+        },
+        {
+          "name": "lockConflictsAre409RetryableInsteadOf500",
+          "class": "org.example.OrderWebTest",
+          "time_seconds": "0.016",
+          "result": "PASS"
+        },
+        {
+          "name": "listAndDetailReturnPageAndSnapshot",
+          "class": "org.example.OrderWebTest",
+          "time_seconds": "0.024",
+          "result": "PASS"
+        },
+        {
+          "name": "numericEnumsAre400AndNeverReachService",
+          "class": "org.example.OrderWebTest",
+          "time_seconds": "0.026",
+          "result": "PASS"
+        },
+        {
+          "name": "subjectThatIsNotADatabaseIdIsForbidden",
+          "class": "org.example.OrderWebTest",
+          "time_seconds": "0.007",
+          "result": "PASS"
+        },
+        {
+          "name": "businessFailuresHaveExplicitJsonStatus",
+          "class": "org.example.OrderWebTest",
+          "time_seconds": "0.022",
+          "result": "PASS"
+        },
+        {
+          "name": "malformedBodiesIdsAndEnumsAre400",
+          "class": "org.example.OrderWebTest",
+          "time_seconds": "0.027",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "class": "org.example.RateLimiterTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "xml": "reports/surefire-reports/TEST-org.example.RateLimiterTest.xml",
+      "cases": [
+        {
+          "name": "fixedWindowAndIndependentBuckets",
+          "class": "org.example.RateLimiterTest",
+          "time_seconds": "0.003",
+          "result": "PASS"
+        },
+        {
+          "name": "concurrentRequestsCannotOverrunQuota",
+          "class": "org.example.RateLimiterTest",
+          "time_seconds": "0.01",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "class": "org.example.RepositoryNowaitIntegrationTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "xml": "reports/surefire-reports/TEST-org.example.RepositoryNowaitIntegrationTest.xml",
+      "cases": [
+        {
+          "name": "actualRepositoriesFailFastRollbackAndMapTo409(String)[1]",
+          "class": "org.example.RepositoryNowaitIntegrationTest",
+          "time_seconds": "3.288",
+          "result": "PASS"
+        },
+        {
+          "name": "actualRepositoriesFailFastRollbackAndMapTo409(String)[2]",
+          "class": "org.example.RepositoryNowaitIntegrationTest",
+          "time_seconds": "3.341",
+          "result": "PASS"
+        },
+        {
+          "name": "actualRepositoriesFailFastRollbackAndMapTo409(String)[3]",
+          "class": "org.example.RepositoryNowaitIntegrationTest",
+          "time_seconds": "3.267",
+          "result": "PASS"
+        },
+        {
+          "name": "lockingQueriesReturnAscendingDistinctFoodsAndMissingOptionals",
+          "class": "org.example.RepositoryNowaitIntegrationTest",
+          "time_seconds": "0.081",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "class": "org.example.repository.MySqlAccountRepositoryTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "xml": "reports/surefire-reports/TEST-org.example.repository.MySqlAccountRepositoryTest.xml",
+      "cases": [
+        {
+          "name": "credentialLookupFailureUsesRepositoryExceptionAndPreservesCause",
+          "class": "org.example.repository.MySqlAccountRepositoryTest",
+          "time_seconds": "1.301",
+          "result": "PASS"
+        },
+        {
+          "name": "createCustomerKeepsEntityAndResultMapping",
+          "class": "org.example.repository.MySqlAccountRepositoryTest",
+          "time_seconds": "0.02",
+          "result": "PASS"
+        },
+        {
+          "name": "createCustomerOtherFailureUsesGeneralRepositoryException",
+          "class": "org.example.repository.MySqlAccountRepositoryTest",
+          "time_seconds": "0.008",
+          "result": "PASS"
+        },
+        {
+          "name": "existsFailureUsesRepositoryExceptionAndPreservesCause",
+          "class": "org.example.repository.MySqlAccountRepositoryTest",
+          "time_seconds": "0.004",
+          "result": "PASS"
+        },
+        {
+          "name": "createCustomerDetectsMySqlDuplicateAndPreservesCause(String)[1]",
+          "class": "org.example.repository.MySqlAccountRepositoryTest",
+          "time_seconds": "0.015",
+          "result": "PASS"
+        },
+        {
+          "name": "createCustomerDetectsMySqlDuplicateAndPreservesCause(String)[2]",
+          "class": "org.example.repository.MySqlAccountRepositoryTest",
+          "time_seconds": "0.004",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "class": "org.example.repository.RepositoryExceptionTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "xml": "reports/surefire-reports/TEST-org.example.repository.RepositoryExceptionTest.xml",
+      "cases": [
+        {
+          "name": "accountRepositoryExceptionPreservesCause",
+          "class": "org.example.repository.RepositoryExceptionTest",
+          "time_seconds": "0.003",
+          "result": "PASS"
+        },
+        {
+          "name": "duplicateAccountRecordExceptionPreservesCauseAndRepositoryContract",
+          "class": "org.example.repository.RepositoryExceptionTest",
+          "time_seconds": "0.003",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "class": "org.example.service.AuthServiceExceptionMappingTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "xml": "reports/surefire-reports/TEST-org.example.service.AuthServiceExceptionMappingTest.xml",
+      "cases": [
+        {
+          "name": "registerMapsCreateFailureToPersistenceException",
+          "class": "org.example.service.AuthServiceExceptionMappingTest",
+          "time_seconds": "0.303",
+          "result": "PASS"
+        },
+        {
+          "name": "registerDoesNotMapPasswordHasherFailure",
+          "class": "org.example.service.AuthServiceExceptionMappingTest",
+          "time_seconds": "0.003",
+          "result": "PASS"
+        },
+        {
+          "name": "registerKeepsPrecheckDuplicateBehavior",
+          "class": "org.example.service.AuthServiceExceptionMappingTest",
+          "time_seconds": "0.002",
+          "result": "PASS"
+        },
+        {
+          "name": "loginMapsLookupFailureToPersistenceException",
+          "class": "org.example.service.AuthServiceExceptionMappingTest",
+          "time_seconds": "0.121",
+          "result": "PASS"
+        },
+        {
+          "name": "registerMapsExistsFailureToPersistenceException",
+          "class": "org.example.service.AuthServiceExceptionMappingTest",
+          "time_seconds": "0.003",
+          "result": "PASS"
+        },
+        {
+          "name": "registerMapsDuplicateRepositorySignalToExistingServiceException",
+          "class": "org.example.service.AuthServiceExceptionMappingTest",
+          "time_seconds": "0.003",
+          "result": "PASS"
+        }
+      ]
+    }
+  ],
+  "run_ref": "reports/run.json",
+  "failsafe": "Not bound in effective project build; inherited pluginManagement does not execute it"
+}

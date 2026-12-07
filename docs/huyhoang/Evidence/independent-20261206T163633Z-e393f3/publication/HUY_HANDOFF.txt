@@ -1,0 +1,3 @@
+Draft only — not sent.
+Huy, Hoàng đã có integrated G5 evidence2e1d54b:275/275 regression,45/45 eligible C1, C2/C4/NOWAIT và NO_FIX_NEEDED đúng tested scope. Hai technical reviews G5-02/04 đều RECOMMEND_APPROVAL, chờ Hoàng xác nhận thật. Report architecture/demo/Q&A pre-drafts đã cập nhật, không có AFTER metrics hoặc rehearsal PASS giả.
+Package: docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9; preparation/review inventory: docs/huyhoang/Evidence/independent-20261206T163633Z-e393f3. Publication chưa được thực hiện. Nhờ Huy review01/03/06, cung cấp05 build/contract/cleanup, rồi phối hợp actual acceptance/freeze SHA+JAR để mở AFTER. Giữ deadline08/12 delivery/09/12 submission; không cần chạy lại G5 source không đổi.

@@ -1,0 +1,15 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------------< org.example:byteme >-------------------------
+[INFO] Building ByteMe 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- dependency:3.8.1:build-classpath (default-cli) @ byteme ---
+[INFO] Wrote classpath file '/home/hoang/ByteMe-phase2/docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/test-classpath.txt'.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.037 s
+[INFO] Finished at: 2026-12-06T15:22:12+07:00
+[INFO] ------------------------------------------------------------------------

@@ -1,0 +1,52 @@
+{
+  "result": "PASS",
+  "recommendation": "RECOMMEND_APPROVAL",
+  "status": "TECHNICAL_REVIEW_COMPLETE_PENDING_HUMAN_DECISION",
+  "owner_tested_source": "e330be6a1aee43aa60df0ad6696b89a93e164ec2",
+  "integrated_base": "2e1d54b1daedc2babb0fef9b64d557f4df8852cb",
+  "tests8": true,
+  "source_provider_matches": true,
+  "matching_current_raw_xml": "reports/surefire-reports/TEST-org.example.OrderQueryCountIntegrationTest.xml",
+  "matching_testcases": [
+    "listContractPreservesZeroAndMultiItemOrderDtos",
+    "listContractPreservesScopedFiltersStablePagesAndTotals",
+    "pageIdQueryAppliesScopeFiltersStableOrderAndNoImplicitCount",
+    "bulkFetchReturnsDistinctRootsIncludingZeroItemOrderWithoutLazySelects",
+    "orderListMustUseAtMostFourSelects(int)[1]",
+    "orderListMustUseAtMostFourSelects(int)[2]",
+    "orderListMustUseAtMostFourSelects(int)[3]",
+    "orderListMustUseAtMostFourSelects(int)[4]"
+  ],
+  "query_measurements": [
+    {
+      "pageSize": 1,
+      "applicationSelects": 3,
+      "capturedStatements": 3,
+      "collectionFetches": 0
+    },
+    {
+      "pageSize": 5,
+      "applicationSelects": 3,
+      "capturedStatements": 3,
+      "collectionFetches": 0
+    },
+    {
+      "pageSize": 20,
+      "applicationSelects": 3,
+      "capturedStatements": 3,
+      "collectionFetches": 0
+    },
+    {
+      "pageSize": 50,
+      "applicationSelects": 3,
+      "capturedStatements": 3,
+      "collectionFetches": 0
+    }
+  ],
+  "provenance_limits": [
+    "Owner publishes a targeted text report and selected console summary, not full XML/environment manifest. Existing sealed integrated G5 XML on identical test/production trees provides independently identified corroboration.",
+    "No response-time or throughput improvement inferred from query count.",
+    "Summary says local-only but actual commit5579c9c published it."
+  ],
+  "application_or_mandatory_contract_defects": []
+}

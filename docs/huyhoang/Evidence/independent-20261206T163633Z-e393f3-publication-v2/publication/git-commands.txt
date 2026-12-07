@@ -1,0 +1,56 @@
+# FUTURE ONLY: user must explicitly authorize Git publication first.
+# Workstream/base and staged payload must be revalidated; never run on dirty root main.
+TASK_ROOT=/home/hoang/ByteMe-phase2
+TASK_PAYLOAD=/tmp/independent-completion-20261206/publication-tree-v2
+TASK_PUBLISH_WORKTREE=/tmp/byteme-hoang-publication
+TASK_BASE=2e1d54b1daedc2babb0fef9b64d557f4df8852cb
+TASK_BRANCH=docs/hoang-verification-handoff
+# Inspect live main and abort/reconcile if it has advanced; don't rebase an existing dirty worktree.
+TASK_LIVE_SHA=$(git -C "$TASK_ROOT" ls-remote origin refs/heads/main | cut -f 1)
+test "$TASK_LIVE_SHA" = "$TASK_BASE" || exit 1
+test ! -e "$TASK_PUBLISH_WORKTREE" || exit 1
+if git -C "$TASK_ROOT" show-ref --verify --quiet "refs/heads/$TASK_BRANCH"; then exit 1; fi
+# Only if TASK_PUBLISH_WORKTREE and branch do not exist; otherwise inspect safely, never overwrite.
+git -C "$TASK_ROOT" worktree add -b "$TASK_BRANCH" "$TASK_PUBLISH_WORKTREE" "$TASK_BASE"
+python3 - "$TASK_PAYLOAD" "$TASK_PUBLISH_WORKTREE" <<'PYCOPY'
+import pathlib,hashlib,json,shutil,subprocess,sys
+src=pathlib.Path(sys.argv[1]);dst=pathlib.Path(sys.argv[2])
+assert not subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all'],cwd=dst)
+meta=src/'docs/huyhoang/Evidence/independent-20261206T163633Z-e393f3-publication-v2/publication/file-inventory.json'
+d=json.loads(meta.read_text())
+for row in d['files']:
+    rel=pathlib.PurePosixPath(row['path']);assert not rel.is_absolute() and '..' not in rel.parts
+    assert str(rel).startswith('docs/huyhoang/')
+    p=src/str(rel);assert p.is_file() and not p.is_symlink()
+    if row['sha256'] is not None:assert hashlib.sha256(p.read_bytes()).hexdigest()==row['sha256']
+# Check preparation and G5 manifests before copying controls that intentionally do not self-hash.
+for rel in ['docs/huyhoang/Evidence/independent-20261206T163633Z-e393f3-publication-v2','docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9']:
+    subprocess.run(['sha256sum','-c','SHA256SUMS'],cwd=src/rel,check=True,stdout=subprocess.DEVNULL)
+for row in d['files']:
+    p=src/row['path'];out=dst/row['path'];out.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(p,out)
+PYCOPY
+# Narrow -f is required for the explicitly enumerated original .log files, never a wildcard.
+git -C "$TASK_PUBLISH_WORKTREE" add -f --pathspec-from-file="$TASK_PAYLOAD/docs/huyhoang/Evidence/independent-20261206T163633Z-e393f3-publication-v2/publication/paths.txt"
+python3 - "$TASK_PAYLOAD" "$TASK_PUBLISH_WORKTREE" <<'PYINDEX'
+import pathlib,json,hashlib,subprocess,sys
+src=pathlib.Path(sys.argv[1]);dst=pathlib.Path(sys.argv[2])
+# Future-authorized exact raw-artifact indexing; no .gitattributes/config change.
+for rel in ['docs/huyhoang/Evidence/independent-20261206T163633Z-e393f3/retrieval-original/docs/phase2/evidence/G5-02/black-box-run.log']:
+    assert rel.startswith('docs/huyhoang/Evidence/') and '..' not in pathlib.PurePosixPath(rel).parts
+    oid=subprocess.check_output(['git','hash-object','-w','--no-filters',str(src/rel)],cwd=dst,text=True).strip()
+    subprocess.run(['git','update-index','--add','--cacheinfo','100644,'+oid+','+rel],cwd=dst,check=True)
+meta=src/'docs/huyhoang/Evidence/independent-20261206T163633Z-e393f3-publication-v2/publication/file-inventory.json'
+for row in json.loads(meta.read_text())['files']:
+    raw=subprocess.check_output(['git','cat-file','blob',':'+row['path']],cwd=dst)
+    assert raw==(src/row['path']).read_bytes(),row['path']
+PYINDEX
+# Whitespace checks target Markdown; raw logs must remain byte-exact.
+git -C "$TASK_PUBLISH_WORKTREE" diff --cached --check -- '*.md' 
+git -C "$TASK_PUBLISH_WORKTREE" diff --cached --stat
+# Inspect staged names against inventory; ensure zero src/test/config/tracker/ADR paths.
+git -C "$TASK_PUBLISH_WORKTREE" diff --cached --name-only
+# AFTER authorized staged review only:
+git -C "$TASK_PUBLISH_WORKTREE" commit --file "$TASK_PAYLOAD/docs/huyhoang/Evidence/independent-20261206T163633Z-e393f3-publication-v2/publication/COMMIT_MESSAGE.txt"
+git -C "$TASK_PUBLISH_WORKTREE" push -u origin "$TASK_BRANCH"
+# AFTER authorized PR publication only; this creates no approval/merge:
+gh pr create --repo BuiHuy16/ByteMe-phase2 --base main --head "$TASK_BRANCH" --title 'docs: hand off integrated G5 verification and updated architecture/demo drafts' --body-file "$TASK_PAYLOAD/docs/huyhoang/Evidence/independent-20261206T163633Z-e393f3-publication-v2/publication/PR_BODY.md"

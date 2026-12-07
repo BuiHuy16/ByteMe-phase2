@@ -1,0 +1,543 @@
+{
+  "result": "PASS",
+  "recommendation": "RECOMMEND_APPROVAL",
+  "status": "TECHNICAL_REVIEW_COMPLETE_PENDING_HUMAN_DECISION",
+  "source": "2e1d54b1daedc2babb0fef9b64d557f4df8852cb",
+  "run": "api_test_d8eb2a78be0c",
+  "timestamp": "2026-12-04T00:59:53.017372+07:00",
+  "raw_records": 272,
+  "matching_console_passes": 272,
+  "groups": {
+    "Infrastructure": 3,
+    "Auth": 32,
+    "Food": 45,
+    "Cart": 27,
+    "Order": 65,
+    "Checkout failures": 12,
+    "Auth rate limit": 11,
+    "G5-02 role matrix": 76,
+    "Cleanup": 1
+  },
+  "matrix72": [
+    {
+      "uc": "UC01",
+      "caller": "anonymous",
+      "actual": 409,
+      "allowed": true,
+      "raw_case": "UC01 anonymous"
+    },
+    {
+      "uc": "UC01",
+      "caller": "customer",
+      "actual": 409,
+      "allowed": true,
+      "raw_case": "UC01 customer"
+    },
+    {
+      "uc": "UC01",
+      "caller": "employee",
+      "actual": 409,
+      "allowed": true,
+      "raw_case": "UC01 employee"
+    },
+    {
+      "uc": "UC01",
+      "caller": "admin",
+      "actual": 409,
+      "allowed": true,
+      "raw_case": "UC01 admin"
+    },
+    {
+      "uc": "UC02",
+      "caller": "anonymous",
+      "actual": 200,
+      "allowed": true,
+      "raw_case": "UC02 anonymous"
+    },
+    {
+      "uc": "UC02",
+      "caller": "customer",
+      "actual": 200,
+      "allowed": true,
+      "raw_case": "UC02 customer"
+    },
+    {
+      "uc": "UC02",
+      "caller": "employee",
+      "actual": 200,
+      "allowed": true,
+      "raw_case": "UC02 employee"
+    },
+    {
+      "uc": "UC02",
+      "caller": "admin",
+      "actual": 200,
+      "allowed": true,
+      "raw_case": "UC02 admin"
+    },
+    {
+      "uc": "UC03",
+      "caller": "anonymous",
+      "actual": 200,
+      "allowed": true,
+      "raw_case": "UC03 anonymous"
+    },
+    {
+      "uc": "UC03",
+      "caller": "customer",
+      "actual": 200,
+      "allowed": true,
+      "raw_case": "UC03 customer"
+    },
+    {
+      "uc": "UC03",
+      "caller": "employee",
+      "actual": 200,
+      "allowed": true,
+      "raw_case": "UC03 employee"
+    },
+    {
+      "uc": "UC03",
+      "caller": "admin",
+      "actual": 200,
+      "allowed": true,
+      "raw_case": "UC03 admin"
+    },
+    {
+      "uc": "UC04",
+      "caller": "anonymous",
+      "actual": 200,
+      "allowed": true,
+      "raw_case": "UC04 anonymous"
+    },
+    {
+      "uc": "UC04",
+      "caller": "customer",
+      "actual": 200,
+      "allowed": true,
+      "raw_case": "UC04 customer"
+    },
+    {
+      "uc": "UC04",
+      "caller": "employee",
+      "actual": 200,
+      "allowed": true,
+      "raw_case": "UC04 employee"
+    },
+    {
+      "uc": "UC04",
+      "caller": "admin",
+      "actual": 200,
+      "allowed": true,
+      "raw_case": "UC04 admin"
+    },
+    {
+      "uc": "UC05",
+      "caller": "anonymous",
+      "actual": 200,
+      "allowed": true,
+      "raw_case": "UC05 anonymous"
+    },
+    {
+      "uc": "UC05",
+      "caller": "customer",
+      "actual": 200,
+      "allowed": true,
+      "raw_case": "UC05 customer"
+    },
+    {
+      "uc": "UC05",
+      "caller": "employee",
+      "actual": 200,
+      "allowed": true,
+      "raw_case": "UC05 employee"
+    },
+    {
+      "uc": "UC05",
+      "caller": "admin",
+      "actual": 200,
+      "allowed": true,
+      "raw_case": "UC05 admin"
+    },
+    {
+      "uc": "UC06",
+      "caller": "anonymous",
+      "actual": 401,
+      "allowed": false,
+      "raw_case": "UC06 anonymous"
+    },
+    {
+      "uc": "UC06",
+      "caller": "customer",
+      "actual": 403,
+      "allowed": false,
+      "raw_case": "UC06 customer"
+    },
+    {
+      "uc": "UC06",
+      "caller": "employee",
+      "actual": 403,
+      "allowed": false,
+      "raw_case": "UC06 employee"
+    },
+    {
+      "uc": "UC06",
+      "caller": "admin",
+      "actual": 400,
+      "allowed": true,
+      "raw_case": "UC06 admin"
+    },
+    {
+      "uc": "UC07",
+      "caller": "anonymous",
+      "actual": 401,
+      "allowed": false,
+      "raw_case": "UC07 anonymous"
+    },
+    {
+      "uc": "UC07",
+      "caller": "customer",
+      "actual": 403,
+      "allowed": false,
+      "raw_case": "UC07 customer"
+    },
+    {
+      "uc": "UC07",
+      "caller": "employee",
+      "actual": 403,
+      "allowed": false,
+      "raw_case": "UC07 employee"
+    },
+    {
+      "uc": "UC07",
+      "caller": "admin",
+      "actual": 404,
+      "allowed": true,
+      "raw_case": "UC07 admin"
+    },
+    {
+      "uc": "UC08",
+      "caller": "anonymous",
+      "actual": 401,
+      "allowed": false,
+      "raw_case": "UC08 anonymous"
+    },
+    {
+      "uc": "UC08",
+      "caller": "customer",
+      "actual": 403,
+      "allowed": false,
+      "raw_case": "UC08 customer"
+    },
+    {
+      "uc": "UC08",
+      "caller": "employee",
+      "actual": 403,
+      "allowed": false,
+      "raw_case": "UC08 employee"
+    },
+    {
+      "uc": "UC08",
+      "caller": "admin",
+      "actual": 404,
+      "allowed": true,
+      "raw_case": "UC08 admin"
+    },
+    {
+      "uc": "UC09",
+      "caller": "anonymous",
+      "actual": 401,
+      "allowed": false,
+      "raw_case": "UC09 anonymous"
+    },
+    {
+      "uc": "UC09",
+      "caller": "customer",
+      "actual": 200,
+      "allowed": true,
+      "raw_case": "UC09 customer"
+    },
+    {
+      "uc": "UC09",
+      "caller": "employee",
+      "actual": 403,
+      "allowed": false,
+      "raw_case": "UC09 employee"
+    },
+    {
+      "uc": "UC09",
+      "caller": "admin",
+      "actual": 403,
+      "allowed": false,
+      "raw_case": "UC09 admin"
+    },
+    {
+      "uc": "UC10",
+      "caller": "anonymous",
+      "actual": 401,
+      "allowed": false,
+      "raw_case": "UC10 anonymous"
+    },
+    {
+      "uc": "UC10",
+      "caller": "customer",
+      "actual": 404,
+      "allowed": true,
+      "raw_case": "UC10 customer"
+    },
+    {
+      "uc": "UC10",
+      "caller": "employee",
+      "actual": 403,
+      "allowed": false,
+      "raw_case": "UC10 employee"
+    },
+    {
+      "uc": "UC10",
+      "caller": "admin",
+      "actual": 403,
+      "allowed": false,
+      "raw_case": "UC10 admin"
+    },
+    {
+      "uc": "UC11",
+      "caller": "anonymous",
+      "actual": 401,
+      "allowed": false,
+      "raw_case": "UC11 anonymous"
+    },
+    {
+      "uc": "UC11",
+      "caller": "customer",
+      "actual": 404,
+      "allowed": true,
+      "raw_case": "UC11 customer"
+    },
+    {
+      "uc": "UC11",
+      "caller": "employee",
+      "actual": 403,
+      "allowed": false,
+      "raw_case": "UC11 employee"
+    },
+    {
+      "uc": "UC11",
+      "caller": "admin",
+      "actual": 403,
+      "allowed": false,
+      "raw_case": "UC11 admin"
+    },
+    {
+      "uc": "UC12",
+      "caller": "anonymous",
+      "actual": 401,
+      "allowed": false,
+      "raw_case": "UC12 anonymous"
+    },
+    {
+      "uc": "UC12",
+      "caller": "customer",
+      "actual": 404,
+      "allowed": true,
+      "raw_case": "UC12 customer"
+    },
+    {
+      "uc": "UC12",
+      "caller": "employee",
+      "actual": 403,
+      "allowed": false,
+      "raw_case": "UC12 employee"
+    },
+    {
+      "uc": "UC12",
+      "caller": "admin",
+      "actual": 403,
+      "allowed": false,
+      "raw_case": "UC12 admin"
+    },
+    {
+      "uc": "UC13",
+      "caller": "anonymous",
+      "actual": 401,
+      "allowed": false,
+      "raw_case": "UC13 anonymous"
+    },
+    {
+      "uc": "UC13",
+      "caller": "customer",
+      "actual": 400,
+      "allowed": true,
+      "raw_case": "UC13 customer"
+    },
+    {
+      "uc": "UC13",
+      "caller": "employee",
+      "actual": 403,
+      "allowed": false,
+      "raw_case": "UC13 employee"
+    },
+    {
+      "uc": "UC13",
+      "caller": "admin",
+      "actual": 403,
+      "allowed": false,
+      "raw_case": "UC13 admin"
+    },
+    {
+      "uc": "UC14",
+      "caller": "anonymous",
+      "actual": 401,
+      "allowed": false,
+      "raw_case": "UC14 anonymous"
+    },
+    {
+      "uc": "UC14",
+      "caller": "customer",
+      "actual": 200,
+      "allowed": true,
+      "raw_case": "UC14 customer"
+    },
+    {
+      "uc": "UC14",
+      "caller": "employee",
+      "actual": 200,
+      "allowed": true,
+      "raw_case": "UC14 employee"
+    },
+    {
+      "uc": "UC14",
+      "caller": "admin",
+      "actual": 403,
+      "allowed": false,
+      "raw_case": "UC14 admin"
+    },
+    {
+      "uc": "UC15",
+      "caller": "anonymous",
+      "actual": 401,
+      "allowed": false,
+      "raw_case": "UC15 anonymous"
+    },
+    {
+      "uc": "UC15",
+      "caller": "customer",
+      "actual": 409,
+      "allowed": true,
+      "raw_case": "UC15 customer"
+    },
+    {
+      "uc": "UC15",
+      "caller": "employee",
+      "actual": 403,
+      "allowed": false,
+      "raw_case": "UC15 employee"
+    },
+    {
+      "uc": "UC15",
+      "caller": "admin",
+      "actual": 403,
+      "allowed": false,
+      "raw_case": "UC15 admin"
+    },
+    {
+      "uc": "UC16",
+      "caller": "anonymous",
+      "actual": 401,
+      "allowed": false,
+      "raw_case": "UC16 anonymous"
+    },
+    {
+      "uc": "UC16",
+      "caller": "customer",
+      "actual": 403,
+      "allowed": false,
+      "raw_case": "UC16 customer"
+    },
+    {
+      "uc": "UC16",
+      "caller": "employee",
+      "actual": 404,
+      "allowed": true,
+      "raw_case": "UC16 employee"
+    },
+    {
+      "uc": "UC16",
+      "caller": "admin",
+      "actual": 403,
+      "allowed": false,
+      "raw_case": "UC16 admin"
+    },
+    {
+      "uc": "UC17",
+      "caller": "anonymous",
+      "actual": 401,
+      "allowed": false,
+      "raw_case": "UC17 anonymous"
+    },
+    {
+      "uc": "UC17",
+      "caller": "customer",
+      "actual": 403,
+      "allowed": false,
+      "raw_case": "UC17 customer"
+    },
+    {
+      "uc": "UC17",
+      "caller": "employee",
+      "actual": 404,
+      "allowed": true,
+      "raw_case": "UC17 employee"
+    },
+    {
+      "uc": "UC17",
+      "caller": "admin",
+      "actual": 403,
+      "allowed": false,
+      "raw_case": "UC17 admin"
+    },
+    {
+      "uc": "UC18",
+      "caller": "anonymous",
+      "actual": 401,
+      "allowed": false,
+      "raw_case": "UC18 anonymous"
+    },
+    {
+      "uc": "UC18",
+      "caller": "customer",
+      "actual": 200,
+      "allowed": true,
+      "raw_case": "UC18 customer"
+    },
+    {
+      "uc": "UC18",
+      "caller": "employee",
+      "actual": 200,
+      "allowed": true,
+      "raw_case": "UC18 employee"
+    },
+    {
+      "uc": "UC18",
+      "caller": "admin",
+      "actual": 403,
+      "allowed": false,
+      "raw_case": "UC18 admin"
+    }
+  ],
+  "unlisted4": true,
+  "duplicate_contracts": true,
+  "cleanup_before_after": {
+    "group": "Cleanup",
+    "case": "Fixture cleanup restores row counts and total stock",
+    "pass": true,
+    "expected": "{'users': 0, 'categories': 0, 'foods': 0, 'carts': 0, 'cart_items': 0, 'orders': 0, 'order_items': 0, 'stock_total': 0}",
+    "actual": "{'users': 0, 'categories': 0, 'foods': 0, 'carts': 0, 'cart_items': 0, 'orders': 0, 'order_items': 0, 'stock_total': 0}"
+  },
+  "provenance_limits": [
+    "Owner runtime source is declared, not cryptographically bound to published image/JAR digest. Image/build attestation belongs to still-pending G5-05/07.",
+    "Live HTTP unlisted403 does not prove handler registration/controller invocation; registered D test provides complementary current-source counter0 evidence.",
+    "No CI on test/** under current workflow; check-runs0 is expected, not a test failure.",
+    "Published summary local/uncommitted wording is stale; actual Git tree proves publication."
+  ],
+  "application_or_mandatory_contract_defects": []
+}

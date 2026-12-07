@@ -1,0 +1,8 @@
+{
+  "result": "PASS",
+  "production_retry_annotations_or_template": [],
+  "each_repeated_C1_contender_food_lock_sql_attempts": 1,
+  "source_ref": "source/input-hashes.json",
+  "raw_refs": "raw repetition event timelines",
+  "scope": "No server-side lock retry in scoped source or observed C1 attempts; no Retry-After assertion in repository probe XML"
+}

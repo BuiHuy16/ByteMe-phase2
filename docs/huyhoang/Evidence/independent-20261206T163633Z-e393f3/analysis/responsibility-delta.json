@@ -1,0 +1,28 @@
+{
+  "type": "INCREMENTAL_RECONCILIATION_NOT_NEW_FULL_AUDIT",
+  "changes": [
+    "G5-02 E->C technical review complete/local-only/human decision pending",
+    "G5-04 E->C technical review complete/local-only/human decision pending",
+    "G7-01 D retained; permitted pre-draft complete/final external",
+    "G7-08 D retained; permitted pre-draft complete/final external"
+  ],
+  "classification": {
+    "A": 36,
+    "C": 5,
+    "F": 26,
+    "D": 2
+  },
+  "official_complete": 36,
+  "technical_deliverables_complete": 41,
+  "official_primary": 18,
+  "technical_primary": 21,
+  "official_reviewer": 18,
+  "technical_reviewer": 20,
+  "immediate_independent_next_actions": 0,
+  "remaining_formal": 33,
+  "remaining_hours": [
+    17.0,
+    34.25
+  ],
+  "human_review": "Actual decisions unchanged; no approval invented"
+}

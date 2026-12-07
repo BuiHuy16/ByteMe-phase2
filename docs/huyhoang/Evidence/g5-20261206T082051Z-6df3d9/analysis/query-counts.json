@@ -1,0 +1,31 @@
+{
+  "source_sha": "2e1d54b1daedc2babb0fef9b64d557f4df8852cb",
+  "rows": [
+    {
+      "size": 1,
+      "application_selects": 3,
+      "captured_statements": 3,
+      "collection_fetches": 0
+    },
+    {
+      "size": 5,
+      "application_selects": 3,
+      "captured_statements": 3,
+      "collection_fetches": 0
+    },
+    {
+      "size": 20,
+      "application_selects": 3,
+      "captured_statements": 3,
+      "collection_fetches": 0
+    },
+    {
+      "size": 50,
+      "application_selects": 3,
+      "captured_statements": 3,
+      "collection_fetches": 0
+    }
+  ],
+  "result": "PASS",
+  "raw_ref": "reports/maven-console.log"
+}
