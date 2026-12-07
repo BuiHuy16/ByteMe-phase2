@@ -1,3 +1,37 @@
+# Exact missing evidence và closure
+
+**Cập nhật hiện hành:** 2026-12-02T10:59:38.480275+00:00 · main `553e9fc35c6509f7980d8749931a00402bbc375b`.
+
+**Mục đích:** Không yêu cầu lặp proof đã có; chỉ rõ missing current inputs
+
+**Phạm vi / Task IDs:** No fake gapclosure · A/D primary; B/C review; G5/G6/G7.
+
+**Source of truth:** [TASK_TRACKER](../../phase2/TASK_TRACKER.md), [GIT_WORKFLOW](../../phase2/GIT_WORKFLOW.md), [ADRs và QAS](../../phase2/03_ARCHITECTURE_DECISIONS.md). [Execution ledger](../IMPLEMENTATION_EXECUTION_LOG.md) giữ các chiều trạng thái độc lập; tài liệu này không thay official acceptance.
+
+| GapID | Criterion/area | Existing valid proof | Missing input | Owner | Closure criterion | Current status |
+|---|---|---|---|---|---|---|
+| EG01 | A proof official disposition | A13 published matches/raw 164/45 complete | OD01numericbudget/ A03 scope/ A01 …08 official record +integrated G5 | Huy review/Hoàng proof | Actual review decision/new source gate | Old A proof valid snapshot; integrated REVERIFICATION_REQUIRED |
+| EG02 | B-R01runtime/PR7 | Staticwrapperfix/merge dB; recorded 135/175 | ExactnewheadrawArch/list/query andactualPR7CI/review/ B09 metadata | Huy owner/Hoàng reviewer | CP2 new head proof +true approval record | SOURCE_FIX_VERIFIED — RUNTIME_RETEST_PENDING |
+| EG03 | C integrated handoff | C 8d4dc39 /PF17 C39 /CD 187 raw | A+B-integrated C05 / C06 reports/ C07 review merge SHA | Huy | CP3 readybase/gates/owned Auth diff | External integration missing |
+| EG04 | D shared Auth/same-source | D111/72 cases/4 probe/3 invalid; prepared D05 patch/CD187; standalone 168+1 | D05 actual readybase/context isolation; D06 combined raw; D07 review merge | Hoàng/Huy review | CP4 /5 noCpersistenceedit/production by pass | Feature integration not done |
+| EG05 | Official G5 | PreintegrationA45campaign/allattemptshashed | Merged 4 source full/API/query/Docker/cleanup/45 eligible/fixrecords | Hoànglead/Huy owned tasks | CP6 mandatory gates/review | Official PENDING |
+| EG06 | Freeze/build provenance | Approved rules only | Actual full SHA/JAR checksum/build/config locks/review | Huy freeze/Hoàng review | G5 07 actual manifest/approval | No actual freeze claim |
+| EG07 | AFTER comparability/metrics/minimum | LockedIntelBEFORE/harness | Actual AFTER group/raw metrics/resources/manifest/validity/minimum | Huy run owner/Hoàng reviews | ≥3 valid same-treatmentIntel orhonestNOT_METlimitedreport | Performance INCONCLUSIVE |
+| EG08 | Final reports/rehearsal | PreparedG7narratives/RTM/runbooks | Actual G5/G6 inputs, Huyexperiment/reprodocs, rehearsalrecord | Owners per tracker | CP8 actual source/evidence/claims validated | No execution record invented |
+| EG09 | Final acceptance/package/receipt | Preparedchecklists/incidentprocedures | True accepted limitations/signoff/package/hash/destination/receipt/no-incidentclosure | Huy/Hoàng | Realrecordsandbothreceiptverification | PENDING external |
+
+## What is not a current gap
+
+Aproductionimplementation/application NOWAIT proof vàD denyAll /registered probe AFTER đã có local raw proof; không ghi“chưaimplement”. B PageRequest service defect đã sửa static; khôngyêucầuHuyfixlạisource. Snapshot raw C39 /CD 187 exists; missing **new integrated source/gates/official handoff**, not new Permission API. Old 90 baseline/oldexpectedREDdonotreplacecurrentacceptance. [Currentledger](../IMPLEMENTATION_EXECUTION_LOG.md) projects69tasks; gapsclosedonlywithactualartifact/decision.
+
+
+## Lịch sử — SUPERSEDED cho current-state claims
+
+Snapshot sau đây được giữ nguyên để traceability. Các câu “current/main/latest/READY” trong snapshot chỉ nói về nguồn/ngày ghi bên trong (30/11–01/12/2026), **không áp dụng cho trạng thái hiện hành ở trên**. Các artifact raw và execution reports lịch sử không bị sửa.
+
+<details>
+<summary>Nội dung trước reconciliation 02/12/2026</summary>
+
 # Evidence gap register
 
 > **Current gaps:** AapplicationNOWAIT/AFTERconcurrency45/rollback/API evidence now exists [here](deferred-20261201T103453Z/completion-final.json); DdenyAll/matrixAFTER evidence exists; C+Dcompatibility fullsuite exists. Still missing: humanreview/OD01 acceptance,B-R01 newheadfix,D05officialapplication on integratedC,officialA+B+C+D regression/freeze/JARchecksum/comparableAFTERminimum/finalpackage/acceptance/submission. DstandaloneAuthfixturefailure is explicitly open until integration,not a claim that itsfullsuitepassed. No benchmarkincidentresults exist.
@@ -35,3 +69,5 @@ Thêm immutable artifact pointer/source SHA/reviewer/result/limitations vào ind
 EG06/07 thiếurawbranchreports đã giải quyết mộtphần bằng PF17/PF21;B-R01 là actualArchfailure cònownerfix,integratedreports/sign-off chưa có. EG08 baselinecurrent90 pass có nhưng không integratedG5. EG01 no-wait primitivecapability cóPF20,actualappA-03+budgetapproval thiếu;A-01 scopedhook chưa implement,không gọicapabilitydoneTask. EG04/Dsecurity sourcebaselineAuthscope-check giờ cóPF14runtime proof,nhưngnew72matrix/probedenial chưa có.
 
 Prioritize:OD01approval trướcA-03;A01hook/REDclassification;HuyB-R01fix;acceptedA/B/C/Dprerequisites;rawintegratedgates/freeze;officialsame SHA/JARIntelAFTER;finalreports/package/receipt. Không cónewAFTERevidence hoặc taskDONE được fabricated. Mỗi gapclosure link actualrecord/hash/reviewer cùng scope,không đóng gap vìtest spec/specfilecount.
+
+</details>

@@ -1,3 +1,49 @@
+# Quality attributes — evidence và giới hạn kết luận
+
+**Cập nhật hiện hành:** 2026-12-02T10:59:38.480275+00:00 · main `553e9fc35c6509f7980d8749931a00402bbc375b`.
+
+**Mục đích:** Đánh giá consistency/security/performance/maintainability/modifiability/testability
+
+**Phạm vi / Task IDs:** No unmeasuredimprovementclaims · G7-05; G6-12.
+
+**Source of truth:** [TASK_TRACKER](../../phase2/TASK_TRACKER.md), [GIT_WORKFLOW](../../phase2/GIT_WORKFLOW.md), [ADRs và QAS](../../phase2/03_ARCHITECTURE_DECISIONS.md). [Execution ledger](../IMPLEMENTATION_EXECUTION_LOG.md) giữ các chiều trạng thái độc lập; tài liệu này không thay official acceptance.
+
+
+## Current execution — CP3–CP5 (2026-12-02T14:58:54.981679+00:00)
+
+C technical approval đã được **Nguyễn Văn Huy Hoàng trực tiếp xác nhận sau merge**: [actual decision](../Evidence/cp45-20261202T145015Z/human-C-reviewer-decision.json). CP3 mở local execution; official tracker không sửa. CP4/D05 và CP5/D06 đã LOCAL_VERIFIED trên **base245eed6 + D patch `591312005d509829844721a2fe42c8aaa77cf06c4d09eb82816a62bde9a5da14`**: [full verify275/275 PASS,0failure/error/skip,exit0](../Evidence/cp45-20261202T145015Z/attempt-02/run.json), [reviewable final patch](../Evidence/cp45-20261202T145015Z/attempt-02/complete-D-candidate.patch). Candidate ở `/home/hoang/ByteMe-phase2/target/cp45-20261202T145015Z/candidate`, không D commit/merge mới; dirty D/root refs giữ nguyên.
+
+D82 gồm72 matrix +4 unlisted/counter0 +3 invalid bearer +1 context isolation (chỉ2 production chains) +2 public health/docs với actual counter. Arch7/Auth8/A concurrency61/NOWAIT4/Bquery8 PASS cùng source; C-owned persistence assertions/fixtures không đổi. First run275PASS được giữ, infrastructure counter metadata được sửa bằng D-only test change rồi full rerun: [correction](../Evidence/cp45-20261202T145015Z/measurement-correction.json).
+
+**D07 REVIEW_READY — chờ Huy review/approval và quyền publish/integration. CP6/7/8 không được mở như official execution:** D chưa merge, chưa có official G5/freeze/AFTER/final acceptance. Không performance improvement claim. [Ledger](../IMPLEMENTATION_EXECUTION_LOG.md) / [D handoff](../G4-D/07_PR_REVIEW_CHECKLIST.md) giữ detailed provenance, owner actions và [checksums](../Evidence/cp45-20261202T145015Z/SHA256SUMS). Các status prose trước execution này là historical snapshots; không dùng để kết luận C còn thiếu approval hoặc D05 chưa implement.
+
+## Current assessment
+
+| Attribute | Evidence-based conclusion | Limitation / remaining criterion |
+|---|---|---|
+| Data consistency | Local A 164/campaign45eligible PASS, actual Cart/Food/Order locks, validate-all/rollback/cancel/real 409; A already main | Finite/deterministic old source, main shared B changes/newC/D not official G5; CartCRUD/firstCartdeferred |
+| Security | D79 actual chain/counter proof preserves 18 policy, registeredunmatched3roles403/an on 401; D05 patch CD 187 compatibility | D not main; mockdecoderbusinessboundary, context isolation/body/infrafinalcoverage and integrated C/Auth gate pending; notvulnerability-freeclaim |
+| Performance | Queryplan/two-stepquerybudgetmechanism supportedhistorically/recorded B08; B-R01 static fixed | No frozen comparable AFTER group; latency/throughput/CPU/RAM/GC/improvement INCONCLUSIVE. NOWAIT local elapsed not benchmark |
+| Maintainability | Static service PageRequest dependencyremovedunchangedArchrule; C narrow reverse exception cleanup/Arch7snapshotpass | C not integrated; mainpre-C cycle known; no measured maintenance time/change-coststudy |
+| Modifiability | Executablecycle/direction gate and registered new route fail closed guard makepolicyregressiondetectable | Guard verified on snapshots, no measureddevelopmentproductivitygain; explicitmatchermaintenancecost |
+| Testability | Test-onlyobserverrecordsrealoverlap/transactions withoutproductionhooks; actual chains/probes/body cases archived | Observer/proxy initial defects retained/corrected; instrumentationvalidity/source/JVM mustrecheckeachproof; no claim all interleavings |
+
+## Evaluation discipline
+
+Trace each claim→approvedQAS/task→source/test→raw hash/applicable run→result scope→actual review. Test count/doccount/annotationpresence alone không chất lượngmetric. Querycountimprovementcanbedistinctfromresponse-time claim; exactADR002W1guardsand10%claim threshold remain unchanged. Fast409mayreduceapparentlatencywhilecommittedthroughputdrops; needconflictrate/successful throughput/resources before performance conclusion.
+
+## Closure
+
+G7-05dependsG7-03 and Huy G7-04. Need actual integrated G5/freeze/G6 criterion results or limited evidence, Huyexperimentreport/raw metrics/comparability/minimum decision, then final pass/fail/inconclusive per criterion. IfminimumNOT_MET, documentperformance INCONCLUSIVE andknownobservationswithoutinventingimprovement. Currentanalysiscompletewithinavailableevidence; final acceptance external. [ADRmatrix](../G6/03_ADR_ACCEPTANCE_MATRIX.md), [RTM](03_REQUIREMENTS_TRACEABILITY_MATRIX.md).
+
+
+## Lịch sử — SUPERSEDED cho current-state claims
+
+Snapshot sau đây được giữ nguyên để traceability. Các câu “current/main/latest/READY” trong snapshot chỉ nói về nguồn/ngày ghi bên trong (30/11–01/12/2026), **không áp dụng cho trạng thái hiện hành ở trên**. Các artifact raw và execution reports lịch sử không bị sửa.
+
+<details>
+<summary>Nội dung trước reconciliation 02/12/2026</summary>
+
 # Quality attributes — assessment có giới hạn
 
 ## Evidence-based provisional findings
@@ -52,3 +98,5 @@ Locks vs reject/latency; two-step fetch vs memory/root multiplication; exception
 Pre-draft được cập nhật với [preflight](../Evidence/PREFLIGHT_EXECUTION_REPORT.md):main 90/90baselinepass;B latest26 tests/1architecturefailure (PageRequest source boundary);C selected39/39 pass;NOWAITJDBCcapability/errorconversion/rollback trênMySQL8.4.13. Đây là observations có source/provenance,không fourmergedADRs hoặc officialAFTER. Không ghi cảbốn cải tiếnPASS,tăngsecurity/performance tổng thể hoặc approvedreview cá nhân từ dữ liệu này.
 
 G7 primary dependencies giữ [taskcards](../02_CURRENT_STATE_AND_GAP_ANALYSIS.md)/[per-taskgate](../05_IMPLEMENTATION_READINESS_GATE.md). Input/output/recovery contracts ở [playbook](../07_CODING_EXECUTION_PLAYBOOK.md);đổi PLANNED refs thành existingartifacts chỉ khi thực sự có. Final claims phải linkrequirement→task→ADR→design→actualsource/test→rawapplicableevidence→criterionresult. Demo/rehearsal/submission task cần actualexecution/receipt hoặc no-incidentclosure,không templates/sign-off giả. Knownlimitations:context/testharness applicationwiring chưaverify,newlocks/denyAll chưaimplement,B-R01 chưafix,integrated/freeze/AFTER chưa có;rolepolicy/ownership không bị sửa tronghardening.
+
+</details>

@@ -1,3 +1,52 @@
+# Kế hoạch hoàn tất sau local implementation
+
+**Cập nhật hiện hành:** 2026-12-02T10:59:38.480275+00:00 · main `553e9fc35c6509f7980d8749931a00402bbc375b`.
+
+**Mục đích:** Điều phối công việc còn lại từ implementation đã có
+
+**Phạm vi / Task IDs:** Không lập lại A/D từ đầu · G3–G7 /69 tasks.
+
+**Source of truth:** [TASK_TRACKER](../phase2/TASK_TRACKER.md), [GIT_WORKFLOW](../phase2/GIT_WORKFLOW.md), [ADRs và QAS](../phase2/03_ARCHITECTURE_DECISIONS.md). [Execution ledger](IMPLEMENTATION_EXECUTION_LOG.md) giữ các chiều trạng thái độc lập; tài liệu này không thay official acceptance.
+
+## Trạng thái hiện hành và mức độ kết luận
+
+| Workstream | Actual implementation / integration | Verification áp dụng | Official boundary |
+|---|---|---|---|
+| G3 | ADR-001…004 ACCEPTED, plans APPROVED; publication PR4/db39c50 | Decision và publication record | G3-01…04 DONE; không suy implementation accepted |
+| G4-A | Actual source f81378c, merge c63ece3 vào main trước B; branch tên chuẩn A vẫn b10fbe6 | Historical A164/164;45 attempts/45 eligible/45 PASS trên A patch;13/13 archived source hashes match f81378c | A09 DONE theo one-time PR6 decision; A01 …08 TODO, OD01/proof-scope disposition chưa rõ riêng |
+| G4-B | ce68896 repository pagination wrapper; 3398fb1 →PR7merge 553e9fc; main chứa A+B | SOURCE_FIX_VERIFIED — RUNTIME_RETEST_PENDING độc lập trên current head; owner narrative ghi 135/175, raw exact-head 175 chưa có trong artifacts đã kiểm | B07 / B08 DONE; B09 IN_PROGRESS dù merge đã có; cần actual PR7 review/CI record, không tự đổi tracker |
+| G4-C | Live và cached C 8d4dc39 trên b10fbe6; chưa ancestor main | C39 selected pass; detached C+D187 pass, không A+B+C integration | C01 …07 TODO; Huy cung cấp C05 / C06 handoff và C07 integrated base/gates/review/merge |
+| G4-D | D work tree b10fbe6 +dirty denyAll +untracked Dtest; main vẫn authenticated fallback |79 D+32 regression=111 pass; standalone 168 PASS /1 FAIL; detachedCD187 PASS; source hashes vẫn match archived D | D01 …07 TODO; D05 prepared patch chưa có trên feature D; D06 / D07 chờ C |
+| G5 | Pre-integration campaign đã có; official A+B+C+D chưa có | Old45 rounds không thay official integrated campaign | G5 tasks TODO, không freeze |
+| G6/G7 | Runbooks/reports/RTM chuẩn bị được từ evidence hiện có | No frozen AFTER group/minimum gate, no rehearsal/receipt | Final evidence/approval/package/submission PENDING |
+
+Observation Git dùng live `git ls-remote --heads origin`, không fetch: live main 553e9fc, B 3398fb1, C 8d4dc39. Cached B eaf2597 là STALE. Không giả định unpublished changes của Huy. Ancestry f81378c → c63ece3 → ce68896 → 553e9fc đã kiểm; C 8d4dc39 không ancestor main. Không unresolved index conflict được quan sát.
+
+## Thứ tự và trách nhiệm
+
+- **Đã làm:** G3 decision/publication; A locking/NOWAIT/rollback/conflict implementation và local reports; B source fix/merge; C snapshot implementation/review evidence; D terminal rule/matrix/probe/shared fixture patch thử isolated; G7 technical narratives/runbooks có thể hoàn thiện độc lập.
+- **Còn lại Hoàng:** new-head B review/runtime retest khi có authorization; review C handoff; D05 owned setup, D06 same-source gate và D07 review slice; official G5 full/campaign/fix lead; G6 incident support/correctness evaluation; G7 reports/RTM/quality/demo/acceptance/support đúng ownership.
+- **Còn lại Huy:** C integration/gates/review/merge; actual B09 PR/CI/approval records; review D/OD01/ A03; Huy-owned API/query/Docker/freeze, benchmark/aggregation/experiment/reproduction/package/submission deliverables.
+- **Cả hai:** method-level conflicts, true reviewer decisions, frozen provenance, final limitations/receipt verification. Không whole-file overwrite, không production allow-list để fixture xanh.
+
+## Critical path và lịch
+
+A→B đã merge đúng thứ tự; C→D chưa. C05 / C06 handoff→ D05; C06 + D03 /04/05→ D06; C07 + D06 → D07; bốn merge→G5→approved freeze→G6→G7 finalization. D có thể chuẩn bị/review độc lập, không claim final D integration trước C07.
+
+Lịch canonical vẫn02/12G4,03–04/12G5/freeze,05–07/12 official attempts,08/12buffer/minimum/evaluation/package,09/12submission. Giờ khảo sát đã là02/12 nên risk tập trung C/D gates/review capacity. Không dùng estimate55,5–90h cũ như forecast hiện tại và không tự reschedule/cắt criteria. Huy/Hoàng cần checkpoint còn lại trong ngày với actual gate availability.
+
+## Exit của mỗi đoạn
+
+Mỗi đoạn cần exact task acceptance từ tracker, actual source/head+dirty patch, raw result/limitations và real reviewer decision. Documentation COMPLETE chỉ nói runbook/narrative/traceability đã sẵn; không task DONE. Stop/fix/retest theo [playbook](07_CODING_EXECUTION_PLAYBOOK.md); không thêm vòng approval cho routine in-scope implementation, nhưng không tạo sign-off hoặc vượt ownership.
+
+
+## Lịch sử — SUPERSEDED cho current-state claims
+
+Snapshot sau đây được giữ nguyên để traceability. Các câu “current/main/latest/READY” trong snapshot chỉ nói về nguồn/ngày ghi bên trong (30/11–01/12/2026), **không áp dụng cho trạng thái hiện hành ở trên**. Các artifact raw và execution reports lịch sử không bị sửa.
+
+<details>
+<summary>Nội dung trước reconciliation 02/12/2026</summary>
+
 # Kế hoạch thực thi tổng thể
 
 > **Current deferred-review execution 01/12/2026:** [ledger](IMPLEMENTATION_EXECUTION_LOG.md) và [actual results](Evidence/deferred-20261201T103453Z/completion-final.json) supersede historical planning/readiness bên dưới. A full 164PASS; C+D snapshot 187PASS. D standalone 169 tests/1 failure do shared Auth fixture chưa nhận D-owned test-only policy. Không official acceptance/merge/freeze/benchmark. Human review hoãn theo yêu cầu người dùng; technical gates vẫn bắt buộc.
@@ -76,3 +125,5 @@ Critical path hiện tại:preflight→A-01→A-02→A-03 actualappNO_WAIT+OD01a
 Ngày01/12,officialtargetmerge02/12 là ngàymai;A/Dsource chưa có,55,5–90h estimatedHoàng còn vượt availability thông thường1–2ngày. Không có cơ sở cam kết lịch cũ;Huyđiều phối ngay B-R01/reviewA,Hoàngưu tiênA-01/02/03;Dtest-only tận dụng chờ review/runtime nhưngkhông giảparallelcapacity hai người cho Hoàng. Checkpoint cuối01/12:actualA-03 status/budget/requiredremainingeffort +B-R01patch/Cevidence;forecastM2→M4→G6/09-12submission và trình authority nếu cần thay dates. Không tự đổi deadline/cắtC1 rounds/security/query/regression hoặcminimum3runs;polish/run4–5 là ưu tiên giảm trước.
 
 [Playbook](07_CODING_EXECUTION_PLAYBOOK.md) chứa8codingprompts không tựexecute;taskG5–G7 cóinput/output/recovery rõ. [Decisionregister](06_OPEN_DECISION_REGISTER.md) táchapprovedfailurepolicy khỏiapprovalbudgetchưa đủ. Reviewercheckpoints vàraw artifact collection bắt buộc giữ theo trước;snapshotpreflight không thay integratedacceptance.
+
+</details>

@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "./mvnw",
+    "--batch-mode",
+    "--no-transfer-progress",
+    "dependency:build-classpath",
+    "-Dmdep.outputFile=/home/hoang/ByteMe-phase2/docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/test-classpath.txt",
+    "-DincludeScope=test"
+  ],
+  "cwd": "/tmp/g5-20261206T082051Z-6df3d9-source",
+  "start_utc": "2026-12-06T08:22:07.981971+00:00",
+  "end_utc": "2026-12-06T08:22:12.180675+00:00",
+  "exit_code": 0
+}

@@ -1,3 +1,166 @@
+# G7-08 demo preparation — current integrated source
+
+Updated 2026-12-06T16:44:59.450801+00:00. Owner Nguyễn Văn Huy Hoàng; reviewer Bùi Công Huy. **PERMITTED_PRE_DRAFT_COMPLETE / REHEARSAL_NOT_RUN / FINAL_INPUTS_PENDING**. Audience: project reviewer/class defense; objective: demonstrate four approved mechanisms, exact evidence and limitations in15 minutes. This session prepares commands only; it runs no application tests, deployment, rehearsal or benchmark.
+
+## Entry, identity and authentication
+
+[Exact G7-08 requirement](https://github.com/BuiHuy16/ByteMe-phase2/blob/2e1d54b1daedc2babb0fef9b64d557f4df8852cb/docs/phase2/TASK_TRACKER.md): draft/final runbook must cover concurrency, query, dependency boundary, fail-closed evidence/trade-offs/limitations/fallback. Four G4 merges DONE unlock preparation. A final frozen delivery rehearsal still needs Huy's actual source/JAR and authorization; it is separate G7-10, not completed by this script.
+
+Current verified reference SHA **2e1d54b1daedc2babb0fef9b64d557f4df8852cb**. Root main553e9fc is dirty/stale; never demo by checkout/reset/clean there. Use a fresh authorized isolated clean checkout at the actual approved delivery source. If delivery source differs, inspect impact and use source-applicable evidence; do not relabel old2e1d54b results as the new treatment.
+
+Primary demo mode is evidence walkthrough plus optional existing JUnit/MockMvc+real MySQL tests; no HTTP8080 listener is needed, avoiding other running services. Required startup: verified JDK21, wrapper3.9.11, Docker daemon access and MySQL8.4/Testcontainers image availability. Tests start isolated database/server contexts automatically and self-clean. Never point DB_URL to shared/user/production databases.
+
+Authentication is provided by existing TestAuthKeys/TokenIssuer or the D suite's explicit mocked decoder; do not invent production endpoints/tokens or print JWT/private keys. Concurrency fixture commits seed users customer4/5, admin1, employee2 and uses actual production security/service transactions. D fixture caller labels ANONYMOUS/CUSTOMER/EMPLOYEE/ADMIN are test inputs, not deployed credentials. For a live deployed API supplement, use only Huy's approved isolated deployment/auth setup from final reproduction guide; its source/project/ports/keys must be verified first. Live unlisted403 alone does not prove registered-handler invocation0.
+
+## Future startup/preflight commands — not run here
+
+Run Bash in the approved isolated checkout. `DEMO_JDK` is an existing verified JDK21 directory outside a target that could be cleaned; the G5 copy `/tmp/g5-20261206T082051Z-6df3d9-jdk21` is an observed example, revalidate availability. `DEMO_EVIDENCE_PARENT` is an authorized external evidence directory. No Maven clean.
+
+```bash
+: "${DEMO_CHECKOUT:?set isolated approved checkout}"
+: "${DEMO_APPROVED_SHA:?set actual approved delivery commit}"
+: "${DEMO_JDK:?set verified stable JDK21}"
+: "${DEMO_EVIDENCE_PARENT:?set absolute evidence parent}"
+cd "$DEMO_CHECKOUT"
+export JAVA_HOME="$DEMO_JDK"
+export PATH="$DEMO_JDK/bin:$PATH"
+test "$(git rev-parse HEAD)" = "$DEMO_APPROVED_SHA"
+test -z "$(git status --porcelain=v1 --untracked-files=all)"
+java -version
+./mvnw --version
+docker version
+DEMO_RUN=$(mktemp -d "$DEMO_EVIDENCE_PARENT/demo-$(date -u +%Y%m%dT%H%M%SZ)-XXXXXX")
+mkdir "$DEMO_RUN/raw" "$DEMO_RUN/reports"
+git rev-parse HEAD 'HEAD^{tree}' HEAD:src/test > "$DEMO_RUN/source-identity.txt"
+git diff --binary HEAD > "$DEMO_RUN/working-tree.patch"
+DEMO_PATCH_SHA=$(sha256sum "$DEMO_RUN/working-tree.patch" | cut -d ' ' -f 1)
+```
+
+Fixtures are committed per test in disposable MySQL, initial food1/2 stock10/active; C1 two carts7, C2 same cart2, C4 admin20/checkout3. Query test seeds50 scoped orders with2 items plus scope/tie/zero-item fixtures. Do not manually mutate shared databases or fake these results with HTTP status alone.
+
+##15-minute sequence — planned allocations, not measured rehearsal
+
+| Time | Presenter / action | Expected behavior from verified source | Exact fallback |
+|---|---|---|---|
+|0–2 min | Hoàng: show exact source/four merges, architecture report and claim boundaries | Layered monolith; all four ADRs integrated; G5 proof vs human acceptance/freeze separated | [Updated architecture report](01_ARCHITECTURE_IMPROVEMENT_REPORT.md) |
+|2–6 min | Hoàng: C1 timeline/DB, C2/C4, rollback and NOWAIT | C1 one201/409, stock3/order1/winner0/loser7; C2 stock8/one commit/sequential400; C4 observed20/order0 after checkout conflict; typed409/no-store/atomic rollback | [45-round campaign](../Evidence/g5-20261206T082051Z-6df3d9/analysis/campaign-summary.json), [DB records](../Evidence/g5-20261206T082051Z-6df3d9/analysis/database-invariants.json), [NOWAIT](../Evidence/g5-20261206T082051Z-6df3d9/analysis/nowait-verification.json) |
+|6–8 min | Huy: two-step ID page/fetch/count source and captured queries | Sizes1/5/20/50 each3 SELECT/0 lazy collection fetch; stable pages/scopes/DTO/zero-item roots | [Query measurements](../Evidence/g5-20261206T082051Z-6df3d9/analysis/query-counts.json), [G5-04 review](../Reviews/G5-04_QUERY_PAGINATION_TECHNICAL_REVIEW.md) |
+|8–10 min | Huy: ArchUnit/exception mapping source and assertions |7 rules pass,0 reverse imports/cycles; duplicate409 and generic persistence error/cause semantics intact | [Architecture XML](../Evidence/g5-20261206T082051Z-6df3d9/reports/surefire-reports/TEST-org.example.ArchitectureTest.xml), [Auth mapping XML](../Evidence/g5-20261206T082051Z-6df3d9/reports/surefire-reports/TEST-org.example.service.AuthServiceExceptionMappingTest.xml) |
+|10–13 min | Hoàng: existing allowed/wrong-role/unlisted/invalid-bearer security cases and context proof |72 role cases, denied controller0; registered probe3 roles403/anonymous401, invalid bearer401, production chains isolated | [D82 audit](../Evidence/g5-20261206T082051Z-6df3d9/analysis/security-boundary.json), [G5-02 review](../Reviews/G5-02_BLACK_BOX_TECHNICAL_REVIEW.md) |
+|13–15 min | Both: trade-offs/performance boundary/Q&A | Query efficiency established; finite schedules and mock/live scopes explicit; official AFTER metrics pending, no invented improvement | [Q&A](06_DEFENSE_QA.md), [current input boundaries](../G6/02_CORRECTNESS_EVALUATION.md) |
+
+Huy owns B/C quantitative/reproduction material; Hoàng owns A/D correctness and prepares script/Q&A. Cold MySQL/JVM starts can exceed allocated live segment: prepare an authorized warm runtime earlier or use verified evidence fallback, never silently skip initialization or claim archive is live output.
+
+## Existing targeted commands for a later authorized rehearsal
+
+Use a fresh `$DEMO_RUN` per command or archive reports before the next one. Save literal argv/start/end/exit/log/XML/raw JSON and source properties; below is the exact existing selector set. The full45 campaign is **not** needed for demo: show its already sealed evidence, run only a representative existing case when authorized. These commands are not executed in this preparation phase.
+
+```bash
+./mvnw --batch-mode --no-transfer-progress -Dstyle.color=never   "-Dbyteme.evidence.dir=$DEMO_RUN/raw" "-Dbyteme.source.sha=$DEMO_APPROVED_SHA"   "-Dbyteme.patch.sha256=$DEMO_PATCH_SHA" -Dbyteme.concurrency.profile=TARGET_LOCK_CONTENTION   '-Dtest=OrderConcurrencyIntegrationTest#c1DistinctCartsCannotCommitMoreUnitsThanInitialStock+c2SameCartCommitsAtMostOnceWithoutServerError+c4AdminAbsoluteAssignmentAndCheckoutHaveSerializableOutcome+clearFailureAfterOrderSaveRollsBackAllDatabaseEffects' test   > "$DEMO_RUN/reports/adr001.log" 2>&1
+DEMO_EXIT=$?
+printf '%s\n' "$DEMO_EXIT" > "$DEMO_RUN/reports/adr001.exit"
+cp -a target/surefire-reports "$DEMO_RUN/reports/adr001-surefire"
+```
+
+Other exact selectors (same provenance/exit/archive procedure, unique output directories):
+
+```bash
+./mvnw --batch-mode --no-transfer-progress -Dtest=RepositoryNowaitIntegrationTest test
+./mvnw --batch-mode --no-transfer-progress -Dtest=OrderQueryCountIntegrationTest test
+./mvnw --batch-mode --no-transfer-progress '-Dtest=ArchitectureTest,org.example.repository.RepositoryExceptionTest,org.example.repository.MySqlAccountRepositoryTest,org.example.service.AuthServiceExceptionMappingTest,AuthWebAndServiceTest' test
+./mvnw --batch-mode --no-transfer-progress -Dtest=FailClosedAuthorizationTest test
+```
+
+Each uses selected JAVA_HOME/PATH. Add the same byteme evidence/source/patch properties whenever case JSON is needed; do not accept UNRECORDED provenance as delivery evidence. NOWAIT test uses real ORM/repository/test adapter and GlobalErrors; production-route complement already exists in `realMutationRoutesMapHeldLocksTo409AndRollback` (six parameterized invocations) if a later reviewer requests it. It is not necessary to rerun all related tests for a short evidence walkthrough.
+
+## Troubleshooting and fallback
+
+| Trigger | Required handling |
+|---|---|
+| Source/JAR not approved or changed | Stop live claims, capture mismatch, obtain Huy source/freeze inputs; use source-labeled archive only |
+| Docker denied/unavailable/image pull/port issue | Diagnose authorized access, never chmod socket or stop foreign services; use sealed evidence fallback |
+| Unexpected assertion/5xx, wrong stock/query/role | Preserve command/log/XML/DB and classify real failure; no rerun-until-green, expected injected clear-fault500 is named rollback proof only |
+| Missing overlap, stale connection/context | INCONCLUSIVE live proof; retain output, inspect harness/provenance; do not substitute HTTP timing for DB overlap |
+| Secrets in display/log | Stop display and restrict original; sanitize derivatives under explicit policy, never edit sealed raw evidence |
+| Delay/time overrun | Switch to already verified exact-source archive and say so; do not label fallback as a live PASS |
+
+## Ready-to-use rehearsal checklist — all actual rehearsal fields pending
+
+- [ ] Huy supplies approved delivery source/JAR/freeze status and resolves reproduction/runtime access; both confirm authorization/window/operators.
+- [ ] Verify source/toolchain/Docker/isolated DB/keys and choose live subset versus archive fallback; no shared database or system-wide changes.
+- [ ] Hoàng/Huy rehearse their assigned segments; record actual date/duration/commands/source/status/fallback/corrections and cleanup.
+- [ ] Verify all displayed numbers/links/checksums and secrecy, then review actual G7-10 result; no retrospective invented PASS.
+- [ ] Wait for workers to quiesce and Testcontainers to remove owned resources; preserve failed state before cleanup. No foreign-container/volume deletion.
+
+Current preparation is complete; **rehearsal NOT_RUN**, final source/AFTER claims and actual human review pending. This does not close G7-10 or bypass G5-07/G6/G7 gates.
+
+<details>
+<summary>Historical pre-draft before independent completion06/12/2026 — superseded current-state claims</summary>
+
+# Demo execution script và evidence fallback
+
+**Cập nhật hiện hành:** 2026-12-02T10:59:38.480275+00:00 · main `553e9fc35c6509f7980d8749931a00402bbc375b`.
+
+**Mục đích:** Có exact commands/fixtures/expected outcomes/cleanup
+
+**Phạm vi / Task IDs:** Futureauthorizeddemo, no rehearsalperformednow · G7-08; review G7-10.
+
+**Source of truth:** [TASK_TRACKER](../../phase2/TASK_TRACKER.md), [GIT_WORKFLOW](../../phase2/GIT_WORKFLOW.md), [ADRs và QAS](../../phase2/03_ARCHITECTURE_DECISIONS.md). [Execution ledger](../IMPLEMENTATION_EXECUTION_LOG.md) giữ các chiều trạng thái độc lập; tài liệu này không thay official acceptance.
+
+## Setup / source / roles
+
+Finaldemo saufourG4merges dùng actualdeliverySHA/JAR/Testcontainers or authorized disposable Compose DB; no shared/user DB reset. Huy trình B query/C boundaries/performance inputs, Hoàng trình A concurrency/D authorization. Current main 553e9fc chỉA+B; nếuC/D chưa available thì showclearlylabelledsnapshot/archived evidence, khônggiảfinalintegrateddemo.
+
+```bash
+cd /home/hoang/ByteMe-phase2
+git rev-parse HEAD
+git status --short
+TASK_JDK=/home/hoang/ByteMe-phase2/target/hardening-20261201T061747Z/jdk21
+```
+
+Check Java 21/Docker disposable fixtures/current task authorization before commands. Useuniqueevidence/source/patch properties từplaybook, no secret output. Existingtestscreatecommittedfixtures/cleanup viaTestcontainers; không manualmutateproductionDBđểdemo.
+
+## Script (10–15phútđềxuất, actualtimingchưarehearsed)
+
+| Step | Exact action / fixture | Expected visible outcome | Fallback |
+|---|---|---|---|
+| Context | Show diagrams source scopes andfourADRs | Layered monolith/approved scope/actual A+B+C/D status | CurrentRTM/repository provenance |
+| BEFOREC1/C4 | Read `docs/phase2/evidence/g2.3/2026-11-19/concurrency/summary.md` andlockedIntelBEFOREsummary |6/15C1/12/15 C4 targeted vsIntel0/45C1/37/45C4, protocols distinguished | Retained historical raw links; no recreatedclaim |
+| AFTERC1 | Run existing C1 method be low; stock 10/twocartsq7 |≤1 commit/consumed 7/stock 3/losercartpreserved/201+409/no5xx under target schedule | A08 raw case JSON/campaignhashes/scoped old source |
+| C2/C4 | SameCartq2, admin absolute 20/checkout 3 | Atmost1order; C4serial17/20 both successor committed actor state if conflict | Existing C2/C4 fresh DB/timelines |
+| NOWAIT/rollback | RepositoryNowaitIntegrationTest actual repositories… | Actual FOR UPDATE NOWAIT/vendor 3572/typed rollback/409/no-store; marker restored | Corrected A03 cases with 276.104467/9.678674/11.979768ms, provisionalonly |
+| B query | Huy runs query suite 1/5/20/50 |3 application SELECT/nonempty/captured≤4, scopes/page/DTO preserved | Historical query 8/new B08 recorded proof with limits |
+| C architecture | OnC-integrated source run ArchitectureTest /Auth regression |0 repository→service/0 cycle/all rules/Auth 409 generic 500 preserved | C39 /CD 187 snapshot explicitly labelled |
+| D security | D tests be low; BEFOREexpectedREDarchive, AFTER72+4+3 |18 roles unchanged; registered probe 3 roles 403/an on 401/counter 0; invalid bearer 401 | Archived D79 /CD187/standalonefailurepresentedhonestly |
+| Evaluation | Read actual G6 minimum/criterionledger | Verified frozen comparable metrics or INCONCLUSIVE /NOT_MET, notlocaltimingasbenchmark | Limited evidence report |
+
+## Exact future test commands
+
+```bash
+env JAVA_HOME="$TASK_JDK" PATH="$TASK_JDK/bin:$PATH" ./mvnw --batch-mode --no-transfer-progress '-Dtest=OrderConcurrencyIntegrationTest#c1DistinctCartsCannotCommitMoreUnitsThanInitialStock' test
+env JAVA_HOME="$TASK_JDK" PATH="$TASK_JDK/bin:$PATH" ./mvnw --batch-mode --no-transfer-progress '-Dtest=OrderConcurrencyIntegrationTest#c2SameCartCommitsAtMostOnceWithoutServerError+c4AdminAbsoluteAssignmentAndCheckoutHaveSerializableOutcome+concurrentCancellationReleasesStockAtMostOnce' test
+env JAVA_HOME="$TASK_JDK" PATH="$TASK_JDK/bin:$PATH" ./mvnw --batch-mode --no-transfer-progress -Dtest=RepositoryNowaitIntegrationTest test
+env JAVA_HOME="$TASK_JDK" PATH="$TASK_JDK/bin:$PATH" ./mvnw --batch-mode --no-transfer-progress -Dtest=OrderQueryCountIntegrationTest test
+# C rule checks require actual C source; main before C has only5rules:
+env JAVA_HOME="$TASK_JDK" PATH="$TASK_JDK/bin:$PATH" ./mvnw --batch-mode --no-transfer-progress '-Dtest=ArchitectureTest,AuthIntegrationTest,AuthWebAndServiceTest' test
+# D test file must be present on ready D/integratedsource, no test-onlyscopechain leakage:
+env JAVA_HOME="$TASK_JDK" PATH="$TASK_JDK/bin:$PATH" ./mvnw --batch-mode --no-transfer-progress -Dtest=FailClosedAuthorizationTest test
+```
+
+BEFORE security record: `Evidence/implementation-20261201T080424Z/D01-01-targeted-counts.json`,79/3expectedREDvalidroleprobe. Do not checkout/editproductionfallbacklive tocreateBEFORE duringdemo. If live fails, preserve failure/source, explainclassification and use verified same-scope fallback, don'trerununtilgreenunreported.
+
+## Cleanup / rehearsal closure
+
+Wait workers quiescent, archive XML/cases/logs/source hash; Testcontainers cleansowncontainers, optional Compose`down`onlyifsessionownedandauthorized, no`down -v`/sharedvolumedelete. ScriptAPIcleanupneedsactualcleanupVerified; preserve failed DB state until captured. HuyG7-10 records UTC/operators/source/JAR/scenarios/outcomes/duration/fallback/corrections/cleanup; Hoàng reviews. Noactualrehearsal PASS record exists now. Afterinputsfinalized, updatescriptclaimsandRTM, notprocedurefromscratch.
+
+
+## Lịch sử — SUPERSEDED cho current-state claims
+
+Snapshot sau đây được giữ nguyên để traceability. Các câu “current/main/latest/READY” trong snapshot chỉ nói về nguồn/ngày ghi bên trong (30/11–01/12/2026), **không áp dụng cho trạng thái hiện hành ở trên**. Các artifact raw và execution reports lịch sử không bị sửa.
+
+<details>
+<summary>Nội dung trước reconciliation 02/12/2026</summary>
+
 # Kịch bản demo và fallback
 
 ## Local automated rehearsal completed; integrated rehearsal pending
@@ -57,3 +220,7 @@ Date/operators/source/JAR, scenario outcomes, elapsed thực tế, fallback used
 Pre-draft được cập nhật với [preflight](../Evidence/PREFLIGHT_EXECUTION_REPORT.md):main 90/90baselinepass;B latest26 tests/1architecturefailure (PageRequest source boundary);C selected39/39 pass;NOWAITJDBCcapability/errorconversion/rollback trênMySQL8.4.13. Đây là observations có source/provenance,không fourmergedADRs hoặc officialAFTER. Không ghi cảbốn cải tiếnPASS,tăngsecurity/performance tổng thể hoặc approvedreview cá nhân từ dữ liệu này.
 
 G7 primary dependencies giữ [taskcards](../02_CURRENT_STATE_AND_GAP_ANALYSIS.md)/[per-taskgate](../05_IMPLEMENTATION_READINESS_GATE.md). Input/output/recovery contracts ở [playbook](../07_CODING_EXECUTION_PLAYBOOK.md);đổi PLANNED refs thành existingartifacts chỉ khi thực sự có. Final claims phải linkrequirement→task→ADR→design→actualsource/test→rawapplicableevidence→criterionresult. Demo/rehearsal/submission task cần actualexecution/receipt hoặc no-incidentclosure,không templates/sign-off giả. Knownlimitations:context/testharness applicationwiring chưaverify,newlocks/denyAll chưaimplement,B-R01 chưafix,integrated/freeze/AFTER chưa có;rolepolicy/ownership không bị sửa tronghardening.
+
+</details>
+
+</details>

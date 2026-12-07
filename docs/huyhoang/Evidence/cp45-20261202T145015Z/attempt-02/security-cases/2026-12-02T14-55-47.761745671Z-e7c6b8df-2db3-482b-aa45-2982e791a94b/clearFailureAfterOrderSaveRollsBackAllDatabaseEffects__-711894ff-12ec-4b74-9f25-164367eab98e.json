@@ -1,0 +1,167 @@
+{
+  "task_id" : "G4-A-01",
+  "source_sha" : "245eed60314e270817459235d09be359ea44c758",
+  "working_tree_patch_sha256" : "591312005d509829844721a2fe42c8aaa77cf06c4d09eb82816a62bde9a5da14",
+  "profile" : "TARGET_LOCK_CONTENTION",
+  "case" : "clearFailureAfterOrderSaveRollsBackAllDatabaseEffects()",
+  "classification" : "LOCAL_VERIFIED_FAULT_ROLLBACK",
+  "application_nowait_acceptance" : false,
+  "elapsed_budget_approval" : "PENDING_OD01",
+  "harness_failures" : [ ],
+  "events" : [ {
+    "actor" : "single",
+    "event" : "CALL cartService.getItemsForCheckoutLocked",
+    "elapsed_ns" : 69148665,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "single",
+    "event" : "CALL cartRepository.findByUserIdForUpdate",
+    "elapsed_ns" : 69402636,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "single",
+    "event" : "SQL select c1_0.id,c1_0.user_id from carts c1_0 where c1_0.user_id=? for update nowait",
+    "elapsed_ns" : 70416132,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "single",
+    "event" : "SQL select i1_0.cart_id,i1_0.id,i1_0.food_id,i1_0.quantity from cart_items i1_0 where i1_0.cart_id=? order by i1_0.id",
+    "elapsed_ns" : 74358033,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "single",
+    "event" : "CALL foodRepository.findAllByIdForUpdate",
+    "elapsed_ns" : 77658821,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "single",
+    "event" : "SQL select f1_0.id,f1_0.category_id,f1_0.description,f1_0.image_url,f1_0.name,f1_0.price,f1_0.status,f1_0.stock_quantity from foods f1_0 where f1_0.id in (?) order by f1_0.id for update nowait",
+    "elapsed_ns" : 80534677,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "single",
+    "event" : "CALL orderRepository.save",
+    "elapsed_ns" : 83824455,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "single",
+    "event" : "SQL insert into orders (cancelled_at,completed_at,confirmed_at,confirmed_by,created_at,note,order_type,payment_method,recipient_name,shipping_address,shipping_phone,status,table_number,updated_at,user_id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+    "elapsed_ns" : 84658339,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "single",
+    "event" : "SQL insert into order_items (food_id,food_name,order_id,quantity,unit_price) values (?,?,?,?,?)",
+    "elapsed_ns" : 89704676,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "single",
+    "event" : "CALL cartService.clearCart",
+    "elapsed_ns" : 92813743,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "single",
+    "event" : "CALL cartRepository.findByUserId",
+    "elapsed_ns" : 92937594,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "single",
+    "event" : "SQL select c1_0.id,c1_0.user_id from carts c1_0 where c1_0.user_id=?",
+    "elapsed_ns" : 99789461,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "single",
+    "event" : "CALL cartRepository.saveChanges",
+    "elapsed_ns" : 103984334,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "single",
+    "event" : "CALL cartRepository.saveAndFlush",
+    "elapsed_ns" : 104544157,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "single",
+    "event" : "SQL update foods set category_id=?,description=?,image_url=?,name=?,price=?,status=?,stock_quantity=? where id=?",
+    "elapsed_ns" : 106965600,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "single",
+    "event" : "SQL delete from cart_items where id=?",
+    "elapsed_ns" : 111182553,
+    "connection_id" : 10,
+    "transaction_active" : true
+  }, {
+    "actor" : "single",
+    "event" : "ROLLBACK",
+    "elapsed_ns" : 116201140,
+    "connection_id" : 10,
+    "transaction_active" : true
+  } ],
+  "observations" : {
+    "before" : {
+      "foods" : [ {
+        "id" : 1,
+        "stock_quantity" : 10,
+        "status" : "ACTIVE",
+        "name" : "Phở bò tái",
+        "price" : 65000.00
+      }, {
+        "id" : 2,
+        "stock_quantity" : 10,
+        "status" : "ACTIVE",
+        "name" : "Phở gà",
+        "price" : 60000.00
+      } ],
+      "carts" : [ {
+        "user_id" : 4,
+        "food_id" : 1,
+        "quantity" : 2
+      } ],
+      "orders" : [ ],
+      "items" : [ ]
+    },
+    "response" : {
+      "status" : 500,
+      "code" : "INTERNAL_ERROR",
+      "cacheControl" : "no-store",
+      "body" : "{\"status\":500,\"code\":\"INTERNAL_ERROR\",\"message\":\"Đã xảy ra lỗi hệ thống.\",\"path\":\"/api/orders\",\"fieldErrors\":[]}"
+    },
+    "synthetic_500_excluded_from_contention_denominator" : true,
+    "after" : {
+      "foods" : [ {
+        "id" : 1,
+        "stock_quantity" : 10,
+        "status" : "ACTIVE",
+        "name" : "Phở bò tái",
+        "price" : 65000.00
+      }, {
+        "id" : 2,
+        "stock_quantity" : 10,
+        "status" : "ACTIVE",
+        "name" : "Phở gà",
+        "price" : 60000.00
+      } ],
+      "carts" : [ {
+        "user_id" : 4,
+        "food_id" : 1,
+        "quantity" : 2
+      } ],
+      "orders" : [ ],
+      "items" : [ ]
+    }
+  }
+}

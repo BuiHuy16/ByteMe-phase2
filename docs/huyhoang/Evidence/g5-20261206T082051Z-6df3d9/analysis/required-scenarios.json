@@ -1,0 +1,1227 @@
+[
+  {
+    "case": "[1] failure=INACTIVE",
+    "raw": "raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/_1__failure_INACTIVE-8c581fb7-379d-4536-b858-c6d5b4a7da17.json",
+    "raw_classification": "LOCAL_VERIFIED_ROLLBACK",
+    "harness_failures": [],
+    "observations": {
+      "before": {
+        "foods": [
+          {
+            "id": 1,
+            "stock_quantity": 10,
+            "status": "ACTIVE",
+            "name": "Phở bò tái",
+            "price": 65000.0
+          },
+          {
+            "id": 2,
+            "stock_quantity": 10,
+            "status": "INACTIVE",
+            "name": "Phở gà",
+            "price": 60000.0
+          }
+        ],
+        "carts": [
+          {
+            "user_id": 4,
+            "food_id": 1,
+            "quantity": 3
+          },
+          {
+            "user_id": 4,
+            "food_id": 2,
+            "quantity": 2
+          }
+        ],
+        "orders": [],
+        "items": []
+      },
+      "response": {
+        "status": 409,
+        "code": "FOOD_UNAVAILABLE",
+        "cacheControl": "no-store",
+        "body": "{\"status\":409,\"code\":\"FOOD_UNAVAILABLE\",\"message\":\"Món \\\"Phở gà\\\" đã ngừng bán.\",\"path\":\"/api/orders\",\"fieldErrors\":[]}"
+      },
+      "after": {
+        "foods": [
+          {
+            "id": 1,
+            "stock_quantity": 10,
+            "status": "ACTIVE",
+            "name": "Phở bò tái",
+            "price": 65000.0
+          },
+          {
+            "id": 2,
+            "stock_quantity": 10,
+            "status": "INACTIVE",
+            "name": "Phở gà",
+            "price": 60000.0
+          }
+        ],
+        "carts": [
+          {
+            "user_id": 4,
+            "food_id": 1,
+            "quantity": 3
+          },
+          {
+            "user_id": 4,
+            "food_id": 2,
+            "quantity": 2
+          }
+        ],
+        "orders": [],
+        "items": []
+      }
+    },
+    "events_ref": "raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/_1__failure_INACTIVE-8c581fb7-379d-4536-b858-c6d5b4a7da17.json#/events"
+  },
+  {
+    "case": "[1] kind=CART",
+    "raw": "raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/_1__kind_CART-f6f90ae6-5f35-4da2-9771-863d43535fcb.json",
+    "raw_classification": "LOCAL_VERIFIED_PRODUCTION_ROUTE_CONFLICT",
+    "harness_failures": [],
+    "observations": {
+      "contender_exception_types": [
+        "org.springframework.dao.PessimisticLockingFailureException",
+        "org.hibernate.PessimisticLockException",
+        "java.sql.SQLException vendor=3572 state=HY000"
+      ],
+      "before": {
+        "foods": [
+          {
+            "id": 1,
+            "stock_quantity": 10,
+            "status": "ACTIVE",
+            "name": "Phở bò tái",
+            "price": 65000.0
+          },
+          {
+            "id": 2,
+            "stock_quantity": 10,
+            "status": "ACTIVE",
+            "name": "Phở gà",
+            "price": 60000.0
+          }
+        ],
+        "carts": [
+          {
+            "user_id": 4,
+            "food_id": 1,
+            "quantity": 2
+          }
+        ],
+        "orders": [],
+        "items": []
+      },
+      "kind": "CART",
+      "response": {
+        "status": 409,
+        "code": "CONCURRENT_UPDATE",
+        "cacheControl": "no-store",
+        "body": "{\"status\":409,\"code\":\"CONCURRENT_UPDATE\",\"message\":\"Dữ liệu đang được cập nhật đồng thời, vui lòng thử lại.\",\"path\":\"/api/orders\",\"fieldErrors\":[]}"
+      },
+      "after": {
+        "foods": [
+          {
+            "id": 1,
+            "stock_quantity": 10,
+            "status": "ACTIVE",
+            "name": "Phở bò tái",
+            "price": 65000.0
+          },
+          {
+            "id": 2,
+            "stock_quantity": 10,
+            "status": "ACTIVE",
+            "name": "Phở gà",
+            "price": 60000.0
+          }
+        ],
+        "carts": [
+          {
+            "user_id": 4,
+            "food_id": 1,
+            "quantity": 2
+          }
+        ],
+        "orders": [],
+        "items": []
+      }
+    },
+    "events_ref": "raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/_1__kind_CART-f6f90ae6-5f35-4da2-9771-863d43535fcb.json#/events"
+  },
+  {
+    "case": "[2] failure=INSUFFICIENT",
+    "raw": "raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/_2__failure_INSUFFICIENT-45ba8ec7-6826-4965-a950-7aa79b13ceef.json",
+    "raw_classification": "LOCAL_VERIFIED_ROLLBACK",
+    "harness_failures": [],
+    "observations": {
+      "before": {
+        "foods": [
+          {
+            "id": 1,
+            "stock_quantity": 10,
+            "status": "ACTIVE",
+            "name": "Phở bò tái",
+            "price": 65000.0
+          },
+          {
+            "id": 2,
+            "stock_quantity": 0,
+            "status": "ACTIVE",
+            "name": "Phở gà",
+            "price": 60000.0
+          }
+        ],
+        "carts": [
+          {
+            "user_id": 4,
+            "food_id": 1,
+            "quantity": 3
+          },
+          {
+            "user_id": 4,
+            "food_id": 2,
+            "quantity": 2
+          }
+        ],
+        "orders": [],
+        "items": []
+      },
+      "response": {
+        "status": 409,
+        "code": "INSUFFICIENT_STOCK",
+        "cacheControl": "no-store",
+        "body": "{\"status\":409,\"code\":\"INSUFFICIENT_STOCK\",\"message\":\"Món \\\"Phở gà\\\" không đủ tồn kho.\",\"path\":\"/api/orders\",\"fieldErrors\":[]}"
+      },
+      "after": {
+        "foods": [
+          {
+            "id": 1,
+            "stock_quantity": 10,
+            "status": "ACTIVE",
+            "name": "Phở bò tái",
+            "price": 65000.0
+          },
+          {
+            "id": 2,
+            "stock_quantity": 0,
+            "status": "ACTIVE",
+            "name": "Phở gà",
+            "price": 60000.0
+          }
+        ],
+        "carts": [
+          {
+            "user_id": 4,
+            "food_id": 1,
+            "quantity": 3
+          },
+          {
+            "user_id": 4,
+            "food_id": 2,
+            "quantity": 2
+          }
+        ],
+        "orders": [],
+        "items": []
+      }
+    },
+    "events_ref": "raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/_2__failure_INSUFFICIENT-45ba8ec7-6826-4965-a950-7aa79b13ceef.json#/events"
+  },
+  {
+    "case": "[2] kind=FOOD",
+    "raw": "raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/_2__kind_FOOD-8ac5e821-4be2-4732-b6de-932890290f03.json",
+    "raw_classification": "LOCAL_VERIFIED_PRODUCTION_ROUTE_CONFLICT",
+    "harness_failures": [],
+    "observations": {
+      "contender_exception_types": [
+        "org.springframework.dao.PessimisticLockingFailureException",
+        "org.hibernate.PessimisticLockException",
+        "java.sql.SQLException vendor=3572 state=HY000"
+      ],
+      "before": {
+        "foods": [
+          {
+            "id": 1,
+            "stock_quantity": 10,
+            "status": "ACTIVE",
+            "name": "Phở bò tái",
+            "price": 65000.0
+          },
+          {
+            "id": 2,
+            "stock_quantity": 10,
+            "status": "ACTIVE",
+            "name": "Phở gà",
+            "price": 60000.0
+          }
+        ],
+        "carts": [
+          {
+            "user_id": 4,
+            "food_id": 1,
+            "quantity": 2
+          }
+        ],
+        "orders": [],
+        "items": []
+      },
+      "kind": "FOOD",
+      "response": {
+        "status": 409,
+        "code": "CONCURRENT_UPDATE",
+        "cacheControl": "no-store",
+        "body": "{\"status\":409,\"code\":\"CONCURRENT_UPDATE\",\"message\":\"Dữ liệu đang được cập nhật đồng thời, vui lòng thử lại.\",\"path\":\"/api/orders\",\"fieldErrors\":[]}"
+      },
+      "after": {
+        "foods": [
+          {
+            "id": 1,
+            "stock_quantity": 10,
+            "status": "ACTIVE",
+            "name": "Phở bò tái",
+            "price": 65000.0
+          },
+          {
+            "id": 2,
+            "stock_quantity": 10,
+            "status": "ACTIVE",
+            "name": "Phở gà",
+            "price": 60000.0
+          }
+        ],
+        "carts": [
+          {
+            "user_id": 4,
+            "food_id": 1,
+            "quantity": 2
+          }
+        ],
+        "orders": [],
+        "items": []
+      }
+    },
+    "events_ref": "raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/_2__kind_FOOD-8ac5e821-4be2-4732-b6de-932890290f03.json#/events"
+  },
+  {
+    "case": "[3] kind=FOOD_ADMIN_UPDATE",
+    "raw": "raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/_3__kind_FOOD_ADMIN_UPDATE-bfa69260-264d-4c9a-bb22-18e8ecb26e5b.json",
+    "raw_classification": "LOCAL_VERIFIED_PRODUCTION_ROUTE_CONFLICT",
+    "harness_failures": [],
+    "observations": {
+      "contender_exception_types": [
+        "org.springframework.dao.PessimisticLockingFailureException",
+        "org.hibernate.PessimisticLockException",
+        "java.sql.SQLException vendor=3572 state=HY000"
+      ],
+      "before": {
+        "foods": [
+          {
+            "id": 1,
+            "stock_quantity": 10,
+            "status": "ACTIVE",
+            "name": "Phở bò tái",
+            "price": 65000.0
+          },
+          {
+            "id": 2,
+            "stock_quantity": 10,
+            "status": "ACTIVE",
+            "name": "Phở gà",
+            "price": 60000.0
+          }
+        ],
+        "carts": [
+          {
+            "user_id": 4,
+            "food_id": 1,
+            "quantity": 2
+          }
+        ],
+        "orders": [],
+        "items": []
+      },
+      "kind": "FOOD_ADMIN_UPDATE",
+      "response": {
+        "status": 409,
+        "code": "CONCURRENT_UPDATE",
+        "cacheControl": "no-store",
+        "body": "{\"status\":409,\"code\":\"CONCURRENT_UPDATE\",\"message\":\"Dữ liệu đang được cập nhật đồng thời, vui lòng thử lại.\",\"path\":\"/api/foods/1\",\"fieldErrors\":[]}"
+      },
+      "after": {
+        "foods": [
+          {
+            "id": 1,
+            "stock_quantity": 10,
+            "status": "ACTIVE",
+            "name": "Phở bò tái",
+            "price": 65000.0
+          },
+          {
+            "id": 2,
+            "stock_quantity": 10,
+            "status": "ACTIVE",
+            "name": "Phở gà",
+            "price": 60000.0
+          }
+        ],
+        "carts": [
+          {
+            "user_id": 4,
+            "food_id": 1,
+            "quantity": 2
+          }
+        ],
+        "orders": [],
+        "items": []
+      }
+    },
+    "events_ref": "raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/_3__kind_FOOD_ADMIN_UPDATE-bfa69260-264d-4c9a-bb22-18e8ecb26e5b.json#/events"
+  },
+  {
+    "case": "[4] kind=FOOD_ADMIN_DELETE",
+    "raw": "raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/_4__kind_FOOD_ADMIN_DELETE-4dac6ad0-bd3d-42c1-bfaa-1f9e1717fc66.json",
+    "raw_classification": "LOCAL_VERIFIED_PRODUCTION_ROUTE_CONFLICT",
+    "harness_failures": [],
+    "observations": {
+      "contender_exception_types": [
+        "org.springframework.dao.PessimisticLockingFailureException",
+        "org.hibernate.PessimisticLockException",
+        "java.sql.SQLException vendor=3572 state=HY000"
+      ],
+      "before": {
+        "foods": [
+          {
+            "id": 1,
+            "stock_quantity": 10,
+            "status": "ACTIVE",
+            "name": "Phở bò tái",
+            "price": 65000.0
+          },
+          {
+            "id": 2,
+            "stock_quantity": 10,
+            "status": "ACTIVE",
+            "name": "Phở gà",
+            "price": 60000.0
+          }
+        ],
+        "carts": [
+          {
+            "user_id": 4,
+            "food_id": 1,
+            "quantity": 2
+          }
+        ],
+        "orders": [],
+        "items": []
+      },
+      "kind": "FOOD_ADMIN_DELETE",
+      "response": {
+        "status": 409,
+        "code": "CONCURRENT_UPDATE",
+        "cacheControl": "no-store",
+        "body": "{\"status\":409,\"code\":\"CONCURRENT_UPDATE\",\"message\":\"Dữ liệu đang được cập nhật đồng thời, vui lòng thử lại.\",\"path\":\"/api/foods/1\",\"fieldErrors\":[]}"
+      },
+      "after": {
+        "foods": [
+          {
+            "id": 1,
+            "stock_quantity": 10,
+            "status": "ACTIVE",
+            "name": "Phở bò tái",
+            "price": 65000.0
+          },
+          {
+            "id": 2,
+            "stock_quantity": 10,
+            "status": "ACTIVE",
+            "name": "Phở gà",
+            "price": 60000.0
+          }
+        ],
+        "carts": [
+          {
+            "user_id": 4,
+            "food_id": 1,
+            "quantity": 2
+          }
+        ],
+        "orders": [],
+        "items": []
+      }
+    },
+    "events_ref": "raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/_4__kind_FOOD_ADMIN_DELETE-4dac6ad0-bd3d-42c1-bfaa-1f9e1717fc66.json#/events"
+  },
+  {
+    "case": "[5] kind=ORDER_CANCEL",
+    "raw": "raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/_5__kind_ORDER_CANCEL-9b84c7ed-1d8e-4602-ba4a-218785fd03be.json",
+    "raw_classification": "LOCAL_VERIFIED_PRODUCTION_ROUTE_CONFLICT",
+    "harness_failures": [],
+    "observations": {
+      "contender_exception_types": [
+        "org.springframework.dao.PessimisticLockingFailureException",
+        "org.hibernate.PessimisticLockException",
+        "java.sql.SQLException vendor=3572 state=HY000"
+      ],
+      "before": {
+        "foods": [
+          {
+            "id": 1,
+            "stock_quantity": 8,
+            "status": "ACTIVE",
+            "name": "Phở bò tái",
+            "price": 65000.0
+          },
+          {
+            "id": 2,
+            "stock_quantity": 10,
+            "status": "ACTIVE",
+            "name": "Phở gà",
+            "price": 60000.0
+          }
+        ],
+        "carts": [],
+        "orders": [
+          {
+            "id": 1056,
+            "user_id": 4,
+            "status": "PENDING"
+          }
+        ],
+        "items": [
+          {
+            "order_id": 1056,
+            "food_id": 1,
+            "food_name": "Phở bò tái",
+            "unit_price": 65000.0,
+            "quantity": 2
+          }
+        ]
+      },
+      "kind": "ORDER_CANCEL",
+      "response": {
+        "status": 409,
+        "code": "CONCURRENT_UPDATE",
+        "cacheControl": "no-store",
+        "body": "{\"status\":409,\"code\":\"CONCURRENT_UPDATE\",\"message\":\"Dữ liệu đang được cập nhật đồng thời, vui lòng thử lại.\",\"path\":\"/api/orders/1056\",\"fieldErrors\":[]}"
+      },
+      "after": {
+        "foods": [
+          {
+            "id": 1,
+            "stock_quantity": 8,
+            "status": "ACTIVE",
+            "name": "Phở bò tái",
+            "price": 65000.0
+          },
+          {
+            "id": 2,
+            "stock_quantity": 10,
+            "status": "ACTIVE",
+            "name": "Phở gà",
+            "price": 60000.0
+          }
+        ],
+        "carts": [],
+        "orders": [
+          {
+            "id": 1056,
+            "user_id": 4,
+            "status": "PENDING"
+          }
+        ],
+        "items": [
+          {
+            "order_id": 1056,
+            "food_id": 1,
+            "food_name": "Phở bò tái",
+            "unit_price": 65000.0,
+            "quantity": 2
+          }
+        ]
+      }
+    },
+    "events_ref": "raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/_5__kind_ORDER_CANCEL-9b84c7ed-1d8e-4602-ba4a-218785fd03be.json#/events"
+  },
+  {
+    "case": "[6] kind=ORDER_CONFIRM",
+    "raw": "raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/_6__kind_ORDER_CONFIRM-8318ae0f-4d05-4dea-a66c-1540182a95c3.json",
+    "raw_classification": "LOCAL_VERIFIED_PRODUCTION_ROUTE_CONFLICT",
+    "harness_failures": [],
+    "observations": {
+      "contender_exception_types": [
+        "org.springframework.dao.PessimisticLockingFailureException",
+        "org.hibernate.PessimisticLockException",
+        "java.sql.SQLException vendor=3572 state=HY000"
+      ],
+      "before": {
+        "foods": [
+          {
+            "id": 1,
+            "stock_quantity": 8,
+            "status": "ACTIVE",
+            "name": "Phở bò tái",
+            "price": 65000.0
+          },
+          {
+            "id": 2,
+            "stock_quantity": 10,
+            "status": "ACTIVE",
+            "name": "Phở gà",
+            "price": 60000.0
+          }
+        ],
+        "carts": [],
+        "orders": [
+          {
+            "id": 1057,
+            "user_id": 4,
+            "status": "PENDING"
+          }
+        ],
+        "items": [
+          {
+            "order_id": 1057,
+            "food_id": 1,
+            "food_name": "Phở bò tái",
+            "unit_price": 65000.0,
+            "quantity": 2
+          }
+        ]
+      },
+      "kind": "ORDER_CONFIRM",
+      "response": {
+        "status": 409,
+        "code": "CONCURRENT_UPDATE",
+        "cacheControl": "no-store",
+        "body": "{\"status\":409,\"code\":\"CONCURRENT_UPDATE\",\"message\":\"Dữ liệu đang được cập nhật đồng thời, vui lòng thử lại.\",\"path\":\"/api/orders/1057/confirm\",\"fieldErrors\":[]}"
+      },
+      "after": {
+        "foods": [
+          {
+            "id": 1,
+            "stock_quantity": 8,
+            "status": "ACTIVE",
+            "name": "Phở bò tái",
+            "price": 65000.0
+          },
+          {
+            "id": 2,
+            "stock_quantity": 10,
+            "status": "ACTIVE",
+            "name": "Phở gà",
+            "price": 60000.0
+          }
+        ],
+        "carts": [],
+        "orders": [
+          {
+            "id": 1057,
+            "user_id": 4,
+            "status": "PENDING"
+          }
+        ],
+        "items": [
+          {
+            "order_id": 1057,
+            "food_id": 1,
+            "food_name": "Phở bò tái",
+            "unit_price": 65000.0,
+            "quantity": 2
+          }
+        ]
+      }
+    },
+    "events_ref": "raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/_6__kind_ORDER_CONFIRM-8318ae0f-4d05-4dea-a66c-1540182a95c3.json#/events"
+  },
+  {
+    "case": "c1DistinctCartsCannotCommitMoreUnitsThanInitialStock()",
+    "raw": "raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/c1DistinctCartsCannotCommitMoreUnitsThanInitialStock__-17a97061-af1d-4b15-bced-202a27e564b6.json",
+    "raw_classification": "LOCAL_VERIFIED_AFTER",
+    "harness_failures": [],
+    "observations": {
+      "stale_exception_types": [
+        "org.springframework.dao.PessimisticLockingFailureException",
+        "org.hibernate.PessimisticLockException",
+        "java.sql.SQLException vendor=3572 state=HY000"
+      ],
+      "before": {
+        "foods": [
+          {
+            "id": 1,
+            "stock_quantity": 10,
+            "status": "ACTIVE",
+            "name": "Phở bò tái",
+            "price": 65000.0
+          },
+          {
+            "id": 2,
+            "stock_quantity": 10,
+            "status": "ACTIVE",
+            "name": "Phở gà",
+            "price": 60000.0
+          }
+        ],
+        "carts": [
+          {
+            "user_id": 4,
+            "food_id": 1,
+            "quantity": 7
+          },
+          {
+            "user_id": 5,
+            "food_id": 1,
+            "quantity": 7
+          }
+        ],
+        "orders": [],
+        "items": []
+      },
+      "violations": [],
+      "responses": [
+        {
+          "status": 201,
+          "code": "",
+          "cacheControl": "no-store",
+          "body": "{\"id\":1009,\"userId\":4,\"orderType\":\"DINE_IN\",\"status\":\"PENDING\",\"tableNumber\":\"B05\",\"recipientName\":null,\"shippingPhone\":null,\"shippingAddress\":null,\"paymentMethod\":\"CASH\",\"note\":\"Ít cay\",\"confirmedBy\":null,\"confirmedAt\":null,\"cancelledAt\":null,\"completedAt\":null,\"createdAt\":\"2026-12-06T08:24:02.281728Z\",\"updatedAt\":\"2026-12-06T08:24:02.281728Z\",\"items\":[{\"foodId\":1,\"foodName\":\"Phở bò tái\",\"unitPrice\":65000.00,\"quantity\":7,\"lineTotal\":455000.00}],\"totalAmount\":455000.00}"
+        },
+        {
+          "status": 409,
+          "code": "CONCURRENT_UPDATE",
+          "cacheControl": "no-store",
+          "body": "{\"status\":409,\"code\":\"CONCURRENT_UPDATE\",\"message\":\"Dữ liệu đang được cập nhật đồng thời, vui lòng thử lại.\",\"path\":\"/api/orders\",\"fieldErrors\":[]}"
+        }
+      ],
+      "after": {
+        "foods": [
+          {
+            "id": 1,
+            "stock_quantity": 3,
+            "status": "ACTIVE",
+            "name": "Phở bò tái",
+            "price": 65000.0
+          },
+          {
+            "id": 2,
+            "stock_quantity": 10,
+            "status": "ACTIVE",
+            "name": "Phở gà",
+            "price": 60000.0
+          }
+        ],
+        "carts": [
+          {
+            "user_id": 5,
+            "food_id": 1,
+            "quantity": 7
+          }
+        ],
+        "orders": [
+          {
+            "id": 1009,
+            "user_id": 4,
+            "status": "PENDING"
+          }
+        ],
+        "items": [
+          {
+            "order_id": 1009,
+            "food_id": 1,
+            "food_name": "Phở bò tái",
+            "unit_price": 65000.0,
+            "quantity": 7
+          }
+        ]
+      }
+    },
+    "events_ref": "raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/c1DistinctCartsCannotCommitMoreUnitsThanInitialStock__-17a97061-af1d-4b15-bced-202a27e564b6.json#/events"
+  },
+  {
+    "case": "c2SameCartCommitsAtMostOnceWithoutServerError()",
+    "raw": "raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/c2SameCartCommitsAtMostOnceWithoutServerError__-41dceef7-cf70-41d9-bb9a-42598af85fad.json",
+    "raw_classification": "LOCAL_VERIFIED_AFTER",
+    "harness_failures": [],
+    "observations": {
+      "stale_exception_types": [
+        "org.springframework.dao.PessimisticLockingFailureException",
+        "org.hibernate.PessimisticLockException",
+        "java.sql.SQLException vendor=3572 state=HY000"
+      ],
+      "before": {
+        "foods": [
+          {
+            "id": 1,
+            "stock_quantity": 10,
+            "status": "ACTIVE",
+            "name": "Phở bò tái",
+            "price": 65000.0
+          },
+          {
+            "id": 2,
+            "stock_quantity": 10,
+            "status": "ACTIVE",
+            "name": "Phở gà",
+            "price": 60000.0
+          }
+        ],
+        "carts": [
+          {
+            "user_id": 4,
+            "food_id": 1,
+            "quantity": 2
+          }
+        ],
+        "orders": [],
+        "items": []
+      },
+      "violations": [],
+      "responses": [
+        {
+          "status": 201,
+          "code": "",
+          "cacheControl": "no-store",
+          "body": "{\"id\":1058,\"userId\":4,\"orderType\":\"DINE_IN\",\"status\":\"PENDING\",\"tableNumber\":\"B05\",\"recipientName\":null,\"shippingPhone\":null,\"shippingAddress\":null,\"paymentMethod\":\"CASH\",\"note\":\"Ít cay\",\"confirmedBy\":null,\"confirmedAt\":null,\"cancelledAt\":null,\"completedAt\":null,\"createdAt\":\"2026-12-06T08:24:11.901406Z\",\"updatedAt\":\"2026-12-06T08:24:11.901406Z\",\"items\":[{\"foodId\":1,\"foodName\":\"Phở bò tái\",\"unitPrice\":65000.00,\"quantity\":2,\"lineTotal\":130000.00}],\"totalAmount\":130000.00}"
+        },
+        {
+          "status": 409,
+          "code": "CONCURRENT_UPDATE",
+          "cacheControl": "no-store",
+          "body": "{\"status\":409,\"code\":\"CONCURRENT_UPDATE\",\"message\":\"Dữ liệu đang được cập nhật đồng thời, vui lòng thử lại.\",\"path\":\"/api/orders\",\"fieldErrors\":[]}"
+        }
+      ],
+      "after": {
+        "foods": [
+          {
+            "id": 1,
+            "stock_quantity": 8,
+            "status": "ACTIVE",
+            "name": "Phở bò tái",
+            "price": 65000.0
+          },
+          {
+            "id": 2,
+            "stock_quantity": 10,
+            "status": "ACTIVE",
+            "name": "Phở gà",
+            "price": 60000.0
+          }
+        ],
+        "carts": [],
+        "orders": [
+          {
+            "id": 1058,
+            "user_id": 4,
+            "status": "PENDING"
+          }
+        ],
+        "items": [
+          {
+            "order_id": 1058,
+            "food_id": 1,
+            "food_name": "Phở bò tái",
+            "unit_price": 65000.0,
+            "quantity": 2
+          }
+        ]
+      },
+      "post_commit_request": {
+        "status": 400,
+        "code": "EMPTY_CART",
+        "cacheControl": "no-store",
+        "body": "{\"status\":400,\"code\":\"EMPTY_CART\",\"message\":\"Giỏ hàng đang rỗng.\",\"path\":\"/api/orders\",\"fieldErrors\":[]}"
+      }
+    },
+    "events_ref": "raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/c2SameCartCommitsAtMostOnceWithoutServerError__-41dceef7-cf70-41d9-bb9a-42598af85fad.json#/events"
+  },
+  {
+    "case": "c4AdminAbsoluteAssignmentAndCheckoutHaveSerializableOutcome()",
+    "raw": "raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/c4AdminAbsoluteAssignmentAndCheckoutHaveSerializableOutcome__-43c27360-cc0e-47a0-a432-9a3685e39838.json",
+    "raw_classification": "LOCAL_VERIFIED_AFTER",
+    "harness_failures": [],
+    "observations": {
+      "stale_exception_types": [
+        "org.springframework.dao.PessimisticLockingFailureException",
+        "org.hibernate.PessimisticLockException",
+        "java.sql.SQLException vendor=3572 state=HY000"
+      ],
+      "before": {
+        "foods": [
+          {
+            "id": 1,
+            "stock_quantity": 10,
+            "status": "ACTIVE",
+            "name": "Phở bò tái",
+            "price": 65000.0
+          },
+          {
+            "id": 2,
+            "stock_quantity": 10,
+            "status": "ACTIVE",
+            "name": "Phở gà",
+            "price": 60000.0
+          }
+        ],
+        "carts": [
+          {
+            "user_id": 4,
+            "food_id": 1,
+            "quantity": 3
+          }
+        ],
+        "orders": [],
+        "items": []
+      },
+      "violations": [],
+      "responses": [
+        {
+          "status": 200,
+          "code": "",
+          "cacheControl": "no-cache, no-store, max-age=0, must-revalidate",
+          "body": "{\"id\":1,\"categoryId\":1,\"name\":\"Phở bò tái\",\"description\":\"Bánh phở mềm, thịt bò tái và nước dùng ninh xương.\",\"price\":65000.00,\"imageUrl\":null,\"stockQuantity\":20,\"status\":\"ACTIVE\"}"
+        },
+        {
+          "status": 409,
+          "code": "CONCURRENT_UPDATE",
+          "cacheControl": "no-store",
+          "body": "{\"status\":409,\"code\":\"CONCURRENT_UPDATE\",\"message\":\"Dữ liệu đang được cập nhật đồng thời, vui lòng thử lại.\",\"path\":\"/api/orders\",\"fieldErrors\":[]}"
+        }
+      ],
+      "after": {
+        "foods": [
+          {
+            "id": 1,
+            "stock_quantity": 20,
+            "status": "ACTIVE",
+            "name": "Phở bò tái",
+            "price": 65000.0
+          },
+          {
+            "id": 2,
+            "stock_quantity": 10,
+            "status": "ACTIVE",
+            "name": "Phở gà",
+            "price": 60000.0
+          }
+        ],
+        "carts": [
+          {
+            "user_id": 4,
+            "food_id": 1,
+            "quantity": 3
+          }
+        ],
+        "orders": [],
+        "items": []
+      }
+    },
+    "events_ref": "raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/c4AdminAbsoluteAssignmentAndCheckoutHaveSerializableOutcome__-43c27360-cc0e-47a0-a432-9a3685e39838.json#/events"
+  },
+  {
+    "case": "clearFailureAfterOrderSaveRollsBackAllDatabaseEffects()",
+    "raw": "raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/clearFailureAfterOrderSaveRollsBackAllDatabaseEffects__-aac20378-93d0-4e68-9992-2be324447142.json",
+    "raw_classification": "LOCAL_VERIFIED_FAULT_ROLLBACK",
+    "harness_failures": [],
+    "observations": {
+      "before": {
+        "foods": [
+          {
+            "id": 1,
+            "stock_quantity": 10,
+            "status": "ACTIVE",
+            "name": "Phở bò tái",
+            "price": 65000.0
+          },
+          {
+            "id": 2,
+            "stock_quantity": 10,
+            "status": "ACTIVE",
+            "name": "Phở gà",
+            "price": 60000.0
+          }
+        ],
+        "carts": [
+          {
+            "user_id": 4,
+            "food_id": 1,
+            "quantity": 2
+          }
+        ],
+        "orders": [],
+        "items": []
+      },
+      "response": {
+        "status": 500,
+        "code": "INTERNAL_ERROR",
+        "cacheControl": "no-store",
+        "body": "{\"status\":500,\"code\":\"INTERNAL_ERROR\",\"message\":\"Đã xảy ra lỗi hệ thống.\",\"path\":\"/api/orders\",\"fieldErrors\":[]}"
+      },
+      "synthetic_500_excluded_from_contention_denominator": true,
+      "after": {
+        "foods": [
+          {
+            "id": 1,
+            "stock_quantity": 10,
+            "status": "ACTIVE",
+            "name": "Phở bò tái",
+            "price": 65000.0
+          },
+          {
+            "id": 2,
+            "stock_quantity": 10,
+            "status": "ACTIVE",
+            "name": "Phở gà",
+            "price": 60000.0
+          }
+        ],
+        "carts": [
+          {
+            "user_id": 4,
+            "food_id": 1,
+            "quantity": 2
+          }
+        ],
+        "orders": [],
+        "items": []
+      }
+    },
+    "events_ref": "raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/clearFailureAfterOrderSaveRollsBackAllDatabaseEffects__-aac20378-93d0-4e68-9992-2be324447142.json#/events"
+  },
+  {
+    "case": "concurrentCancellationReleasesStockAtMostOnce()",
+    "raw": "raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/concurrentCancellationReleasesStockAtMostOnce__-2c1d8f43-74fe-49aa-8a2f-68be18fbd957.json",
+    "raw_classification": "LOCAL_VERIFIED_SINGLE_CANCELLATION_RELEASE",
+    "harness_failures": [],
+    "observations": {
+      "stale_exception_types": [
+        "org.springframework.dao.PessimisticLockingFailureException",
+        "org.hibernate.PessimisticLockException",
+        "java.sql.SQLException vendor=3572 state=HY000"
+      ],
+      "responses": [
+        {
+          "status": 200,
+          "code": "",
+          "cacheControl": "no-store",
+          "body": "{\"id\":1059,\"userId\":4,\"orderType\":\"DINE_IN\",\"status\":\"CANCELLED\",\"tableNumber\":\"B05\",\"recipientName\":null,\"shippingPhone\":null,\"shippingAddress\":null,\"paymentMethod\":\"CASH\",\"note\":\"Ít cay\",\"confirmedBy\":null,\"confirmedAt\":null,\"cancelledAt\":\"2026-12-06T08:24:12.075911Z\",\"completedAt\":null,\"createdAt\":\"2026-12-06T08:24:12.035865Z\",\"updatedAt\":\"2026-12-06T08:24:12.075911Z\",\"items\":[{\"foodId\":1,\"foodName\":\"Phở bò tái\",\"unitPrice\":65000.00,\"quantity\":2,\"lineTotal\":130000.00}],\"totalAmount\":130000.00}"
+        },
+        {
+          "status": 409,
+          "code": "CONCURRENT_UPDATE",
+          "cacheControl": "no-store",
+          "body": "{\"status\":409,\"code\":\"CONCURRENT_UPDATE\",\"message\":\"Dữ liệu đang được cập nhật đồng thời, vui lòng thử lại.\",\"path\":\"/api/orders/1059\",\"fieldErrors\":[]}"
+        }
+      ],
+      "after": {
+        "foods": [
+          {
+            "id": 1,
+            "stock_quantity": 10,
+            "status": "ACTIVE",
+            "name": "Phở bò tái",
+            "price": 65000.0
+          },
+          {
+            "id": 2,
+            "stock_quantity": 10,
+            "status": "ACTIVE",
+            "name": "Phở gà",
+            "price": 60000.0
+          }
+        ],
+        "carts": [],
+        "orders": [
+          {
+            "id": 1059,
+            "user_id": 4,
+            "status": "CANCELLED"
+          }
+        ],
+        "items": [
+          {
+            "order_id": 1059,
+            "food_id": 1,
+            "food_name": "Phở bò tái",
+            "unit_price": 65000.0,
+            "quantity": 2
+          }
+        ]
+      }
+    },
+    "events_ref": "raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/concurrentCancellationReleasesStockAtMostOnce__-2c1d8f43-74fe-49aa-8a2f-68be18fbd957.json#/events"
+  },
+  {
+    "case": "holderContenderSkeletonUsesIndependentConnectionsAndBoundedRelease()",
+    "raw": "raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/holderContenderSkeletonUsesIndependentConnectionsAndBoundedRelease__-09568378-4f46-4f7e-adf5-2b54e922b679.json",
+    "raw_classification": "LOCAL_VERIFIED_CONTENTION_SCAFFOLD_NOT_NOWAIT_ACCEPTANCE",
+    "harness_failures": [],
+    "observations": {
+      "contender_exception_types": [
+        "org.springframework.dao.PessimisticLockingFailureException",
+        "org.hibernate.PessimisticLockException",
+        "java.sql.SQLException vendor=3572 state=HY000"
+      ],
+      "before": {
+        "foods": [
+          {
+            "id": 1,
+            "stock_quantity": 10,
+            "status": "ACTIVE",
+            "name": "Phở bò tái",
+            "price": 65000.0
+          },
+          {
+            "id": 2,
+            "stock_quantity": 10,
+            "status": "ACTIVE",
+            "name": "Phở gà",
+            "price": 60000.0
+          }
+        ],
+        "carts": [
+          {
+            "user_id": 4,
+            "food_id": 1,
+            "quantity": 2
+          }
+        ],
+        "orders": [],
+        "items": []
+      },
+      "response": {
+        "status": 409,
+        "code": "CONCURRENT_UPDATE",
+        "cacheControl": "no-store",
+        "body": "{\"status\":409,\"code\":\"CONCURRENT_UPDATE\",\"message\":\"Dữ liệu đang được cập nhật đồng thời, vui lòng thử lại.\",\"path\":\"/api/orders\",\"fieldErrors\":[]}"
+      },
+      "probe_window_ms_not_an_acceptance_budget": 250,
+      "after": {
+        "foods": [
+          {
+            "id": 1,
+            "stock_quantity": 10,
+            "status": "ACTIVE",
+            "name": "Phở bò tái",
+            "price": 65000.0
+          },
+          {
+            "id": 2,
+            "stock_quantity": 10,
+            "status": "ACTIVE",
+            "name": "Phở gà",
+            "price": 60000.0
+          }
+        ],
+        "carts": [
+          {
+            "user_id": 4,
+            "food_id": 1,
+            "quantity": 2
+          }
+        ],
+        "orders": [],
+        "items": []
+      },
+      "bounded_probe": {
+        "status": 409,
+        "code": "CONCURRENT_UPDATE",
+        "cacheControl": "no-store",
+        "body": "{\"status\":409,\"code\":\"CONCURRENT_UPDATE\",\"message\":\"Dữ liệu đang được cập nhật đồng thời, vui lòng thử lại.\",\"path\":\"/api/orders\",\"fieldErrors\":[]}"
+      }
+    },
+    "events_ref": "raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/holderContenderSkeletonUsesIndependentConnectionsAndBoundedRelease__-09568378-4f46-4f7e-adf5-2b54e922b679.json#/events"
+  },
+  {
+    "case": "observerKeepsOriginalProxiesAndDelegatesReadExactlyOnce()",
+    "raw": "raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/observerKeepsOriginalProxiesAndDelegatesReadExactlyOnce__-69d17ac5-ef46-41c4-9bab-abab9c215634.json",
+    "raw_classification": "LOCAL_VERIFIED_OBSERVER",
+    "harness_failures": [],
+    "observations": {},
+    "events_ref": "raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/observerKeepsOriginalProxiesAndDelegatesReadExactlyOnce__-69d17ac5-ef46-41c4-9bab-abab9c215634.json#/events"
+  },
+  {
+    "case": "reversedMultiFoodCartsHaveConsistentStockAndNoDeadlock()",
+    "raw": "raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/reversedMultiFoodCartsHaveConsistentStockAndNoDeadlock__-bcbfb91c-5c71-4bd8-9182-aee41d1f1fb2.json",
+    "raw_classification": "LOCAL_VERIFIED_REVERSED_FOOD_ORDER",
+    "harness_failures": [],
+    "observations": {
+      "stale_exception_types": [
+        "org.springframework.dao.PessimisticLockingFailureException",
+        "org.hibernate.PessimisticLockException",
+        "java.sql.SQLException vendor=3572 state=HY000"
+      ],
+      "responses": [
+        {
+          "status": 201,
+          "code": "",
+          "cacheControl": "no-store",
+          "body": "{\"id\":1010,\"userId\":4,\"orderType\":\"DINE_IN\",\"status\":\"PENDING\",\"tableNumber\":\"B05\",\"recipientName\":null,\"shippingPhone\":null,\"shippingAddress\":null,\"paymentMethod\":\"CASH\",\"note\":\"Ít cay\",\"confirmedBy\":null,\"confirmedAt\":null,\"cancelledAt\":null,\"completedAt\":null,\"createdAt\":\"2026-12-06T08:24:02.586017Z\",\"updatedAt\":\"2026-12-06T08:24:02.586017Z\",\"items\":[{\"foodId\":2,\"foodName\":\"Phở gà\",\"unitPrice\":60000.00,\"quantity\":3,\"lineTotal\":180000.00},{\"foodId\":1,\"foodName\":\"Phở bò tái\",\"unitPrice\":65000.00,\"quantity\":7,\"lineTotal\":455000.00}],\"totalAmount\":635000.00}"
+        },
+        {
+          "status": 409,
+          "code": "CONCURRENT_UPDATE",
+          "cacheControl": "no-store",
+          "body": "{\"status\":409,\"code\":\"CONCURRENT_UPDATE\",\"message\":\"Dữ liệu đang được cập nhật đồng thời, vui lòng thử lại.\",\"path\":\"/api/orders\",\"fieldErrors\":[]}"
+        }
+      ],
+      "after": {
+        "foods": [
+          {
+            "id": 1,
+            "stock_quantity": 3,
+            "status": "ACTIVE",
+            "name": "Phở bò tái",
+            "price": 65000.0
+          },
+          {
+            "id": 2,
+            "stock_quantity": 7,
+            "status": "ACTIVE",
+            "name": "Phở gà",
+            "price": 60000.0
+          }
+        ],
+        "carts": [
+          {
+            "user_id": 5,
+            "food_id": 1,
+            "quantity": 7
+          },
+          {
+            "user_id": 5,
+            "food_id": 2,
+            "quantity": 3
+          }
+        ],
+        "orders": [
+          {
+            "id": 1010,
+            "user_id": 4,
+            "status": "PENDING"
+          }
+        ],
+        "items": [
+          {
+            "order_id": 1010,
+            "food_id": 2,
+            "food_name": "Phở gà",
+            "unit_price": 60000.0,
+            "quantity": 3
+          },
+          {
+            "order_id": 1010,
+            "food_id": 1,
+            "food_name": "Phở bò tái",
+            "unit_price": 65000.0,
+            "quantity": 7
+          }
+        ]
+      }
+    },
+    "events_ref": "raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/reversedMultiFoodCartsHaveConsistentStockAndNoDeadlock__-bcbfb91c-5c71-4bd8-9182-aee41d1f1fb2.json#/events"
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "scopeFixturePolicyPresent" : false,
+  "securityChainBeans" : [ "protectedApi", "publicAuth" ],
+  "sourceSha" : "245eed60314e270817459235d09be359ea44c758",
+  "patchSha256" : "0cd4512c04ea0c889a313230598fffdc805de48465fbf5c237f0b5b25f91b176"
+}

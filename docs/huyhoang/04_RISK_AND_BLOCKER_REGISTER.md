@@ -1,3 +1,83 @@
+> **Current verified publication — 2026-12-07T13:29:09.045897+00:00:** [PR #11](https://github.com/BuiHuy16/ByteMe-phase2/pull/11), payload commit `c75371012edc51282ef03512fb2184808457b497`; remote413/413 blob bytes and sealed G5 337/CP2 23/CP45 404/preparation28/v2 7/decision5 manifests verified. Final receipt extends scope to417 paths (406+11). G5-02/04 human **APPROVE** by Nguyễn Văn Huy Hoàng on07/12/2026, exact scope/findings preserved. Publication **PUBLISHED**, integration/official acceptance pending. Current responsibility classes **A36/B5/C0/D2/F26=69**; primary A18/B3/D2/F7=30, reviewer A18/B2/F19=39. Official36, technical41, human review/disposition obligations20;33 formally unfinished. No independent technical task remains currently permitted. [Publication receipt](Evidence/closure-20261207-publication-receipt/publication-receipt.md). Older snapshots below retain historical states. Huy G5-01/03/06 acceptance, G5-05/07 and freeze/AFTER/G6/G7 remain external; do not repeat completed reviews/tests.
+
+> **Current closure checkpoint — 2026-12-07T13:25:29.520679+00:00:** Nguyễn Văn Huy Hoàng explicitly **APPROVE**d G5-02 and G5-04 on reviewed head `5579c9c392f11e09af4f499491f7cf8b8fef289f` with all recorded P2/P3 limitations retained. [Authoritative session decision record](Evidence/closure-20261207-approvals/human-decisions.json). Explicit authorization now covers exact scoped staging/commit/non-force push/PR on `docs/hoang-verification-handoff`; publication is pending remote verification at this checkpoint. Official tracker remains unchanged. Earlier pending-decision/publication statements below are historical. No tests/reviews/benchmark were rerun. Counts remain 30 primary/39 reviewer, 36 official/41 technical, A36/C5/D2/F26 until publication is verified; two human decisions are now complete. Huy acceptance of G5-01/03/06, G5-05, G5-07/freeze and later G6/G7 gates remain external.
+
+> **Publication risk resolved in preparation:** [Current revision v2](Evidence/independent-20261206T163633Z-e393f3-publication-v2/publication/file-inventory.json) preserves one raw retrieval response that Git text=auto would normalize; staged-object byte checks are prepared. Original review/preparation28 and G5/CP manifests remain unchanged. No current staging/config/attributes edit or publication performed.
+
+> **Independent completion 2026-12-06T16:47:30.897085+00:00:** [G5-02 technical review](Reviews/G5-02_BLACK_BOX_TECHNICAL_REVIEW.md) and [G5-04 technical review](Reviews/G5-04_QUERY_PAGINATION_TECHNICAL_REVIEW.md) complete, both RECOMMEND_APPROVAL / TECHNICAL_REVIEW_COMPLETE_PENDING_HUMAN_DECISION. G7-01/08 permitted pre-drafts complete; final G6/frozen source/rehearsal pending. Existing G5-01/03/06 remain technically complete/local-only, evidence unchanged. Current69 classes A36/C5/D2/F26; official36 unchanged, technical deliverables41, immediate independent next actions0. [Current matrix](FINAL_TASK_COMPLETION_MATRIX.md), [publication/handoff](G5/07_REVIEWER_HANDOFF.md). No tracker/ADR/source change, new application test, human approval or Git publication. Earlier remaining-independent-work statements below are historical.
+
+> **Current G5 execution 2026-12-06T08:29:30.110918+00:00:** [Actual package g5-20261206T082051Z-6df3d9](Evidence/g5-20261206T082051Z-6df3d9/EXECUTION_RESULT.md), tested `2e1d54b1daedc2babb0fef9b64d557f4df8852cb`. G5-01 **275/275 PASS**, G5-03 **45/45 eligible C1 PASS** with C2/C4/NOWAIT/required DB checks, G5-06 **NO_FIX_NEEDED (tested scope)**; all **REVIEW_READY**, Huy decision pending. Environment blocker resolved through copied JDK21 + authorized elevated Docker, without system security changes. Earlier G5 NOT_RUN/NO_GO/candidate-only statements below are historical. Remaining: Huy-owned G5-02/04/05 evidence, human review and G5-07; no tracker update/freeze/AFTER or source change. [RTM26](Evidence/g5-20261206T082051Z-6df3d9/analysis/rtm-results.json).
+
+# Risk và blocker register hiện hành
+
+**Cập nhật hiện hành:** 2026-12-02T14:07:12.511296+00:00 · local main `553e9fc`; observed remote main `245eed60314e270817459235d09be359ea44c758`.
+
+**Mục đích:** Phân loại đúng source defect, verification, integration, approval và schedule risk
+
+**Phạm vi / Task IDs:** Không tự close issue bằng documentation · G4–G7;69 task impact.
+
+**Source of truth:** [TASK_TRACKER](../phase2/TASK_TRACKER.md), [GIT_WORKFLOW](../phase2/GIT_WORKFLOW.md), [ADRs và QAS](../phase2/03_ARCHITECTURE_DECISIONS.md). [Execution ledger](IMPLEMENTATION_EXECUTION_LOG.md) giữ các chiều trạng thái độc lập; tài liệu này không thay official acceptance.
+
+| RiskID | Condition | Source/evidence | Impact | Severity | Owner | Mitigation | Closure criterion | Current status |
+|---|---|---|---|---|---|---|---|---|
+| R01 | Source drift/evidence applicability | A13 matches f81378c; main 3 shared files change dB; D2 matches work tree | G5/D gate có thể dùng nhầm old PASS | HIGH | Hoàng leadverification | Exact source+dirty patch+run identity; rerun impacted gates | Same integrated head raw proof/review | OPEN — REVERIFICATION_REQUIRED |
+| R02 | B-R01 sourcefix vs runtime | ce68896 wrapper; CP2 main553e9fc 26/26, Evidence/cp2-20261202T132446Z/run.json | Technical runtime closure đã có; official review còn thiếu | HIGH | Huy owner/Hoàng reviewer | CP2 26/26 PASS; collect actual PR7 review/CI disposition | Exacthead rule passes/list query preserved and review record | FIX_CONFIRMED_BY_TEST — technical closure recommended, official review PENDING |
+| R03 | B09 mismatch reconciled by latest published record | remote245eed6 tracker: B09 DONE; project-owner PR7 review confirmation and CI SUCCESS | Không còn missing B09 predecessor record | LOW | Huy owner/Hoàng reviewer | Preserve existing decision scope, no new AI approval | Published decision observed | RESOLVED_BY_EXISTING_RECORD — PR7 only |
+| R04 | C handoff/technical reviewer decision received | Actual Hoàng statement, PR8 merge245eed6 and C CI; decision JSON in CP45 | No remaining local C prerequisite blocker for D05/D06 | LOW | Hoàng human reviewer / Huy publication coordination | Preserve post-merge timing/source, reconcile official records when authorized | Actual decision recorded, no GitHub impersonation | RESOLVED_FOR_LOCAL_EXECUTION — official tracker reconciliation pending |
+| R05 | Legacy Auth scope echo403 resolved in final D candidate | Final275PASS, Auth8 incl scope200/500/400; D context only2production chains | No current fixture failure on tested candidate | LOW | Hoàng D owner/Huy reviewer | Review exact patch; preserve C assertions; rerun if source changes | Same-source Auth/D/Arch PASS + Huy review + authorized publication | LOCAL_VERIFIED — REVIEW_PENDING |
+| R06 | Security policy drift/by pass | D terminal deny; wildcard publicAuth /Food/Cartsemanticsfixed | Unintendedallow/deny, false positive probe | CRITICAL | Hoàng/Huy review | 72 rows/registered probe/counter 0, no ScopeSecuritySetup import boundary; assessinfra/body coverage | Exact policy/headers/bodyrepresentativeproof on readybase | LOCAL_GATE_PASS — D reviewer/merge pending |
+| R07 | OD01/proof-scope disposition | Provisional<1s/>3s, A03 correction 276.104467/9.678674/11.979768ms; actual holder>3.2s | FormalAproofacceptanceambiguous | HIGH | Huy reviewer/Hoàngproposes | Record real threshold/scope decision; preserveinvalid0nstest and later real route proof | Actual disposition record, no AIapproval | OPEN — BLOCKED_APPROVAL |
+| R08 | Schedule/review capacity | G4 deadline 02/12, C/D pending; G503–04/12; G609/12submissionchain | Missedmilestone or pressuredgatewaiver | HIGH | Huy coordination+Hoàng | Currentremaininggateforecast/checkpoint, authority if reschedule | Recorded coordination withoutacceptancereduction | OPEN |
+| R09 | Missing freeze/AFTER provenance | No integrated G5/frozen JAR/valid AFTER group | Unsupported performance claim/mixedSHA/hardware | CRITICAL | Huy freeze/benchmark, Hoàng reviews | CP6 /7 manifest locks/minimum>=3Intel; NOT_METshortfallreport | Actual freeze, groupvalidity and criterion records | OPEN |
+| R10 | UC18 prose discrepancy | HistoricalREADME/businessEMPLOYEEonly vs source/OpenAPI/ADRcustomer+employee | Unauthorizedbusinessdecision duringD | MEDIUM | Huy/Hoàngreviewdocs | Preserve approved actual policy, recorddiscrepancy, no policy change | Authorizeddocreconciliation; role matrix unchanged | OPEN — known constraint |
+| R11 | Evidence mutation/loss | 742 manifest entries+45 round hash pass; target contains CD work tree | Lost baseline/reproducibility | HIGH | Both | No clean/delete/raw rewrite; appendnewrunIDs only | Old hashes unchanged afterdocswork | MONITORED |
+| R12 | Final submission external inputs | No destination/cutofftime/approved package/receipt in read source | False completion ormissedhandoff | HIGH | Huy owner/Hoàng review+support | CP8 real package checksum/access/receiptverification; preserve fail attempts | Bothverifyactualreceipt/package/time | OPEN — no fabricatedreceipt |
+
+
+
+
+## Current execution — CP3–CP5 (2026-12-02T14:58:54.981679+00:00)
+
+C technical approval đã được **Nguyễn Văn Huy Hoàng trực tiếp xác nhận sau merge**: [actual decision](Evidence/cp45-20261202T145015Z/human-C-reviewer-decision.json). CP3 mở local execution; official tracker không sửa. CP4/D05 và CP5/D06 đã LOCAL_VERIFIED trên **base245eed6 + D patch `591312005d509829844721a2fe42c8aaa77cf06c4d09eb82816a62bde9a5da14`**: [full verify275/275 PASS,0failure/error/skip,exit0](Evidence/cp45-20261202T145015Z/attempt-02/run.json), [reviewable final patch](Evidence/cp45-20261202T145015Z/attempt-02/complete-D-candidate.patch). Candidate ở `/home/hoang/ByteMe-phase2/target/cp45-20261202T145015Z/candidate`, không D commit/merge mới; dirty D/root refs giữ nguyên.
+
+D82 gồm72 matrix +4 unlisted/counter0 +3 invalid bearer +1 context isolation (chỉ2 production chains) +2 public health/docs với actual counter. Arch7/Auth8/A concurrency61/NOWAIT4/Bquery8 PASS cùng source; C-owned persistence assertions/fixtures không đổi. First run275PASS được giữ, infrastructure counter metadata được sửa bằng D-only test change rồi full rerun: [correction](Evidence/cp45-20261202T145015Z/measurement-correction.json).
+
+**D07 REVIEW_READY — chờ Huy review/approval và quyền publish/integration. CP6/7/8 không được mở như official execution:** D chưa merge, chưa có official G5/freeze/AFTER/final acceptance. Không performance improvement claim. [Ledger](IMPLEMENTATION_EXECUTION_LOG.md) / [D handoff](G4-D/07_PR_REVIEW_CHECKLIST.md) giữ detailed provenance, owner actions và [checksums](Evidence/cp45-20261202T145015Z/SHA256SUMS). Các status prose trước execution này là historical snapshots; không dùng để kết luận C còn thiếu approval hoặc D05 chưa implement.
+
+## CP3 — snapshot trước human decision, SUPERSEDED cho acceptance state
+
+**BLOCKED_EXTERNAL — thiếu reviewer approval/accepted C handoff record; không phải C chưa merge.** Local main và cached origin/main giữ `553e9fc35c6509f7980d8749931a00402bbc375b`; live remote main `245eed60314e270817459235d09be359ea44c758` đã merge PR #8 lúc **2026-12-02T13:40:21Z**, C head `0e8f9d015acd39582e4ac7523132fee6789a3090`. Ancestry A `f81378c` → A+B `553e9fc` → C `0e8f9d0` → remote main `245eed6` được kiểm exit 0 trong isolated bare repository. Không fetch/update refs hoặc checkout trong workspace đang dùng.
+
+Hai CI runs **46892404047 / 46893357420** trên đúng C head đều **193/193 PASS**, 0 failures/errors/skips, BUILD SUCCESS (Architecture7/AuthIntegration8/concurrency61/NOWAIT4/query8; size1/5/20/50 đều3 SELECT/3 statements/0 collection fetch). Đây là **CI-observed C-head evidence**, không new local test run, không D-integrated/G5 evidence, không raw XML package hoặc approval. C01…06 source có đủ commits; latest tracker vẫn TODO; C07 IN_REVIEW dù merge đã có. PR8 reviews=[], comments=[], reviewDecision rỗng; không tìm thấy alternative approval trong latest tracked C06/C07 records. Không suy merge/CI thành acceptance.
+
+Latest tracker trên remote main đã ghi **B09 DONE** với project-owner confirmation Hoàng approved PR7; GitHub review metadata được waived riêng cho PR7 theo record đó. Đây là existing decision, không approval do AI tạo và không áp dụng cho C. CP2 26/26 và B-R01 FIX_CONFIRMED_BY_TEST giữ đúng scope cũ.
+
+D worktree vẫn base `b10fbe6`, dirty terminal denyAll + untracked FailClosedAuthorizationTest; detached CD worktree giữ nguyên. D05 patch SHA256 `19848a4b0d4902c4fde8654ad88ae489603dac54ad43c7f110f7a6bf22a35c3f` đúng provenance, **git apply --check exit0** trên bản sao AuthIntegrationTest từ `245eed6`, **không apply**. C giữ D-owned JSON scope method; sáu A/B shared source/test blobs kiểm tra khớp CP2 source. Đây là static compatibility, chưa D runtime integration.
+
+**Owner actions:** Huy cung cấp/đối soát C05/C06 handoff và actual C reviewer decision (nếu ngoài GitHub, ghi authorized decision basis như policy cho phép), reconcile C07 merge/status qua quy trình chính thức; Hoàng thực hiện review từ exact source/CI và ghi human decision, không để AI tự approve. Sau gate: bảo toàn D changes, dùng đúng `245eed6` hoặc successor đã revalidated; CP4 D05 → CP5 D06/review. Không tự rebase/commit/push/merge. CP6–8 còn chờ D review/merge, official G5, freeze/AFTER và acceptance thật.
+
+Evidence: [source/patch checks](Evidence/cp3-20261202T140351Z/readiness-source-checks.json), [PR8](Evidence/cp3-20261202T140351Z/PR8.json), [CI metadata](Evidence/cp3-20261202T140351Z/CI-46893357420.json), [CI excerpts](Evidence/cp3-20261202T140351Z/CI-46893357420-test-excerpts.json), [latest tracker snapshot](Evidence/cp3-20261202T140351Z/observed-source/docs/phase2/TASK_TRACKER.md), [SHA256SUMS](Evidence/cp3-20261202T140351Z/SHA256SUMS). Các prose/snapshot 8d4dc39/C chưa merge hoặc B09 pending trong phần trước-CP3 dưới đây là **SUPERSEDED**, chỉ còn historical source scope. CP3 không chạy application tests/benchmark, không có source/test/config/schema edits.
+
+## CP2 — runtime verification ngày 02/12/2026
+
+**FIX_CONFIRMED_BY_TEST — TECHNICAL_CLOSURE_RECOMMENDED; official acceptance không thay đổi.** Tested SHA `553e9fc35c6509f7980d8749931a00402bbc375b`, chứa A `f81378c`, merge A `c63ece3`, fix B-R01 `ce68896` và B `3398fb1`. Chạy một lần trong Git-archive isolation, inputs khớp commit, Java 21/Maven Wrapper/MySQL Testcontainers: **26 tests, 0 failures, 0 errors, 0 skipped, exit 0** (ArchitectureTest 5, OrderServiceTest 13, OrderQueryCountIntegrationTest 8). UTC 13:25:29.940709–13:26:25.789124.
+
+Page sizes **1/5/20/50** đều **3 application SELECT / 3 captured statements / 0 collection fetches**. ID-only pagination, bulk fetch không paginate, explicit count, ordering, scope/filter, empty page và zero/multi-item DTO được assertions xác minh. SQL strings không được test in ra; SQL evidence là runtime assertions + source excerpts + raw XML/counts, không phải raw SQL transcript. ArchUnit 5 rules PASS, không suy hai rules bổ sung của C đã chạy. A mutation methods/locking contracts được static-compare và service regression PASS; chưa chạy lại A concurrency/NOWAIT hay full regression.
+
+Commands, timestamps, tool versions, source manifest, XML và kết quả: [run.json](Evidence/cp2-20261202T132446Z/run.json), [raw console](Evidence/cp2-20261202T132446Z/maven-console.log), [SQL evidence](Evidence/cp2-20261202T132446Z/sql-evidence.json), [A/B compatibility](Evidence/cp2-20261202T132446Z/AB-static-compatibility.json), [SHA256 manifest](Evidence/cp2-20261202T132446Z/SHA256SUMS). Giữ PR7 review/CI và B09 official reconciliation riêng; C chưa tích hợp, D-05 vẫn chờ prerequisite. Các kết luận pending runtime B-R01 trong historical sections là trạng thái trước CP2.
+
+## Disposition quan trọng
+
+B-R01 không còn source/runtime defect trong CP2 scope: exact-source raw PASS đã có; chỉ official review/disposition còn thiếu. R01 đã có targeted A+B proof cho ba suites, nhưng full integrated verification sau C/D vẫn cần thực hiện. Main actual A/B merge không tự cập nhật official task rows. OD01/proof scope còn pending record nhưng không tạo thêm direct D production dependency. C block là integration/handoff, không thiếu permission API. Đóng risk cần actual closure evidence; validation checksum PASS không đóng runtime/security risk. [Ledger](IMPLEMENTATION_EXECUTION_LOG.md) và [handoff](FINAL_REVIEW_AND_INTEGRATION_HANDOFF.md) xác định từng owner action.
+
+
+## Lịch sử — SUPERSEDED cho current-state claims
+
+Snapshot sau đây được giữ nguyên để traceability. Các câu “current/main/latest/READY” trong snapshot chỉ nói về nguồn/ngày ghi bên trong (30/11–01/12/2026), **không áp dụng cho trạng thái hiện hành ở trên**. Các artifact raw và execution reports lịch sử không bị sửa.
+
+<details>
+<summary>Nội dung trước reconciliation 02/12/2026</summary>
+
 # Risk, blocker và discrepancy register
 
 > **Current deferred-review execution 01/12/2026:** [ledger](IMPLEMENTATION_EXECUTION_LOG.md) và [actual results](Evidence/deferred-20261201T103453Z/completion-final.json) supersede historical planning/readiness bên dưới. A full 164PASS; C+D snapshot 187PASS. D standalone 169 tests/1 failure do shared Auth fixture chưa nhận D-owned test-only policy. Không official acceptance/merge/freeze/benchmark. Human review hoãn theo yêu cầu người dùng; technical gates vẫn bắt buộc.
@@ -69,3 +149,5 @@ Cached B branch OrderService import/call PageRequest trong Spring Data, trái ru
 |Schedule |Ngày01/12,merge02/12 so với55,5–90h estimate |Highrisk/coordinationOD06 ngay,Huy owner;không giảmacceptance |
 
 [Hardeningfindings](DOCUMENTATION_HARDENING_REPORT.md) làfindingregister đầy đủseverity/document/source/impact/resolution/approval;[opendecisions](06_OPEN_DECISION_REGISTER.md) làapprovedvsrecommendedstatus. Không biến capability/preflightPASS thànhapplicationacceptancePASS.
+
+</details>

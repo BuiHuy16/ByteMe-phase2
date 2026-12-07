@@ -1,0 +1,253 @@
+[
+  {
+    "argv": [
+      "git",
+      "--git-dir",
+      "/home/hoang/ByteMe-phase2/target/cp3-20261202T140351Z/inspection.git",
+      "rev-parse",
+      "observed-main"
+    ],
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "git",
+      "--git-dir",
+      "/home/hoang/ByteMe-phase2/target/cp3-20261202T140351Z/inspection.git",
+      "rev-parse",
+      "observed-c"
+    ],
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "git",
+      "--git-dir",
+      "/home/hoang/ByteMe-phase2/target/cp3-20261202T140351Z/inspection.git",
+      "show",
+      "245eed60314e270817459235d09be359ea44c758:AGENTS.md"
+    ],
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "git",
+      "--git-dir",
+      "/home/hoang/ByteMe-phase2/target/cp3-20261202T140351Z/inspection.git",
+      "show",
+      "245eed60314e270817459235d09be359ea44c758:docs/phase2/GIT_WORKFLOW.md"
+    ],
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "git",
+      "--git-dir",
+      "/home/hoang/ByteMe-phase2/target/cp3-20261202T140351Z/inspection.git",
+      "show",
+      "245eed60314e270817459235d09be359ea44c758:docs/phase2/TASK_TRACKER.md"
+    ],
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "git",
+      "--git-dir",
+      "/home/hoang/ByteMe-phase2/target/cp3-20261202T140351Z/inspection.git",
+      "show",
+      "245eed60314e270817459235d09be359ea44c758:docs/phase2/evidence/G4-C-06_ARCHITECTURE_COMBINED_GATE.md"
+    ],
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "git",
+      "--git-dir",
+      "/home/hoang/ByteMe-phase2/target/cp3-20261202T140351Z/inspection.git",
+      "show",
+      "245eed60314e270817459235d09be359ea44c758:docs/phase2/evidence/G4-C-07_REBASE_PR_PREPARATION.md"
+    ],
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "git",
+      "--git-dir",
+      "/home/hoang/ByteMe-phase2/target/cp3-20261202T140351Z/inspection.git",
+      "show",
+      "245eed60314e270817459235d09be359ea44c758:docs/phase2/evidence/G4-B-09_PR_PREPARATION.md"
+    ],
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "git",
+      "--git-dir",
+      "/home/hoang/ByteMe-phase2/target/cp3-20261202T140351Z/inspection.git",
+      "diff",
+      "553e9fc35c6509f7980d8749931a00402bbc375b",
+      "245eed60314e270817459235d09be359ea44c758",
+      "--",
+      "src/main/java/org/example/repository/AccountRepositoryException.java",
+      "src/main/java/org/example/repository/DuplicateAccountRecordException.java",
+      "src/main/java/org/example/repository/MySqlAccountRepository.java",
+      "src/main/java/org/example/service/RegisterService.java",
+      "src/main/java/org/example/service/LoginService.java",
+      "src/test/java/org/example/ArchitectureTest.java",
+      "src/test/java/org/example/AuthIntegrationTest.java"
+    ],
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "git",
+      "--git-dir",
+      "/home/hoang/ByteMe-phase2/target/cp3-20261202T140351Z/inspection.git",
+      "log",
+      "--format=%H %P %s",
+      "-12",
+      "245eed60314e270817459235d09be359ea44c758"
+    ],
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "git",
+      "--git-dir",
+      "/home/hoang/ByteMe-phase2/target/cp3-20261202T140351Z/inspection.git",
+      "rev-parse",
+      "553e9fc35c6509f7980d8749931a00402bbc375b:src/main/java/org/example/service/OrderService.java"
+    ],
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "git",
+      "--git-dir",
+      "/home/hoang/ByteMe-phase2/target/cp3-20261202T140351Z/inspection.git",
+      "rev-parse",
+      "245eed60314e270817459235d09be359ea44c758:src/main/java/org/example/service/OrderService.java"
+    ],
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "git",
+      "--git-dir",
+      "/home/hoang/ByteMe-phase2/target/cp3-20261202T140351Z/inspection.git",
+      "rev-parse",
+      "553e9fc35c6509f7980d8749931a00402bbc375b:src/main/java/org/example/repository/OrderRepository.java"
+    ],
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "git",
+      "--git-dir",
+      "/home/hoang/ByteMe-phase2/target/cp3-20261202T140351Z/inspection.git",
+      "rev-parse",
+      "245eed60314e270817459235d09be359ea44c758:src/main/java/org/example/repository/OrderRepository.java"
+    ],
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "git",
+      "--git-dir",
+      "/home/hoang/ByteMe-phase2/target/cp3-20261202T140351Z/inspection.git",
+      "rev-parse",
+      "553e9fc35c6509f7980d8749931a00402bbc375b:src/main/java/org/example/repository/CartRepository.java"
+    ],
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "git",
+      "--git-dir",
+      "/home/hoang/ByteMe-phase2/target/cp3-20261202T140351Z/inspection.git",
+      "rev-parse",
+      "245eed60314e270817459235d09be359ea44c758:src/main/java/org/example/repository/CartRepository.java"
+    ],
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "git",
+      "--git-dir",
+      "/home/hoang/ByteMe-phase2/target/cp3-20261202T140351Z/inspection.git",
+      "rev-parse",
+      "553e9fc35c6509f7980d8749931a00402bbc375b:src/main/java/org/example/repository/FoodRepository.java"
+    ],
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "git",
+      "--git-dir",
+      "/home/hoang/ByteMe-phase2/target/cp3-20261202T140351Z/inspection.git",
+      "rev-parse",
+      "245eed60314e270817459235d09be359ea44c758:src/main/java/org/example/repository/FoodRepository.java"
+    ],
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "git",
+      "--git-dir",
+      "/home/hoang/ByteMe-phase2/target/cp3-20261202T140351Z/inspection.git",
+      "rev-parse",
+      "553e9fc35c6509f7980d8749931a00402bbc375b:src/test/java/org/example/OrderServiceTest.java"
+    ],
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "git",
+      "--git-dir",
+      "/home/hoang/ByteMe-phase2/target/cp3-20261202T140351Z/inspection.git",
+      "rev-parse",
+      "245eed60314e270817459235d09be359ea44c758:src/test/java/org/example/OrderServiceTest.java"
+    ],
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "git",
+      "--git-dir",
+      "/home/hoang/ByteMe-phase2/target/cp3-20261202T140351Z/inspection.git",
+      "rev-parse",
+      "553e9fc35c6509f7980d8749931a00402bbc375b:src/test/java/org/example/OrderQueryCountIntegrationTest.java"
+    ],
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "git",
+      "--git-dir",
+      "/home/hoang/ByteMe-phase2/target/cp3-20261202T140351Z/inspection.git",
+      "rev-parse",
+      "245eed60314e270817459235d09be359ea44c758:src/test/java/org/example/OrderQueryCountIntegrationTest.java"
+    ],
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "git",
+      "--git-dir",
+      "/home/hoang/ByteMe-phase2/target/cp3-20261202T140351Z/inspection.git",
+      "show",
+      "245eed60314e270817459235d09be359ea44c758:src/test/java/org/example/AuthIntegrationTest.java"
+    ],
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "git",
+      "--git-dir",
+      "/home/hoang/ByteMe-phase2/target/cp3-20261202T140351Z/inspection.git",
+      "show",
+      "a7d7283^:src/test/java/org/example/AuthIntegrationTest.java"
+    ],
+    "exit_code": 0
+  }
+]

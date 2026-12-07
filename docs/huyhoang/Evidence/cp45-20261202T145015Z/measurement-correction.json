@@ -1,0 +1,10 @@
+{
+  "finding": "D-owned infrastructure evidence invocation field used a constant instead of measured counter",
+  "ownership": "Ho\u00e0ng / new D-owned test additions",
+  "first_run": "275/275 PASS, raw reports retained; core72+4+3 assertions valid; first2 infrastructure invocation fields not measurement-grade",
+  "first_patch_sha256": "0cd4512c04ea0c889a313230598fffdc805de48465fbf5c237f0b5b25f91b176",
+  "fix": "Add/reset/increment AtomicInteger, assert actual count1, record measured value. No change to production or C-owned code.",
+  "final_patch_sha256": "591312005d509829844721a2fe42c8aaa77cf06c4d09eb82816a62bde9a5da14",
+  "retest_reason": "New test source change requires same-source full verification; run once on corrected patch, not rerun-until-green",
+  "old_raw_evidence_edited": false
+}

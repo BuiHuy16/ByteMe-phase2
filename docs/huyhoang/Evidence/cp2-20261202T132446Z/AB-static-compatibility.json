@@ -1,0 +1,41 @@
+{
+  "tested_sha": "553e9fc35c6509f7980d8749931a00402bbc375b",
+  "A_commit": "f81378c88a985f8fa85bb874228a2a6a6bc7c774",
+  "owned_mutation_methods": [
+    {
+      "method": "create",
+      "A_f81378c_vs_tested_main_equal": true
+    },
+    {
+      "method": "cancel",
+      "A_f81378c_vs_tested_main_equal": true
+    },
+    {
+      "method": "confirm",
+      "A_f81378c_vs_tested_main_equal": true
+    },
+    {
+      "method": "updateStatus",
+      "A_f81378c_vs_tested_main_equal": true
+    },
+    {
+      "method": "moveTo",
+      "A_f81378c_vs_tested_main_equal": true
+    }
+  ],
+  "locking_repositories": [
+    {
+      "file": "src/main/java/org/example/repository/CartRepository.java",
+      "A_commit_vs_main_byte_equal": true
+    },
+    {
+      "file": "src/main/java/org/example/repository/FoodRepository.java",
+      "A_commit_vs_main_byte_equal": true
+    },
+    {
+      "file": "src/main/java/org/example/repository/OrderRepository.java#findByIdForUpdate annotations/query/signature",
+      "A_commit_vs_main_byte_equal": true
+    }
+  ],
+  "limitations": "Static identity and CP2 service unit compatibility only; no fresh MySQL lock/concurrency campaign in CP2"
+}

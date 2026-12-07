@@ -1,0 +1,55 @@
+{
+  "tested_sha": "553e9fc35c6509f7980d8749931a00402bbc375b",
+  "result": "PASS",
+  "measurement": "Unmodified existing Hibernate Statistics + StatementInspector in OrderQueryCountIntegrationTest",
+  "page_size_results": [
+    {
+      "page_size": 1,
+      "application_selects": 3,
+      "captured_statements": 3,
+      "collection_fetches": 0
+    },
+    {
+      "page_size": 5,
+      "application_selects": 3,
+      "captured_statements": 3,
+      "collection_fetches": 0
+    },
+    {
+      "page_size": 20,
+      "application_selects": 3,
+      "captured_statements": 3,
+      "collection_fetches": 0
+    },
+    {
+      "page_size": 50,
+      "application_selects": 3,
+      "captured_statements": 3,
+      "collection_fetches": 0
+    }
+  ],
+  "runtime_asserted_SQL_shape": [
+    "Exactly one ordered/limited Order-ID SELECT without join",
+    "Exactly one LEFT JOIN order_items fetch SELECT; no LIMIT on collection fetch",
+    "Exactly one explicit COUNT SELECT",
+    "No separate FROM order_items SELECT per order",
+    "Zero lazy collection fetches; captured statement total <=4"
+  ],
+  "runtime_contract_tests": [
+    "listContractPreservesZeroAndMultiItemOrderDtos",
+    "listContractPreservesScopedFiltersStablePagesAndTotals",
+    "pageIdQueryAppliesScopeFiltersStableOrderAndNoImplicitCount",
+    "bulkFetchReturnsDistinctRootsIncludingZeroItemOrderWithoutLazySelects",
+    "orderListMustUseAtMostFourSelects(int)[1]",
+    "orderListMustUseAtMostFourSelects(int)[2]",
+    "orderListMustUseAtMostFourSelects(int)[3]",
+    "orderListMustUseAtMostFourSelects(int)[4]"
+  ],
+  "empty_page_contract": "OrderServiceTest.emptyPageSkipsBulkFetchButStillCounts PASS; MySQL listContractPreservesScopedFiltersStablePagesAndTotals covers out-of-range page and total",
+  "SQL_text_scope": "Actual captured SQL was asserted in the existing test, but the SQL strings are not printed by its StatementInspector. Evidence retains assertion source + raw XML/output + measured query counts, not an invented raw SQL transcript. No runtime logging/configuration override was added.",
+  "source_refs": [
+    "src/test/java/org/example/OrderQueryCountIntegrationTest.java:247-291",
+    "src/test/java/org/example/OrderQueryCountIntegrationTest.java:340-370",
+    "src/main/java/org/example/repository/OrderRepository.java:30-56"
+  ]
+}

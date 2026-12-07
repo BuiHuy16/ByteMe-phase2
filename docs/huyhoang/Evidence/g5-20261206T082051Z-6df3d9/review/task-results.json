@@ -1,0 +1,36 @@
+{
+  "utc": "2026-12-06T08:30:53.051935+00:00",
+  "run_id": "g5-20261206T082051Z-6df3d9",
+  "tested_sha": "2e1d54b1daedc2babb0fef9b64d557f4df8852cb",
+  "G5-01": {
+    "status": "REVIEW_READY",
+    "technical_result": "PASS",
+    "tests": 275,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "G5-03": {
+    "status": "REVIEW_READY",
+    "technical_result": "PASS",
+    "campaign_attempts": 45,
+    "eligible": 45,
+    "passed": 45,
+    "failed": 0,
+    "ineligible": 0,
+    "infrastructure": 0,
+    "harness": 0,
+    "inconclusive": 0,
+    "C2_C4_Nowait_required_scenarios": "PASS"
+  },
+  "G5-06": {
+    "status": "REVIEW_READY",
+    "disposition": "NO_FIX_NEEDED",
+    "scope": "Actual G5-01/G5-03 verification on tested source; independent Huy gates not closed"
+  },
+  "human_review": "PENDING_BUI_CONG_HUY",
+  "official_tracker": "UNCHANGED",
+  "overall": "HOANG_THREE_TASKS_REVIEW_READY; G5_ACCEPTANCE_PENDING_HUY_GATES_AND_REVIEW",
+  "freeze": "NOT_PERFORMED",
+  "benchmark": "NOT_PERFORMED"
+}

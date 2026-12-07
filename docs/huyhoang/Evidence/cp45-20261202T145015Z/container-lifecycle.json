@@ -1,0 +1,21 @@
+{
+  "observed_utc": "2026-12-02T14:59:15.459394+00:00",
+  "exit_code": 0,
+  "preexisting_container_ids": [
+    "03e6a1658dc4",
+    "16f1b653baa4",
+    "2710680e2dc5",
+    "38414a3f2612",
+    "5286b35f711c",
+    "550f9eeef88f",
+    "5edfad5c5795",
+    "6c106e1a4228",
+    "851d4e45994b",
+    "9d7b47233734",
+    "ad237514a632"
+  ],
+  "all_preexisting_still_running": true,
+  "new_running_ids": [],
+  "shared_database_operations": false,
+  "cleanup": "Testcontainers lifecycle/Ryuk only; no manual stop/rm/volume deletion"
+}

@@ -1,0 +1,195 @@
+{
+  "observed_utc": "2026-12-02T10:59:38.480275+00:00",
+  "validated_utc": "2026-12-02T11:45:05.917733+00:00",
+  "kind": "DOCUMENTATION_VALIDATION_ONLY",
+  "application_tests_run": false,
+  "main_sha": "553e9fc35c6509f7980d8749931a00402bbc375b",
+  "coverage": {
+    "01_TASK_OWNERSHIP_MATRIX.md": {
+      "unique": 69,
+      "missing": [],
+      "duplicate": [],
+      "extra": []
+    },
+    "02_CURRENT_STATE_AND_GAP_ANALYSIS.md": {
+      "unique": 69,
+      "missing": [],
+      "duplicate": [],
+      "extra": []
+    },
+    "05_IMPLEMENTATION_READINESS_GATE.md": {
+      "unique": 69,
+      "missing": [],
+      "duplicate": [],
+      "extra": []
+    },
+    "IMPLEMENTATION_EXECUTION_LOG.md": {
+      "unique": 69,
+      "missing": [],
+      "duplicate": [],
+      "extra": []
+    },
+    "G7/03_REQUIREMENTS_TRACEABILITY_MATRIX.md": {
+      "unique": 69,
+      "missing": [],
+      "duplicate": [],
+      "extra": []
+    }
+  },
+  "primary_count": 30,
+  "reviewer_count": 39,
+  "canonical_projection_mismatches": [],
+  "dependencies": {
+    "nodes": 69,
+    "edges": 123,
+    "unknown": [],
+    "cycles": []
+  },
+  "markdown_links": {
+    "checked": 1846,
+    "broken": [],
+    "external_links": "NOT_NETWORK_VERIFIED"
+  },
+  "source_references": {
+    "checked": 6,
+    "invalid": []
+  },
+  "actual_method_references": [
+    {
+      "file": "src/test/java/org/example/OrderConcurrencyIntegrationTest.java",
+      "method": "preIntegrationC1CampaignHasEligibleTransactionOverlap",
+      "exists": true
+    },
+    {
+      "file": "src/test/java/org/example/OrderConcurrencyIntegrationTest.java",
+      "method": "c1DistinctCartsCannotCommitMoreUnitsThanInitialStock",
+      "exists": true
+    },
+    {
+      "file": "src/test/java/org/example/OrderConcurrencyIntegrationTest.java",
+      "method": "c2SameCartCommitsAtMostOnceWithoutServerError",
+      "exists": true
+    },
+    {
+      "file": "src/test/java/org/example/OrderConcurrencyIntegrationTest.java",
+      "method": "c4AdminAbsoluteAssignmentAndCheckoutHaveSerializableOutcome",
+      "exists": true
+    },
+    {
+      "file": "src/test/java/org/example/OrderConcurrencyIntegrationTest.java",
+      "method": "realMutationRoutesMapHeldLocksTo409AndRollback",
+      "exists": true
+    },
+    {
+      "file": "src/test/java/org/example/OrderConcurrencyIntegrationTest.java",
+      "method": "concurrentCancellationReleasesStockAtMostOnce",
+      "exists": true
+    },
+    {
+      "file": "src/test/java/org/example/RepositoryNowaitIntegrationTest.java",
+      "method": "actualRepositoriesFailFastRollbackAndMapTo409",
+      "exists": true
+    },
+    {
+      "file": "src/test/java/org/example/RepositoryNowaitIntegrationTest.java",
+      "method": "lockingQueriesReturnAscendingDistinctFoodsAndMissingOptionals",
+      "exists": true
+    },
+    {
+      "file": "src/test/java/org/example/OrderWebTest.java",
+      "method": "lockConflictsAre409RetryableInsteadOf500",
+      "exists": true
+    },
+    {
+      "file": "src/test/java/org/example/AuthIntegrationTest.java",
+      "method": "strictJsonIsLimitedToAuthButErrorBodyIsShared",
+      "exists": true
+    },
+    {
+      "file": "src/test/java/org/example/AuthIntegrationTest.java",
+      "method": "duplicateEmailAndPhoneAre409",
+      "exists": true
+    },
+    {
+      "file": "src/test/java/org/example/AuthIntegrationTest.java",
+      "method": "databaseUniqueProtectsConcurrentInserts",
+      "exists": true
+    },
+    {
+      "file": "/home/hoang/ByteMe-phase2-worktrees/g4-d/src/test/java/org/example/FailClosedAuthorizationTest.java",
+      "method": "approvedOperationsPreserveRolePolicy",
+      "exists": true
+    },
+    {
+      "file": "/home/hoang/ByteMe-phase2-worktrees/g4-d/src/test/java/org/example/FailClosedAuthorizationTest.java",
+      "method": "registeredUnlistedRouteMustNeverInvokeController",
+      "exists": true
+    },
+    {
+      "file": "/home/hoang/ByteMe-phase2-worktrees/g4-d/src/test/java/org/example/FailClosedAuthorizationTest.java",
+      "method": "invalidBearerNeverReachesControllerInProtectedChain",
+      "exists": true
+    },
+    {
+      "file": "8d4dc39:src/test/java/org/example/ArchitectureTest.java",
+      "method": "repositoriesDoNotDependOnServices",
+      "exists": true
+    },
+    {
+      "file": "8d4dc39:src/test/java/org/example/ArchitectureTest.java",
+      "method": "topLevelPackagesAreFreeOfCycles",
+      "exists": true
+    }
+  ],
+  "authorization_matrix_rows": 72,
+  "checkpoints": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+  ],
+  "scope": {
+    "protected_file_count": 586,
+    "changed_protected": [],
+    "changed_historical_raw": [],
+    "changed_preserved_reports": [],
+    "history_not_retained": [],
+    "tracked_outside_scope": [],
+    "refs_unchanged": true,
+    "head_unchanged": true,
+    "worktrees": [
+      {
+        "location": "/home/hoang/ByteMe-phase2-worktrees/g4-d",
+        "head_unchanged": true,
+        "status_unchanged": true,
+        "all_source_bytes_unchanged": true
+      },
+      {
+        "location": "/home/hoang/ByteMe-phase2/target/deferred-20261201T103453Z/compatibility-CD",
+        "head_unchanged": true,
+        "status_unchanged": true,
+        "all_source_bytes_unchanged": true
+      }
+    ]
+  },
+  "stale_current_candidates": [],
+  "errors": [],
+  "result": "PASS",
+  "limitations": [
+    "Markdown links checked local existence; external HTTP availability not fetched",
+    "Method reference check covers exact executable runbook methods and literal Java refs, not Java compile",
+    "Historical raw artifacts preserved and scoped; null source/harness timestamps remain NOT_RECORDED",
+    "No application tests/builds/benchmark/database/Git integration executed",
+    "Mermaid parser result separate"
+  ],
+  "git_diff_check": {
+    "exit_code": 0,
+    "result": "PASS",
+    "scope": "Tracked documentation diff; no source diff"
+  },
+  "finalized_utc": "2026-12-02T11:47:57.174268+00:00"
+}

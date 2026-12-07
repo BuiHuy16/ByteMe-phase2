@@ -1,0 +1,20 @@
+{
+  "task": "G5-01",
+  "run_id": "g5-20261206T082051Z-6df3d9",
+  "argv": [
+    "./mvnw",
+    "--batch-mode",
+    "--no-transfer-progress",
+    "-Dstyle.color=never",
+    "-Dbyteme.evidence.dir=/home/hoang/ByteMe-phase2/docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw",
+    "-Dbyteme.source.sha=2e1d54b1daedc2babb0fef9b64d557f4df8852cb",
+    "-Dbyteme.patch.sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "-Dbyteme.concurrency.profile=TARGET_LOCK_CONTENTION",
+    "verify"
+  ],
+  "cwd": "/tmp/g5-20261206T082051Z-6df3d9-source",
+  "source_sha": "2e1d54b1daedc2babb0fef9b64d557f4df8852cb",
+  "JAVA_HOME": "/tmp/g5-20261206T082051Z-6df3d9-jdk21",
+  "start_utc": "2026-12-06T08:23:17.988529+00:00",
+  "scope": "Official integrated G5 verification; no benchmark or freeze"
+}

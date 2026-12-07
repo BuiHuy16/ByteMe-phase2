@@ -1,0 +1,1618 @@
+{
+  "checkpoint": "CP4_D05_AND_CP5_D06_FULL_GATE",
+  "base_sha": "245eed60314e270817459235d09be359ea44c758",
+  "complete_patch_sha256": "0cd4512c04ea0c889a313230598fffdc805de48465fbf5c237f0b5b25f91b176",
+  "cwd": "/home/hoang/ByteMe-phase2/target/cp45-20261202T145015Z/candidate",
+  "argv": [
+    "./mvnw",
+    "--batch-mode",
+    "--no-transfer-progress",
+    "-Dstyle.color=never",
+    "-Dbyteme.evidence.dir=/home/hoang/ByteMe-phase2/docs/huyhoang/Evidence/cp45-20261202T145015Z/security-cases",
+    "-Dbyteme.source.sha=245eed60314e270817459235d09be359ea44c758",
+    "-Dbyteme.patch.sha256=0cd4512c04ea0c889a313230598fffdc805de48465fbf5c237f0b5b25f91b176",
+    "verify"
+  ],
+  "JAVA_HOME": "/home/hoang/ByteMe-phase2/target/hardening-20261201T061747Z/jdk21",
+  "start_utc": "2026-12-02T14:51:17.066620+00:00",
+  "status": "PASS",
+  "scope": "A+B+C+D candidate, not committed/published/merged; not official G5",
+  "database_scope": "Disposable MySQL Testcontainers only",
+  "official_D_acceptance": "PENDING_HUY_REVIEW",
+  "execution_strategy": "Full Maven verify executes all CP4/CP5 targeted suites and full regression on identical candidate; no redundant targeted reruns",
+  "end_utc": "2026-12-02T14:54:36.025600+00:00",
+  "exit_code": 0,
+  "suites": [
+    {
+      "class": "org.example.AdaptersTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml": "surefire-reports/TEST-org.example.AdaptersTest.xml",
+      "testcases": [
+        {
+          "name": "bcryptRoundTripAndUtf8Limit",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "signedTokenContainsServerIdentityAndExpiresExactly",
+          "failure": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "class": "org.example.ArchitectureTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml": "surefire-reports/TEST-org.example.ArchitectureTest.xml",
+      "testcases": [
+        {
+          "name": "servicesDoNotDependOnControllers",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "repositoriesDoNotDependOnServices",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "topLevelPackagesAreFreeOfCycles",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "businessLayerDoesNotUseWebFrameworkOrDatabaseLibraries",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "businessLayerDoesNotCallJpaSpecificRepositoryMethods",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "repositoriesDoNotDependOnControllers",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "controllersGoThroughServices",
+          "failure": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "class": "org.example.AuthIntegrationTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml": "surefire-reports/TEST-org.example.AuthIntegrationTest.xml",
+      "testcases": [
+        {
+          "name": "protectedUnknownRouteRejectsInvalidJwt",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "registerThenLoginAgainstRealMysql",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "databaseUniqueProtectsConcurrentInserts",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "duplicateEmailAndPhoneAre409",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "seedRolesAndAccountStatuses",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "validationDoesNotCreatePrivilegedOrMalformedAccounts",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "loginEmailQuotaAndPublicBearerBehaviour",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "strictJsonIsLimitedToAuthButErrorBodyIsShared",
+          "failure": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "class": "org.example.AuthWebAndServiceTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml": "surefire-reports/TEST-org.example.AuthWebAndServiceTest.xml",
+      "testcases": [
+        {
+          "name": "registerServiceDuplicateAccount",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "webPersistenceFailureKeepsGenericContractWithoutLeakingDatabaseCause",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "loginServiceAccountLocked",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "loginServiceInvalidCredentials",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "registerServiceSuccess",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "webLoginEndpoint",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "webRegisterEndpoint",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "webDuplicateAccountKeepsConflictContractWithoutLeakingDatabaseCause",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "registerServicePasswordMismatch",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "loginServiceSuccess",
+          "failure": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "class": "org.example.DatabaseDesignTests",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml": "surefire-reports/TEST-org.example.DatabaseDesignTests.xml",
+      "testcases": [
+        {
+          "name": "sampleDataCannotBeLoadedTwice",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "cartLinesAndReferencesStayConsistent",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "demoPasswordsAreBcryptHashes",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "orderTypeIsExplicitAndSupportedPaymentsAreAccepted",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "namesAndAccountIdentifiersCannotBeDuplicated",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "changingTheMenuPreservesOrderSnapshotsAndTotals",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "sampleDataHasExpectedCountsAndHistoricalTotals",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "schemaCanBeRerunWithoutChangingData",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "totalsFollowItemChangesWithoutUpdatingTheHeader",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "invalidUserEnumsAndMissingOrderTypeAreRejected",
+          "failure": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "class": "org.example.FailClosedAuthorizationTest",
+      "tests": 82,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml": "surefire-reports/TEST-org.example.FailClosedAuthorizationTest.xml",
+      "testcases": [
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[1]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[2]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[3]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[4]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[5]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[6]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[7]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[8]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[9]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[10]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[11]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[12]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[13]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[14]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[15]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[16]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[17]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[18]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[19]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[20]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[21]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[22]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[23]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[24]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[25]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[26]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[27]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[28]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[29]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[30]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[31]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[32]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[33]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[34]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[35]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[36]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[37]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[38]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[39]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[40]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[41]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[42]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[43]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[44]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[45]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[46]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[47]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[48]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[49]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[50]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[51]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[52]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[53]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[54]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[55]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[56]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[57]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[58]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[59]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[60]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[61]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[62]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[63]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[64]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[65]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[66]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[67]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[68]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[69]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[70]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[71]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "approvedOperationsPreserveRolePolicy(Operation, String)[72]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "invalidBearerNeverReachesControllerInProtectedChain(String)[1]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "invalidBearerNeverReachesControllerInProtectedChain(String)[2]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "invalidBearerNeverReachesControllerInProtectedChain(String)[3]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "registeredUnlistedRouteMustNeverInvokeController(String)[1]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "registeredUnlistedRouteMustNeverInvokeController(String)[2]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "registeredUnlistedRouteMustNeverInvokeController(String)[3]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "registeredUnlistedRouteMustNeverInvokeController(String)[4]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "boundaryContextUsesOnlyProductionSecurityChains",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "publicInfrastructureRemainsReachableThroughProductionChain(String)[1]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "publicInfrastructureRemainsReachableThroughProductionChain(String)[2]",
+          "failure": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "class": "org.example.FoodBatchStockTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml": "surefire-reports/TEST-org.example.FoodBatchStockTest.xml",
+      "testcases": [
+        {
+          "name": "invalidQuantityRejectedBeforeDatabaseAccessAndEmptyBatchIsNoop",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "releasePermitsInactiveButOverflowDoesNotPartiallyMutate",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "laterRowFailureDoesNotMutateEarlierManagedRow(String)[1]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "laterRowFailureDoesNotMutateEarlierManagedRow(String)[2]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "laterRowFailureDoesNotMutateEarlierManagedRow(String)[3]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "reserveLocksSortedIdsOnceAndReturnsImmutableSnapshots",
+          "failure": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "class": "org.example.FoodCartSecurityTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml": "surefire-reports/TEST-org.example.FoodCartSecurityTest.xml",
+      "testcases": [
+        {
+          "name": "invalidQuantitiesAndFoodIdsNeverReachCartService",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "onlyAdminCanWriteFoods",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "uniqueViolationIs409Conflict",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "foodAndCartErrorsUseTheSharedErrorBody",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "foodInputBeyondColumnLimitsIs400AndNeverReachesService",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "invalidPriceStockOrStatusIs400AndNeverReachesService",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "cartUsesJwtOwnerAndIgnoresSpoofedOwnerHeader",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "publicMenuWorksWithoutTokenButFoodWritesRequireAuthentication",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "onlyCustomersCanUseAnyCartEndpoint",
+          "failure": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "class": "org.example.FoodServiceTest",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml": "surefire-reports/TEST-org.example.FoodServiceTest.xml",
+      "testcases": [
+        {
+          "name": "releaseStockRestoresEvenForInactiveFood",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "reserveStockChecksAndDecrements",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "deleteOnlyStopsSelling",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "cartCanOnlyAddExistingActiveFood",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "findByIdsReturnsDisplayInfoKeyedById",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "createUsesDefaultsAndChecksNameAcrossWholeMenu",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "updateWithoutStockOrStatusKeepsCurrentValues",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "missingCategoryOrFoodIsNotFound",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "searchEscapesLikeWildcardsAndRejectsBadKeywords",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "updateChecksFoodCategoryAndNameOfOtherFoods",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "checkoutErrorsNameTheFood",
+          "failure": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "class": "org.example.LoginIpFilterTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml": "surefire-reports/TEST-org.example.LoginIpFilterTest.xml",
+      "testcases": [
+        {
+          "name": "countsMalformedBodiesBeforeControllerAndDoesNotTrustForwardedIp",
+          "failure": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "class": "org.example.OrderConcurrencyIntegrationTest",
+      "tests": 61,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml": "surefire-reports/TEST-org.example.OrderConcurrencyIntegrationTest.xml",
+      "testcases": [
+        {
+          "name": "laterFoodRejectionRollsBackEarlierReservation(String)[1]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "laterFoodRejectionRollsBackEarlierReservation(String)[2]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "observerKeepsOriginalProxiesAndDelegatesReadExactlyOnce",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "c1DistinctCartsCannotCommitMoreUnitsThanInitialStock",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "reversedMultiFoodCartsHaveConsistentStockAndNoDeadlock",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[1]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[2]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[3]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[4]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[5]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[6]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[7]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[8]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[9]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[10]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[11]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[12]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[13]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[14]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[15]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[16]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[17]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[18]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[19]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[20]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[21]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[22]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[23]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[24]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[25]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[26]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[27]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[28]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[29]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[30]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[31]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[32]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[33]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[34]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[35]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[36]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[37]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[38]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[39]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[40]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[41]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[42]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[43]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[44]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[45]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "holderContenderSkeletonUsesIndependentConnectionsAndBoundedRelease",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "c4AdminAbsoluteAssignmentAndCheckoutHaveSerializableOutcome",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "realMutationRoutesMapHeldLocksTo409AndRollback(String)[1]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "realMutationRoutesMapHeldLocksTo409AndRollback(String)[2]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "realMutationRoutesMapHeldLocksTo409AndRollback(String)[3]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "realMutationRoutesMapHeldLocksTo409AndRollback(String)[4]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "realMutationRoutesMapHeldLocksTo409AndRollback(String)[5]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "realMutationRoutesMapHeldLocksTo409AndRollback(String)[6]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "c2SameCartCommitsAtMostOnceWithoutServerError",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "concurrentCancellationReleasesStockAtMostOnce",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "clearFailureAfterOrderSaveRollsBackAllDatabaseEffects",
+          "failure": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "class": "org.example.OrderIntegrationTest",
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml": "surefire-reports/TEST-org.example.OrderIntegrationTest.xml",
+      "testcases": [
+        {
+          "name": "checkoutPersistsSnapshotsUpdatesStockAndClearsCart",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "cancellationRestoresStockOfFoodThatStoppedSelling",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "missingOrEmptyCartsDoNotCreateOrders",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "cartCrudFeedsDeliveryCheckoutAndProtectsOtherOwners",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "customerScopeEmployeeFiltersAndBothServingFlowsUseRealMysql",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "cartWriteAndCheckoutRollBackTogether",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "cartShowsFoodThatStoppedSellingButCannotAddIt",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "cartTimestampsComeFromMysql",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "employeeCancellationKeepsConfirmationAndRollsBackIfSavingFails",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "userWithoutCartSeesEmptyCartAndReadsDoNotInsertRows",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "cartClearFailureRollsBackHeaderItemsStockAndCart",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "timestampsAreStoredAsUtcWallClock",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "quantityOverflowDoesNotChangeCart",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "unavailableOrMissingFoodRollsBackEarlierReservations",
+          "failure": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "class": "org.example.OrderMutationBatchTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml": "surefire-reports/TEST-org.example.OrderMutationBatchTest.xml",
+      "testcases": [
+        {
+          "name": "releaseFailureLeavesStatusAndCancellationTimestampUnchanged",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "cancellationAggregatesRepeatedFoodAndLocksOrderBeforeOneRelease",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "quantityAggregationOverflowRejectsBeforeFoodMutation",
+          "failure": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "class": "org.example.OrderQueryCountIntegrationTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml": "surefire-reports/TEST-org.example.OrderQueryCountIntegrationTest.xml",
+      "testcases": [
+        {
+          "name": "listContractPreservesZeroAndMultiItemOrderDtos",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "listContractPreservesScopedFiltersStablePagesAndTotals",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "pageIdQueryAppliesScopeFiltersStableOrderAndNoImplicitCount",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "bulkFetchReturnsDistinctRootsIncludingZeroItemOrderWithoutLazySelects",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "orderListMustUseAtMostFourSelects(int)[1]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "orderListMustUseAtMostFourSelects(int)[2]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "orderListMustUseAtMostFourSelects(int)[3]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "orderListMustUseAtMostFourSelects(int)[4]",
+          "failure": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "class": "org.example.OrderServiceTest",
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml": "surefire-reports/TEST-org.example.OrderServiceTest.xml",
+      "testcases": [
+        {
+          "name": "confirmIsPendingToConfirmedOnly",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "ownershipIsCheckedBeforeAnyMutation",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "customerCanOnlyCancelPendingAndStockIsRestoredOnceInSortedBatch",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "checkoutUsesServerPricesInCartOrderAndClearsCartLast",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "customerListIsAlwaysScopedAndEmployeeDefaultsToActiveOrders",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "emptyCartOrFoodFailureNeverSavesOrClears",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "appliesOrderTypeRulesBeforeCallingCart",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "listRestoresPageIdOrderBeforeMappingAndCounting",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "everyStatusTransitionMatchesServingTypeAndConfirmationMetadata",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "deliveryKeepsTrimmedRecipientAndBlankNoteBecomesNull",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "listRejectsMissingUnexpectedAndDuplicateFetchedOrders",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "emptyPageSkipsBulkFetchButStillCounts",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "missingCartIsEmptyCartAndDoesNotTouchFoodsOrOrders",
+          "failure": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "class": "org.example.OrderWebTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml": "surefire-reports/TEST-org.example.OrderWebTest.xml",
+      "testcases": [
+        {
+          "name": "missingOrTooLongFieldsAre400WithFieldErrors",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "creationReturnsLocationAndServerCalculatedSnapshot",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "allThreeStatusEndpointsCallTheCorrectUseCase",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "unauthenticatedAndWrongRolesNeverReachService",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "lockConflictsAre409RetryableInsteadOf500",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "listAndDetailReturnPageAndSnapshot",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "numericEnumsAre400AndNeverReachService",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "subjectThatIsNotADatabaseIdIsForbidden",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "businessFailuresHaveExplicitJsonStatus",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "malformedBodiesIdsAndEnumsAre400",
+          "failure": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "class": "org.example.RateLimiterTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml": "surefire-reports/TEST-org.example.RateLimiterTest.xml",
+      "testcases": [
+        {
+          "name": "fixedWindowAndIndependentBuckets",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "concurrentRequestsCannotOverrunQuota",
+          "failure": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "class": "org.example.RepositoryNowaitIntegrationTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml": "surefire-reports/TEST-org.example.RepositoryNowaitIntegrationTest.xml",
+      "testcases": [
+        {
+          "name": "actualRepositoriesFailFastRollbackAndMapTo409(String)[1]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "actualRepositoriesFailFastRollbackAndMapTo409(String)[2]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "actualRepositoriesFailFastRollbackAndMapTo409(String)[3]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "lockingQueriesReturnAscendingDistinctFoodsAndMissingOptionals",
+          "failure": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "class": "org.example.repository.MySqlAccountRepositoryTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml": "surefire-reports/TEST-org.example.repository.MySqlAccountRepositoryTest.xml",
+      "testcases": [
+        {
+          "name": "credentialLookupFailureUsesRepositoryExceptionAndPreservesCause",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "createCustomerKeepsEntityAndResultMapping",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "createCustomerOtherFailureUsesGeneralRepositoryException",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "existsFailureUsesRepositoryExceptionAndPreservesCause",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "createCustomerDetectsMySqlDuplicateAndPreservesCause(String)[1]",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "createCustomerDetectsMySqlDuplicateAndPreservesCause(String)[2]",
+          "failure": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "class": "org.example.repository.RepositoryExceptionTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml": "surefire-reports/TEST-org.example.repository.RepositoryExceptionTest.xml",
+      "testcases": [
+        {
+          "name": "accountRepositoryExceptionPreservesCause",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "duplicateAccountRecordExceptionPreservesCauseAndRepositoryContract",
+          "failure": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "class": "org.example.service.AuthServiceExceptionMappingTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml": "surefire-reports/TEST-org.example.service.AuthServiceExceptionMappingTest.xml",
+      "testcases": [
+        {
+          "name": "registerMapsCreateFailureToPersistenceException",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "registerDoesNotMapPasswordHasherFailure",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "registerKeepsPrecheckDuplicateBehavior",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "loginMapsLookupFailureToPersistenceException",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "registerMapsExistsFailureToPersistenceException",
+          "failure": null,
+          "error": null
+        },
+        {
+          "name": "registerMapsDuplicateRepositorySignalToExistingServiceException",
+          "failure": null,
+          "error": null
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "tests": 275,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

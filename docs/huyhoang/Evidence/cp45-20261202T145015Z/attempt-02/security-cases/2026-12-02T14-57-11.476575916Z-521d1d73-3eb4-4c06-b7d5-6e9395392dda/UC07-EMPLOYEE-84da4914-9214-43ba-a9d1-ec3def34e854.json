@@ -1,0 +1,15 @@
+{
+  "task" : "G4-D-01",
+  "id" : "UC07",
+  "caller" : "EMPLOYEE",
+  "method" : "PUT",
+  "path" : "/api/foods/1",
+  "expectedStatus" : 403,
+  "actualStatus" : 403,
+  "controllerInvocations" : 0,
+  "cacheControl" : "no-store",
+  "sourceSha" : "245eed60314e270817459235d09be359ea44c758",
+  "patchSha256" : "591312005d509829844721a2fe42c8aaa77cf06c4d09eb82816a62bde9a5da14",
+  "classification" : "OBSERVED_EXPECTATION_MATCH",
+  "limitations" : "Real production filter chains, mocked JWT decoding/services; not persistence/ownership/integrated acceptance; Huy review pending"
+}

@@ -1,0 +1,51 @@
+{
+  "observed_utc": "2026-12-02T14:05:38.389032+00:00",
+  "local_main": "553e9fc35c6509f7980d8749931a00402bbc375b",
+  "remote_main": "245eed60314e270817459235d09be359ea44c758",
+  "remote_c": "0e8f9d015acd39582e4ac7523132fee6789a3090",
+  "ancestry": [
+    {
+      "ancestor": "f81378c88a985f8fa85bb874228a2a6a6bc7c774",
+      "descendant": "553e9fc35c6509f7980d8749931a00402bbc375b",
+      "exit_code": 0
+    },
+    {
+      "ancestor": "553e9fc35c6509f7980d8749931a00402bbc375b",
+      "descendant": "0e8f9d015acd39582e4ac7523132fee6789a3090",
+      "exit_code": 0
+    },
+    {
+      "ancestor": "0e8f9d015acd39582e4ac7523132fee6789a3090",
+      "descendant": "245eed60314e270817459235d09be359ea44c758",
+      "exit_code": 0
+    }
+  ],
+  "AB_unchanged": {
+    "src/main/java/org/example/service/OrderService.java": true,
+    "src/main/java/org/example/repository/OrderRepository.java": true,
+    "src/main/java/org/example/repository/CartRepository.java": true,
+    "src/main/java/org/example/repository/FoodRepository.java": true,
+    "src/test/java/org/example/OrderServiceTest.java": true,
+    "src/test/java/org/example/OrderQueryCountIntegrationTest.java": true
+  },
+  "D_patch": {
+    "path": "docs/huyhoang/Evidence/deferred-20261201T103453Z/D05-owned-auth-blocks.patch",
+    "sha256": "19848a4b0d4902c4fde8654ad88ae489603dac54ad43c7f110f7a6bf22a35c3f",
+    "check_argv": [
+      "git",
+      "apply",
+      "--check",
+      "--verbose",
+      "--unsafe-paths",
+      "--directory=/home/hoang/ByteMe-phase2/target/cp3-20261202T140351Z/patch-check",
+      "/home/hoang/ByteMe-phase2/docs/huyhoang/Evidence/deferred-20261201T103453Z/D05-owned-auth-blocks.patch"
+    ],
+    "check_cwd": "/tmp (outside repository)",
+    "check_exit_code": 0,
+    "check_stdout": "",
+    "check_stderr": "Checking patch /home/hoang/ByteMe-phase2/target/cp3-20261202T140351Z/patch-check/src/test/java/org/example/AuthIntegrationTest.java...\n",
+    "applied": false,
+    "check_target_source": "245eed60314e270817459235d09be359ea44c758"
+  },
+  "D_scope_method_preserved_by_C": true
+}
