@@ -1,0 +1,17 @@
+{
+  "checked_at_utc": "2026-12-07T13:25:29.520679+00:00",
+  "main": "2e1d54b1daedc2babb0fef9b64d557f4df8852cb",
+  "reviewed_head": "5579c9c392f11e09af4f499491f7cf8b8fef289f",
+  "source_drift": false,
+  "v2_archive_sha256": "123c291b8173e5e753498f548734d26c578513d61864eee7d3ba115e1ad91bdb",
+  "v2_files": 406,
+  "manifests": {
+    "G5": 337,
+    "CP2": 23,
+    "CP45": 404,
+    "preparation": 28,
+    "v2": 7
+  },
+  "all_original_manifests_verified": true,
+  "tests_rerun": false
+}

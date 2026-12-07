@@ -1,0 +1,173 @@
+{
+  "source_sha": "2e1d54b1daedc2babb0fef9b64d557f4df8852cb",
+  "result": "PASS",
+  "cases": [
+    {
+      "case": "C2",
+      "raw_ref": "raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/c2SameCartCommitsAtMostOnceWithoutServerError__-41dceef7-cf70-41d9-bb9a-42598af85fad.json",
+      "assertions": {
+        "overlap_cart_lock": true,
+        "statuses": true,
+        "conflict": true,
+        "stock8": true,
+        "one_order_qty2": true,
+        "cart_empty": true,
+        "sequential_empty": true,
+        "violations0": true
+      },
+      "result": "PASS",
+      "observed": {
+        "stock": 8,
+        "orders": 1,
+        "quantity": 2,
+        "statuses": [
+          201,
+          409
+        ],
+        "sequential_status": 400
+      }
+    },
+    {
+      "case": "C4",
+      "raw_ref": "raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/c4AdminAbsoluteAssignmentAndCheckoutHaveSerializableOutcome__-43c27360-cc0e-47a0-a432-9a3685e39838.json",
+      "assertions": {
+        "overlap_food_lock": true,
+        "admin200_checkout409": true,
+        "conflict": true,
+        "stock20": true,
+        "no_order_or_items": true,
+        "loser_cart3": true,
+        "violations0": true
+      },
+      "result": "PASS",
+      "observed": {
+        "stock": 20,
+        "orders": 0,
+        "statuses": [
+          200,
+          409
+        ],
+        "covered_outcome": "Admin commits absolute20; concurrent checkout conflicts and fully rolls back",
+        "limits": "Deterministic scheduled outcome; allowable both-success17/20 are contract states, not observed in this schedule"
+      }
+    },
+    {
+      "case": "REVERSED_MULTI_FOOD",
+      "raw_ref": "raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/reversedMultiFoodCartsHaveConsistentStockAndNoDeadlock__-bcbfb91c-5c71-4bd8-9182-aee41d1f1fb2.json",
+      "assertions": {
+        "stock3_7": true,
+        "one_order": true,
+        "overlap": true,
+        "statuses": true
+      },
+      "result": "PASS"
+    },
+    {
+      "case": "CONCURRENT_CANCELLATION",
+      "raw_ref": "raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/concurrentCancellationReleasesStockAtMostOnce__-2c1d8f43-74fe-49aa-8a2f-68be18fbd957.json",
+      "assertions": {
+        "stock_restored_once": true,
+        "one_cancelled_order": true,
+        "order_overlap": true,
+        "statuses": true
+      },
+      "result": "PASS"
+    },
+    {
+      "case": "clearFailureAfterOrderSaveRollsBackAllDatabaseEffects()",
+      "raw_ref": "raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/clearFailureAfterOrderSaveRollsBackAllDatabaseEffects__-aac20378-93d0-4e68-9992-2be324447142.json",
+      "assertions": {
+        "before_equals_after": true,
+        "expected_status": true,
+        "intentional_fault_exclusion": true
+      },
+      "result": "PASS",
+      "expected_injected_500": true
+    },
+    {
+      "case": "PRODUCTION_ROUTE_FOOD_ADMIN_UPDATE",
+      "raw_ref": "raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/_3__kind_FOOD_ADMIN_UPDATE-bfa69260-264d-4c9a-bb22-18e8ecb26e5b.json",
+      "assertions": {
+        "before_equals_after": true,
+        "http409": true,
+        "conflict": true
+      },
+      "result": "PASS"
+    },
+    {
+      "case": "[2] failure=INSUFFICIENT",
+      "raw_ref": "raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/_2__failure_INSUFFICIENT-45ba8ec7-6826-4965-a950-7aa79b13ceef.json",
+      "assertions": {
+        "before_equals_after": true,
+        "expected_status": true,
+        "intentional_fault_exclusion": true
+      },
+      "result": "PASS",
+      "expected_injected_500": false
+    },
+    {
+      "case": "PRODUCTION_ROUTE_FOOD_ADMIN_DELETE",
+      "raw_ref": "raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/_4__kind_FOOD_ADMIN_DELETE-4dac6ad0-bd3d-42c1-bfaa-1f9e1717fc66.json",
+      "assertions": {
+        "before_equals_after": true,
+        "http409": true,
+        "conflict": true
+      },
+      "result": "PASS"
+    },
+    {
+      "case": "PRODUCTION_ROUTE_ORDER_CONFIRM",
+      "raw_ref": "raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/_6__kind_ORDER_CONFIRM-8318ae0f-4d05-4dea-a66c-1540182a95c3.json",
+      "assertions": {
+        "before_equals_after": true,
+        "http409": true,
+        "conflict": true
+      },
+      "result": "PASS"
+    },
+    {
+      "case": "PRODUCTION_ROUTE_ORDER_CANCEL",
+      "raw_ref": "raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/_5__kind_ORDER_CANCEL-9b84c7ed-1d8e-4602-ba4a-218785fd03be.json",
+      "assertions": {
+        "before_equals_after": true,
+        "http409": true,
+        "conflict": true
+      },
+      "result": "PASS"
+    },
+    {
+      "case": "PRODUCTION_ROUTE_CART",
+      "raw_ref": "raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/_1__kind_CART-f6f90ae6-5f35-4da2-9771-863d43535fcb.json",
+      "assertions": {
+        "before_equals_after": true,
+        "http409": true,
+        "conflict": true
+      },
+      "result": "PASS"
+    },
+    {
+      "case": "[1] failure=INACTIVE",
+      "raw_ref": "raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/_1__failure_INACTIVE-8c581fb7-379d-4536-b858-c6d5b4a7da17.json",
+      "assertions": {
+        "before_equals_after": true,
+        "expected_status": true,
+        "intentional_fault_exclusion": true
+      },
+      "result": "PASS",
+      "expected_injected_500": false
+    },
+    {
+      "case": "PRODUCTION_ROUTE_FOOD",
+      "raw_ref": "raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/_2__kind_FOOD-8ac5e821-4be2-4732-b6de-932890290f03.json",
+      "assertions": {
+        "before_equals_after": true,
+        "http409": true,
+        "conflict": true
+      },
+      "result": "PASS"
+    }
+  ],
+  "expected_fault_500_cases": 1,
+  "unexpected_5xx_in_C1_C2_C4": 0,
+  "supplemental_unit_contracts": "FoodBatchStockTest6 and OrderMutationBatchTest3 XML verify managed-row validate-all-before-mutate, aggregation/overflow/status rollback; DB rollback alone is not claimed to prove pre-mutation discipline"
+}

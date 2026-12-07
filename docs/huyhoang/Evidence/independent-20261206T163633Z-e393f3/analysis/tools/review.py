@@ -1,0 +1,36 @@
+from pathlib import Path
+import json,hashlib,subprocess,collections,re,ast,xml.etree.ElementTree as X
+P=Path('/tmp/independent-completion-20261206');S=json.loads((P/'state.json').read_text());E=Path(S['evidence']);W=Path('/tmp/g5-20261206T082051Z-6df3d9-source');G=Path('/home/hoang/ByteMe-phase2/docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9')
+ref='5579c9c392f11e09af4f499491f7cf8b8fef289f';tree=json.loads(subprocess.check_output(['gh','api','repos/BuiHuy16/ByteMe-phase2/git/trees/'+ref+'?recursive=1'],text=True));(E/'branch-tree.json').write_text(json.dumps(tree,indent=2));lookup={x['path']:x for x in tree['tree']};assert lookup['src/main']['sha']=='2f000eb414c4c45ebfb005a3cccbec3402535811' and lookup['src/test']['sha']=='167368709a9d6fe477ff49284044a46ac8fc46b6'
+files=[]
+for p in (E/'review-source').rglob('*'):
+ if not p.is_file():continue
+ rel=p.relative_to(E/'review-source').as_posix();b=p.read_bytes();blob=hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest();assert lookup[rel]['sha']==blob,rel;files.append({'path':rel,'git_blob_sha1':blob,'sha256':hashlib.sha256(b).hexdigest(),'bytes':len(b)})
+(E/'analysis/source-provenance.json').write_text(json.dumps({'branch':'test/huy-g5','head':ref,'integrated_base':'2e1d54b1daedc2babb0fef9b64d557f4df8852cb','production_tree':lookup['src/main']['sha'],'test_tree':lookup['src/test']['sha'],'git_blob_matches':files,'ci_check_runs':json.loads((E/'head-ci.json').read_text())['total_count'],'scope':'Read-only review; owner-declared runtime source corroborated by identical source/test trees and existing integrated evidence, not a new container-image attestation'},indent=2))
+D=json.loads((E/'review-source/docs/phase2/evidence/G5-02/black-box-results.json').read_text());rows=D['results'];assert len(rows)==272 and all(x['pass'] for x in rows);assert D['passed']==272 and D['failed']==0 and D['cleanupVerified'] and D['fatal'] is None
+lp=E/'review-source/docs/phase2/evidence/G5-02/black-box-run.log'; log=lp.read_text(encoding='utf-16' if lp.read_bytes().startswith((b'\xff\xfe',b'\xfe\xff')) else 'utf-8');passes=[l for l in log.splitlines() if l.startswith('PASS ')];assert len(passes)==272 and not any(l.startswith('FAIL ') for l in log.splitlines())
+assert [l[5:] for l in passes]==[x['group']+' / '+x['case'] for x in rows]
+expected_roles={f'UC{i:02}':set(['anonymous','customer','employee','admin']) if i<=5 else {'admin'} if i<=8 else {'customer'} if i in [9,10,11,12,13,15] else {'customer','employee'} if i in [14,18] else {'employee'} for i in range(1,19)}
+matrix=[]
+for i in range(1,19):
+ for caller in ['anonymous','customer','employee','admin']:
+  row=next(x for x in rows if x['group']=='G5-02 role matrix' and x['case']==f'UC{i:02} {caller}');actual=int(re.search(r'HTTP (\d+)',row['actual'])[1]);allowed=caller in expected_roles[f'UC{i:02}'];assert actual not in [401,403] if allowed else actual==(401 if caller=='anonymous' else 403)
+  matrix.append({'uc':f'UC{i:02}','caller':caller,'actual':actual,'allowed':allowed,'raw_case':row['case']})
+cleanup=next(x for x in rows if x['group']=='Cleanup');assert ast.literal_eval(cleanup['expected'])==ast.literal_eval(cleanup['actual']);assert all(v==0 for v in ast.literal_eval(cleanup['actual']).values())
+assert len([x for x in rows if x['case'].startswith('UNLISTED ')])==4
+for key in ['Duplicate email','Duplicate phone']:assert any(x['case']==key and x['actual']=='HTTP 409 ACCOUNT_CONFLICT' for x in rows)
+code=(E/'review-source/scripts/test-endpoints.py').read_text();ast.parse(code);assert 'value.get("path") == path' in code and 'headers.get("Cache-Control") == "no-store"' in code
+(E/'analysis/g5-02-review-checks.json').write_text(json.dumps({'result':'PASS','recommendation':'RECOMMEND_APPROVAL','status':'TECHNICAL_REVIEW_COMPLETE_PENDING_HUMAN_DECISION','source':D['sourceSha'],'run':D['run'],'timestamp':D['timestamp'],'raw_records':len(rows),'matching_console_passes':len(passes),'groups':dict(collections.Counter(x['group'] for x in rows)),'matrix72':matrix,'unlisted4':True,'duplicate_contracts':True,'cleanup_before_after':cleanup,'provenance_limits':['Owner runtime source is declared, not cryptographically bound to published image/JAR digest. Image/build attestation belongs to still-pending G5-05/07.','Live HTTP unlisted403 does not prove handler registration/controller invocation; registered D test provides complementary current-source counter0 evidence.','No CI on test/** under current workflow; check-runs0 is expected, not a test failure.','Published summary local/uncommitted wording is stale; actual Git tree proves publication.'],'application_or_mandatory_contract_defects':[]},indent=2,ensure_ascii=False))
+Q=json.loads((E/'review-source/docs/phase2/evidence/G5-04/result.json').read_text());assert [Q[k] for k in ['tests','failures','errors','skipped']]==[8,0,0,0]
+assert [r['pageSize'] for r in Q['queryMeasurements']]==[1,5,20,50];assert all((r['applicationSelects'],r['capturedStatements'],r['collectionFetches'])==(3,3,0) for r in Q['queryMeasurements'])
+ql=(E/'review-source/docs/phase2/evidence/G5-04/targeted-run-summary.log').read_text();assert 'BUILD SUCCESS' in ql and 'Tests run: 8, Failures: 0, Errors: 0, Skipped: 0' in ql
+xml=X.parse(G/'reports/surefire-reports/TEST-org.example.OrderQueryCountIntegrationTest.xml').getroot();names=[x.get('name') for x in xml.findall('testcase')];assert sorted(names)==sorted(Q['testCases']);assert xml.get('tests')=='8' and xml.get('failures')==xml.get('errors')==xml.get('skipped')=='0'
+j=(W/'src/test/java/org/example/OrderQueryCountIntegrationTest.java').read_text();assert all(term in j for term in ['assertEquals(3, result.selects().size()','assertTrue(result.preparedStatements() <= 4','assertEquals(0, result.collectionFetches()','Only the Order ID query may paginate','Adjacent pages must not duplicate roots','LEFT JOIN FETCH must preserve zero-item Orders'])
+(E/'analysis/g5-04-review-checks.json').write_text(json.dumps({'result':'PASS','recommendation':'RECOMMEND_APPROVAL','status':'TECHNICAL_REVIEW_COMPLETE_PENDING_HUMAN_DECISION','owner_tested_source':Q['sourceSha'],'integrated_base':Q['integratedMainBaseSha'],'tests8':True,'source_provider_matches':True,'matching_current_raw_xml':str((G/'reports/surefire-reports/TEST-org.example.OrderQueryCountIntegrationTest.xml').relative_to(G)),'matching_testcases':names,'query_measurements':Q['queryMeasurements'],'provenance_limits':['Owner publishes a targeted text report and selected console summary, not full XML/environment manifest. Existing sealed integrated G5 XML on identical test/production trees provides independently identified corroboration.','No response-time or throughput improvement inferred from query count.','Summary says local-only but actual commit5579c9c published it.'],'application_or_mandatory_contract_defects':[]},indent=2))
+# Read-only verify sealed evidence and three missing published logs, no rerun.
+for package in ['g5-20261206T082051Z-6df3d9','cp2-20261202T132446Z','cp45-20261202T145015Z']:
+ m=G.parent/package/'SHA256SUMS';n=0
+ for line in m.read_text().splitlines():
+  h,f=line.split(None,1);p=m.parent/f.lstrip('*');assert hashlib.sha256(p.read_bytes()).hexdigest()==h;n+=1
+ print(package,n,'verified')
+print('G5_02_AND_04_TECHNICAL_REVIEW_CHECKS_PASS')

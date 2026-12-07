@@ -1,0 +1,408 @@
+{
+  "source_sha": "2e1d54b1daedc2babb0fef9b64d557f4df8852cb",
+  "rows": [
+    {
+      "requirement": "R01 / G5-01 / tracker expected full suite",
+      "adr_implementation": "all / POM and integrated source",
+      "tests": "All21 classes/methods above",
+      "assertion": "All expected invocations present, no unauthorized skips/errors/failures",
+      "status": "CURRENT_EXECUTION_VERIFIED_REVIEW_PENDING",
+      "owner": "Nguyen Van Huy Hoang",
+      "reviewer": "Bui Cong Huy",
+      "evidence": [
+        "analysis/full-regression.json"
+      ],
+      "scope_note": "No human acceptance implied"
+    },
+    {
+      "requirement": "R02 / G5-01 / architecture gate",
+      "adr_implementation": "003 / MySqlAccountRepository, RegisterService, LoginService",
+      "tests": "ArchitectureTest.repositoriesDoNotDependOnServices; topLevelPackagesAreFreeOfCycles",
+      "assertion": "0 reverse dependencies,0 cycles, no exclusion",
+      "status": "CURRENT_EXECUTION_VERIFIED_REVIEW_PENDING",
+      "owner": "Nguyen Van Huy Hoang",
+      "reviewer": "Bui Cong Huy",
+      "evidence": [
+        "analysis/full-regression.json",
+        "reports/surefire-reports/TEST-org.example.ArchitectureTest.xml"
+      ],
+      "scope_note": "No human acceptance implied"
+    },
+    {
+      "requirement": "R03 / G5-01 / authorization boundary",
+      "adr_implementation": "004 / SecurityConfiguration.protectedApi",
+      "tests": "FailClosedAuthorizationTest.boundaryContextUsesOnlyProductionSecurityChains; registeredUnlistedRouteMustNeverInvokeController",
+      "assertion": "production chains only; registered probe403 for3 roles,401 anonymous, invocation0",
+      "status": "CURRENT_EXECUTION_VERIFIED_REVIEW_PENDING",
+      "owner": "Nguyen Van Huy Hoang",
+      "reviewer": "Bui Cong Huy",
+      "evidence": [
+        "analysis/full-regression.json",
+        "analysis/security-boundary.json",
+        "reports/surefire-reports/TEST-org.example.FailClosedAuthorizationTest.xml",
+        "reports/surefire-reports/TEST-org.example.AuthIntegrationTest.xml"
+      ],
+      "scope_note": "No human acceptance implied"
+    },
+    {
+      "requirement": "R04 / G5-01 / failure classification, no rerun-until-green",
+      "adr_implementation": "all / execution workflow",
+      "tests": "Fresh suite XML incl failure/error/skipped nodes",
+      "assertion": "Preserve all attempts; actual exit + classified failure/skip/missing inventory",
+      "status": "CURRENT_EXECUTION_VERIFIED_REVIEW_PENDING",
+      "owner": "Nguyen Van Huy Hoang",
+      "reviewer": "Bui Cong Huy",
+      "evidence": [
+        "analysis/full-regression.json"
+      ],
+      "scope_note": "No human acceptance implied"
+    },
+    {
+      "requirement": "R05 / G5-03 / G3.2 C1 ≥45 genuine overlap",
+      "adr_implementation": "001 / OrderService.create, CartService locked snapshot, FoodService.reserveStocks",
+      "tests": "OrderConcurrencyIntegrationTest.preIntegrationC1CampaignHasEligibleTransactionOverlap",
+      "assertion": "45 eligible,0 oversell/lost update/targeted5xx; stock3/order1/cart0 vs7",
+      "status": "CURRENT_EXECUTION_VERIFIED_REVIEW_PENDING",
+      "owner": "Nguyen Van Huy Hoang",
+      "reviewer": "Bui Cong Huy",
+      "evidence": [
+        "analysis/full-regression.json",
+        "analysis/campaign-summary.json",
+        "analysis/rounds/",
+        "reports/surefire-reports/TEST-org.example.OrderConcurrencyIntegrationTest.xml"
+      ],
+      "scope_note": "No human acceptance implied"
+    },
+    {
+      "requirement": "R06 / G5-03 / C1 correctness",
+      "adr_implementation": "001 / Cart→Food.id ASC atomic checkout",
+      "tests": "OrderConcurrencyIntegrationTest.c1DistinctCartsCannotCommitMoreUnitsThanInitialStock",
+      "assertion": "one201/expected409, stock=10−7, order/items/cart/rollback atomic",
+      "status": "CURRENT_EXECUTION_VERIFIED_REVIEW_PENDING",
+      "owner": "Nguyen Van Huy Hoang",
+      "reviewer": "Bui Cong Huy",
+      "evidence": [
+        "analysis/full-regression.json",
+        "analysis/campaign-summary.json",
+        "analysis/rounds/",
+        "reports/surefire-reports/TEST-org.example.OrderConcurrencyIntegrationTest.xml"
+      ],
+      "scope_note": "No human acceptance implied"
+    },
+    {
+      "requirement": "R07 / G5-03 / C2 guard",
+      "adr_implementation": "001 / CartRepository.findByUserIdForUpdate",
+      "tests": "OrderConcurrencyIntegrationTest.c2SameCartCommitsAtMostOnceWithoutServerError",
+      "assertion": "one order/consumption2, stock8, overlap409, sequential400 EMPTY_CART",
+      "status": "CURRENT_EXECUTION_VERIFIED_REVIEW_PENDING",
+      "owner": "Nguyen Van Huy Hoang",
+      "reviewer": "Bui Cong Huy",
+      "evidence": [
+        "analysis/full-regression.json",
+        "analysis/database-invariants.json",
+        "analysis/required-scenarios.json",
+        "reports/surefire-reports/TEST-org.example.OrderConcurrencyIntegrationTest.xml"
+      ],
+      "scope_note": "No human acceptance implied"
+    },
+    {
+      "requirement": "R08 / G5-03 / C4 serial outcomes",
+      "adr_implementation": "001 / FoodService.updateFood/reserveStocks",
+      "tests": "OrderConcurrencyIntegrationTest.c4AdminAbsoluteAssignmentAndCheckoutHaveSerializableOutcome",
+      "assertion": "both success17/20, admin-only20/order0, checkout-only7/order1;0 lost update/5xx",
+      "status": "CURRENT_EXECUTION_VERIFIED_REVIEW_PENDING",
+      "owner": "Nguyen Van Huy Hoang",
+      "reviewer": "Bui Cong Huy",
+      "evidence": [
+        "analysis/full-regression.json",
+        "analysis/database-invariants.json",
+        "analysis/required-scenarios.json",
+        "reports/surefire-reports/TEST-org.example.OrderConcurrencyIntegrationTest.xml"
+      ],
+      "scope_note": "No human acceptance implied"
+    },
+    {
+      "requirement": "R09 / G5-03 / lock order and multiple Foods",
+      "adr_implementation": "001 / FoodService.lockFoods / FoodRepository.findAllByIdForUpdate",
+      "tests": "OrderConcurrencyIntegrationTest.reversedMultiFoodCartsHaveConsistentStockAndNoDeadlock; FoodBatchStockTest.reserveLocksSortedIdsOnceAndReturnsImmutableSnapshots",
+      "assertion": "distinct ascending IDs, one lock batch, valid final3/7; no reverse path",
+      "status": "CURRENT_EXECUTION_VERIFIED_REVIEW_PENDING",
+      "owner": "Nguyen Van Huy Hoang",
+      "reviewer": "Bui Cong Huy",
+      "evidence": [
+        "analysis/full-regression.json",
+        "analysis/database-invariants.json",
+        "analysis/required-scenarios.json",
+        "reports/surefire-reports/TEST-org.example.OrderConcurrencyIntegrationTest.xml"
+      ],
+      "scope_note": "No human acceptance implied"
+    },
+    {
+      "requirement": "R10 / G5-03 / stock release and concurrent cancel",
+      "adr_implementation": "001 / OrderService.cancel/moveTo, FoodService.releaseStocks",
+      "tests": "OrderConcurrencyIntegrationTest.concurrentCancellationReleasesStockAtMostOnce; OrderMutationBatchTest.cancellationAggregatesRepeatedFoodAndLocksOrderBeforeOneRelease",
+      "assertion": "Order→Food locks, aggregate repeated IDs, release once",
+      "status": "CURRENT_EXECUTION_VERIFIED_REVIEW_PENDING",
+      "owner": "Nguyen Van Huy Hoang",
+      "reviewer": "Bui Cong Huy",
+      "evidence": [
+        "analysis/full-regression.json",
+        "analysis/database-invariants.json",
+        "analysis/required-scenarios.json",
+        "reports/surefire-reports/TEST-org.example.OrderConcurrencyIntegrationTest.xml"
+      ],
+      "scope_note": "No human acceptance implied"
+    },
+    {
+      "requirement": "R11 / G5-01,03 / state transition conflicts",
+      "adr_implementation": "001 / OrderService.confirm/updateStatus/moveTo",
+      "tests": "OrderServiceTest.everyStatusTransitionMatchesServingTypeAndConfirmationMetadata; confirmIsPendingToConfirmedOnly; OrderConcurrencyIntegrationTest.realMutationRoutesMapHeldLocksTo409AndRollback",
+      "assertion": "valid serving transitions/timestamps; held Order conflict409 no mutation",
+      "status": "CURRENT_EXECUTION_VERIFIED_REVIEW_PENDING",
+      "owner": "Nguyen Van Huy Hoang",
+      "reviewer": "Bui Cong Huy",
+      "evidence": [
+        "analysis/full-regression.json",
+        "analysis/database-invariants.json",
+        "analysis/required-scenarios.json",
+        "reports/surefire-reports/TEST-org.example.OrderConcurrencyIntegrationTest.xml"
+      ],
+      "scope_note": "No human acceptance implied"
+    },
+    {
+      "requirement": "R12 / G5-01,03 / validate all before mutate",
+      "adr_implementation": "001 / FoodService.reserveStocks/releaseStocks",
+      "tests": "FoodBatchStockTest.laterRowFailureDoesNotMutateEarlierManagedRow; releasePermitsInactiveButOverflowDoesNotPartiallyMutate; OrderMutationBatchTest.quantityAggregationOverflowRejectsBeforeFoodMutation",
+      "assertion": "missing/inactive/insufficient/overflow do not mutate earlier managed rows",
+      "status": "CURRENT_EXECUTION_VERIFIED_REVIEW_PENDING",
+      "owner": "Nguyen Van Huy Hoang",
+      "reviewer": "Bui Cong Huy",
+      "evidence": [
+        "analysis/full-regression.json",
+        "analysis/database-invariants.json",
+        "analysis/required-scenarios.json",
+        "reports/surefire-reports/TEST-org.example.OrderConcurrencyIntegrationTest.xml"
+      ],
+      "scope_note": "No human acceptance implied"
+    },
+    {
+      "requirement": "R13 / G5-01,03 / rollback atomicity",
+      "adr_implementation": "001 / outer transactions create/cancel",
+      "tests": "OrderConcurrencyIntegrationTest.laterFoodRejectionRollsBackEarlierReservation; clearFailureAfterOrderSaveRollsBackAllDatabaseEffects; OrderMutationBatchTest.releaseFailureLeavesStatusAndCancellationTimestampUnchanged",
+      "assertion": "all header/items/stocks/cart restored, expected injected500 isolated",
+      "status": "CURRENT_EXECUTION_VERIFIED_REVIEW_PENDING",
+      "owner": "Nguyen Van Huy Hoang",
+      "reviewer": "Bui Cong Huy",
+      "evidence": [
+        "analysis/full-regression.json",
+        "analysis/database-invariants.json",
+        "analysis/required-scenarios.json",
+        "reports/surefire-reports/TEST-org.example.OrderConcurrencyIntegrationTest.xml"
+      ],
+      "scope_note": "No human acceptance implied"
+    },
+    {
+      "requirement": "R14 / G5-03 / actual NOWAIT and typed conflict",
+      "adr_implementation": "001 / Cart/Food/Order PESSIMISTIC_WRITE hint0; GlobalErrors.lockConflict",
+      "tests": "RepositoryNowaitIntegrationTest.actualRepositoriesFailFastRollbackAndMapTo409",
+      "assertion": "FOR UPDATE NOWAIT,3572/typed chain,marker rollback,409/no-store,no Retry-After/leak/retry; <1000ms/>3000ms",
+      "status": "CURRENT_EXECUTION_VERIFIED_REVIEW_PENDING",
+      "owner": "Nguyen Van Huy Hoang",
+      "reviewer": "Bui Cong Huy",
+      "evidence": [
+        "analysis/full-regression.json",
+        "analysis/nowait-verification.json",
+        "reports/surefire-reports/TEST-org.example.RepositoryNowaitIntegrationTest.xml"
+      ],
+      "scope_note": "No human acceptance implied"
+    },
+    {
+      "requirement": "R15 / G5-03 / lock query ordering and production proof",
+      "adr_implementation": "001 / FoodRepository ordered query/admin update/delete locking",
+      "tests": "RepositoryNowaitIntegrationTest.lockingQueriesReturnAscendingDistinctFoodsAndMissingOptionals; OrderConcurrencyIntegrationTest.realMutationRoutesMapHeldLocksTo409AndRollback",
+      "assertion": "primary traversal/no filesort; Cart/Food/admin update/delete/Order cancel/confirm conflicts rollback",
+      "status": "CURRENT_EXECUTION_VERIFIED_REVIEW_PENDING",
+      "owner": "Nguyen Van Huy Hoang",
+      "reviewer": "Bui Cong Huy",
+      "evidence": [
+        "analysis/full-regression.json",
+        "analysis/database-invariants.json",
+        "analysis/required-scenarios.json",
+        "reports/surefire-reports/TEST-org.example.OrderConcurrencyIntegrationTest.xml",
+        "analysis/nowait-verification.json",
+        "reports/surefire-reports/TEST-org.example.RepositoryNowaitIntegrationTest.xml"
+      ],
+      "scope_note": "No human acceptance implied"
+    },
+    {
+      "requirement": "R16 / G5-01 / approved two-step fetching",
+      "adr_implementation": "002 / OrderRepository.findPageIds/findWithItemsByIdIn/countMatching, OrderService.list",
+      "tests": "OrderQueryCountIntegrationTest.pageIdQueryAppliesScopeFiltersStableOrderAndNoImplicitCount; bulkFetchReturnsDistinctRootsIncludingZeroItemOrderWithoutLazySelects",
+      "assertion": "only page IDs paginate; distinct roots/left fetch zero-items/no lazy SELECT",
+      "status": "CURRENT_EXECUTION_VERIFIED_REVIEW_PENDING",
+      "owner": "Nguyen Van Huy Hoang",
+      "reviewer": "Bui Cong Huy",
+      "evidence": [
+        "analysis/full-regression.json",
+        "analysis/query-counts.json",
+        "reports/surefire-reports/TEST-org.example.OrderQueryCountIntegrationTest.xml"
+      ],
+      "scope_note": "No human acceptance implied"
+    },
+    {
+      "requirement": "R17 / G5-01 / pagination/filter/order/owner/count",
+      "adr_implementation": "002 / OrderService.list and assemblePageContent",
+      "tests": "OrderQueryCountIntegrationTest.listContractPreservesScopedFiltersStablePagesAndTotals; OrderServiceTest.listRestoresPageIdOrderBeforeMappingAndCounting; emptyPageSkipsBulkFetchButStillCounts",
+      "assertion": "stable IDs/tie order, filtered total/owner scope, empty page skips fetch",
+      "status": "CURRENT_EXECUTION_VERIFIED_REVIEW_PENDING",
+      "owner": "Nguyen Van Huy Hoang",
+      "reviewer": "Bui Cong Huy",
+      "evidence": [
+        "analysis/full-regression.json",
+        "analysis/query-counts.json",
+        "reports/surefire-reports/TEST-org.example.OrderQueryCountIntegrationTest.xml"
+      ],
+      "scope_note": "No human acceptance implied"
+    },
+    {
+      "requirement": "R18 / G5-01 / DTO mapping and N+1 prevention",
+      "adr_implementation": "002 / two-step list DTO mapping",
+      "tests": "OrderQueryCountIntegrationTest.listContractPreservesZeroAndMultiItemOrderDtos; orderListMustUseAtMostFourSelects",
+      "assertion": "sizes1/5/20/50:3 application SELECT,captured≤4,0 lazy collection fetch; snapshot DTO unchanged",
+      "status": "CURRENT_EXECUTION_VERIFIED_REVIEW_PENDING",
+      "owner": "Nguyen Van Huy Hoang",
+      "reviewer": "Bui Cong Huy",
+      "evidence": [
+        "analysis/full-regression.json",
+        "analysis/query-counts.json",
+        "reports/surefire-reports/TEST-org.example.OrderQueryCountIntegrationTest.xml"
+      ],
+      "scope_note": "No human acceptance implied"
+    },
+    {
+      "requirement": "R19 / G5-01 / repository-service exception separation and cause",
+      "adr_implementation": "003 / repository exceptions, adapter, Register/Login mapping",
+      "tests": "RepositoryExceptionTest.*; MySqlAccountRepositoryTest.*; AuthServiceExceptionMappingTest.*",
+      "assertion": "repository-local failures, correct duplicate/general mapping, same cause, no HTTP concern",
+      "status": "CURRENT_EXECUTION_VERIFIED_REVIEW_PENDING",
+      "owner": "Nguyen Van Huy Hoang",
+      "reviewer": "Bui Cong Huy",
+      "evidence": [
+        "analysis/full-regression.json",
+        "reports/surefire-reports/TEST-org.example.repository.MySqlAccountRepositoryTest.xml",
+        "reports/surefire-reports/TEST-org.example.service.AuthServiceExceptionMappingTest.xml",
+        "reports/surefire-reports/TEST-org.example.AuthIntegrationTest.xml",
+        "reports/surefire-reports/TEST-org.example.AuthWebAndServiceTest.xml"
+      ],
+      "scope_note": "No human acceptance implied"
+    },
+    {
+      "requirement": "R20 / G5-01 / Auth persistence contracts",
+      "adr_implementation": "003 / RegisterService/LoginService and AuthErrors",
+      "tests": "AuthIntegrationTest.duplicateEmailAndPhoneAre409; databaseUniqueProtectsConcurrentInserts; AuthWebAndServiceTest.webDuplicateAccountKeepsConflictContractWithoutLeakingDatabaseCause; webPersistenceFailureKeepsGenericContractWithoutLeakingDatabaseCause",
+      "assertion": "unique race max one commit;409 ACCOUNT_CONFLICT/generic persistence500,no vendor leakage,no-store",
+      "status": "CURRENT_EXECUTION_VERIFIED_REVIEW_PENDING",
+      "owner": "Nguyen Van Huy Hoang",
+      "reviewer": "Bui Cong Huy",
+      "evidence": [
+        "analysis/full-regression.json",
+        "reports/surefire-reports/TEST-org.example.repository.MySqlAccountRepositoryTest.xml",
+        "reports/surefire-reports/TEST-org.example.service.AuthServiceExceptionMappingTest.xml",
+        "reports/surefire-reports/TEST-org.example.AuthIntegrationTest.xml",
+        "reports/surefire-reports/TEST-org.example.AuthWebAndServiceTest.xml"
+      ],
+      "scope_note": "No human acceptance implied"
+    },
+    {
+      "requirement": "R21 / G5-01 / explicit route roles18/18",
+      "adr_implementation": "004 / existing public/role matchers unchanged",
+      "tests": "FailClosedAuthorizationTest.approvedOperationsPreserveRolePolicy",
+      "assertion": "18×4=72 caller cases; permitted controller once, denied0; correct401/403/body/headers",
+      "status": "CURRENT_EXECUTION_VERIFIED_REVIEW_PENDING",
+      "owner": "Nguyen Van Huy Hoang",
+      "reviewer": "Bui Cong Huy",
+      "evidence": [
+        "analysis/full-regression.json",
+        "analysis/security-boundary.json",
+        "reports/surefire-reports/TEST-org.example.FailClosedAuthorizationTest.xml",
+        "reports/surefire-reports/TEST-org.example.AuthIntegrationTest.xml"
+      ],
+      "scope_note": "No human acceptance implied"
+    },
+    {
+      "requirement": "R22 / G5-01 / invalid bearer/public routes/isolation",
+      "adr_implementation": "004 / two production chains; D Auth-only scope fixture",
+      "tests": "FailClosedAuthorizationTest.invalidBearerNeverReachesControllerInProtectedChain; publicInfrastructureRemainsReachableThroughProductionChain; AuthIntegrationTest.loginEmailQuotaAndPublicBearerBehaviour; strictJsonIsLimitedToAuthButErrorBodyIsShared",
+      "assertion": "invalid protected bearer401/no invocation; public nuance preserved; scope echo200/error500/Auth JSON400; no scopeFixturePolicy in D context",
+      "status": "CURRENT_EXECUTION_VERIFIED_REVIEW_PENDING",
+      "owner": "Nguyen Van Huy Hoang",
+      "reviewer": "Bui Cong Huy",
+      "evidence": [
+        "analysis/full-regression.json",
+        "analysis/security-boundary.json",
+        "reports/surefire-reports/TEST-org.example.FailClosedAuthorizationTest.xml",
+        "reports/surefire-reports/TEST-org.example.AuthIntegrationTest.xml"
+      ],
+      "scope_note": "No human acceptance implied"
+    },
+    {
+      "requirement": "R23 / G5-06 / rolling verified blocker handling",
+      "adr_implementation": "all / owner-scoped future changes",
+      "tests": "Actual defect reproducer from detection task",
+      "assertion": "do not wait for all G5; preserve BEFORE, RCA/owner,actual diff and AFTER focused retest",
+      "status": "CURRENT_EXECUTION_VERIFIED_REVIEW_PENDING",
+      "owner": "Nguyen Van Huy Hoang",
+      "reviewer": "Bui Cong Huy",
+      "evidence": [
+        "analysis/full-regression.json",
+        "defects/register.json",
+        "review/g5-06-closure.json"
+      ],
+      "scope_note": "NO_FIX_NEEDED route; no fixes to reproduce/retest"
+    },
+    {
+      "requirement": "R24 / G5-06 / affected gate and full gate as needed",
+      "adr_implementation": "affected ADR / exact changed methods",
+      "tests": "Failing method + adjacent/impacted suites selected by03",
+      "assertion": "fixed source applicable regression, renewed campaign if affected; no weakened tests",
+      "status": "CURRENT_EXECUTION_VERIFIED_REVIEW_PENDING",
+      "owner": "Nguyen Van Huy Hoang",
+      "reviewer": "Bui Cong Huy",
+      "evidence": [
+        "analysis/full-regression.json",
+        "defects/register.json",
+        "review/g5-06-closure.json"
+      ],
+      "scope_note": "NO_FIX_NEEDED route; no fixes to reproduce/retest"
+    },
+    {
+      "requirement": "R25 / G5-06 / no unresolved P0 or evidence-backed no fix",
+      "adr_implementation": "all / final defect ledger",
+      "tests": "Actual G5-01/03 and all supplied G5 gate results",
+      "assertion": "NO_FIX_NEEDED only if actual scope has no blocker; otherwise fixes/retests, unresolved mandatory failures block",
+      "status": "CURRENT_EXECUTION_VERIFIED_REVIEW_PENDING",
+      "owner": "Nguyen Van Huy Hoang",
+      "reviewer": "Bui Cong Huy",
+      "evidence": [
+        "analysis/full-regression.json",
+        "defects/register.json",
+        "review/g5-06-closure.json"
+      ],
+      "scope_note": "G5-06 tested-scope closure only; Huy independent gates pending"
+    },
+    {
+      "requirement": "R26 / all three / reproducible evidence and source applicability",
+      "adr_implementation": "all / integrated main + test/config identity",
+      "tests": "Inventory/manifest/round validation procedures",
+      "assertion": "no mixed SHA totals, preserved failures, immutable raw/sha256, unavailable fields explicit",
+      "status": "CURRENT_EXECUTION_VERIFIED_REVIEW_PENDING",
+      "owner": "Nguyen Van Huy Hoang",
+      "reviewer": "Bui Cong Huy",
+      "evidence": [
+        "analysis/full-regression.json"
+      ],
+      "scope_note": "No human acceptance implied"
+    }
+  ],
+  "coverage": "26/26 mapped, G5-01/03/06 3/3, all current runtime results reviewed technically; human approval pending"
+}

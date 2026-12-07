@@ -1,0 +1,7 @@
+{
+  "utc": "2026-12-06T08:27:52.920689+00:00",
+  "suite_mysql_containers_observed": 6,
+  "remaining_suite_mysql_containers": [],
+  "action": "No manual deletion; Testcontainers removed suite-owned databases; unrelated containers untouched",
+  "result": "PASS"
+}

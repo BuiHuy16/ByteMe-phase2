@@ -1,0 +1,18 @@
+{
+  "result": "PASS",
+  "status": "PUBLICATION_PREPARED_NOT_EXECUTED",
+  "supersedes_publication_controls": "docs/huyhoang/Evidence/independent-20261206T163633Z-e393f3/publication",
+  "immutable_previous_preparation_manifest_entries": 28,
+  "normalization_policy_observed": ".gitattributes * text=auto",
+  "normalization_paths": [
+    "docs/huyhoang/Evidence/independent-20261206T163633Z-e393f3/retrieval-original/docs/phase2/evidence/G5-02/black-box-run.log"
+  ],
+  "future_mitigation": "Only exact affected artifact indexed from no-filter blob; every indexed byte checked against staged payload before commit",
+  "current_git_index_attributes_config_changes": false,
+  "manifest_hashes_337_23_404_28": "ALL_VERIFIED",
+  "preview_links_checked": 534,
+  "broken_links": [],
+  "no_new_test_benchmark_rehearsal_or_human_approval": true,
+  "staging": "/tmp/independent-completion-20261206/publication-tree-v2",
+  "paths": 406
+}

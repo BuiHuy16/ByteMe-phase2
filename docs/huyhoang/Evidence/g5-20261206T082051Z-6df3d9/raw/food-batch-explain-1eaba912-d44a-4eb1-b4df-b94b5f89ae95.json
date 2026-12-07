@@ -1,0 +1,43 @@
+{
+  "query_block": {
+    "select_id": 1,
+    "cost_info": {
+      "query_cost": "1.36"
+    },
+    "ordering_operation": {
+      "using_filesort": false,
+      "table": {
+        "table_name": "f1_0",
+        "access_type": "range",
+        "possible_keys": [
+          "PRIMARY"
+        ],
+        "key": "PRIMARY",
+        "used_key_parts": [
+          "id"
+        ],
+        "key_length": "8",
+        "rows_examined_per_scan": 3,
+        "rows_produced_per_join": 3,
+        "filtered": "100.00",
+        "cost_info": {
+          "read_cost": "1.06",
+          "eval_cost": "0.30",
+          "prefix_cost": "1.36",
+          "data_read_per_join": "26K"
+        },
+        "used_columns": [
+          "id",
+          "category_id",
+          "name",
+          "description",
+          "price",
+          "image_url",
+          "stock_quantity",
+          "status"
+        ],
+        "attached_condition": "(`repository_nowait`.`f1_0`.`id` in (14,2,1,2))"
+      }
+    }
+  }
+}

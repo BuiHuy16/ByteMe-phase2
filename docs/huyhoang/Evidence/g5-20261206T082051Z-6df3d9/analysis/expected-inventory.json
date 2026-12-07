@@ -1,0 +1,837 @@
+{
+  "source_sha": "2e1d54b1daedc2babb0fef9b64d557f4df8852cb",
+  "classes": [
+    {
+      "class": "org.example.AdaptersTest",
+      "path": "src/test/java/org/example/AdaptersTest.java",
+      "methods": [
+        {
+          "method": "bcryptRoundTripAndUtf8Limit",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "signedTokenContainsServerIdentityAndExpiresExactly",
+          "annotation": "Test",
+          "expected_invocations": 1
+        }
+      ]
+    },
+    {
+      "class": "org.example.ArchitectureTest",
+      "path": "src/test/java/org/example/ArchitectureTest.java",
+      "methods": [
+        {
+          "method": "businessLayerDoesNotUseWebFrameworkOrDatabaseLibraries",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "businessLayerDoesNotCallJpaSpecificRepositoryMethods",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "controllersGoThroughServices",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "repositoriesDoNotDependOnControllers",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "repositoriesDoNotDependOnServices",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "topLevelPackagesAreFreeOfCycles",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "servicesDoNotDependOnControllers",
+          "annotation": "Test",
+          "expected_invocations": 1
+        }
+      ]
+    },
+    {
+      "class": "org.example.AuthIntegrationTest",
+      "path": "src/test/java/org/example/AuthIntegrationTest.java",
+      "methods": [
+        {
+          "method": "registerThenLoginAgainstRealMysql",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "seedRolesAndAccountStatuses",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "validationDoesNotCreatePrivilegedOrMalformedAccounts",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "duplicateEmailAndPhoneAre409",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "databaseUniqueProtectsConcurrentInserts",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "loginEmailQuotaAndPublicBearerBehaviour",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "protectedUnknownRouteRejectsInvalidJwt",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "strictJsonIsLimitedToAuthButErrorBodyIsShared",
+          "annotation": "Test",
+          "expected_invocations": 1
+        }
+      ]
+    },
+    {
+      "class": "org.example.AuthWebAndServiceTest",
+      "path": "src/test/java/org/example/AuthWebAndServiceTest.java",
+      "methods": [
+        {
+          "method": "registerServiceSuccess",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "registerServicePasswordMismatch",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "registerServiceDuplicateAccount",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "webDuplicateAccountKeepsConflictContractWithoutLeakingDatabaseCause",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "webPersistenceFailureKeepsGenericContractWithoutLeakingDatabaseCause",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "loginServiceSuccess",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "loginServiceInvalidCredentials",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "loginServiceAccountLocked",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "webRegisterEndpoint",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "webLoginEndpoint",
+          "annotation": "Test",
+          "expected_invocations": 1
+        }
+      ]
+    },
+    {
+      "class": "org.example.DatabaseDesignTests",
+      "path": "src/test/java/org/example/DatabaseDesignTests.java",
+      "methods": [
+        {
+          "method": "sampleDataHasExpectedCountsAndHistoricalTotals",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "demoPasswordsAreBcryptHashes",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "namesAndAccountIdentifiersCannotBeDuplicated",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "cartLinesAndReferencesStayConsistent",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "invalidUserEnumsAndMissingOrderTypeAreRejected",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "orderTypeIsExplicitAndSupportedPaymentsAreAccepted",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "totalsFollowItemChangesWithoutUpdatingTheHeader",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "changingTheMenuPreservesOrderSnapshotsAndTotals",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "schemaCanBeRerunWithoutChangingData",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "sampleDataCannotBeLoadedTwice",
+          "annotation": "Test",
+          "expected_invocations": 1
+        }
+      ]
+    },
+    {
+      "class": "org.example.FailClosedAuthorizationTest",
+      "path": "src/test/java/org/example/FailClosedAuthorizationTest.java",
+      "methods": [
+        {
+          "method": "boundaryContextUsesOnlyProductionSecurityChains",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "publicInfrastructureRemainsReachableThroughProductionChain",
+          "annotation": "ParameterizedTest",
+          "expected_invocations": 2
+        },
+        {
+          "method": "approvedOperationsPreserveRolePolicy",
+          "annotation": "ParameterizedTest",
+          "expected_invocations": 72
+        },
+        {
+          "method": "registeredUnlistedRouteMustNeverInvokeController",
+          "annotation": "ParameterizedTest",
+          "expected_invocations": 4
+        },
+        {
+          "method": "invalidBearerNeverReachesControllerInProtectedChain",
+          "annotation": "ParameterizedTest",
+          "expected_invocations": 3
+        }
+      ]
+    },
+    {
+      "class": "org.example.FoodBatchStockTest",
+      "path": "src/test/java/org/example/FoodBatchStockTest.java",
+      "methods": [
+        {
+          "method": "laterRowFailureDoesNotMutateEarlierManagedRow",
+          "annotation": "ParameterizedTest",
+          "expected_invocations": 3
+        },
+        {
+          "method": "reserveLocksSortedIdsOnceAndReturnsImmutableSnapshots",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "releasePermitsInactiveButOverflowDoesNotPartiallyMutate",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "invalidQuantityRejectedBeforeDatabaseAccessAndEmptyBatchIsNoop",
+          "annotation": "Test",
+          "expected_invocations": 1
+        }
+      ]
+    },
+    {
+      "class": "org.example.FoodCartSecurityTest",
+      "path": "src/test/java/org/example/FoodCartSecurityTest.java",
+      "methods": [
+        {
+          "method": "publicMenuWorksWithoutTokenButFoodWritesRequireAuthentication",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "onlyAdminCanWriteFoods",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "cartUsesJwtOwnerAndIgnoresSpoofedOwnerHeader",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "onlyCustomersCanUseAnyCartEndpoint",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "invalidQuantitiesAndFoodIdsNeverReachCartService",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "foodInputBeyondColumnLimitsIs400AndNeverReachesService",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "invalidPriceStockOrStatusIs400AndNeverReachesService",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "uniqueViolationIs409Conflict",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "foodAndCartErrorsUseTheSharedErrorBody",
+          "annotation": "Test",
+          "expected_invocations": 1
+        }
+      ]
+    },
+    {
+      "class": "org.example.FoodServiceTest",
+      "path": "src/test/java/org/example/FoodServiceTest.java",
+      "methods": [
+        {
+          "method": "updateWithoutStockOrStatusKeepsCurrentValues",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "updateChecksFoodCategoryAndNameOfOtherFoods",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "deleteOnlyStopsSelling",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "createUsesDefaultsAndChecksNameAcrossWholeMenu",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "missingCategoryOrFoodIsNotFound",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "searchEscapesLikeWildcardsAndRejectsBadKeywords",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "cartCanOnlyAddExistingActiveFood",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "findByIdsReturnsDisplayInfoKeyedById",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "reserveStockChecksAndDecrements",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "checkoutErrorsNameTheFood",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "releaseStockRestoresEvenForInactiveFood",
+          "annotation": "Test",
+          "expected_invocations": 1
+        }
+      ]
+    },
+    {
+      "class": "org.example.LoginIpFilterTest",
+      "path": "src/test/java/org/example/LoginIpFilterTest.java",
+      "methods": [
+        {
+          "method": "countsMalformedBodiesBeforeControllerAndDoesNotTrustForwardedIp",
+          "annotation": "Test",
+          "expected_invocations": 1
+        }
+      ]
+    },
+    {
+      "class": "org.example.OrderConcurrencyIntegrationTest",
+      "path": "src/test/java/org/example/OrderConcurrencyIntegrationTest.java",
+      "methods": [
+        {
+          "method": "c1DistinctCartsCannotCommitMoreUnitsThanInitialStock",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "c2SameCartCommitsAtMostOnceWithoutServerError",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "c4AdminAbsoluteAssignmentAndCheckoutHaveSerializableOutcome",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "laterFoodRejectionRollsBackEarlierReservation",
+          "annotation": "ParameterizedTest",
+          "expected_invocations": 2
+        },
+        {
+          "method": "clearFailureAfterOrderSaveRollsBackAllDatabaseEffects",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "holderContenderSkeletonUsesIndependentConnectionsAndBoundedRelease",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "observerKeepsOriginalProxiesAndDelegatesReadExactlyOnce",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "preIntegrationC1CampaignHasEligibleTransactionOverlap",
+          "annotation": "RepeatedTest",
+          "expected_invocations": 45
+        },
+        {
+          "method": "reversedMultiFoodCartsHaveConsistentStockAndNoDeadlock",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "realMutationRoutesMapHeldLocksTo409AndRollback",
+          "annotation": "ParameterizedTest",
+          "expected_invocations": 6
+        },
+        {
+          "method": "concurrentCancellationReleasesStockAtMostOnce",
+          "annotation": "Test",
+          "expected_invocations": 1
+        }
+      ]
+    },
+    {
+      "class": "org.example.OrderIntegrationTest",
+      "path": "src/test/java/org/example/OrderIntegrationTest.java",
+      "methods": [
+        {
+          "method": "checkoutPersistsSnapshotsUpdatesStockAndClearsCart",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "timestampsAreStoredAsUtcWallClock",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "cartClearFailureRollsBackHeaderItemsStockAndCart",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "unavailableOrMissingFoodRollsBackEarlierReservations",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "customerScopeEmployeeFiltersAndBothServingFlowsUseRealMysql",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "employeeCancellationKeepsConfirmationAndRollsBackIfSavingFails",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "cancellationRestoresStockOfFoodThatStoppedSelling",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "missingOrEmptyCartsDoNotCreateOrders",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "userWithoutCartSeesEmptyCartAndReadsDoNotInsertRows",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "cartCrudFeedsDeliveryCheckoutAndProtectsOtherOwners",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "cartShowsFoodThatStoppedSellingButCannotAddIt",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "cartTimestampsComeFromMysql",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "quantityOverflowDoesNotChangeCart",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "cartWriteAndCheckoutRollBackTogether",
+          "annotation": "Test",
+          "expected_invocations": 1
+        }
+      ]
+    },
+    {
+      "class": "org.example.OrderMutationBatchTest",
+      "path": "src/test/java/org/example/OrderMutationBatchTest.java",
+      "methods": [
+        {
+          "method": "cancellationAggregatesRepeatedFoodAndLocksOrderBeforeOneRelease",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "releaseFailureLeavesStatusAndCancellationTimestampUnchanged",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "quantityAggregationOverflowRejectsBeforeFoodMutation",
+          "annotation": "Test",
+          "expected_invocations": 1
+        }
+      ]
+    },
+    {
+      "class": "org.example.OrderQueryCountIntegrationTest",
+      "path": "src/test/java/org/example/OrderQueryCountIntegrationTest.java",
+      "methods": [
+        {
+          "method": "pageIdQueryAppliesScopeFiltersStableOrderAndNoImplicitCount",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "bulkFetchReturnsDistinctRootsIncludingZeroItemOrderWithoutLazySelects",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "listContractPreservesScopedFiltersStablePagesAndTotals",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "listContractPreservesZeroAndMultiItemOrderDtos",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "orderListMustUseAtMostFourSelects",
+          "annotation": "ParameterizedTest",
+          "expected_invocations": 4
+        }
+      ]
+    },
+    {
+      "class": "org.example.OrderServiceTest",
+      "path": "src/test/java/org/example/OrderServiceTest.java",
+      "methods": [
+        {
+          "method": "checkoutUsesServerPricesInCartOrderAndClearsCartLast",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "missingCartIsEmptyCartAndDoesNotTouchFoodsOrOrders",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "appliesOrderTypeRulesBeforeCallingCart",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "deliveryKeepsTrimmedRecipientAndBlankNoteBecomesNull",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "emptyCartOrFoodFailureNeverSavesOrClears",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "customerListIsAlwaysScopedAndEmployeeDefaultsToActiveOrders",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "listRestoresPageIdOrderBeforeMappingAndCounting",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "emptyPageSkipsBulkFetchButStillCounts",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "listRejectsMissingUnexpectedAndDuplicateFetchedOrders",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "ownershipIsCheckedBeforeAnyMutation",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "everyStatusTransitionMatchesServingTypeAndConfirmationMetadata",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "confirmIsPendingToConfirmedOnly",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "customerCanOnlyCancelPendingAndStockIsRestoredOnceInSortedBatch",
+          "annotation": "Test",
+          "expected_invocations": 1
+        }
+      ]
+    },
+    {
+      "class": "org.example.OrderWebTest",
+      "path": "src/test/java/org/example/OrderWebTest.java",
+      "methods": [
+        {
+          "method": "unauthenticatedAndWrongRolesNeverReachService",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "subjectThatIsNotADatabaseIdIsForbidden",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "creationReturnsLocationAndServerCalculatedSnapshot",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "listAndDetailReturnPageAndSnapshot",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "allThreeStatusEndpointsCallTheCorrectUseCase",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "businessFailuresHaveExplicitJsonStatus",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "lockConflictsAre409RetryableInsteadOf500",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "numericEnumsAre400AndNeverReachService",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "malformedBodiesIdsAndEnumsAre400",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "missingOrTooLongFieldsAre400WithFieldErrors",
+          "annotation": "Test",
+          "expected_invocations": 1
+        }
+      ]
+    },
+    {
+      "class": "org.example.RateLimiterTest",
+      "path": "src/test/java/org/example/RateLimiterTest.java",
+      "methods": [
+        {
+          "method": "fixedWindowAndIndependentBuckets",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "concurrentRequestsCannotOverrunQuota",
+          "annotation": "Test",
+          "expected_invocations": 1
+        }
+      ]
+    },
+    {
+      "class": "org.example.RepositoryNowaitIntegrationTest",
+      "path": "src/test/java/org/example/RepositoryNowaitIntegrationTest.java",
+      "methods": [
+        {
+          "method": "lockingQueriesReturnAscendingDistinctFoodsAndMissingOptionals",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "actualRepositoriesFailFastRollbackAndMapTo409",
+          "annotation": "ParameterizedTest",
+          "expected_invocations": 3
+        }
+      ]
+    },
+    {
+      "class": "org.example.repository.MySqlAccountRepositoryTest",
+      "path": "src/test/java/org/example/repository/MySqlAccountRepositoryTest.java",
+      "methods": [
+        {
+          "method": "existsFailureUsesRepositoryExceptionAndPreservesCause",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "credentialLookupFailureUsesRepositoryExceptionAndPreservesCause",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "createCustomerDetectsMySqlDuplicateAndPreservesCause",
+          "annotation": "ParameterizedTest",
+          "expected_invocations": 2
+        },
+        {
+          "method": "createCustomerOtherFailureUsesGeneralRepositoryException",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "createCustomerKeepsEntityAndResultMapping",
+          "annotation": "Test",
+          "expected_invocations": 1
+        }
+      ]
+    },
+    {
+      "class": "org.example.repository.RepositoryExceptionTest",
+      "path": "src/test/java/org/example/repository/RepositoryExceptionTest.java",
+      "methods": [
+        {
+          "method": "accountRepositoryExceptionPreservesCause",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "duplicateAccountRecordExceptionPreservesCauseAndRepositoryContract",
+          "annotation": "Test",
+          "expected_invocations": 1
+        }
+      ]
+    },
+    {
+      "class": "org.example.service.AuthServiceExceptionMappingTest",
+      "path": "src/test/java/org/example/service/AuthServiceExceptionMappingTest.java",
+      "methods": [
+        {
+          "method": "registerMapsDuplicateRepositorySignalToExistingServiceException",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "registerKeepsPrecheckDuplicateBehavior",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "registerMapsExistsFailureToPersistenceException",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "registerMapsCreateFailureToPersistenceException",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "loginMapsLookupFailureToPersistenceException",
+          "annotation": "Test",
+          "expected_invocations": 1
+        },
+        {
+          "method": "registerDoesNotMapPasswordHasherFailure",
+          "annotation": "Test",
+          "expected_invocations": 1
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "classes": 21,
+    "methods": 140,
+    "invocations": 275
+  },
+  "provider_cardinality_source": "Values/matrix/repetition inspected in current source; no disabled tests or *IT.java; no custom profiles or bound Failsafe"
+}

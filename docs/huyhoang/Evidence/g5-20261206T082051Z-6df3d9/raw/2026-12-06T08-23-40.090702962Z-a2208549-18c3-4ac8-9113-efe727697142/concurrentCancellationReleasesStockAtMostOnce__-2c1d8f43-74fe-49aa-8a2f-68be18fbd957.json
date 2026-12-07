@@ -1,0 +1,132 @@
+{
+  "task_id" : "G4-A-01",
+  "source_sha" : "2e1d54b1daedc2babb0fef9b64d557f4df8852cb",
+  "working_tree_patch_sha256" : "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "profile" : "TARGET_LOCK_CONTENTION",
+  "case" : "concurrentCancellationReleasesStockAtMostOnce()",
+  "classification" : "LOCAL_VERIFIED_SINGLE_CANCELLATION_RELEASE",
+  "application_nowait_acceptance" : false,
+  "elapsed_budget_approval" : "PENDING_OD01",
+  "harness_failures" : [ ],
+  "events" : [ {
+    "actor" : "winner",
+    "event" : "CALL orderRepository.findByIdForUpdate",
+    "elapsed_ns" : 44433450,
+    "connection_id" : 11,
+    "transaction_active" : true
+  }, {
+    "actor" : "winner",
+    "event" : "SQL select o1_0.id,o1_0.cancelled_at,o1_0.completed_at,o1_0.confirmed_at,o1_0.confirmed_by,o1_0.created_at,o1_0.note,o1_0.order_type,o1_0.payment_method,o1_0.recipient_name,o1_0.shipping_address,o1_0.shipping_phone,o1_0.status,o1_0.table_number,o1_0.updated_at,o1_0.user_id from orders o1_0 where o1_0.id=? for update nowait",
+    "elapsed_ns" : 44928563,
+    "connection_id" : 11,
+    "transaction_active" : true
+  }, {
+    "actor" : "winner",
+    "event" : "TARGET_LOCK_HELD",
+    "elapsed_ns" : 48469884,
+    "connection_id" : 11,
+    "transaction_active" : true
+  }, {
+    "actor" : "stale",
+    "event" : "CALL orderRepository.findByIdForUpdate",
+    "elapsed_ns" : 52749414,
+    "connection_id" : 12,
+    "transaction_active" : true
+  }, {
+    "actor" : "stale",
+    "event" : "SQL select o1_0.id,o1_0.cancelled_at,o1_0.completed_at,o1_0.confirmed_at,o1_0.confirmed_by,o1_0.created_at,o1_0.note,o1_0.order_type,o1_0.payment_method,o1_0.recipient_name,o1_0.shipping_address,o1_0.shipping_phone,o1_0.status,o1_0.table_number,o1_0.updated_at,o1_0.user_id from orders o1_0 where o1_0.id=? for update nowait",
+    "elapsed_ns" : 53241476,
+    "connection_id" : 12,
+    "transaction_active" : true
+  }, {
+    "actor" : "stale",
+    "event" : "ROLLBACK",
+    "elapsed_ns" : 55841503,
+    "connection_id" : 12,
+    "transaction_active" : true
+  }, {
+    "actor" : "winner",
+    "event" : "SQL select i1_0.order_id,i1_0.id,i1_0.food_id,i1_0.food_name,i1_0.quantity,i1_0.unit_price from order_items i1_0 where i1_0.order_id=? order by i1_0.id",
+    "elapsed_ns" : 56964332,
+    "connection_id" : 11,
+    "transaction_active" : true
+  }, {
+    "actor" : "winner",
+    "event" : "CALL foodRepository.findAllByIdForUpdate",
+    "elapsed_ns" : 60246806,
+    "connection_id" : 11,
+    "transaction_active" : true
+  }, {
+    "actor" : "winner",
+    "event" : "SQL select f1_0.id,f1_0.category_id,f1_0.description,f1_0.image_url,f1_0.name,f1_0.price,f1_0.status,f1_0.stock_quantity from foods f1_0 where f1_0.id in (?) order by f1_0.id for update nowait",
+    "elapsed_ns" : 62608617,
+    "connection_id" : 11,
+    "transaction_active" : true
+  }, {
+    "actor" : "winner",
+    "event" : "TARGET_LOCK_HELD",
+    "elapsed_ns" : 64657589,
+    "connection_id" : 11,
+    "transaction_active" : true
+  }, {
+    "actor" : "winner",
+    "event" : "SQL update orders set cancelled_at=?,completed_at=?,confirmed_at=?,confirmed_by=?,note=?,order_type=?,payment_method=?,recipient_name=?,shipping_address=?,shipping_phone=?,status=?,table_number=?,updated_at=?,user_id=? where id=?",
+    "elapsed_ns" : 66091076,
+    "connection_id" : 11,
+    "transaction_active" : true
+  }, {
+    "actor" : "winner",
+    "event" : "SQL update foods set category_id=?,description=?,image_url=?,name=?,price=?,status=?,stock_quantity=? where id=?",
+    "elapsed_ns" : 68520959,
+    "connection_id" : 11,
+    "transaction_active" : true
+  }, {
+    "actor" : "winner",
+    "event" : "COMMIT",
+    "elapsed_ns" : 72180423,
+    "connection_id" : 11,
+    "transaction_active" : true
+  } ],
+  "observations" : {
+    "stale_exception_types" : [ "org.springframework.dao.PessimisticLockingFailureException", "org.hibernate.PessimisticLockException", "java.sql.SQLException vendor=3572 state=HY000" ],
+    "responses" : [ {
+      "status" : 200,
+      "code" : "",
+      "cacheControl" : "no-store",
+      "body" : "{\"id\":1059,\"userId\":4,\"orderType\":\"DINE_IN\",\"status\":\"CANCELLED\",\"tableNumber\":\"B05\",\"recipientName\":null,\"shippingPhone\":null,\"shippingAddress\":null,\"paymentMethod\":\"CASH\",\"note\":\"Ít cay\",\"confirmedBy\":null,\"confirmedAt\":null,\"cancelledAt\":\"2026-12-06T08:24:12.075911Z\",\"completedAt\":null,\"createdAt\":\"2026-12-06T08:24:12.035865Z\",\"updatedAt\":\"2026-12-06T08:24:12.075911Z\",\"items\":[{\"foodId\":1,\"foodName\":\"Phở bò tái\",\"unitPrice\":65000.00,\"quantity\":2,\"lineTotal\":130000.00}],\"totalAmount\":130000.00}"
+    }, {
+      "status" : 409,
+      "code" : "CONCURRENT_UPDATE",
+      "cacheControl" : "no-store",
+      "body" : "{\"status\":409,\"code\":\"CONCURRENT_UPDATE\",\"message\":\"Dữ liệu đang được cập nhật đồng thời, vui lòng thử lại.\",\"path\":\"/api/orders/1059\",\"fieldErrors\":[]}"
+    } ],
+    "after" : {
+      "foods" : [ {
+        "id" : 1,
+        "stock_quantity" : 10,
+        "status" : "ACTIVE",
+        "name" : "Phở bò tái",
+        "price" : 65000.00
+      }, {
+        "id" : 2,
+        "stock_quantity" : 10,
+        "status" : "ACTIVE",
+        "name" : "Phở gà",
+        "price" : 60000.00
+      } ],
+      "carts" : [ ],
+      "orders" : [ {
+        "id" : 1059,
+        "user_id" : 4,
+        "status" : "CANCELLED"
+      } ],
+      "items" : [ {
+        "order_id" : 1059,
+        "food_id" : 1,
+        "food_name" : "Phở bò tái",
+        "unit_price" : 65000.00,
+        "quantity" : 2
+      } ]
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "branch": "test/huy-g5",
+  "head": "5579c9c392f11e09af4f499491f7cf8b8fef289f",
+  "integrated_base": "2e1d54b1daedc2babb0fef9b64d557f4df8852cb",
+  "production_tree": "2f000eb414c4c45ebfb005a3cccbec3402535811",
+  "test_tree": "167368709a9d6fe477ff49284044a46ac8fc46b6",
+  "git_blob_matches": [
+    {
+      "path": "scripts/test-endpoints.py",
+      "git_blob_sha1": "f68280572cad89361882c0a44a345eb56124eba6",
+      "sha256": "648d3c1e300d98ec0609174d18cf70dcc4ee4a031054226a1b2325906d95cd7a",
+      "bytes": 29280
+    },
+    {
+      "path": "docs/phase2/TASK_TRACKER.md",
+      "git_blob_sha1": "3c6302c0236b2384be18d4e33717d2ea38757a53",
+      "sha256": "18a0e54d0c9b539f9665e04262ec579427225c33e3527726ccc2affea03991a8",
+      "bytes": 52682
+    },
+    {
+      "path": "docs/phase2/evidence/G5-04/result.json",
+      "git_blob_sha1": "d2e8fdf1ccec9cab4d7a196fb62a2ba84c60a839",
+      "sha256": "5b086d37c43f17e96e3d2e524700b259b006d24555f4c09efcd150278e643a9b",
+      "bytes": 1466
+    },
+    {
+      "path": "docs/phase2/evidence/G5-04/targeted-run-summary.log",
+      "git_blob_sha1": "baf5b182d07919ebad687a1daedbe11d9215b97c",
+      "sha256": "2d4c62545c8e09ca7e2a1818159bc8ff93e8c149c15007bdb2ccb6ee9336b0d7",
+      "bytes": 537
+    },
+    {
+      "path": "docs/phase2/evidence/G5-04/SUMMARY.md",
+      "git_blob_sha1": "6a1251a41f23f785b05d6f9b5d9fe04c6d19e98e",
+      "sha256": "4b2eca3e08a1c49d1745b0165996a1f75796bc1016be6bdea70e260fad9dc5f4",
+      "bytes": 1879
+    },
+    {
+      "path": "docs/phase2/evidence/G5-04/surefire-report.txt",
+      "git_blob_sha1": "07e98983b036627e3311819032192f48f121468b",
+      "sha256": "3eae11e177ec664ebaa2ec34af040049ed72357da47b6d187d4bd4062327e121",
+      "bytes": 334
+    },
+    {
+      "path": "docs/phase2/evidence/G5-02/black-box-run.log",
+      "git_blob_sha1": "3a2465dda936f06eb80a2c0c2b1926fb0289658b",
+      "sha256": "77f2befa6c237fa8d0db098298ae96e037e6567355a82347b66968dc3e2ebf60",
+      "bytes": 22290
+    },
+    {
+      "path": "docs/phase2/evidence/G5-02/SUMMARY.md",
+      "git_blob_sha1": "eec2577c4b9afefc0ccfd921ef267c6a4f45744b",
+      "sha256": "9e736005fd2f84777645104832b1a7b81fba6def6f3e15cd1d87e00159b2b175",
+      "bytes": 2853
+    },
+    {
+      "path": "docs/phase2/evidence/G5-02/black-box-results.json",
+      "git_blob_sha1": "b457a59063e05206f5d599adca5a6732ff01e777",
+      "sha256": "d729e8145894b8c8068cd60615108730abb4f89d2bcd0ed2af29475f0797c63a",
+      "bytes": 48996
+    }
+  ],
+  "ci_check_runs": 0,
+  "scope": "Read-only review; owner-declared runtime source corroborated by identical source/test trees and existing integrated evidence, not a new container-image attestation"
+}

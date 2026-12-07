@@ -1,0 +1,74 @@
+{
+  "08670bb74a46": {
+    "container_id": "08670bb74a4633b2a51eb758c30f32a3e6755914c4aaf555013d182682943854",
+    "image": "mysql:8.4",
+    "image_id": "sha256:0977972cb2d5dd2bb989213b9973a612df98d3d018c0473314475d69e9a3241f",
+    "container_name": "/compassionate_swirles",
+    "created": "2026-12-06T08:23:41.507920419Z",
+    "observed_utc": "2026-12-06T08:23:53.682122+00:00",
+    "sql": "SELECT VERSION(),@@transaction_isolation,@@default_storage_engine,@@session.time_zone",
+    "sql_exit": 0,
+    "sql_stdout": "8.4.13\tREPEATABLE-READ\tInnoDB\tSYSTEM\n",
+    "sql_stderr": ""
+  },
+  "a56e05f2aa2b": {
+    "container_id": "a56e05f2aa2b3e39cfd75536b270f848b99a907c910dda184bdd84f994dfb167",
+    "image": "mysql:8.4",
+    "image_id": "sha256:0977972cb2d5dd2bb989213b9973a612df98d3d018c0473314475d69e9a3241f",
+    "container_name": "/suspicious_snyder",
+    "created": "2026-12-06T08:24:12.636260039Z",
+    "observed_utc": "2026-12-06T08:24:24.091446+00:00",
+    "sql": "SELECT VERSION(),@@transaction_isolation,@@default_storage_engine,@@session.time_zone",
+    "sql_exit": 0,
+    "sql_stdout": "8.4.13\tREPEATABLE-READ\tInnoDB\tSYSTEM\n",
+    "sql_stderr": ""
+  },
+  "8b08e839b3a5": {
+    "container_id": "8b08e839b3a5669e1399fb1758c6d20358341015a0ed6cd04e597459f6964518",
+    "image": "mysql:8.4",
+    "image_id": "sha256:0977972cb2d5dd2bb989213b9973a612df98d3d018c0473314475d69e9a3241f",
+    "container_name": "/sharp_almeida",
+    "created": "2026-12-06T08:24:28.54236584Z",
+    "observed_utc": "2026-12-06T08:24:40.114975+00:00",
+    "sql": "SELECT VERSION(),@@transaction_isolation,@@default_storage_engine,@@session.time_zone",
+    "sql_exit": 0,
+    "sql_stdout": "8.4.13\tREPEATABLE-READ\tInnoDB\tSYSTEM\n",
+    "sql_stderr": ""
+  },
+  "64cedbe2a8a4": {
+    "container_id": "64cedbe2a8a48da2633b1fcfa4a03f073f8b35e59c755348c2bca4a38dd67a4a",
+    "image": "mysql:8.4",
+    "image_id": "sha256:0977972cb2d5dd2bb989213b9973a612df98d3d018c0473314475d69e9a3241f",
+    "container_name": "/distracted_neumann",
+    "created": "2026-12-06T08:24:45.143058685Z",
+    "observed_utc": "2026-12-06T08:24:54.946277+00:00",
+    "sql": "SELECT VERSION(),@@transaction_isolation,@@default_storage_engine,@@session.time_zone",
+    "sql_exit": 0,
+    "sql_stdout": "8.4.13\tREPEATABLE-READ\tInnoDB\tSYSTEM\n",
+    "sql_stderr": ""
+  },
+  "d42becd31aa1": {
+    "container_id": "d42becd31aa1e5f8690bf8ca12af9c992940710c903aab9f57b4690b51cc06d3",
+    "image": "mysql:8.4",
+    "image_id": "sha256:0977972cb2d5dd2bb989213b9973a612df98d3d018c0473314475d69e9a3241f",
+    "container_name": "/unruffled_visvesvaraya",
+    "created": "2026-12-06T08:25:09.184294504Z",
+    "observed_utc": "2026-12-06T08:25:21.357282+00:00",
+    "sql": "SELECT VERSION(),@@transaction_isolation,@@default_storage_engine,@@session.time_zone",
+    "sql_exit": 0,
+    "sql_stdout": "8.4.13\tREPEATABLE-READ\tInnoDB\tSYSTEM\n",
+    "sql_stderr": ""
+  },
+  "8d038f83d0d8": {
+    "container_id": "8d038f83d0d851296c4dfb679773c8a151f457056985ed37a72becebe13e7ce5",
+    "image": "mysql:8.4",
+    "image_id": "sha256:0977972cb2d5dd2bb989213b9973a612df98d3d018c0473314475d69e9a3241f",
+    "container_name": "/lucid_rubin",
+    "created": "2026-12-06T08:25:25.082434791Z",
+    "observed_utc": "2026-12-06T08:25:37.540053+00:00",
+    "sql": "SELECT VERSION(),@@transaction_isolation,@@default_storage_engine,@@session.time_zone",
+    "sql_exit": 0,
+    "sql_stdout": "8.4.13\tREPEATABLE-READ\tInnoDB\tSYSTEM\n",
+    "sql_stderr": ""
+  }
+}

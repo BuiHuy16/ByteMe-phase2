@@ -1,3 +1,52 @@
+> **Actual G5 execution 2026-12-06T08:29:30.110918+00:00 — current record:** [Run g5-20261206T082051Z-6df3d9](../Evidence/g5-20261206T082051Z-6df3d9/EXECUTION_RESULT.md) on clean integrated `2e1d54b1daedc2babb0fef9b64d557f4df8852cb`: G5-01 **275/275 PASS**, G5-03 **45/45 eligible C1 PASS** plus C2/C4/rollback/NOWAIT PASS; G5-06 **NO_FIX_NEEDED for tested scope**. All three **REVIEW_READY / HUY_REVIEW_PENDING**. Preflight **GO** using task-local JDK21 and authorized Docker access. This actual record supersedes earlier NOT_RUN/NO_GO statements below for these three tasks only. No source/test fix, official acceptance, tracker DONE, freeze or benchmark. Huy's independent G5-02/04/05 remain pending. [Raw evidence and checksums](../Evidence/g5-20261206T082051Z-6df3d9/SHA256SUMS), [RTM26](../Evidence/g5-20261206T082051Z-6df3d9/analysis/rtm-results.json).
+
+# G5 readiness, acceptance and freeze boundary
+
+06/12/2026 · **Current verdict: NO_GO for official execution on active environment**. Four-ADR integration gate is met; environment/evidence preflight remains open. Hoàng owns G5-01/03/06; Huy reviews. Huy owns G5-07; Hoàng reviews freeze. No official G5 results or freeze recorded here.
+
+## Entry checklist with evidence
+
+| Gate | Current evidence / status | Required next action |
+|---|---|---|
+| A+B+C+D integrated | VERIFIED: remote main2e1d54b, four merge ancestry exits0 | Revalidate live main/ancestors at run start |
+| G4-D review/merge | VERIFIED: PR9 merged213db40; latest tracker records Huy's actual decision basis (API reviews empty) | Do not request already recorded G4 approval again |
+| G4 tasks/milestones | Remote tracker32/32 G4 tasks and M2/M3/M3-C/M3-D DONE | Use current remote authority; root tracker is stale |
+| Execution source | Root553e9fc dirty; clean publish worktree exists but is preserved | Obtain fresh isolated clean execution checkout; record exact current main/tree/test/config |
+| Java | Default17 unsuitable; existing explicit Temurin21.0.12.1 binary verified | Select JDK21 per invocation and capture wrapper runtime |
+| Maven | Wrapper3.3.4/Maven3.9.11 specified, no application tests invoked | Resolve effective POM/dependency tree and wrapper version |
+| Docker/MySQL | BLOCKED in active sandbox: socket permission denied; current daemon/image/runtime DB identity unverified | Authorized Docker access, disposable container, image digest/server/isolation check |
+| Resources/ports/isolation | CPU/RAM/disk observed; swap full, no live isolated DB preflight | Recheck capacity/ports and prohibit shared DB; quiescent workers/owned cleanup |
+| Inventory | Static21 classes/140 methods/275 predicted invocations, ten parameterized methods and45 repetitions | Reconcile fresh XML, no unauthorized skip or naming/profile omission |
+| Harness | Existing deterministic real MySQL observer/latches/connection/events available | Audit fresh per-round overlap and JSON↔XML mapping; no production hooks |
+| Invariants/NOWAIT | Approved ADR001 fixtures/semantics; latest OD01<1000ms/>3000ms and OD02 staged scope accepted | Preserve raw legacy labels; interpret via sidecar and approved decision ref |
+| Evidence | Directory/schema/commands/manifests/templates ready; original404/404 hash match | Create unique run package, do not rewrite raw historical results |
+| Defect ownership | Existing A/D Hoàng, B/C Huy boundaries recorded | Coordinate actual owner for each finding |
+| Reviewer | Huy designated; current review availability NOT_CONFIRMED | Arrange handoff/review window, no fabricated availability/signature |
+| Huy's potential prior G5 work | Remote branch test/huy-g5 observed, not main acceptance | Reconcile any supplied run package before duplicating execution |
+
+GO_FOR_G5_EXECUTION means all mandatory entry checks verified on the actual selected environment/source; it does not mean G5 PASS. CONDITIONAL_GO may be used for preparation when only explicitly listed nonblocking logistics remain (for example reviewer calendar confirmation while checks can run); unresolved source, required runtime or unsafe DB never qualifies. NO_GO applies now because default toolchain/runtime/source checkout preflight is incomplete and Docker denied. Replacing environment/selecting JDK and rechecking can remove these blockers without repeating completed G4 work.
+
+## Acceptance checklist — all PENDING_EXECUTION
+
+- [ ] G5-01: current integrated source, full expected inventory, architecture and authorization boundary gates pass; classified failures; exit/XML/raw evidence complete; no rerun-until-green.
+- [ ] G5-03: ≥45 eligible overlapping C1;0 oversell/lost update/targeted unexpected5xx; required C2/C4/order transitions, rollback/NOWAIT and fresh DB states correct; all attempts/raw evidence retained.
+- [ ] G5-06: rolling reproducer/fix/retest for each verified blocker or evidence-backed NO_FIX_NEEDED; no unresolved P0 and no mandatory acceptance failure left unaddressed.
+- [ ] G5-02 Huy:18/18 black-box/public/roles/error/Auth/fail-closed behavior and cleanup verified.
+- [ ] G5-04 Huy: query/pagination/filter/order/ownership, captured SELECT≤4 verified.
+- [ ] G5-05 Huy: Docker build/start/readiness/API/security/OpenAPI conflict/cleanup, no config/secret drift, after G5-01 and02.
+- [ ] Source changes/fixes supersede affected earlier reports; final acceptance binds applicable current source/test/config evidence; all original failures remain.
+- [ ] Huy reviews Hoàng's exact execution package and records real disposition; Hoàng reviews Huy-owned gates.
+
+## G5-07 handoff only — not performed here
+
+All G5-01…06 pass, no unresolved P0, required human review, full application SHA/JAR checksum/build provenance/config/schema/workload locks and raw evidence manifest are prerequisites. Huy prepares actual freeze manifest, Hoàng reviews, M4 approved through official workflow. A template, CI green or calendar date04/12 does not freeze source. Do not build/hash a stale JAR and call it frozen. Subsequent application changes need new SHA/JAR, affected regression and reviewed refreeze; benchmark evidence cannot pool treatment identities.
+
+FAIL mandatory assertion → FAILED; missing runtime/prerequisite → BLOCKED; unverifiable proof → INCONCLUSIVE. These evidence verdicts do not overwrite official tracker vocabulary/status during documentation.
+
+
+<details>
+<summary>Historical documentation before 06/12/2026 — superseded current-state claims</summary>
+
 # Reviewed freeze readiness và manifest contract
 
 **Cập nhật hiện hành:** 2026-12-02T10:59:38.480275+00:00 · main `553e9fc35c6509f7980d8749931a00402bbc375b`.
@@ -96,5 +145,7 @@ Bất kỳ P0, missing runtime gate, evidence khác SHA, unreviewed change hoặ
 OD08 giữ approved all G5gates/four merges/no P0/fullappSHA/JARchecksum. Template/baselinePF14/capabilityPF20/branchC39 pass đều **không** đủ freeze. Huy owner,Hoàng review;currentreadinessBLOCKED. Need reviewer-approved A-03 budget+appproof,deterministicC1evidence≥45 eligible,BCintegrationfix/gates,D18/probe/contextgates và Docker/API/cleanup.
 
 Nếu nguồnJDKpreflight21.0.12.1 khác benchmarklock21.0.13,không dùng preflighttoolchain làm AFTERcompatibletreatmentmanifest. Huybuildlockedbundle sau freeze,verifyexacttoolchain/hardware/comparator;no officialAFTER ở hardening. Stop on missingproof/mixedSHA/JAR/unknownskips,không tựđổiacceptance theo hạn04/12.
+
+</details>
 
 </details>

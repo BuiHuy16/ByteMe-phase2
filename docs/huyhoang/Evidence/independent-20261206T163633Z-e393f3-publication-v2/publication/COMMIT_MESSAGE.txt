@@ -1,0 +1,9 @@
+docs(verification): prepare integrated G5 reviewer handoff [G5-01]
+
+Include G5-03 campaign and G5-06 NO_FIX_NEEDED on integrated source2e1d54b.
+Record G5-02/G5-04 technical recommendations, human decisions pending.
+Update G7-01/G7-08 permitted pre-drafts, not final acceptance.
+Preserve sealed evidence and restore three original missing console logs.
+No production/test/config changes, test rerun, freeze or benchmark.
+
+Publication revision v2 preserves the original preparation manifest and explicitly avoids Git text=auto normalization of the one recorded retrieval artifact. No raw result, attributes policy or application source changed.

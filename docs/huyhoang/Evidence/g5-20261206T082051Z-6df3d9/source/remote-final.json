@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-06T08:30:23.566659+00:00",
+  "argv": [
+    "git",
+    "ls-remote",
+    "origin",
+    "refs/heads/main"
+  ],
+  "stdout": "2e1d54b1daedc2babb0fef9b64d557f4df8852cb\trefs/heads/main\n",
+  "exit_code": 0,
+  "still_tested_source": true
+}

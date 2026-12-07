@@ -1,0 +1,20 @@
+{
+  "verified_at_utc": "2026-12-07T13:28:10.593917+00:00",
+  "published_commit": "c75371012edc51282ef03512fb2184808457b497",
+  "remote_branch": "docs/hoang-verification-handoff",
+  "pr_url": "https://github.com/BuiHuy16/ByteMe-phase2/pull/11",
+  "inventory_count": 413,
+  "delta_from_v2": 7,
+  "all_remote_blobs_equal_authorized_payload": true,
+  "manifests_verified": {
+    "g5-20261206T082051Z-6df3d9": 337,
+    "cp2-20261202T132446Z": 23,
+    "cp45-20261202T145015Z": 404,
+    "independent-20261206T163633Z-e393f3": 28,
+    "independent-20261206T163633Z-e393f3-publication-v2": 7,
+    "closure-20261207-approvals": 5
+  },
+  "source_test_pom_attributes_CI_unchanged": true,
+  "remote_retrieval": "Independent fresh bare clone from GitHub; raw git cat-file, no contents API text conversion",
+  "no_merge": true
+}
