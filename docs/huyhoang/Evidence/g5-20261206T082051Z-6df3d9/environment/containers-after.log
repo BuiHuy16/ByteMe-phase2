@@ -1,0 +1,12 @@
+d721372e3152 testcontainers/ryuk:0.12.0 0.0.0.0:32808->8080/tcp, [::]:32808->8080/tcp
+38414a3f2612 postgres:15-alpine 0.0.0.0:5434->5432/tcp, [::]:5434->5432/tcp
+851d4e45994b redis:7-alpine 0.0.0.0:6380->6379/tcp, [::]:6380->6379/tcp
+6c106e1a4228 postgres:16 0.0.0.0:5433->5432/tcp, [::]:5433->5432/tcp
+2710680e2dc5 security-patterns-gateway-dashboard-bff 
+550f9eeef88f security-patterns-gateway-order-service 0.0.0.0:3002->3000/tcp, [::]:3002->3000/tcp
+5edfad5c5795 security-patterns-gateway-user-service 0.0.0.0:3001->3000/tcp, [::]:3001->3000/tcp
+16f1b653baa4 owasp/modsecurity-crs:4.25.1-nginx-202609180209 0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+9d7b47233734 bkimminich/juice-shop:v17.1.1 0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp
+03e6a1658dc4 nginx:1.28.0-alpine3.21-slim 80/tcp, 0.0.0.0:8081->8080/tcp, [::]:8081->8080/tcp
+ad237514a632 bitnamilegacy/minio:2025.7.23-debian-12-r5 0.0.0.0:9000-9001->9000-9001/tcp, [::]:9000-9001->9000-9001/tcp
+5286b35f711c postgres:17 

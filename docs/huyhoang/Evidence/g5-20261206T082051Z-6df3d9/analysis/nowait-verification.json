@@ -1,0 +1,65 @@
+{
+  "cases": [
+    {
+      "kind": "CART",
+      "raw_ref": "raw/CART-3441f127-8721-4457-bf7e-d5411f174d23.json",
+      "elapsed_ms": 4.190973,
+      "holder_ms": 3200.632819,
+      "checks": {
+        "under_1000ms": true,
+        "holder_over_3000ms": true,
+        "distinct_connections": true,
+        "http409": true,
+        "code": true,
+        "no_store": true,
+        "sql_nowait": true,
+        "vendor3572_cause": true,
+        "source": true
+      },
+      "result": "PASS",
+      "approved_decision_ref": "source/input-hashes.json -> docs/huyhoang/06_OPEN_DECISION_REGISTER.md at tested source",
+      "proof_scope": "real ORM/repositories -> transactional test adapter/GlobalErrors; production-route six cases complement; XML asserts holder still active, marker rollback/no Retry-After/no vendor leakage/lock reuse"
+    },
+    {
+      "kind": "FOOD",
+      "raw_ref": "raw/FOOD-5db392aa-061e-4060-8117-7c5df4d95789.json",
+      "elapsed_ms": 3.515596,
+      "holder_ms": 3200.164055,
+      "checks": {
+        "under_1000ms": true,
+        "holder_over_3000ms": true,
+        "distinct_connections": true,
+        "http409": true,
+        "code": true,
+        "no_store": true,
+        "sql_nowait": true,
+        "vendor3572_cause": true,
+        "source": true
+      },
+      "result": "PASS",
+      "approved_decision_ref": "source/input-hashes.json -> docs/huyhoang/06_OPEN_DECISION_REGISTER.md at tested source",
+      "proof_scope": "real ORM/repositories -> transactional test adapter/GlobalErrors; production-route six cases complement; XML asserts holder still active, marker rollback/no Retry-After/no vendor leakage/lock reuse"
+    },
+    {
+      "kind": "ORDER",
+      "raw_ref": "raw/ORDER-481d6e54-2b24-44a4-b753-4d7165d55044.json",
+      "elapsed_ms": 3.015754,
+      "holder_ms": 3200.203819,
+      "checks": {
+        "under_1000ms": true,
+        "holder_over_3000ms": true,
+        "distinct_connections": true,
+        "http409": true,
+        "code": true,
+        "no_store": true,
+        "sql_nowait": true,
+        "vendor3572_cause": true,
+        "source": true
+      },
+      "result": "PASS",
+      "approved_decision_ref": "source/input-hashes.json -> docs/huyhoang/06_OPEN_DECISION_REGISTER.md at tested source",
+      "proof_scope": "real ORM/repositories -> transactional test adapter/GlobalErrors; production-route six cases complement; XML asserts holder still active, marker rollback/no Retry-After/no vendor leakage/lock reuse"
+    }
+  ],
+  "result": "PASS"
+}

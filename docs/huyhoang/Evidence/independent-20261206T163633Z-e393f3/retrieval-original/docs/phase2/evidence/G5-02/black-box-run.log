@@ -1,0 +1,273 @@
+﻿PASS Infrastructure / Backend health
+PASS Infrastructure / Swagger
+PASS Infrastructure / OpenAPI
+PASS Auth / Register a
+PASS Auth / Registration creates CUSTOMER/ACTIVE
+PASS Auth / Register b
+PASS Auth / Registration creates CUSTOMER/ACTIVE
+PASS Auth / Register employee
+PASS Auth / Registration creates CUSTOMER/ACTIVE
+PASS Auth / Register admin
+PASS Auth / Registration creates CUSTOMER/ACTIVE
+PASS Auth / Register inactive
+PASS Auth / Registration creates CUSTOMER/ACTIVE
+PASS Auth / Register quota
+PASS Auth / Registration creates CUSTOMER/ACTIVE
+PASS Auth / Duplicate email
+PASS Auth / Duplicate phone
+PASS Auth / Invalid email
+PASS Auth / Invalid phone
+PASS Auth / Password mismatch
+PASS Auth / Short password
+PASS Auth / Role escalation in registration
+PASS Auth / Login a
+PASS Auth / Token response disables caching
+PASS Auth / Login b
+PASS Auth / Token response disables caching
+PASS Auth / Login employee
+PASS Auth / Token response disables caching
+PASS Auth / Login admin
+PASS Auth / Token response disables caching
+PASS Auth / Wrong password
+PASS Auth / Inactive account
+PASS Auth / Unknown account
+PASS Auth / Malformed auth JSON
+PASS Auth / Auth rejects unknown fields
+PASS Food / Create primary
+PASS Food / Create secondary
+PASS Food / Create inactive
+PASS Food / Create permission
+PASS Food / Create other category
+PASS Food / Public active menu
+PASS Food / Menu excludes inactive food
+PASS Food / Public detail
+PASS Food / Inactive detail
+PASS Food / Missing food
+PASS Food / Invalid food ID
+PASS Food / Missing category
+PASS Food / Search by name
+PASS Food / Search finds fixture
+PASS Food / Search without category
+PASS Food / Search returns all matching active foods in ID order
+PASS Food / Search with category
+PASS Food / Search applies category filter and returns an unpaginated array
+PASS Food / Search without matches
+PASS Food / Search without matches returns an empty array
+PASS Food / Blank search
+PASS Food / Long search
+PASS Food / Food write without JWT POST
+PASS Food / Food write without JWT PUT
+PASS Food / Food write without JWT DELETE
+PASS Food / Non-admin Food write a POST
+PASS Food / Non-admin Food write a PUT
+PASS Food / Non-admin Food write a DELETE
+PASS Food / Non-admin Food write employee POST
+PASS Food / Non-admin Food write employee PUT
+PASS Food / Non-admin Food write employee DELETE
+PASS Food / Duplicate name same category
+PASS Food / Duplicate name different category
+PASS Food / Duplicate trimmed name
+PASS Food / Zero price
+PASS Food / Negative stock
+PASS Food / Fractional stock
+PASS Food / Blank name
+PASS Food / Name exceeds column limit
+PASS Food / Unknown status
+PASS Food / Price between zero and one
+PASS Food / Admin updates food
+PASS Food / Update without optional stock
+PASS Food / Omitted stock preserves current stock
+PASS Food / Restore isolated food fixture stock
+PASS Cart / Cart requires JWT
+PASS Cart / Invalid JWT
+PASS Cart / employee cannot access cart
+PASS Cart / admin cannot access cart
+PASS Cart / Cart without saved cart
+PASS Cart / Missing cart reads as empty
+PASS Cart / Reading cart does not create one
+PASS Cart / Checkout without saved cart
+PASS Cart / Reject invalid cart line {"foodId": 1, "quantity": 0}
+PASS Cart / Reject invalid cart line {"foodId": 1, "quantity": -1}
+PASS Cart / Reject invalid cart line {"foodId": 0, "quantity": 1}
+PASS Cart / Reject invalid cart line {"foodId": 1}
+PASS Cart / Reject invalid cart line {"foodId": 1, "quantity": 1.5}
+PASS Cart / Add 1 item(s) to a cart
+PASS Cart / Add 1 item(s) to a cart
+PASS Cart / Add 2 item(s) to a cart
+PASS Cart / Add 1 item(s) to a cart
+PASS Cart / Repeated addition merges quantity
+PASS Cart / Add 1 item(s) to b cart
+PASS Cart / X-User-Id cannot spoof owner
+PASS Cart / Cart belongs to JWT subject
+PASS Cart / Other owner cannot modify item PUT
+PASS Cart / Other owner cannot modify item DELETE
+PASS Cart / Set quantity
+PASS Cart / PUT replaces quantity
+PASS Cart / Reject zero update
+PASS Cart / Missing cart item
+PASS Order / employee cannot create order
+PASS Order / admin cannot create order
+PASS Order / Missing serving information
+PASS Order / DINE_IN without table
+PASS Order / DINE_IN cannot use COD
+PASS Order / DELIVERY cannot use CASH
+PASS Order / DELIVERY cannot include table
+PASS Order / Unknown status enum
+PASS Order / Create DINE_IN order
+PASS Order / Location points at created order
+PASS Order / Client cannot override order owner
+PASS Order / Client cannot override cart items
+PASS Order / Server computes total
+PASS Order / Checkout decreases stock
+PASS Order / Cart after checkout
+PASS Order / Checkout clears cart
+PASS Order / Empty cart prevents another order
+PASS Order / Owner reads order
+PASS Order / Other owner blocked GET
+PASS Order / Other owner blocked DELETE
+PASS Order / Admin cannot read orders
+PASS Order / Customer cannot confirm
+PASS Order / Customer cannot update status
+PASS Order / Reject invalid order filter page=-1
+PASS Order / Reject invalid order filter size=0
+PASS Order / Reject invalid order filter size=101
+PASS Order / Reject invalid order filter status=UNKNOWN
+PASS Order / Reject invalid order filter orderType=0
+PASS Order / Unknown order
+PASS Order / Customer order page
+PASS Order / List scoped to owner
+PASS Order / Employee default order page
+PASS Order / Employee defaults to active statuses
+PASS Order / Change menu price after checkout
+PASS Order / Read historical snapshot
+PASS Order / Order price remains unchanged
+PASS Order / Cancel pending order
+PASS Order / Cancellation restores stock
+PASS Order / Repeated cancellation rejected
+PASS Order / Cancellation cannot restore twice
+PASS Order / Add 1 item(s) to a cart
+PASS Order / Create DINE_IN order
+PASS Order / Location points at created order
+PASS Order / Reject skipped PENDING transition
+PASS Order / Employee confirms
+PASS Order / Confirmation records actor/time
+PASS Order / Customer cannot cancel confirmed order
+PASS Order / Employee starts processing
+PASS Order / Dine-in cannot enter SHIPPING
+PASS Order / Employee completes DINE_IN
+PASS Order / Completion has timestamp
+PASS Order / Terminal status cannot change
+PASS Order / Add 1 item(s) to a cart
+PASS Order / Create DELIVERY order
+PASS Order / Location points at created order
+PASS Order / Reject skipped PENDING transition
+PASS Order / Employee confirms
+PASS Order / Confirmation records actor/time
+PASS Order / Customer cannot cancel confirmed order
+PASS Order / Employee starts processing
+PASS Order / Delivery cannot skip SHIPPING
+PASS Order / Delivery ships
+PASS Order / Employee completes DELIVERY
+PASS Order / Completion has timestamp
+PASS Order / Terminal status cannot change
+PASS Checkout failures / Clear fixture cart
+PASS Checkout failures / Add 21 item(s) to a cart
+PASS Checkout failures / Insufficient stock
+PASS Checkout failures / Stock error names the food
+PASS Checkout failures / Failed checkout leaves stock
+PASS Checkout failures / Failed checkout creates no order
+PASS Checkout failures / Cart retained after failed checkout
+PASS Checkout failures / Failed checkout retains quantity
+PASS Checkout failures / Stop selling cart food
+PASS Checkout failures / Inactive food blocks checkout
+PASS Checkout failures / Unavailable error names the food
+PASS Checkout failures / Clear fixture cart
+PASS Auth rate limit / Email login limit attempt 1
+PASS Auth rate limit / Email login limit attempt 2
+PASS Auth rate limit / Email login limit attempt 3
+PASS Auth rate limit / Email login limit attempt 4
+PASS Auth rate limit / Email login limit attempt 5
+PASS Auth rate limit / Email login limit attempt 6
+PASS Auth rate limit / Email login limit attempt 7
+PASS Auth rate limit / Email login limit attempt 8
+PASS Auth rate limit / Email login limit attempt 9
+PASS Auth rate limit / Email login limit attempt 10
+PASS Auth rate limit / Email login limit attempt 11
+PASS G5-02 role matrix / UC01 anonymous
+PASS G5-02 role matrix / UC01 customer
+PASS G5-02 role matrix / UC01 employee
+PASS G5-02 role matrix / UC01 admin
+PASS G5-02 role matrix / UC02 anonymous
+PASS G5-02 role matrix / UC02 customer
+PASS G5-02 role matrix / UC02 employee
+PASS G5-02 role matrix / UC02 admin
+PASS G5-02 role matrix / UC03 anonymous
+PASS G5-02 role matrix / UC03 customer
+PASS G5-02 role matrix / UC03 employee
+PASS G5-02 role matrix / UC03 admin
+PASS G5-02 role matrix / UC04 anonymous
+PASS G5-02 role matrix / UC04 customer
+PASS G5-02 role matrix / UC04 employee
+PASS G5-02 role matrix / UC04 admin
+PASS G5-02 role matrix / UC05 anonymous
+PASS G5-02 role matrix / UC05 customer
+PASS G5-02 role matrix / UC05 employee
+PASS G5-02 role matrix / UC05 admin
+PASS G5-02 role matrix / UC06 anonymous
+PASS G5-02 role matrix / UC06 customer
+PASS G5-02 role matrix / UC06 employee
+PASS G5-02 role matrix / UC06 admin
+PASS G5-02 role matrix / UC07 anonymous
+PASS G5-02 role matrix / UC07 customer
+PASS G5-02 role matrix / UC07 employee
+PASS G5-02 role matrix / UC07 admin
+PASS G5-02 role matrix / UC08 anonymous
+PASS G5-02 role matrix / UC08 customer
+PASS G5-02 role matrix / UC08 employee
+PASS G5-02 role matrix / UC08 admin
+PASS G5-02 role matrix / UC09 anonymous
+PASS G5-02 role matrix / UC09 customer
+PASS G5-02 role matrix / UC09 employee
+PASS G5-02 role matrix / UC09 admin
+PASS G5-02 role matrix / UC10 anonymous
+PASS G5-02 role matrix / UC10 customer
+PASS G5-02 role matrix / UC10 employee
+PASS G5-02 role matrix / UC10 admin
+PASS G5-02 role matrix / UC11 anonymous
+PASS G5-02 role matrix / UC11 customer
+PASS G5-02 role matrix / UC11 employee
+PASS G5-02 role matrix / UC11 admin
+PASS G5-02 role matrix / UC12 anonymous
+PASS G5-02 role matrix / UC12 customer
+PASS G5-02 role matrix / UC12 employee
+PASS G5-02 role matrix / UC12 admin
+PASS G5-02 role matrix / UC13 anonymous
+PASS G5-02 role matrix / UC13 customer
+PASS G5-02 role matrix / UC13 employee
+PASS G5-02 role matrix / UC13 admin
+PASS G5-02 role matrix / UC14 anonymous
+PASS G5-02 role matrix / UC14 customer
+PASS G5-02 role matrix / UC14 employee
+PASS G5-02 role matrix / UC14 admin
+PASS G5-02 role matrix / UC15 anonymous
+PASS G5-02 role matrix / UC15 customer
+PASS G5-02 role matrix / UC15 employee
+PASS G5-02 role matrix / UC15 admin
+PASS G5-02 role matrix / UC16 anonymous
+PASS G5-02 role matrix / UC16 customer
+PASS G5-02 role matrix / UC16 employee
+PASS G5-02 role matrix / UC16 admin
+PASS G5-02 role matrix / UC17 anonymous
+PASS G5-02 role matrix / UC17 customer
+PASS G5-02 role matrix / UC17 employee
+PASS G5-02 role matrix / UC17 admin
+PASS G5-02 role matrix / UC18 anonymous
+PASS G5-02 role matrix / UC18 customer
+PASS G5-02 role matrix / UC18 employee
+PASS G5-02 role matrix / UC18 admin
+PASS G5-02 role matrix / UNLISTED anonymous
+PASS G5-02 role matrix / UNLISTED customer
+PASS G5-02 role matrix / UNLISTED employee
+PASS G5-02 role matrix / UNLISTED admin
+PASS Cleanup / Fixture cleanup restores row counts and total stock
+RESULT: 272 passed, 0 failed; cleanup=True; fatal=None

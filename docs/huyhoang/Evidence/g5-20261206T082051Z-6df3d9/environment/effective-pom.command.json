@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "./mvnw",
+    "--batch-mode",
+    "--no-transfer-progress",
+    "help:effective-pom",
+    "-Doutput=/home/hoang/ByteMe-phase2/docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/environment/effective-pom.xml"
+  ],
+  "cwd": "/tmp/g5-20261206T082051Z-6df3d9-source",
+  "start_utc": "2026-12-06T08:21:57.136048+00:00",
+  "end_utc": "2026-12-06T08:22:03.465963+00:00",
+  "exit_code": 0
+}

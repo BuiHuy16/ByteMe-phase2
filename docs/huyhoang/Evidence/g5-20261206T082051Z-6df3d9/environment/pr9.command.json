@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "gh",
+    "pr",
+    "view",
+    "9",
+    "--json",
+    "number,url,headRefOid,mergeCommit,mergedAt,reviews"
+  ],
+  "cwd": "/tmp/g5-20261206T082051Z-6df3d9-source",
+  "start_utc": "2026-12-06T08:21:55.443059+00:00",
+  "end_utc": "2026-12-06T08:21:56.423462+00:00",
+  "exit_code": 0
+}

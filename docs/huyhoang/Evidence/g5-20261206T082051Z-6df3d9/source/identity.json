@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/BuiHuy16/ByteMe-phase2.git",
+  "branch": "DETACHED",
+  "commit": "2e1d54b1daedc2babb0fef9b64d557f4df8852cb",
+  "tree": "c33a9504268817c0a98f2fae94a77cd876bdc236",
+  "main_tree": "2f000eb414c4c45ebfb005a3cccbec3402535811",
+  "test_tree": "167368709a9d6fe477ff49284044a46ac8fc46b6",
+  "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

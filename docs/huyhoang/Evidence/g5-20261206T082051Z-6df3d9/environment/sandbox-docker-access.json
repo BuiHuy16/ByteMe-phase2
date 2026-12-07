@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "docker",
+    "version"
+  ],
+  "execution_context": "workspace sandbox",
+  "utc": "2026-12-06T08:27:51.236616+00:00",
+  "exit_code": 1,
+  "comparison": "environment/docker.log from authorized elevated preflight succeeded; no chmod/group/system change"
+}

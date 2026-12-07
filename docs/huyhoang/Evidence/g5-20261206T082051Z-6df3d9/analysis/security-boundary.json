@@ -1,0 +1,659 @@
+{
+  "source_sha": "2e1d54b1daedc2babb0fef9b64d557f4df8852cb",
+  "result": "PASS",
+  "role_matrix_cases": 72,
+  "context": [
+    "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/D-CONTEXT-ISOLATION.json"
+  ],
+  "rows": [
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC11-ADMIN-077eaff3-bbd0-4e03-a539-e97b8f6c3655.json",
+      "id": "UC11",
+      "caller": "ADMIN",
+      "expected": 403,
+      "actual": 403,
+      "controllerInvocations": 0
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC03-ANONYMOUS-d952ad4a-f1aa-484f-8fe0-e6cbd1192525.json",
+      "id": "UC03",
+      "caller": "ANONYMOUS",
+      "expected": 200,
+      "actual": 200,
+      "controllerInvocations": 1
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC03-CUSTOMER-d7a95833-2e2e-48bd-9d98-683406bad32f.json",
+      "id": "UC03",
+      "caller": "CUSTOMER",
+      "expected": 200,
+      "actual": 200,
+      "controllerInvocations": 1
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/D-INVALID-INVALID-7aa0aea1-d4ea-4bbe-9448-8620e873d49a.json",
+      "id": "D-INVALID",
+      "caller": "INVALID",
+      "expected": 401,
+      "actual": 401,
+      "controllerInvocations": 0
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC08-EMPLOYEE-b1705bf8-4ba7-4e97-9c15-1f05fb13b69f.json",
+      "id": "UC08",
+      "caller": "EMPLOYEE",
+      "expected": 403,
+      "actual": 403,
+      "controllerInvocations": 0
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC07-CUSTOMER-f5a5f0a6-2e8e-43e4-81f1-7758c3560745.json",
+      "id": "UC07",
+      "caller": "CUSTOMER",
+      "expected": 403,
+      "actual": 403,
+      "controllerInvocations": 0
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC12-EMPLOYEE-eb1fd723-f58b-4a6b-a7d0-cbc99a73abf3.json",
+      "id": "UC12",
+      "caller": "EMPLOYEE",
+      "expected": 403,
+      "actual": 403,
+      "controllerInvocations": 0
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC02-CUSTOMER-07b87619-ce7e-4688-b933-57f0021cc141.json",
+      "id": "UC02",
+      "caller": "CUSTOMER",
+      "expected": 200,
+      "actual": 200,
+      "controllerInvocations": 1
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC07-EMPLOYEE-36bd181f-282b-4f03-92f8-46318a9d29bb.json",
+      "id": "UC07",
+      "caller": "EMPLOYEE",
+      "expected": 403,
+      "actual": 403,
+      "controllerInvocations": 0
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC01-CUSTOMER-cd8c8fb6-ba08-4248-86f2-da8f781c9a62.json",
+      "id": "UC01",
+      "caller": "CUSTOMER",
+      "expected": 201,
+      "actual": 201,
+      "controllerInvocations": 1
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC03-ADMIN-48c6a27d-cd15-46bf-889e-d9f61351621d.json",
+      "id": "UC03",
+      "caller": "ADMIN",
+      "expected": 200,
+      "actual": 200,
+      "controllerInvocations": 1
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC14-ANONYMOUS-dff7b9ff-4e6b-469c-b8be-0b1c3f9ceda3.json",
+      "id": "UC14",
+      "caller": "ANONYMOUS",
+      "expected": 401,
+      "actual": 401,
+      "controllerInvocations": 0
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC12-ADMIN-3441ca4b-becd-4e50-9005-52ada8064cb3.json",
+      "id": "UC12",
+      "caller": "ADMIN",
+      "expected": 403,
+      "actual": 403,
+      "controllerInvocations": 0
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC10-ANONYMOUS-2074381d-06f4-4255-a2bc-7d0a801d3144.json",
+      "id": "UC10",
+      "caller": "ANONYMOUS",
+      "expected": 401,
+      "actual": 401,
+      "controllerInvocations": 0
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC05-ANONYMOUS-3b921121-5480-4d8c-bb33-d3a1e4568424.json",
+      "id": "UC05",
+      "caller": "ANONYMOUS",
+      "expected": 200,
+      "actual": 200,
+      "controllerInvocations": 1
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC05-ADMIN-7956d797-1696-4c8b-ba71-842bbc3fd7cb.json",
+      "id": "UC05",
+      "caller": "ADMIN",
+      "expected": 200,
+      "actual": 200,
+      "controllerInvocations": 1
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC10-EMPLOYEE-29a3b46e-a440-4b64-bfd5-6b2a95967038.json",
+      "id": "UC10",
+      "caller": "EMPLOYEE",
+      "expected": 403,
+      "actual": 403,
+      "controllerInvocations": 0
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC05-CUSTOMER-a4bb1cfa-ff1f-4f70-b3d7-f74b24612a1f.json",
+      "id": "UC05",
+      "caller": "CUSTOMER",
+      "expected": 200,
+      "actual": 200,
+      "controllerInvocations": 1
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC06-CUSTOMER-afa8f5b4-f172-4299-9cf2-f6edcbf72c8a.json",
+      "id": "UC06",
+      "caller": "CUSTOMER",
+      "expected": 403,
+      "actual": 403,
+      "controllerInvocations": 0
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC07-ANONYMOUS-b4d6e820-5818-47fa-9456-bbb9589b2f72.json",
+      "id": "UC07",
+      "caller": "ANONYMOUS",
+      "expected": 401,
+      "actual": 401,
+      "controllerInvocations": 0
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC07-ADMIN-bd050c2b-6ad4-4805-a050-d61430b8663c.json",
+      "id": "UC07",
+      "caller": "ADMIN",
+      "expected": 200,
+      "actual": 200,
+      "controllerInvocations": 1
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC16-ANONYMOUS-1c559bcf-2576-4801-8aac-a444f411df3f.json",
+      "id": "UC16",
+      "caller": "ANONYMOUS",
+      "expected": 401,
+      "actual": 401,
+      "controllerInvocations": 0
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC01-ANONYMOUS-23e8a2ca-375d-4217-b834-ca61d6df2ca2.json",
+      "id": "UC01",
+      "caller": "ANONYMOUS",
+      "expected": 201,
+      "actual": 201,
+      "controllerInvocations": 1
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/D-UNLISTED-EMPLOYEE-e92b5953-cf97-44c1-b21b-8649080b2d7e.json",
+      "id": "D-UNLISTED",
+      "caller": "EMPLOYEE",
+      "expected": 403,
+      "actual": 403,
+      "controllerInvocations": 0
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC08-ANONYMOUS-47e97128-5a5b-482d-beb4-f79c0d4d8228.json",
+      "id": "UC08",
+      "caller": "ANONYMOUS",
+      "expected": 401,
+      "actual": 401,
+      "controllerInvocations": 0
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC09-ADMIN-7ac6fc9b-e4a4-4c4e-b3c8-7dd4509340f7.json",
+      "id": "UC09",
+      "caller": "ADMIN",
+      "expected": 403,
+      "actual": 403,
+      "controllerInvocations": 0
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC02-EMPLOYEE-0f92608f-08ab-40c2-8905-73682f4c8c33.json",
+      "id": "UC02",
+      "caller": "EMPLOYEE",
+      "expected": 200,
+      "actual": 200,
+      "controllerInvocations": 1
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC18-ADMIN-fe3c0c42-4b09-4847-8bc3-6454cb455b1c.json",
+      "id": "UC18",
+      "caller": "ADMIN",
+      "expected": 403,
+      "actual": 403,
+      "controllerInvocations": 0
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC13-EMPLOYEE-89c2ce99-0a7f-4fe2-8927-74dfd294abeb.json",
+      "id": "UC13",
+      "caller": "EMPLOYEE",
+      "expected": 403,
+      "actual": 403,
+      "controllerInvocations": 0
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC01-EMPLOYEE-2455d3db-1040-4cca-a809-8953befcb36e.json",
+      "id": "UC01",
+      "caller": "EMPLOYEE",
+      "expected": 201,
+      "actual": 201,
+      "controllerInvocations": 1
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC10-ADMIN-2e75b567-0827-44c8-9bee-1adb4e5b5e00.json",
+      "id": "UC10",
+      "caller": "ADMIN",
+      "expected": 403,
+      "actual": 403,
+      "controllerInvocations": 0
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC06-ANONYMOUS-64f2c1be-864c-4fac-84e9-5ea5a3fef18a.json",
+      "id": "UC06",
+      "caller": "ANONYMOUS",
+      "expected": 401,
+      "actual": 401,
+      "controllerInvocations": 0
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC04-CUSTOMER-eadc2ecc-ea43-4ea8-923d-3d93b6921d56.json",
+      "id": "UC04",
+      "caller": "CUSTOMER",
+      "expected": 200,
+      "actual": 200,
+      "controllerInvocations": 1
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC12-ANONYMOUS-ba3f7782-4400-4fd1-b16e-7cdf29f0952a.json",
+      "id": "UC12",
+      "caller": "ANONYMOUS",
+      "expected": 401,
+      "actual": 401,
+      "controllerInvocations": 0
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC18-CUSTOMER-53880ab0-98ad-4f45-b151-e73d71cdf14c.json",
+      "id": "UC18",
+      "caller": "CUSTOMER",
+      "expected": 200,
+      "actual": 200,
+      "controllerInvocations": 1
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC17-CUSTOMER-ddc8a81b-4c88-4e00-82fb-cbf9bf57034e.json",
+      "id": "UC17",
+      "caller": "CUSTOMER",
+      "expected": 403,
+      "actual": 403,
+      "controllerInvocations": 0
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC13-ADMIN-3b88f6ec-410d-48a9-a4a1-10746936faa3.json",
+      "id": "UC13",
+      "caller": "ADMIN",
+      "expected": 403,
+      "actual": 403,
+      "controllerInvocations": 0
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC09-ANONYMOUS-f2749907-c63f-453d-922c-653c7530f3aa.json",
+      "id": "UC09",
+      "caller": "ANONYMOUS",
+      "expected": 401,
+      "actual": 401,
+      "controllerInvocations": 0
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC15-CUSTOMER-f00b4dfa-b00d-412c-bf37-60f845585802.json",
+      "id": "UC15",
+      "caller": "CUSTOMER",
+      "expected": 200,
+      "actual": 200,
+      "controllerInvocations": 1
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC12-CUSTOMER-b10841b5-31f3-4706-8415-727a65c502ab.json",
+      "id": "UC12",
+      "caller": "CUSTOMER",
+      "expected": 200,
+      "actual": 200,
+      "controllerInvocations": 1
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC15-EMPLOYEE-521fc61b-5294-4f0d-bc95-328613244013.json",
+      "id": "UC15",
+      "caller": "EMPLOYEE",
+      "expected": 403,
+      "actual": 403,
+      "controllerInvocations": 0
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC14-ADMIN-c2310880-7cda-42bc-9ac8-874911f81d8a.json",
+      "id": "UC14",
+      "caller": "ADMIN",
+      "expected": 403,
+      "actual": 403,
+      "controllerInvocations": 0
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC18-EMPLOYEE-0b268838-6911-485c-988a-fafb68352b2b.json",
+      "id": "UC18",
+      "caller": "EMPLOYEE",
+      "expected": 200,
+      "actual": 200,
+      "controllerInvocations": 1
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC16-ADMIN-7fa5ff76-0bbd-4098-acc3-ca4c29ad39c1.json",
+      "id": "UC16",
+      "caller": "ADMIN",
+      "expected": 403,
+      "actual": 403,
+      "controllerInvocations": 0
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC02-ANONYMOUS-50e9fed9-75ba-4794-85ea-a8b539eb70ed.json",
+      "id": "UC02",
+      "caller": "ANONYMOUS",
+      "expected": 200,
+      "actual": 200,
+      "controllerInvocations": 1
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/D-INVALID-INVALID-d354e27a-ca13-43b0-aaff-84abd4d0cf9a.json",
+      "id": "D-INVALID",
+      "caller": "INVALID",
+      "expected": 401,
+      "actual": 401,
+      "controllerInvocations": 0
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC14-EMPLOYEE-9c498f94-c5a4-4d59-8e42-f99c00458dc4.json",
+      "id": "UC14",
+      "caller": "EMPLOYEE",
+      "expected": 200,
+      "actual": 200,
+      "controllerInvocations": 1
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC10-CUSTOMER-f2760f61-cbbf-4e89-9fbf-9d5bac06ee11.json",
+      "id": "UC10",
+      "caller": "CUSTOMER",
+      "expected": 200,
+      "actual": 200,
+      "controllerInvocations": 1
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC04-EMPLOYEE-50aa134a-6c2b-42d1-9509-ef1641a7e283.json",
+      "id": "UC04",
+      "caller": "EMPLOYEE",
+      "expected": 200,
+      "actual": 200,
+      "controllerInvocations": 1
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/D-UNLISTED-ADMIN-c8390d29-de61-4a61-8f40-7955b3a3043a.json",
+      "id": "D-UNLISTED",
+      "caller": "ADMIN",
+      "expected": 403,
+      "actual": 403,
+      "controllerInvocations": 0
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC03-EMPLOYEE-0e7bedd1-e407-4ac3-83cb-e15d8ba53716.json",
+      "id": "UC03",
+      "caller": "EMPLOYEE",
+      "expected": 200,
+      "actual": 200,
+      "controllerInvocations": 1
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC04-ADMIN-d38883e1-d20d-4916-879d-d815f0384df1.json",
+      "id": "UC04",
+      "caller": "ADMIN",
+      "expected": 200,
+      "actual": 200,
+      "controllerInvocations": 1
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC14-CUSTOMER-6623340d-4c06-428c-a1a1-c8b306601e25.json",
+      "id": "UC14",
+      "caller": "CUSTOMER",
+      "expected": 200,
+      "actual": 200,
+      "controllerInvocations": 1
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC02-ADMIN-d8d7b3ab-5b38-4dee-9a88-b258934926ef.json",
+      "id": "UC02",
+      "caller": "ADMIN",
+      "expected": 200,
+      "actual": 200,
+      "controllerInvocations": 1
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC15-ADMIN-42bcc63a-1901-4ca0-85fd-72599788d0db.json",
+      "id": "UC15",
+      "caller": "ADMIN",
+      "expected": 403,
+      "actual": 403,
+      "controllerInvocations": 0
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC08-CUSTOMER-2388b116-5d70-4e4f-9049-cf561785373d.json",
+      "id": "UC08",
+      "caller": "CUSTOMER",
+      "expected": 403,
+      "actual": 403,
+      "controllerInvocations": 0
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC15-ANONYMOUS-b7159cc8-8a34-4f55-bd3b-17159efee43a.json",
+      "id": "UC15",
+      "caller": "ANONYMOUS",
+      "expected": 401,
+      "actual": 401,
+      "controllerInvocations": 0
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC17-ADMIN-decf3870-969e-403b-8c93-31dee7674955.json",
+      "id": "UC17",
+      "caller": "ADMIN",
+      "expected": 403,
+      "actual": 403,
+      "controllerInvocations": 0
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/D-INFRA-ANONYMOUS-03b7b171-91b8-488b-9b39-84334cc0b0c4.json",
+      "id": "D-INFRA",
+      "caller": "ANONYMOUS",
+      "expected": 200,
+      "actual": 200,
+      "controllerInvocations": 1
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/D-INVALID-INVALID-7ec296f2-0a42-4b4c-a68c-884d5b18769d.json",
+      "id": "D-INVALID",
+      "caller": "INVALID",
+      "expected": 401,
+      "actual": 401,
+      "controllerInvocations": 0
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC16-EMPLOYEE-eabe19fe-0ab9-4974-81a5-4a50e7502a50.json",
+      "id": "UC16",
+      "caller": "EMPLOYEE",
+      "expected": 200,
+      "actual": 200,
+      "controllerInvocations": 1
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC11-ANONYMOUS-1283ce7a-4bed-4c59-a137-d4b60a8c7e09.json",
+      "id": "UC11",
+      "caller": "ANONYMOUS",
+      "expected": 401,
+      "actual": 401,
+      "controllerInvocations": 0
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC11-CUSTOMER-123a0f9e-f2f2-4f52-8056-de8ee6c75ba0.json",
+      "id": "UC11",
+      "caller": "CUSTOMER",
+      "expected": 200,
+      "actual": 200,
+      "controllerInvocations": 1
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC09-EMPLOYEE-a60bee97-00a8-4140-99b4-1300f9918b8b.json",
+      "id": "UC09",
+      "caller": "EMPLOYEE",
+      "expected": 403,
+      "actual": 403,
+      "controllerInvocations": 0
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/D-UNLISTED-ANONYMOUS-5413b2a8-fad3-42e2-a01e-1f959ec04e07.json",
+      "id": "D-UNLISTED",
+      "caller": "ANONYMOUS",
+      "expected": 401,
+      "actual": 401,
+      "controllerInvocations": 0
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC06-ADMIN-a60804ab-d356-45ed-86af-424e4bee079f.json",
+      "id": "UC06",
+      "caller": "ADMIN",
+      "expected": 201,
+      "actual": 201,
+      "controllerInvocations": 1
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC06-EMPLOYEE-ca9ba05c-41d4-468c-8ac3-a10d6bd0aa33.json",
+      "id": "UC06",
+      "caller": "EMPLOYEE",
+      "expected": 403,
+      "actual": 403,
+      "controllerInvocations": 0
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC18-ANONYMOUS-52cfb736-9c53-4e1f-b87d-b4e5a6919c8b.json",
+      "id": "UC18",
+      "caller": "ANONYMOUS",
+      "expected": 401,
+      "actual": 401,
+      "controllerInvocations": 0
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC08-ADMIN-54010b8e-91b6-4859-a2d2-3ce519bbc0ba.json",
+      "id": "UC08",
+      "caller": "ADMIN",
+      "expected": 204,
+      "actual": 204,
+      "controllerInvocations": 1
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC13-CUSTOMER-c81846de-234b-46df-a591-b6528a84ef70.json",
+      "id": "UC13",
+      "caller": "CUSTOMER",
+      "expected": 201,
+      "actual": 201,
+      "controllerInvocations": 1
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC11-EMPLOYEE-b6fa2bc0-7d79-4d8f-a7c5-e2a0e620fb44.json",
+      "id": "UC11",
+      "caller": "EMPLOYEE",
+      "expected": 403,
+      "actual": 403,
+      "controllerInvocations": 0
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC09-CUSTOMER-936d9502-80cc-460f-8b54-487580bffd48.json",
+      "id": "UC09",
+      "caller": "CUSTOMER",
+      "expected": 200,
+      "actual": 200,
+      "controllerInvocations": 1
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC16-CUSTOMER-0e71f7af-d94f-4357-b58c-7e9a71d79991.json",
+      "id": "UC16",
+      "caller": "CUSTOMER",
+      "expected": 403,
+      "actual": 403,
+      "controllerInvocations": 0
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC17-ANONYMOUS-f6d1d27d-eb66-43bd-8f12-9a9e2d5aa85c.json",
+      "id": "UC17",
+      "caller": "ANONYMOUS",
+      "expected": 401,
+      "actual": 401,
+      "controllerInvocations": 0
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC13-ANONYMOUS-a9c88454-447a-4383-bcf6-fa578145c6b6.json",
+      "id": "UC13",
+      "caller": "ANONYMOUS",
+      "expected": 401,
+      "actual": 401,
+      "controllerInvocations": 0
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/D-INFRA-ANONYMOUS-df97e078-43a1-4a8a-a459-978ce8e0e9ec.json",
+      "id": "D-INFRA",
+      "caller": "ANONYMOUS",
+      "expected": 200,
+      "actual": 200,
+      "controllerInvocations": 1
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/D-UNLISTED-CUSTOMER-6451e453-a534-490d-8517-46ec97eb3db3.json",
+      "id": "D-UNLISTED",
+      "caller": "CUSTOMER",
+      "expected": 403,
+      "actual": 403,
+      "controllerInvocations": 0
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC05-EMPLOYEE-9f3004f5-e6d8-434f-8ffe-dbe046136568.json",
+      "id": "UC05",
+      "caller": "EMPLOYEE",
+      "expected": 200,
+      "actual": 200,
+      "controllerInvocations": 1
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC01-ADMIN-64ded6b2-cfa2-4fd5-8b4a-6068b8bc0b76.json",
+      "id": "UC01",
+      "caller": "ADMIN",
+      "expected": 201,
+      "actual": 201,
+      "controllerInvocations": 1
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC04-ANONYMOUS-e38149f1-91cd-4ce0-b39a-21a4eeabf2e4.json",
+      "id": "UC04",
+      "caller": "ANONYMOUS",
+      "expected": 200,
+      "actual": 200,
+      "controllerInvocations": 1
+    },
+    {
+      "ref": "raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC17-EMPLOYEE-3d1f0d69-b4d8-4c9a-a29f-371aa1d3e90b.json",
+      "id": "UC17",
+      "caller": "EMPLOYEE",
+      "expected": 200,
+      "actual": 200,
+      "controllerInvocations": 1
+    }
+  ],
+  "scope": "Production filter chains/controllers; mocked JWT decoder/services in D matrix; AuthIntegration uses real keys/MySQL; mocked infrastructure is not Huy Docker smoke"
+}

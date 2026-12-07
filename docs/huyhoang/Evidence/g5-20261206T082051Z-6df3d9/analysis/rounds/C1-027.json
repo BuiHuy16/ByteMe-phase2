@@ -1,0 +1,82 @@
+{
+  "campaign_id": "g5-20261206T082051Z-6df3d9-C1",
+  "round_id": "C1-027",
+  "attempt_id": "C1-027-a01",
+  "source_sha": "2e1d54b1daedc2babb0fef9b64d557f4df8852cb",
+  "source_tree": "c33a9504268817c0a98f2fae94a77cd876bdc236",
+  "test_source_identity": "167368709a9d6fe477ff49284044a46ac8fc46b6",
+  "fixture_identity": {
+    "schema_seed_refs": "source/input-hashes.json",
+    "before_ref": "raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/repetition_27_of_45-29030ced-7d48-4bdf-8b54-ca0afd9cfec7.json#/observations/before"
+  },
+  "initial_stock": 10,
+  "requested_quantities": [
+    7,
+    7
+  ],
+  "transaction_ids": "NOT_AVAILABLE: no database transaction IDs captured; transaction-bound connection/event proof used",
+  "connection_ids": {
+    "winner": [
+      11
+    ],
+    "contender": [
+      12
+    ]
+  },
+  "holder_lock_acquired_elapsed_ns": 47173696,
+  "contender_start_elapsed_ns": 59886754,
+  "contender_start_boundary": "StatementInspector before contested Food lock SQL",
+  "contender_completion_elapsed_ns": 63321942,
+  "contender_completion_boundary": "transaction afterCompletion ROLLBACK, not HTTP response completion",
+  "holder_release_elapsed_ns": "NOT_AVAILABLE: physical unlock instant not emitted",
+  "holder_release_upper_bound_elapsed_ns": 81854890,
+  "http_statuses": [
+    201,
+    409
+  ],
+  "error_codes": [
+    "",
+    "CONCURRENT_UPDATE"
+  ],
+  "final_stock": 3,
+  "final_order_count": 1,
+  "cart_state": [
+    {
+      "user_id": 5,
+      "food_id": 1,
+      "quantity": 7
+    }
+  ],
+  "rollback_state": [
+    "org.springframework.dao.PessimisticLockingFailureException",
+    "org.hibernate.PessimisticLockException",
+    "java.sql.SQLException vendor=3572 state=HY000"
+  ],
+  "overlap_classification": "GENUINE_HELD_LOCK_OVERLAP",
+  "invariant_assertions": {
+    "fixture": true,
+    "source_identity": true,
+    "independent_connections": true,
+    "held_lock_sql_rollback_commit_order": true,
+    "statuses": true,
+    "conflict": true,
+    "stock3": true,
+    "order1": true,
+    "items7": true,
+    "snapshot": true,
+    "winner_cart_empty_loser7": true,
+    "no_reported_violations": true,
+    "no_unexpected_5xx": true,
+    "typed_mysql_conflict": true,
+    "xml_repetition_pass": true
+  },
+  "result": "ELIGIBLE_PASS",
+  "failure_reason": [],
+  "raw_evidence_refs": [
+    "raw/2026-12-06T08-23-40.090702962Z-a2208549-18c3-4ac8-9113-efe727697142/repetition_27_of_45-29030ced-7d48-4bdf-8b54-ca0afd9cfec7.json",
+    "reports/surefire-reports/TEST-org.example.OrderConcurrencyIntegrationTest.xml"
+  ],
+  "xml_testcase": "preIntegrationC1CampaignHasEligibleTransactionOverlap()[27]",
+  "evidence_checksum": "da2f3c12429d8eb82eb5ba661ab3272feca4ef3f04342a4c2ba67f759ceee24c",
+  "raw_label_interpretation": "G4/provisional raw labels preserved; current source/protocol/approved OD01/02 provide G5 scope, no raw edits"
+}
