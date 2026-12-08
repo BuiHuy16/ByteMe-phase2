@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "/home/hoang/ByteMe-phase2/docs/huyhoang/Evidence/g506-final-20261207T193326Z/verify-evidence.py",
+    "/home/hoang/ByteMe-phase2"
+  ],
+  "cwd": "/home/hoang/ByteMe-phase2",
+  "start_utc": "2026-12-07T19:36:07.416242+00:00",
+  "end_utc": "2026-12-07T19:36:07.697277+00:00",
+  "exit_code": 0,
+  "scope": "Read-only evidence/source reconciliation; not application tests/build/runtime/benchmark"
+}

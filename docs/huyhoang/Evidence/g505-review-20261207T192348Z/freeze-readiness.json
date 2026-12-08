@@ -1,0 +1,78 @@
+{
+  "status": "NOT_FREEZE_READY",
+  "checked_at": "2026-12-07T19:27:06.173691+00:00",
+  "application_source": "2363c38aac01cd872966d2a620250c34b6aa75c3",
+  "freeze_executed": false,
+  "checklist": [
+    {
+      "requirement": "G5-01",
+      "status": "OFFICIALLY_DONE",
+      "evidence": "docs/phase2/TASK_TRACKER.md G5 record; published PR11/13 and actual approvals",
+      "missing_action": "None for original accepted scope",
+      "owner": "Bùi Công Huy"
+    },
+    {
+      "requirement": "G5-02",
+      "status": "OFFICIALLY_DONE",
+      "evidence": "docs/phase2/TASK_TRACKER.md G5 record; published PR11/13 and actual approvals",
+      "missing_action": "None for original accepted scope",
+      "owner": "Nguyễn Văn Huy Hoàng"
+    },
+    {
+      "requirement": "G5-03",
+      "status": "OFFICIALLY_DONE",
+      "evidence": "docs/phase2/TASK_TRACKER.md G5 record; published PR11/13 and actual approvals",
+      "missing_action": "None for original accepted scope",
+      "owner": "Bùi Công Huy"
+    },
+    {
+      "requirement": "G5-04",
+      "status": "OFFICIALLY_DONE",
+      "evidence": "docs/phase2/TASK_TRACKER.md G5 record; published PR11/13 and actual approvals",
+      "missing_action": "None for original accepted scope",
+      "owner": "Nguyễn Văn Huy Hoàng"
+    },
+    {
+      "requirement": "G5-05 human acceptance",
+      "status": "PENDING_HUMAN_DECISION",
+      "evidence": "PR14 merged; reviewer technical RECOMMEND_APPROVAL; report/manifest9/16 smoke checks",
+      "missing_action": "Actual Hoàng decision; link decision and reconcile official IN_PROGRESS under workflow",
+      "owner": "Nguyễn Văn Huy Hoàng / Bùi Công Huy for official record"
+    },
+    {
+      "requirement": "G5-06 final post-G5-05 reconciliation and Huy review",
+      "status": "GATED",
+      "evidence": "Historical tested-scope NO_FIX_NEEDED only; preliminary inventory not final",
+      "missing_action": "Satisfy G5-05 acceptance then finalize all applicable G5 results/findings; Huy acceptance",
+      "owner": "Nguyễn Văn Huy Hoàng then Bùi Công Huy"
+    },
+    {
+      "requirement": "Current integrated source",
+      "status": "VERIFIED",
+      "evidence": "2363c38aac01cd872966d2a620250c34b6aa75c3",
+      "missing_action": "Recheck live source at authorized freeze",
+      "owner": "Bùi Công Huy"
+    },
+    {
+      "requirement": "Exact freeze source/JAR/build identity",
+      "status": "PENDING_FREEZE_RECORD",
+      "evidence": "G5-05 recorded JAR4d561c09 and index064e4d; no extraction transcript or chosen frozen SHA binding",
+      "missing_action": "Record exact selected source SHA and measured JAR checksum/build provenance, no inference from smoke checksum alone",
+      "owner": "Bùi Công Huy"
+    },
+    {
+      "requirement": "Required CI",
+      "status": "PASS_FOR_REVIEWED_PR14_TREE",
+      "evidence": "Run47876284340; checkout249e3f1 same tree as2363c38;275/0/0/0",
+      "missing_action": "Reassess only relevant new changes",
+      "owner": "Both"
+    },
+    {
+      "requirement": "Blocking defects / all mandatory gates",
+      "status": "NO_NEW_BLOCKER_IDENTIFIED_IN_REVIEW; FINAL_RECONCILIATION_PENDING",
+      "evidence": "Preliminary findings and prior accepted gates",
+      "missing_action": "Complete gated final reconciliation, do not label whole-G5 accepted",
+      "owner": "Both"
+    }
+  ]
+}

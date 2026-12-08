@@ -1,0 +1,68 @@
+{
+  "status": "NOT_FREEZE_READY",
+  "current_main": "2363c38aac01cd872966d2a620250c34b6aa75c3",
+  "official_G5_status": {
+    "G5-01": "DONE",
+    "G5-02": "DONE",
+    "G5-03": "DONE",
+    "G5-04": "DONE",
+    "G5-05": "IN_PROGRESS",
+    "G5-06": "TODO",
+    "G5-07": "TODO"
+  },
+  "actual_G5_05_human_decision": "APPROVE; see g505-human-approval.json; not yet published/reconciled in official tracker",
+  "final_G5_06": "NO_FIX_NEEDED/REVIEW_READY; Huy actual acceptance pending",
+  "unresolved_G5_06_blocking_defects": 0,
+  "freeze_executed": false,
+  "AFTER_executed": false,
+  "checklist": [
+    {
+      "requirement": "G5-01/02/03/04 acceptance",
+      "status": "DONE",
+      "missing_action": "None for accepted source/scope",
+      "owner": "Assigned reviewers",
+      "evidence": "docs/phase2/TASK_TRACKER.md PR11/13 records"
+    },
+    {
+      "requirement": "G5-05 human approval/publication/status",
+      "status": "Human APPROVE complete; publication/official reconciliation pending",
+      "missing_action": "Publish/link08/12 decision in authorized workstream PR; reconcile IN_PROGRESS with actual record",
+      "owner": "Hoàng for reviewer record; Huy for owner/project reconciliation",
+      "evidence": "g505-human-approval.json; PR14 already merged"
+    },
+    {
+      "requirement": "G5-06 final evidence and Huy acceptance",
+      "status": "Technical complete; reviewer decision pending",
+      "missing_action": "Huy review exact current final package and record actual approval; publish/reconcile final06 without self-acceptance",
+      "owner": "Bùi Công Huy / Hoàng publication",
+      "evidence": "g506-final-disposition.json; consolidated-defect-register.json"
+    },
+    {
+      "requirement": "Full frozen source SHA and measured JAR checksum/source-to-artifact binding",
+      "status": "PENDING_ACTUAL_FREEZE_MANIFEST",
+      "missing_action": "Select authorized immutable source; record build command/exit/log, JAR measurement command/output, exact checksum and container/image/JAR relationship as applicable. Retain source/config identities; no inference from old owner-reported4d561c09 alone.",
+      "owner": "Bùi Công Huy",
+      "evidence": "G5-05 provenance has recorded checksum/index, cached build and missing measurement transcript limitation retained"
+    },
+    {
+      "requirement": "Independent extraction transcript as a distinct mandatory reviewer run",
+      "status": "NOT_EXPLICITLY_REQUIRED_IN_OFFICIAL_TRACKER_WORKFLOW",
+      "missing_action": "Actual reproducible measurement/source binding is necessary; independent extract is a useful verification method, not an invented separate mandatory rerun.",
+      "owner": "Bùi Công Huy supplies verifiable provenance; Hoàng reviews"
+    },
+    {
+      "requirement": "Docker artifact identity if used for chosen AFTER source",
+      "status": "Prior smoke identity available, not a selected frozen artifact",
+      "missing_action": "Record immutable selected image manifest/platform/config type correctly; verify JAR matches measured freeze artifact",
+      "owner": "Bùi Công Huy",
+      "evidence": "PR14 recorded index064e4d/platform0557a8dc/config5f0cb837 distinction"
+    },
+    {
+      "requirement": "Required CI",
+      "status": "PASS_EXISTING_REVIEWED_TREE",
+      "missing_action": "Reassess relevant actual future changes only; no automatic rerun for docs/evidence",
+      "owner": "Both",
+      "evidence": "CI47876284340 actual synthetic249e3f1 tree equals merge2363c38;275/0/0/0"
+    }
+  ]
+}

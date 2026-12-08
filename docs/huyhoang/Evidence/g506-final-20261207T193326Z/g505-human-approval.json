@@ -1,0 +1,39 @@
+{
+  "record_type": "ACTUAL_HUMAN_DECISION",
+  "task": "G5-05",
+  "reviewer": "Nguyễn Văn Huy Hoàng",
+  "decision": "APPROVE",
+  "actual_decision_date": "2026-12-08",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "recorded_at_utc": "2026-12-07T19:33:26.526372+00:00",
+  "authority": "Explicit user message G5-05 HUMAN APPROVAL AND FINAL G5-06 EXECUTION in current session; not an AI recommendation",
+  "reviewed_PR": 14,
+  "reviewed_head": "67698f5f71bff3c29d79b6cd66ce078ca0342598",
+  "actual_merge_and_current_main": "2363c38aac01cd872966d2a620250c34b6aa75c3",
+  "owner_tested_source": "4571318cfcd17a217cae60bbd326750b0a5e0930",
+  "scope": "Mandatory G5-05 deploy/start/readiness, focused API/security/OpenAPI conflict checks, dedicated cleanup and scoped config/secret preservation;16/16 checks,9/9 manifest",
+  "coverage_reference": "docs/huyhoang/Reviews/G5-05_DOCKER_CONTRACT_TECHNICAL_REVIEW.md#acceptance-matrix",
+  "evidence": [
+    "docs/phase2/evidence/G5-05/SHA256SUMS",
+    "docs/huyhoang/Evidence/g505-review-20261207T192348Z/verification-analysis.json",
+    "docs/huyhoang/Evidence/g505-review-20261207T192348Z/integrity.json"
+  ],
+  "accepted_limitations": [
+    "CRLF working-copy hash vs Git LF hash distinction; not raw-byte equality across these two representations.",
+    "Cached Docker package/build steps; no fresh compile transcript.",
+    "Owner-reported JAR checksum lacks retained independent measurement/extract transcript.",
+    "Source-to-artifact attestation remains insufficient for actual G5-07 freeze; image manifest-list/platform/config identities remain distinct."
+  ],
+  "findings_preserved": [
+    "REV-505-01",
+    "REV-505-02"
+  ],
+  "exclusions": [
+    "No freeze authorization or freeze readiness approval",
+    "No unverified-contract extension",
+    "No GitHub review posted on behalf of human",
+    "No statement limitations were fixed"
+  ],
+  "publication_status": "LOCAL_ONLY_PENDING_NEW_AUTHORIZATION",
+  "official_tracker_status_observed": "IN_PROGRESS_UNCHANGED"
+}
