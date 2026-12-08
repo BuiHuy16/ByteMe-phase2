@@ -1,0 +1,9 @@
+﻿{
+    "measured_at_utc":  "2026-12-08T07:39:09.5408736Z",
+    "command":  "Get-FileHash target/application.jar -Algorithm SHA256",
+    "jar_path":  "D:\\projects\\main projects\\ByteMe-phase2\\target\\application.jar",
+    "size_bytes":  66985480,
+    "sha256":  "75cb655a9fb708252adbf19ca344f8feb374648565e0088d779c1ddf36956436",
+    "source_sha":  "780193d86361833453c771c74174de83f9b55c0b",
+    "build_log_sha256":  "38cc51b8ac1f33779538d9df5068aafcc4b0dc26375a7879ac0f63d00abe1717"
+}
