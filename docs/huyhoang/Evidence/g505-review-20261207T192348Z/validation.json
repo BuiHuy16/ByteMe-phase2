@@ -1,0 +1,32 @@
+{
+  "checked_at": "2026-12-07T19:28:02.271828+00:00",
+  "scope": "Technical review and gated preparation only",
+  "rows": 69,
+  "roles": {
+    "PRIMARY": 30,
+    "REVIEWER": 39
+  },
+  "classes": {
+    "A": 40,
+    "C": 1,
+    "F": 26,
+    "D": 2
+  },
+  "official_complete": 40,
+  "current_technical_complete": 41,
+  "historical_preliminary_G5_06_excluded_from_final_complete_count": true,
+  "links_checked": 33,
+  "broken_links": [],
+  "git_diff_check": "PASS",
+  "application_tests_build_runtime_runs": 0,
+  "production_test_config_tracker_ADR_changes": 0,
+  "owner_manifest_entries": 9,
+  "historical_manifests": {
+    "g5-20261206T082051Z-6df3d9": 337,
+    "cp2-20261202T132446Z": 23,
+    "cp45-20261202T145015Z": 404
+  },
+  "human_decision": "PENDING",
+  "final_G5_06": "BLOCKED_PENDING_G5_05_ACCEPTANCE",
+  "publication": "NOT_EXECUTED_NOT_AUTHORIZED_THIS_SESSION"
+}

@@ -1,0 +1,21 @@
+{
+  "started_with_clean_main": "2363c38aac01cd872966d2a620250c34b6aa75c3",
+  "review_only_commands": [
+    "git status/rev-parse/ls-remote/worktree list/diff/merge-base",
+    "gh pr view11/14",
+    "gh api pulls14/reviews/comments/git trees/git commits",
+    "gh api actions jobs146828716936/logs",
+    "sha256sum -c historical manifests",
+    "python AST/JSON/YAML/source/hash/CI reconciliation"
+  ],
+  "attempts": [
+    {
+      "kind": "review analysis script",
+      "result": "Initial inventory parser expected14 columns; official tracker has13; assertion stopped before result. Corrected parser and validated69/30/39/40. No application failure or discarded execution."
+    }
+  ],
+  "application_runs": 0,
+  "code_changes": 0,
+  "human_decision": "PENDING",
+  "publication": "NOT_AUTHORIZED_THIS_SESSION"
+}

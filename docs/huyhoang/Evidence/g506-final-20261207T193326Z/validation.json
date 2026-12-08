@@ -1,0 +1,31 @@
+{
+  "checked_at_utc": "2026-12-07T19:37:05.253335+00:00",
+  "criteria": "Actual human05 recorded; all applicable supplied G5 gate findings reconciled; no unresolved remediation target; no self-approval06/freeze",
+  "ownership_rows": 69,
+  "role_counts": {
+    "REVIEWER": 39,
+    "PRIMARY": 30
+  },
+  "classes": {
+    "A": 40,
+    "C": 2,
+    "F": 25,
+    "D": 2
+  },
+  "current_technical_complete": 42,
+  "official_complete": 40,
+  "current_record_links_checked": 64,
+  "broken_links": [],
+  "diff_check": "PASS",
+  "all_changes_under": "docs/huyhoang",
+  "production_test_config_tracker_ADR_edits": 0,
+  "unrelated_preexisting_files_preserved": true,
+  "historical_raw_and_review_manifests_unchanged": true,
+  "private_key_JWT_scan_hits": [],
+  "application_test_build_runtime_benchmark_runs": 0,
+  "reviewer_decision05": "ACTUAL_APPROVE_2026_12_08",
+  "reviewer_decision06": "PENDING_HUY",
+  "G5_06_disposition": "NO_FIX_NEEDED_REVIEW_READY",
+  "G5_07": "NOT_FREEZE_READY",
+  "Git_publication": "NOT_EXECUTED_NOT_AUTHORIZED"
+}

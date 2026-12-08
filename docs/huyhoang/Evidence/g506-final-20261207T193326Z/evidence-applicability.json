@@ -1,0 +1,91 @@
+{
+  "current_main": "2363c38aac01cd872966d2a620250c34b6aa75c3",
+  "historical_G5_tested_source": "2e1d54b1daedc2babb0fef9b64d557f4df8852cb",
+  "unchanged_identities": {
+    "src/main": {
+      "historical": "2f000eb414c4c45ebfb005a3cccbec3402535811",
+      "current": "2f000eb414c4c45ebfb005a3cccbec3402535811"
+    },
+    "src/test": {
+      "historical": "167368709a9d6fe477ff49284044a46ac8fc46b6",
+      "current": "167368709a9d6fe477ff49284044a46ac8fc46b6"
+    },
+    "pom.xml": {
+      "historical": "2e7469c27f2b6333c6fce9691a6a99ff0a755a0b",
+      "current": "2e7469c27f2b6333c6fce9691a6a99ff0a755a0b"
+    },
+    "Dockerfile": {
+      "historical": "ab580397fb87b5e6e498deacafa82d4304e52b7b",
+      "current": "ab580397fb87b5e6e498deacafa82d4304e52b7b"
+    },
+    "compose.yaml": {
+      "historical": "ca9e1d331b66a8a3981e993d14125cd87ddcc7c6",
+      "current": "ca9e1d331b66a8a3981e993d14125cd87ddcc7c6"
+    },
+    ".mvn": {
+      "historical": "1eb6ec9d5a3b6f58642a6685f8fcabce63c0762a",
+      "current": "1eb6ec9d5a3b6f58642a6685f8fcabce63c0762a"
+    },
+    "mvnw": {
+      "historical": "1ddd97b9ee3cecbaa82f0f1a6fd814f406209391",
+      "current": "1ddd97b9ee3cecbaa82f0f1a6fd814f406209391"
+    },
+    ".dockerignore": {
+      "historical": "af2ea4e0e83c91b59c9e5576e955c25454fd272a",
+      "current": "af2ea4e0e83c91b59c9e5576e955c25454fd272a"
+    },
+    ".github": {
+      "historical": "5e6a067fc8b0f378242804660e74fbb3970c1115",
+      "current": "5e6a067fc8b0f378242804660e74fbb3970c1115"
+    }
+  },
+  "production_test_dependency_build_Docker_runtime_schema_security_diff": "NONE",
+  "other_diff": "Docs/evidence and published G5-02 external harness additions; no changed application executable contracts. Prior owner runtime envs remain separately scoped.",
+  "CI": {
+    "head": "67698f5f71bff3c29d79b6cd66ce078ca0342598",
+    "actual_checkout": "249e3f134c9156f261c69399aaccd67cdd1a1283",
+    "actual_merge": "2363c38aac01cd872966d2a620250c34b6aa75c3",
+    "same_full_tree_confirmed_in_prior_review": true,
+    "result": "275/0/0/0 BUILD SUCCESS"
+  },
+  "evidence": [
+    {
+      "task": "G5-01",
+      "result": {
+        "tests": 275,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0
+      },
+      "scope": "Original275 verify,21 XML suites/140 declared methods; current app/test/build trees identical",
+      "raw_ref": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/reports/surefire-reports"
+    },
+    {
+      "task": "G5-02",
+      "result": "272/272;72 role cases,4 live unlisted denials;cleanup pass",
+      "scope": "Owner source2e1d54b, unchanged application; actual Hoàng approval07/12; runtime provenance limitation retained",
+      "raw_ref": "docs/phase2/evidence/G5-02/black-box-results.json"
+    },
+    {
+      "task": "G5-03",
+      "result": "45/45 attempts/eligible/pass,0 failed;C2/C4/rollback/NOWAIT PASS",
+      "scope": "45 current integrated rounds sealed under337 manifest; no historical CP45 substitution; warm repository timing/staged HTTP proof scope retained",
+      "raw_ref": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/analysis/campaign-summary.json"
+    },
+    {
+      "task": "G5-04",
+      "result": "8/8,size1/5/20/50=3 SELECT,0 collection fetch",
+      "scope": "Owner e330be6 app/test trees same; original targeted XML absent; independent integrated XML separate",
+      "raw_ref": "docs/phase2/evidence/G5-04/result.json"
+    },
+    {
+      "task": "G5-05",
+      "result": "16/16 focused smoke,deploy/readiness/cleanup pass;9/9 hashes",
+      "scope": "Owner4571318,head67698f5,current2363c38 same app/test/config; approved08/12 with CRLF/cached artifact limitations",
+      "raw_ref": "docs/phase2/evidence/G5-05/smoke-results.json"
+    }
+  ],
+  "retest_decision": "NOT_REQUIRED_NO_EXECUTABLE_CHANGE_NO_REMEDIATION_TARGET",
+  "new_application_test_build_benchmark_runs": 0,
+  "interpretation": "Evidence supports unchanged source contracts in recorded environments, not a fresh runtime execution on current merge or a frozen JAR attestation."
+}
