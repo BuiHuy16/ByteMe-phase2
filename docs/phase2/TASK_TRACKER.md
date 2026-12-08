@@ -172,7 +172,7 @@ G5-07 and M4 accepted on 08/12/2026 by Bui Cong Huy under an explicit review exc
 | G6-07 | G6 | Xác minh run trước giai đoạn chạy bù | Xác minh và lưu các lần chạy, hash, comparator và kết quả; xác định còn thiếu bao nhiêu run Intel | Bùi Công Huy | Nguyễn Văn Huy Hoàng | 2026-12-07 | 2026-12-07 | P0 | G6-04, G6-05, G6-06 | Báo cáo tính hợp lệ và phần còn thiếu trước chạy bù | Mọi run được phân loại; được phép có `<3` run hợp lệ và phải ghi rõ yêu cầu chạy lại cho 08/12/2026 | IN_PROGRESS |
 | G6-08 | G6 | Hỗ trợ sự cố benchmark | Chẩn đoán lỗi ứng dụng/harness mà không thay đổi các khóa âm thầm | Nguyễn Văn Huy Hoàng | Bùi Công Huy | 2026-12-05 | 2026-12-08 | P1 | G6-03 | Nhật ký sự cố và patch xử lý nếu được phê duyệt | Ghi rõ nguyên nhân gốc và ảnh hưởng; thay đổi code kích hoạt quy tắc freeze lại/chạy lại | TODO |
 | G6-09 | G6 | Chạy bù và quyết định cuối cùng về số run tối thiểu | Chạy bù các run `INVALID`/không khớp CPU còn thiếu; chỉ thử run 4–5 nếu đã đủ; cuối ngày chốt kết quả minimum gate | Bùi Công Huy | Nguyễn Văn Huy Hoàng | 2026-12-08 | 2026-12-08 | P0 | G6-07 | Evidence bổ sung và quyết định cuối về nhóm run tối thiểu | `PASS` khi và chỉ khi có ≥3 run Intel hợp lệ cùng SHA; nếu thiếu ghi `NOT_MET`; không trộn AMD/SHA; giữ lại các lần chạy lỗi | IN_PROGRESS |
-| G6-10 | G6 | Tổng hợp kết quả hoặc ghi rõ phần evidence còn thiếu | Tổng hợp nhóm Intel hợp lệ khi gate `PASS`; nếu `NOT_MET`, lập tóm tắt từng run và phần còn thiếu, không giả lập aggregate chính thức | Bùi Công Huy | Nguyễn Văn Huy Hoàng | 2026-12-08 | 2026-12-08 | P0 | G6-09 | Aggregate AFTER MD/JSON hoặc bản tóm tắt evidence giới hạn | Không gộp mẫu; provenance và telemetry còn thiếu được ghi đúng; artifact nêu rõ `PASS` hay `NOT_MET` | TODO |
+| G6-10 | G6 | Tổng hợp kết quả hoặc ghi rõ phần evidence còn thiếu | Tổng hợp nhóm Intel hợp lệ khi gate `PASS`; nếu `NOT_MET`, lập tóm tắt từng run và phần còn thiếu, không giả lập aggregate chính thức | Bùi Công Huy | Nguyễn Văn Huy Hoàng | 2026-12-08 | 2026-12-08 | P0 | G6-09 | Aggregate AFTER MD/JSON hoặc bản tóm tắt evidence giới hạn | Không gộp mẫu; provenance và telemetry còn thiếu được ghi đúng; artifact nêu rõ `PASS` hay `NOT_MET` | IN_PROGRESS |
 | G6-11 | G6 | Đánh giá định lượng BEFORE/AFTER | So sánh các metric khi minimum gate `PASS`; nếu `NOT_MET`, chỉ báo cáo quan sát và giới hạn, không tuyên bố nghiệm thu | Bùi Công Huy | Nguyễn Văn Huy Hoàng | 2026-12-08 | 2026-12-08 | P0 | G6-10 | Bảng/biểu đồ đánh giá hoặc đánh giá giới hạn | Cùng khóa/nhóm run; tiêu chí chính xác; phân biệt rõ trạng thái minimum gate và mức độ kết luận | TODO |
 | G6-12 | G6 | Đánh giá tính đúng đắn và ADR | Đánh giá C1/C2/C4, số truy vấn, phân trang, ranh giới phụ thuộc, phân quyền fail-closed và kết quả ADR-001…004 | Nguyễn Văn Huy Hoàng | Bùi Công Huy | 2026-12-08 | 2026-12-08 | P0 | G6-10, G5-01, G5-02 | Đánh giá nghiệm thu bốn ADR | Mỗi tiêu chí `PASS`/`FAIL`/`INCONCLUSIVE` đều có evidence; D gồm ma trận 18/18 và từ chối route chưa khai báo; không viết lại ngưỡng | TODO |
 | G6-13 | G6 | Công bố evidence đánh giá | Tổng hợp phân tích aggregate/giới hạn, trạng thái minimum gate, các giới hạn và tham chiếu evidence | Bùi Công Huy | Nguyễn Văn Huy Hoàng | 2026-12-08 | 2026-12-08 | P0 | G6-11, G6-12 | Báo cáo đánh giá G6 và chỉ mục evidence | Báo cáo hoàn thành đúng hạn trong cả hai trường hợp; không biến `NOT_MET` thành minimum-gate `PASS` | TODO |
@@ -202,6 +202,8 @@ G6-06 có **attempt Intel mới** từ session Kaggle mới: [báo cáo xác min
 G6-07 được Huy cho phép chuyển tiếp trên `test/g6-official-runs` dựa trên technical validation hiện có của G6-04/05/06; formal review theo Stacked PR còn chờ. [Báo cáo trước chạy bù](evidence/G6-07/PRE_BUFFER_VALIDATION_REPORT.md) kiểm tra lại ZIP SHA-256, integrity, official status và comparator G2.5 của cả ba Intel run `VALID` cùng frozen source/JAR/dataset; giữ riêng attempt AMD `INCOMPATIBLE`. Mọi attempt đã phân loại; nhóm Intel có **3 run hợp lệ**, còn thiếu **0 run** cho điều kiện số lượng tối thiểu, không cần chạy bù chỉ để đủ mẫu. W2 giữ các finding 8/5/11 HTTP 409 do deadlock tại `/api/cart/items`; checkout p95/p99 của Run 3 Intel 68,685/99,404 ms vượt ngưỡng theo dõi G4-A. W3 tích lũy trên đúng ba run Intel: C1/C2/C4 đều 0/45 raw violation và 0 server-error; C4 sau quy tắc bổ sung 0/45. G6-07 đạt kỹ thuật nhưng giữ `IN_PROGRESS` tới công bố/review theo Git workflow; không ghi approval của Hoàng. G6-09 chưa chốt minimum gate chính thức, G6-08/09 và phân tích G6-11 chưa triển khai.
 
 G6-09 có [decision record](evidence/G6-09/MINIMUM_RUN_DECISION.md) ngày 09/12/2026: **minimum-run gate `PASS`** dựa trên ba Intel AFTER run `VALID` G6-04/05/06 cùng frozen source SHA `780193d86361833453c771c74174de83f9b55c0b`; còn thiếu 0 run. Attempt AMD G6-06 giữ `INCOMPATIBLE` và evidence gốc, không cộng vào nhóm Intel. Huy quyết định không chạy bù hoặc stretch run 4–5 vì đã đủ mẫu tối thiểu. W2 8/5/11 HTTP 409 và checkout latency Run 3 Intel vượt ngưỡng theo dõi vẫn được giữ để đánh giá sau; W3 C1/C2/C4 0/45 raw violation và 0 server-error, C4 sau phân định 0/45. Đây là quyết định về **số run tối thiểu**, không phải aggregate hay kết luận hiệu năng/M5. G6-09 giữ `IN_PROGRESS` đến công bố/review theo Git workflow; không ghi approval của Hoàng. G6-08/10 chưa triển khai.
+
+G6-10 được Huy cho phép chuyển tiếp từ G6-09 `PASS` ngày 09/12/2026 trên nhánh stacked `test/g6-evaluation` xuất phát từ `test/g6-official-runs` head `aedee49f024ee8248b5ed1cd674bfbfdbc57f9a1`; PR #19/#20 giữ nguyên, formal review thực hiện sau. [Aggregate AFTER JSON](evidence/G6-10/AFTER_AGGREGATE.json) và [báo cáo tiếng Việt](evidence/G6-10/AFTER_AGGREGATE.md) dùng `load_evidence`/`validate_group`/`build_report` của G2.5 cho đúng ba Intel run `VALID`, mỗi run là một đơn vị thống kê; percentile theo từng run rồi tóm tắt giữa run, không gộp request. Minimum gate `PASS` 3/3, target stretch 5 run không đạt theo quyết định không chạy thêm; AMD `INCOMPATIBLE` được ghi trong `excluded_runs`, không vào mẫu. JSON giữ provenance, checksum, comparator, telemetry availability và raw W3; C4 bổ sung 0/45 được ghi riêng theo quy tắc đã chốt. W2 8/5/11 HTTP 409 do deadlock tại `/api/cart/items` và checkout p95/p99 Run 3 Intel 68,685/99,404 ms vượt ngưỡng theo dõi được giữ đầy đủ. G6-10 đạt kỹ thuật nhưng giữ `IN_PROGRESS` tới công bố/review theo Git workflow; không ghi approval của Hoàng. Chưa triển khai G6-11 hoặc đánh giá định lượng BEFORE/AFTER.
 
 ## 8. G7 — Final acceptance and delivery
 
@@ -294,15 +296,15 @@ Nominal critical path:
 | G4-C | 7 | 0 | 0 | 0 | 0 | 7 | 100% |
 | G4-D | 7 | 0 | 0 | 0 | 0 | 7 | 100% |
 | G5 | 7 | 0 | 0 | 0 | 0 | 7 | 100% |
-| G6 | 13 | 5 | 8 | 0 | 0 | 0 | 0% |
+| G6 | 13 | 4 | 9 | 0 | 0 | 0 | 0% |
 | G7 | 13 | 13 | 0 | 0 | 0 | 0 | 0% |
-| **Total** | **69** | **18** | **8** | **0** | **0** | **43** | **62.3%** |
+| **Total** | **69** | **17** | **9** | **0** | **0** | **43** | **62.3%** |
 
 ### Theo thành viên
 
 | Member | Total | TODO | IN_PROGRESS | IN_REVIEW | BLOCKED | DONE | Completion |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Bùi Công Huy | 39 | 9 | 8 | 0 | 0 | 22 | 56.4% |
+| Bùi Công Huy | 39 | 8 | 9 | 0 | 0 | 22 | 56.4% |
 | Nguyễn Văn Huy Hoàng | 30 | 9 | 0 | 0 | 0 | 21 | 70.0% |
 
 ### Quy tắc cập nhật
