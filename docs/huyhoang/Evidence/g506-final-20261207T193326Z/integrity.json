@@ -1,0 +1,22 @@
+{
+  "checked_at": "2026-12-07T19:33:26.526372+00:00",
+  "prior_immutable_manifests_verified": {
+    "docs/huyhoang/Evidence/g505-review-20261207T192348Z": 19,
+    "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9": 337,
+    "docs/huyhoang/Evidence/cp2-20261202T132446Z": 23,
+    "docs/huyhoang/Evidence/cp45-20261202T145015Z": 404,
+    "docs/phase2/evidence/G5-05": 9
+  },
+  "source_and_owner_payload_unchanged": true,
+  "XML_reconciliation": {
+    "classes": 21,
+    "totals": {
+      "tests": 275,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    }
+  },
+  "C1_round_files": 45,
+  "test_counts_not_summed_across_snapshots": true
+}

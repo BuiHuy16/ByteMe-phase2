@@ -1,0 +1,3 @@
+docs(verification): finalize scoped G5 defect reconciliation [G5-06]
+
+Record actual08/12 Hoang G5-05 approval on PR14 head67698f5/base4571318/merge2363c38. Final G5-06 NO_FIX_NEEDED/REVIEW_READY covers G5-01 through05 and current CI; preserve P2/P3 and original raw evidence. No production/test/config change, fix or untargeted rerun. Huy acceptance and measured source/JAR freeze binding remain pending; official tracker unchanged.

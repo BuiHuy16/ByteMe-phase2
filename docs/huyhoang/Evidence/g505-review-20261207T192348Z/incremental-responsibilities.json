@@ -1,0 +1,502 @@
+{
+  "tasks": [
+    {
+      "id": "G3-01",
+      "role": "REVIEWER",
+      "owner": "Bùi Công Huy",
+      "reviewer": "Nguyễn Văn Huy Hoàng",
+      "official_status": "DONE"
+    },
+    {
+      "id": "G3-02",
+      "role": "PRIMARY",
+      "owner": "Nguyễn Văn Huy Hoàng",
+      "reviewer": "Bùi Công Huy",
+      "official_status": "DONE"
+    },
+    {
+      "id": "G3-03",
+      "role": "REVIEWER",
+      "owner": "Bùi Công Huy",
+      "reviewer": "Nguyễn Văn Huy Hoàng",
+      "official_status": "DONE"
+    },
+    {
+      "id": "G3-04",
+      "role": "PRIMARY",
+      "owner": "Nguyễn Văn Huy Hoàng",
+      "reviewer": "Bùi Công Huy",
+      "official_status": "DONE"
+    },
+    {
+      "id": "G4-A-01",
+      "role": "PRIMARY",
+      "owner": "Nguyễn Văn Huy Hoàng",
+      "reviewer": "Bùi Công Huy",
+      "official_status": "DONE"
+    },
+    {
+      "id": "G4-A-02",
+      "role": "PRIMARY",
+      "owner": "Nguyễn Văn Huy Hoàng",
+      "reviewer": "Bùi Công Huy",
+      "official_status": "DONE"
+    },
+    {
+      "id": "G4-A-03",
+      "role": "PRIMARY",
+      "owner": "Nguyễn Văn Huy Hoàng",
+      "reviewer": "Bùi Công Huy",
+      "official_status": "DONE"
+    },
+    {
+      "id": "G4-A-04",
+      "role": "PRIMARY",
+      "owner": "Nguyễn Văn Huy Hoàng",
+      "reviewer": "Bùi Công Huy",
+      "official_status": "DONE"
+    },
+    {
+      "id": "G4-A-05",
+      "role": "PRIMARY",
+      "owner": "Nguyễn Văn Huy Hoàng",
+      "reviewer": "Bùi Công Huy",
+      "official_status": "DONE"
+    },
+    {
+      "id": "G4-A-06",
+      "role": "PRIMARY",
+      "owner": "Nguyễn Văn Huy Hoàng",
+      "reviewer": "Bùi Công Huy",
+      "official_status": "DONE"
+    },
+    {
+      "id": "G4-A-07",
+      "role": "PRIMARY",
+      "owner": "Nguyễn Văn Huy Hoàng",
+      "reviewer": "Bùi Công Huy",
+      "official_status": "DONE"
+    },
+    {
+      "id": "G4-A-08",
+      "role": "PRIMARY",
+      "owner": "Nguyễn Văn Huy Hoàng",
+      "reviewer": "Bùi Công Huy",
+      "official_status": "DONE"
+    },
+    {
+      "id": "G4-A-09",
+      "role": "PRIMARY",
+      "owner": "Nguyễn Văn Huy Hoàng",
+      "reviewer": "Bùi Công Huy",
+      "official_status": "DONE"
+    },
+    {
+      "id": "G4-B-01",
+      "role": "REVIEWER",
+      "owner": "Bùi Công Huy",
+      "reviewer": "Nguyễn Văn Huy Hoàng",
+      "official_status": "DONE"
+    },
+    {
+      "id": "G4-B-02",
+      "role": "REVIEWER",
+      "owner": "Bùi Công Huy",
+      "reviewer": "Nguyễn Văn Huy Hoàng",
+      "official_status": "DONE"
+    },
+    {
+      "id": "G4-B-03",
+      "role": "REVIEWER",
+      "owner": "Bùi Công Huy",
+      "reviewer": "Nguyễn Văn Huy Hoàng",
+      "official_status": "DONE"
+    },
+    {
+      "id": "G4-B-04",
+      "role": "REVIEWER",
+      "owner": "Bùi Công Huy",
+      "reviewer": "Nguyễn Văn Huy Hoàng",
+      "official_status": "DONE"
+    },
+    {
+      "id": "G4-B-05",
+      "role": "REVIEWER",
+      "owner": "Bùi Công Huy",
+      "reviewer": "Nguyễn Văn Huy Hoàng",
+      "official_status": "DONE"
+    },
+    {
+      "id": "G4-B-06",
+      "role": "REVIEWER",
+      "owner": "Bùi Công Huy",
+      "reviewer": "Nguyễn Văn Huy Hoàng",
+      "official_status": "DONE"
+    },
+    {
+      "id": "G4-B-07",
+      "role": "REVIEWER",
+      "owner": "Bùi Công Huy",
+      "reviewer": "Nguyễn Văn Huy Hoàng",
+      "official_status": "DONE"
+    },
+    {
+      "id": "G4-B-08",
+      "role": "REVIEWER",
+      "owner": "Bùi Công Huy",
+      "reviewer": "Nguyễn Văn Huy Hoàng",
+      "official_status": "DONE"
+    },
+    {
+      "id": "G4-B-09",
+      "role": "REVIEWER",
+      "owner": "Bùi Công Huy",
+      "reviewer": "Nguyễn Văn Huy Hoàng",
+      "official_status": "DONE"
+    },
+    {
+      "id": "G4-C-01",
+      "role": "REVIEWER",
+      "owner": "Bùi Công Huy",
+      "reviewer": "Nguyễn Văn Huy Hoàng",
+      "official_status": "DONE"
+    },
+    {
+      "id": "G4-C-02",
+      "role": "REVIEWER",
+      "owner": "Bùi Công Huy",
+      "reviewer": "Nguyễn Văn Huy Hoàng",
+      "official_status": "DONE"
+    },
+    {
+      "id": "G4-C-03",
+      "role": "REVIEWER",
+      "owner": "Bùi Công Huy",
+      "reviewer": "Nguyễn Văn Huy Hoàng",
+      "official_status": "DONE"
+    },
+    {
+      "id": "G4-C-04",
+      "role": "REVIEWER",
+      "owner": "Bùi Công Huy",
+      "reviewer": "Nguyễn Văn Huy Hoàng",
+      "official_status": "DONE"
+    },
+    {
+      "id": "G4-C-05",
+      "role": "REVIEWER",
+      "owner": "Bùi Công Huy",
+      "reviewer": "Nguyễn Văn Huy Hoàng",
+      "official_status": "DONE"
+    },
+    {
+      "id": "G4-C-06",
+      "role": "REVIEWER",
+      "owner": "Bùi Công Huy",
+      "reviewer": "Nguyễn Văn Huy Hoàng",
+      "official_status": "DONE"
+    },
+    {
+      "id": "G4-C-07",
+      "role": "REVIEWER",
+      "owner": "Bùi Công Huy",
+      "reviewer": "Nguyễn Văn Huy Hoàng",
+      "official_status": "DONE"
+    },
+    {
+      "id": "G4-D-01",
+      "role": "PRIMARY",
+      "owner": "Nguyễn Văn Huy Hoàng",
+      "reviewer": "Bùi Công Huy",
+      "official_status": "DONE"
+    },
+    {
+      "id": "G4-D-02",
+      "role": "PRIMARY",
+      "owner": "Nguyễn Văn Huy Hoàng",
+      "reviewer": "Bùi Công Huy",
+      "official_status": "DONE"
+    },
+    {
+      "id": "G4-D-03",
+      "role": "PRIMARY",
+      "owner": "Nguyễn Văn Huy Hoàng",
+      "reviewer": "Bùi Công Huy",
+      "official_status": "DONE"
+    },
+    {
+      "id": "G4-D-04",
+      "role": "PRIMARY",
+      "owner": "Nguyễn Văn Huy Hoàng",
+      "reviewer": "Bùi Công Huy",
+      "official_status": "DONE"
+    },
+    {
+      "id": "G4-D-05",
+      "role": "PRIMARY",
+      "owner": "Nguyễn Văn Huy Hoàng",
+      "reviewer": "Bùi Công Huy",
+      "official_status": "DONE"
+    },
+    {
+      "id": "G4-D-06",
+      "role": "PRIMARY",
+      "owner": "Nguyễn Văn Huy Hoàng",
+      "reviewer": "Bùi Công Huy",
+      "official_status": "DONE"
+    },
+    {
+      "id": "G4-D-07",
+      "role": "PRIMARY",
+      "owner": "Nguyễn Văn Huy Hoàng",
+      "reviewer": "Bùi Công Huy",
+      "official_status": "DONE"
+    },
+    {
+      "id": "G5-01",
+      "role": "PRIMARY",
+      "owner": "Nguyễn Văn Huy Hoàng",
+      "reviewer": "Bùi Công Huy",
+      "official_status": "DONE"
+    },
+    {
+      "id": "G5-02",
+      "role": "REVIEWER",
+      "owner": "Bùi Công Huy",
+      "reviewer": "Nguyễn Văn Huy Hoàng",
+      "official_status": "DONE"
+    },
+    {
+      "id": "G5-03",
+      "role": "PRIMARY",
+      "owner": "Nguyễn Văn Huy Hoàng",
+      "reviewer": "Bùi Công Huy",
+      "official_status": "DONE"
+    },
+    {
+      "id": "G5-04",
+      "role": "REVIEWER",
+      "owner": "Bùi Công Huy",
+      "reviewer": "Nguyễn Văn Huy Hoàng",
+      "official_status": "DONE"
+    },
+    {
+      "id": "G5-05",
+      "role": "REVIEWER",
+      "owner": "Bùi Công Huy",
+      "reviewer": "Nguyễn Văn Huy Hoàng",
+      "official_status": "IN_PROGRESS"
+    },
+    {
+      "id": "G5-06",
+      "role": "PRIMARY",
+      "owner": "Nguyễn Văn Huy Hoàng",
+      "reviewer": "Bùi Công Huy",
+      "official_status": "TODO"
+    },
+    {
+      "id": "G5-07",
+      "role": "REVIEWER",
+      "owner": "Bùi Công Huy",
+      "reviewer": "Nguyễn Văn Huy Hoàng",
+      "official_status": "TODO"
+    },
+    {
+      "id": "G6-01",
+      "role": "REVIEWER",
+      "owner": "Bùi Công Huy",
+      "reviewer": "Nguyễn Văn Huy Hoàng",
+      "official_status": "TODO"
+    },
+    {
+      "id": "G6-02",
+      "role": "REVIEWER",
+      "owner": "Bùi Công Huy",
+      "reviewer": "Nguyễn Văn Huy Hoàng",
+      "official_status": "TODO"
+    },
+    {
+      "id": "G6-03",
+      "role": "REVIEWER",
+      "owner": "Bùi Công Huy",
+      "reviewer": "Nguyễn Văn Huy Hoàng",
+      "official_status": "TODO"
+    },
+    {
+      "id": "G6-04",
+      "role": "REVIEWER",
+      "owner": "Bùi Công Huy",
+      "reviewer": "Nguyễn Văn Huy Hoàng",
+      "official_status": "TODO"
+    },
+    {
+      "id": "G6-05",
+      "role": "REVIEWER",
+      "owner": "Bùi Công Huy",
+      "reviewer": "Nguyễn Văn Huy Hoàng",
+      "official_status": "TODO"
+    },
+    {
+      "id": "G6-06",
+      "role": "REVIEWER",
+      "owner": "Bùi Công Huy",
+      "reviewer": "Nguyễn Văn Huy Hoàng",
+      "official_status": "TODO"
+    },
+    {
+      "id": "G6-07",
+      "role": "REVIEWER",
+      "owner": "Bùi Công Huy",
+      "reviewer": "Nguyễn Văn Huy Hoàng",
+      "official_status": "TODO"
+    },
+    {
+      "id": "G6-08",
+      "role": "PRIMARY",
+      "owner": "Nguyễn Văn Huy Hoàng",
+      "reviewer": "Bùi Công Huy",
+      "official_status": "TODO"
+    },
+    {
+      "id": "G6-09",
+      "role": "REVIEWER",
+      "owner": "Bùi Công Huy",
+      "reviewer": "Nguyễn Văn Huy Hoàng",
+      "official_status": "TODO"
+    },
+    {
+      "id": "G6-10",
+      "role": "REVIEWER",
+      "owner": "Bùi Công Huy",
+      "reviewer": "Nguyễn Văn Huy Hoàng",
+      "official_status": "TODO"
+    },
+    {
+      "id": "G6-11",
+      "role": "REVIEWER",
+      "owner": "Bùi Công Huy",
+      "reviewer": "Nguyễn Văn Huy Hoàng",
+      "official_status": "TODO"
+    },
+    {
+      "id": "G6-12",
+      "role": "PRIMARY",
+      "owner": "Nguyễn Văn Huy Hoàng",
+      "reviewer": "Bùi Công Huy",
+      "official_status": "TODO"
+    },
+    {
+      "id": "G6-13",
+      "role": "REVIEWER",
+      "owner": "Bùi Công Huy",
+      "reviewer": "Nguyễn Văn Huy Hoàng",
+      "official_status": "TODO"
+    },
+    {
+      "id": "G7-01",
+      "role": "PRIMARY",
+      "owner": "Nguyễn Văn Huy Hoàng",
+      "reviewer": "Bùi Công Huy",
+      "official_status": "TODO"
+    },
+    {
+      "id": "G7-02",
+      "role": "PRIMARY",
+      "owner": "Nguyễn Văn Huy Hoàng",
+      "reviewer": "Bùi Công Huy",
+      "official_status": "TODO"
+    },
+    {
+      "id": "G7-03",
+      "role": "PRIMARY",
+      "owner": "Nguyễn Văn Huy Hoàng",
+      "reviewer": "Bùi Công Huy",
+      "official_status": "TODO"
+    },
+    {
+      "id": "G7-04",
+      "role": "REVIEWER",
+      "owner": "Bùi Công Huy",
+      "reviewer": "Nguyễn Văn Huy Hoàng",
+      "official_status": "TODO"
+    },
+    {
+      "id": "G7-05",
+      "role": "PRIMARY",
+      "owner": "Nguyễn Văn Huy Hoàng",
+      "reviewer": "Bùi Công Huy",
+      "official_status": "TODO"
+    },
+    {
+      "id": "G7-06",
+      "role": "REVIEWER",
+      "owner": "Bùi Công Huy",
+      "reviewer": "Nguyễn Văn Huy Hoàng",
+      "official_status": "TODO"
+    },
+    {
+      "id": "G7-07",
+      "role": "REVIEWER",
+      "owner": "Bùi Công Huy",
+      "reviewer": "Nguyễn Văn Huy Hoàng",
+      "official_status": "TODO"
+    },
+    {
+      "id": "G7-08",
+      "role": "PRIMARY",
+      "owner": "Nguyễn Văn Huy Hoàng",
+      "reviewer": "Bùi Công Huy",
+      "official_status": "TODO"
+    },
+    {
+      "id": "G7-09",
+      "role": "PRIMARY",
+      "owner": "Nguyễn Văn Huy Hoàng",
+      "reviewer": "Bùi Công Huy",
+      "official_status": "TODO"
+    },
+    {
+      "id": "G7-10",
+      "role": "REVIEWER",
+      "owner": "Bùi Công Huy",
+      "reviewer": "Nguyễn Văn Huy Hoàng",
+      "official_status": "TODO"
+    },
+    {
+      "id": "G7-11",
+      "role": "REVIEWER",
+      "owner": "Bùi Công Huy",
+      "reviewer": "Nguyễn Văn Huy Hoàng",
+      "official_status": "TODO"
+    },
+    {
+      "id": "G7-12",
+      "role": "REVIEWER",
+      "owner": "Bùi Công Huy",
+      "reviewer": "Nguyễn Văn Huy Hoàng",
+      "official_status": "TODO"
+    },
+    {
+      "id": "G7-13",
+      "role": "PRIMARY",
+      "owner": "Nguyễn Văn Huy Hoàng",
+      "reviewer": "Bùi Công Huy",
+      "official_status": "TODO"
+    }
+  ],
+  "official_complete": 40,
+  "primary_complete": 20,
+  "reviewer_complete": 20,
+  "technical_current_scope_complete": 41,
+  "technical_primary_current_scope": 20,
+  "technical_reviewer_current_scope": 21,
+  "historical_preliminary_G5_06_not_counted_as_final": true,
+  "classes": {
+    "A": 40,
+    "C": 1,
+    "D": 2,
+    "F": 26
+  },
+  "human_G5_05_decision": "PENDING",
+  "final_G5_06": "GATED"
+}

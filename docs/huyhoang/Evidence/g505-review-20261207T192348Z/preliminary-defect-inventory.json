@@ -1,0 +1,82 @@
+{
+  "record_type": "PRELIMINARY_ONLY_NOT_FINAL_G5_06",
+  "status": "BLOCKED_EXTERNAL",
+  "gate": "User explicitly requires actual human G5-05 acceptance before final G5-06; tracker formal G5-06 rolling dependency remains four G4 tasks.",
+  "source": "2363c38aac01cd872966d2a620250c34b6aa75c3",
+  "software_or_mandatory_contract_blocker_found_in_review": false,
+  "human_G5_05_decision": "PENDING",
+  "findings": [
+    {
+      "id": "REV-502-01",
+      "severity": "P2",
+      "kind": "runtime provenance",
+      "owner": "Bùi Công Huy",
+      "current_disposition": "Partially supplemented by G5-05 IDs/JAR; full runtime binding still limited; keep scoped Hoàng07/12 acceptance.",
+      "evidence": "docs/huyhoang/Reviews/G5-02_BLACK_BOX_TECHNICAL_REVIEW.md",
+      "final_closure": "GATED"
+    },
+    {
+      "id": "REV-502-02",
+      "severity": "P3",
+      "kind": "stale owner publication wording",
+      "owner": "Bùi Công Huy",
+      "current_disposition": "Retain accepted nonblocking wording finding; no application defect.",
+      "evidence": "docs/huyhoang/Reviews/G5-02_BLACK_BOX_TECHNICAL_REVIEW.md",
+      "final_closure": "GATED"
+    },
+    {
+      "id": "REV-504-01",
+      "severity": "P2",
+      "kind": "original targeted XML retention",
+      "owner": "Bùi Công Huy",
+      "current_disposition": "Retain accepted missing original XML/environment limitation; independent same-source XML separate.",
+      "evidence": "docs/huyhoang/Reviews/G5-04_QUERY_PAGINATION_TECHNICAL_REVIEW.md",
+      "final_closure": "GATED"
+    },
+    {
+      "id": "REV-504-02",
+      "severity": "P3",
+      "kind": "stale owner publication wording",
+      "owner": "Bùi Công Huy",
+      "current_disposition": "Retain accepted wording finding; no test rerun.",
+      "evidence": "docs/huyhoang/Reviews/G5-04_QUERY_PAGINATION_TECHNICAL_REVIEW.md",
+      "final_closure": "GATED"
+    },
+    {
+      "id": "REV-505-01",
+      "severity": "P2",
+      "kind": "evidence provenance clarification",
+      "criterion": "no config drift / served OpenAPI",
+      "observed": "Four owner config hashes and served OpenAPI hash correspond exactly to Windows CRLF checkout; raw Git LF hashes differ.",
+      "expected": "Distinguish working-copy byte identity from canonical Git identity.",
+      "root_cause": "Windows CRLF working copy vs Git LF normalization, reproduced offline for all4 hashes.",
+      "evidence": "verification-analysis.json/config_eol_reconciliation",
+      "owner": "Bùi Công Huy",
+      "required_remediation": "Retain EOL mapping; label owner hash as CRLF working-copy hash in later handoff. No raw rewrite, application fix or rerun.",
+      "blocking": false,
+      "retest": "Not required; all4 CRLF reconstruction hashes and executable/config trees matched.",
+      "disposition": "EXPLAINED_PENDING_HUMAN_ACCEPTANCE"
+    },
+    {
+      "id": "REV-505-02",
+      "severity": "P2",
+      "kind": "artifact provenance limitation",
+      "criterion": "Docker build/runtime evidence; G5-07 artifact binding follow-up",
+      "observed": "Build/package steps CACHED; no fresh Maven compile output or recorded JAR extraction/checksum command. Backend identity064e4d is Buildx manifest-list digest;0557a8dc platform manifest matches Compose label;5f0cb837 is config digest. Recorded JAR SHA is owner-provided.",
+      "expected": "Describe observed proof precisely; exact selected source/JAR/build binding is required for actual freeze, not fabricated from these records.",
+      "root_cause": "Retained package contains build/start logs and summary provenance, not complete image inspect/JAR extraction transcript.",
+      "evidence": "compose-up.log,compose-ps.json,provenance.json in published G5-05",
+      "owner": "Bùi Công Huy",
+      "required_remediation": "Retain scoped G5-05 limitation; supply source/artifact measurement commands and exact freeze JAR identity for G5-07. No new G5-05 full-suite requirement invented.",
+      "blocking": false,
+      "retest": "No G5-05 rerun required for demonstrated build/start/smoke/cleanup scope. Freeze cannot infer an artifact binding from a checksum string alone.",
+      "disposition": "LIMITATION_PENDING_HUMAN_ACCEPTANCE"
+    }
+  ],
+  "not_defects": [
+    "G5-02 live HTTP denial is not registered controller-counter proof; D82 evidence separate.",
+    "G5-04 query counts do not establish latency improvement.",
+    "Owner key-generation output-encoding incident preceded Docker; owner summary retained, no raw failure transcript supplied.",
+    "CI logs contain expected injected failure/lock messages; full tests275/0/0/0."
+  ]
+}

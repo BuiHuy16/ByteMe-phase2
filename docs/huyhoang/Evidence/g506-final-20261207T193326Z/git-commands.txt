@@ -1,0 +1,14 @@
+# PREPARED ONLY. Requires new explicit stage/commit/push/PR authorization.
+# Recheck live main2363c38 and final inventory before use; never run in dirty root.
+git ls-remote origin refs/heads/main
+git worktree add -b docs/hoang-g5-finalization /tmp/byteme-hoang-g5-finalization 2363c38aac01cd872966d2a620250c34b6aa75c3
+# Copy only inventory paths after validating hashes, with paths relative to new worktree.
+git -C /tmp/byteme-hoang-g5-finalization add -f --pathspec-from-file=/tmp/g506-final-20261208/publication-paths.txt
+# Compare every indexed blob byte-for-byte with authorized snapshot; inspect normalization risks.
+git -C /tmp/byteme-hoang-g5-finalization diff --cached --check -- '*.md'
+git -C /tmp/byteme-hoang-g5-finalization diff --cached --name-only
+# Only after explicit authorized staged scope checks:
+git -C /tmp/byteme-hoang-g5-finalization commit --file /home/hoang/ByteMe-phase2/docs/huyhoang/Evidence/g506-final-20261207T193326Z/COMMIT_MESSAGE.txt
+git -C /tmp/byteme-hoang-g5-finalization push -u origin docs/hoang-g5-finalization
+gh pr create --repo BuiHuy16/ByteMe-phase2 --base main --head docs/hoang-g5-finalization --title 'docs: record G5 deployment approval and final defect reconciliation' --body-file /home/hoang/ByteMe-phase2/docs/huyhoang/Evidence/g506-final-20261207T193326Z/PR_BODY.md
+# Never merge, force-push, mark official DONE or freeze from these preparation commands.

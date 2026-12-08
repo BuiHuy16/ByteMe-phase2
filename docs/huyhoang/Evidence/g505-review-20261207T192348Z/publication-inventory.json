@@ -1,0 +1,137 @@
+{
+  "status": "PREPARED_ONLY_HUMAN_DECISION_AND_GIT_AUTHORIZATION_PENDING",
+  "file_count": 32,
+  "base_sha": "2363c38aac01cd872966d2a620250c34b6aa75c3",
+  "normalization_risk_paths": [],
+  "self_reference_policy": "Self inventory and manifest hashes excluded; manifest covers inventory, manifest excludes itself",
+  "files": [
+    {
+      "path": "docs/huyhoang/04_RISK_AND_BLOCKER_REGISTER.md",
+      "sha256": "2d57c37eba2471b9ee9d0d4683f78782beb269f974cfb41c573acf52849da4b5"
+    },
+    {
+      "path": "docs/huyhoang/05_IMPLEMENTATION_READINESS_GATE.md",
+      "sha256": "5298194a36ef70594b102d86ca038a7d650a141daeccc877d4694b132bb18751"
+    },
+    {
+      "path": "docs/huyhoang/Evidence/EVIDENCE_INDEX.md",
+      "sha256": "8618c673a226ce89956f679b3c82dc6fb4c6d79ebc0cb55fb56c293ac989f4d5"
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g505-review-20261207T192348Z/SHA256SUMS",
+      "sha256": null
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g505-review-20261207T192348Z/ci-run.json",
+      "sha256": "6d754c7eaa6d3c1cd798a6d30b80b3563f448ad055b3bc274799772fa639fd10"
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g505-review-20261207T192348Z/freeze-readiness.json",
+      "sha256": "2a7962772e3a4887912cce8a03e14a036c158f53760e46180a9f6ea493754655"
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g505-review-20261207T192348Z/g505-findings.json",
+      "sha256": "d49c5671c410c9bce1e1464cde5b5dba5752bd02c00f68810a3f86ef8998ee3d"
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g505-review-20261207T192348Z/incremental-responsibilities.json",
+      "sha256": "a16c4d5cb52eff1ba2d482b9e4308eaadd17fb1b386ef82847bbb01855f24a27"
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g505-review-20261207T192348Z/inline-comments.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g505-review-20261207T192348Z/integrity.json",
+      "sha256": "d8c51cf37109daf4e06aa63037045e9f0f5bf8edc09f0a7d16641a4145717dae"
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g505-review-20261207T192348Z/pr14.json",
+      "sha256": "5b12b6dc6173eac1c5cd3ef4de9302443b577a07e62d0cb806740d9eab393a5a"
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g505-review-20261207T192348Z/preliminary-defect-inventory.json",
+      "sha256": "f264b7ecb602a9805af21f4a69d00565f4eb512a4d3860a679b0cb672049a4ac"
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g505-review-20261207T192348Z/publication-inventory.json",
+      "sha256": null
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g505-review-20261207T192348Z/publication-preparation.md",
+      "sha256": "0b10e64e75ea5160e49e3e341fd6fc2817dc28507403f1b73789efae10d60d78"
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g505-review-20261207T192348Z/review-analysis.py",
+      "sha256": "c7f364c50cf157dacbec1221a0fd391a637cc83ccfffb4afa4bdb1cd85aa222d"
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g505-review-20261207T192348Z/review-procedure.json",
+      "sha256": "a9f17944b69eb5b6edfed5b59a32ddd7b23a85acbe3ae66f37befd29971d0033"
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g505-review-20261207T192348Z/reviews.json",
+      "sha256": "109e406110aa7c78e819393f4a420d17a16268cf67c26f1ee7d257a209fd1452"
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g505-review-20261207T192348Z/secret-scan.json",
+      "sha256": "968e77a0869102f621be75595a7538fee9f8106d7536e679ef566c8a4c3077ea"
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g505-review-20261207T192348Z/source-impact.json",
+      "sha256": "f4ca9f1780da71194d0d1e0e860070ce9d193b10f1e9cbfb9af871fdec48dcd8"
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g505-review-20261207T192348Z/synthetic-commit.json",
+      "sha256": "603d16cc21823da1555fa7e0f89912e5dc707d20b5e19af7b6a628d0eba73422"
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g505-review-20261207T192348Z/validation.json",
+      "sha256": "73fc5b0ef5dbadc66e66968bbc9655e1cdec3f15f4e44b4d45cc213d09ca3092"
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g505-review-20261207T192348Z/verification-analysis.json",
+      "sha256": "23f204ba1d2d9d91b2ab177c60cf6eadeb9f2cb24addf0778156992f0abaa040"
+    },
+    {
+      "path": "docs/huyhoang/FINAL_OWNERSHIP_COMPLETION_AUDIT.md",
+      "sha256": "1e69d81bf2ec67282d685fb6c8c05cfe20781fc2b85f9545b9655a004987852a"
+    },
+    {
+      "path": "docs/huyhoang/FINAL_TASK_COMPLETION_MATRIX.md",
+      "sha256": "0d5bf4af0b287b1b767e546cde8761a4b0b66b518c753594d7e392a3ce310fd4"
+    },
+    {
+      "path": "docs/huyhoang/G5/00_MASTER_EXECUTION_PLAN.md",
+      "sha256": "0bf0fd147eadd432c25240c5246c21d212d5dad903ca30e094a1036d11f5588f"
+    },
+    {
+      "path": "docs/huyhoang/G5/03_FIX_AND_RETEST_PROCEDURE.md",
+      "sha256": "e512942599e6dc28e039c1b683c7e34f686d2f78bf9baf90d0f93aab91907616"
+    },
+    {
+      "path": "docs/huyhoang/G5/04_CODE_FREEZE_REVIEW_CHECKLIST.md",
+      "sha256": "31b4c60ea767534b2e1bc92a92d52d617ed4f2337c20b60d2fed2800b6ada935"
+    },
+    {
+      "path": "docs/huyhoang/G5/06_TEST_INVENTORY_AND_TRACEABILITY.md",
+      "sha256": "f808b110cab4bb7e152d90739755fef0474e4ad27c2696c061de9c3418612a50"
+    },
+    {
+      "path": "docs/huyhoang/G5/07_REVIEWER_HANDOFF.md",
+      "sha256": "8227cd5eecb1357d8f8af97fe231dd90da0ab3019473abddcd3c5aa4bdb4af61"
+    },
+    {
+      "path": "docs/huyhoang/IMPLEMENTATION_EXECUTION_LOG.md",
+      "sha256": "67f57ad67fd024c375dfe6f43f22aa041f028c75001a6d1d20d9a1fa87134802"
+    },
+    {
+      "path": "docs/huyhoang/REMAINING_WORK_AND_EXECUTION_PROMPTS.md",
+      "sha256": "0b402242214876ca428a31fc00ab6e9d9e42e4dd4d2ded425cb3d2f707beab46"
+    },
+    {
+      "path": "docs/huyhoang/Reviews/G5-05_DOCKER_CONTRACT_TECHNICAL_REVIEW.md",
+      "sha256": "bd04b8813837273a3485d12ab86e3ceb38050ca9806ef163541240f6db1a5f20"
+    }
+  ]
+}

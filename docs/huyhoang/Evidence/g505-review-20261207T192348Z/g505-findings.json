@@ -1,0 +1,32 @@
+[
+  {
+    "id": "REV-505-01",
+    "severity": "P2",
+    "kind": "evidence provenance clarification",
+    "criterion": "no config drift / served OpenAPI",
+    "observed": "Four owner config hashes and served OpenAPI hash correspond exactly to Windows CRLF checkout; raw Git LF hashes differ.",
+    "expected": "Distinguish working-copy byte identity from canonical Git identity.",
+    "root_cause": "Windows CRLF working copy vs Git LF normalization, reproduced offline for all4 hashes.",
+    "evidence": "verification-analysis.json/config_eol_reconciliation",
+    "owner": "Bùi Công Huy",
+    "required_remediation": "Retain EOL mapping; label owner hash as CRLF working-copy hash in later handoff. No raw rewrite, application fix or rerun.",
+    "blocking": false,
+    "retest": "Not required; all4 CRLF reconstruction hashes and executable/config trees matched.",
+    "disposition": "EXPLAINED_PENDING_HUMAN_ACCEPTANCE"
+  },
+  {
+    "id": "REV-505-02",
+    "severity": "P2",
+    "kind": "artifact provenance limitation",
+    "criterion": "Docker build/runtime evidence; G5-07 artifact binding follow-up",
+    "observed": "Build/package steps CACHED; no fresh Maven compile output or recorded JAR extraction/checksum command. Backend identity064e4d is Buildx manifest-list digest;0557a8dc platform manifest matches Compose label;5f0cb837 is config digest. Recorded JAR SHA is owner-provided.",
+    "expected": "Describe observed proof precisely; exact selected source/JAR/build binding is required for actual freeze, not fabricated from these records.",
+    "root_cause": "Retained package contains build/start logs and summary provenance, not complete image inspect/JAR extraction transcript.",
+    "evidence": "compose-up.log,compose-ps.json,provenance.json in published G5-05",
+    "owner": "Bùi Công Huy",
+    "required_remediation": "Retain scoped G5-05 limitation; supply source/artifact measurement commands and exact freeze JAR identity for G5-07. No new G5-05 full-suite requirement invented.",
+    "blocking": false,
+    "retest": "No G5-05 rerun required for demonstrated build/start/smoke/cleanup scope. Freeze cannot infer an artifact binding from a checksum string alone.",
+    "disposition": "LIMITATION_PENDING_HUMAN_ACCEPTANCE"
+  }
+]
