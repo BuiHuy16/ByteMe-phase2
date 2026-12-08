@@ -1,32 +1,32 @@
 > **Preparation reconciliation 2026-12-06T16:44:59.450801+00:00:** Integrated source2e1d54b now has actual [G5 evidence](../Evidence/g5-20261206T082051Z-6df3d9/EXECUTION_RESULT.md):275 full-suite/45 eligible C1/C2/C4/NOWAIT/query/Arch/D gates; [G5-02 review](../Reviews/G5-02_BLACK_BOX_TECHNICAL_REVIEW.md) and [G5-04 review](../Reviews/G5-04_QUERY_PAGINATION_TECHNICAL_REVIEW.md) recommend approval, human decisions pending. Earlier C/D-unmerged/B-R01-runtime/OD01-pending wording below is historical. G6 execution/evaluation remains BLOCKED: Huy actual G5-07 freeze SHA/JAR, AFTER comparator/smoke/run archives, final minimum decision/aggregate or shortfall not supplied. Available G5 evidence is an input map, not completed G6-08/12 or a benchmark substitute. No incident/no-incident/final evaluation created here.
 
-# Benchmark incident detection và preservation runbook
+# Quy trình phát hiện và bảo quản sự cố benchmark
 
 **Cập nhật hiện hành:** 2026-12-02T10:59:38.480275+00:00 · main `553e9fc35c6509f7980d8749931a00402bbc375b`.
 
-**Mục đích:** Hoàng hỗ trợ incident/review Huy official runs
+**Mục đích:** Hoàng hỗ trợ xử lý sự cố và review các official run do Huy thực hiện
 
-**Phạm vi / Task IDs:** No syntheticincident/no-incidentclosure · G6-08; review G6-01…07/09…13.
+**Phạm vi / Task IDs:** Không tạo bản ghi sự cố hoặc kết luận không có sự cố giả định · G6-08; review G6-01…07/09…13.
 
-**Source of truth:** [TASK_TRACKER](../../phase2/TASK_TRACKER.md), [GIT_WORKFLOW](../../phase2/GIT_WORKFLOW.md), [ADRs và QAS](../../phase2/03_ARCHITECTURE_DECISIONS.md). [Execution ledger](../IMPLEMENTATION_EXECUTION_LOG.md) giữ các chiều trạng thái độc lập; tài liệu này không thay official acceptance.
+**Nguồn tham chiếu chính:** [TASK_TRACKER](../../phase2/TASK_TRACKER.md), [GIT_WORKFLOW](../../phase2/GIT_WORKFLOW.md), [ADRs và QAS](../../phase2/03_ARCHITECTURE_DECISIONS.md). [Sổ theo dõi thực hiện](../IMPLEMENTATION_EXECUTION_LOG.md) giữ các chiều trạng thái độc lập; tài liệu này không thay kết quả nghiệm thu chính thức.
 
-## Entry/ownership/current state
+## Điều kiện bắt đầu, trách nhiệm và hiện trạng
 
-Huy owns freeze/bundle/comparator/smoke/officialKaggleAFTER/aggregation. Hoàng supports incident and correctness review, not takeoverrunoperations. G6-08entryG6-03; chưa officialsmoke/AFTERincidentrecord nên procedure READY/actualincident PENDING. Không tạo no-incidentclosure trước windowxong.
+Huy phụ trách freeze, bundle, comparator, smoke, official Kaggle AFTER và tổng hợp kết quả. Hoàng hỗ trợ xử lý sự cố và review tính đúng đắn; Hoàng không tiếp quản việc chạy benchmark. Điều kiện bắt đầu G6-08 là G6-03; tại thời điểm ghi nhận chưa có official smoke hoặc bản ghi sự cố AFTER, nên quy trình ở trạng thái `READY`, sự cố thực tế ở trạng thái `PENDING`. Không kết luận không có sự cố trước khi hoàn tất khoảng thời gian chạy.
 
-## Detect / classify / preserve
+## Phát hiện, phân loại và bảo quản
 
-Capture runID/task, failure phase, UTC/operator, actual source/JAR/build/harness/locks, expected/actual, sanitized logs/manifest/rawZIP/SHA256, reset/cleanup/integrity. Preserve originalbundle/failed attempt before any recovery. Do not print tokens/keys/passwords/DB credentials.
+Ghi lại run ID/task, giai đoạn lỗi, thời gian UTC/người vận hành, source/JAR/build/harness/các khóa thực tế, giá trị kỳ vọng và thực tế, log đã loại bỏ thông tin nhạy cảm/manifest/raw ZIP/SHA-256, reset/cleanup/integrity. Bảo quản bundle gốc và lần chạy lỗi trước mọi thao tác khôi phục. Không in token, khóa, mật khẩu hoặc thông tin đăng nhập DB.
 
-| Condition | Classification / consequence |
+| Điều kiện | Phân loại / hệ quả |
 |---|---|
-| W3invariant/500 or performance guard failure with valid protocol | Application criterion FAIL, not automatically IN VALIDrun; owner finding/regression/freeze impact |
-| Missing phase/duration/raw/reset/mandatorytelemetry/cleanup/integrity | INVALID candidate with precise rule/evidence; don'tnormalizecomparator |
-| CPU group/config/toolchain/SHA/JAR mismatch | INCOMPATIBLE / comparability failure; archive separately, nomixedaggregate |
-| Docker/session/network/pulllimit/ports | Infrastructureincident; diagnose/recoverfreshsession byHuy, retain old attempt |
-| Missingoverlap/invalid fixture/harnessbug | Harness premise invalid/inconclusive; scopedownerfix/retest with provenance |
+| Bất biến W3/HTTP 500 hoặc ngưỡng bảo vệ hiệu năng không đạt dù protocol hợp lệ | Tiêu chí ứng dụng `FAIL`; không tự động phân loại run là `INVALID`; ghi nhận phát hiện, regression và ảnh hưởng đến freeze cho owner |
+| Thiếu phase/duration/raw/reset/telemetry bắt buộc/cleanup/integrity | Ứng viên `INVALID` với quy tắc và evidence cụ thể; không điều chỉnh comparator để hợp thức hóa |
+| CPU group/config/toolchain/SHA/JAR không khớp | `INCOMPATIBLE` / không tương thích; lưu riêng, không gộp vào aggregate |
+| Sự cố Docker/session/network/pull limit/port | Sự cố hạ tầng; Huy chẩn đoán và khôi phục bằng session mới, giữ lại lần chạy cũ |
+| Thiếu overlap, fixture không hợp lệ hoặc lỗi harness | Tiền đề của harness không hợp lệ hoặc chưa thể kết luận; owner sửa và kiểm thử lại đúng phạm vi, kèm provenance |
 
-## Exact diagnostic commands (future authorized inputs)
+## Lệnh chẩn đoán chính xác (cho đầu vào được cho phép sau này)
 
 ```bash
 git rev-parse HEAD
@@ -35,13 +35,13 @@ sha256sum APPROVED_APPLICATION.jar
 python3 benchmarks/phase2/kaggle/compare_manifests.py BEFORE_MANIFEST.json ACTUAL_AFTER_MANIFEST.json
 ```
 
-File names là required actual inputs chưa được cung cấp, không current evidence. Inspectsanitizedserver/DBdigest/lock/thread/GC/resource phase output under owner provided run package; no connecttouserDB/reset/workloadinthisdocsphase. Readonly provenance first; actualrecovery/query/deployment actions need proper execution authorization.
+Các tên file trong lệnh là đầu vào thực tế cần được cung cấp, chưa phải evidence hiện có. Kiểm tra output server đã loại thông tin nhạy cảm, DB digest, lock, thread, GC và tài nguyên theo từng phase trong run package do owner cung cấp; giai đoạn viết tài liệu này không kết nối DB của người dùng, reset hay chạy workload. Trước hết chỉ đọc provenance; các thao tác khôi phục, truy vấn hoặc triển khai thực tế cần được cho phép theo quy trình.
 
-## Escalation/recovery/retest
+## Báo cáo sự cố, khôi phục và kiểm thử lại
 
-Mapsourcefinding toA/B/C/D method owner and affected criteria. Applicationfixafterfreeze requires review/scoped patch/new SHA/JAR/mandatory regression/refreeze and same-treatment AFTER group rerun; cannotpoolold/new. Harness/config/protocol change review comparability/re-baseline requirement, no silentlockdrift. Infraonlyrecovery→Huyfreshsession/uniqueattemptIDs/actualclassification. Retest focused first then mandatory gates; no skip/norawedit.
+Gắn mỗi phát hiện về source với owner phương thức A/B/C/D và các tiêu chí bị ảnh hưởng. Sửa ứng dụng sau freeze phải qua review, patch đúng phạm vi, SHA/JAR mới, regression bắt buộc, freeze lại và chạy lại nhóm AFTER cùng treatment; không gộp lần chạy cũ và mới. Thay đổi harness/config/protocol cần review về tính tương thích và yêu cầu tạo lại baseline; không thay đổi khóa âm thầm. Với sự cố chỉ thuộc hạ tầng, Huy dùng session mới, attempt ID riêng và phân loại theo kết quả thực tế. Kiểm thử lại phạm vi bị ảnh hưởng trước, sau đó chạy các gate bắt buộc; không bỏ qua gate hoặc sửa raw evidence.
 
-Incidentclosure includes root cause/effect/owner/reviewer, preserved failure/hash, actualrecovery/retresults, limitations/freeze/minimum impact. If noincident, only after actual completed runs record no-incidentclosurewithrunrefs/window review. CP7 /[ADRledger](03_ADR_ACCEPTANCE_MATRIX.md) governminimum PASS /NOT_MET/reportduties even when runs fail.
+Kết luận sự cố phải có nguyên nhân gốc, ảnh hưởng, owner/reviewer, lỗi và hash đã bảo quản, kết quả khôi phục/kiểm thử lại thực tế, giới hạn và ảnh hưởng đến freeze/minimum gate. Nếu không có sự cố, chỉ lập bản ghi kết luận sau khi các run thực tế hoàn tất, kèm tham chiếu run và khoảng thời gian review. CP7 và [bảng theo dõi ADR](03_ADR_ACCEPTANCE_MATRIX.md) quy định điều kiện minimum `PASS`/`NOT_MET` và nghĩa vụ báo cáo ngay cả khi các run thất bại.
 
 
 ## Lịch sử — SUPERSEDED cho current-state claims

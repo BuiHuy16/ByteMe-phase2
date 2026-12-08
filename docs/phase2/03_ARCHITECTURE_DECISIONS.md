@@ -1,4 +1,4 @@
-# ByteMe Phase 2 — Architecture Decisions
+# ByteMe Phase 2 — Các quyết định kiến trúc
 
 Ngày lập: 2026-11-22; cập nhật G4-C/G4-D ngày 2026-11-23; chốt G3 ngày 2026-11-28. Tài liệu gồm **G3.1–G3.5**: tổng hợp bằng chứng G1–G2, ưu tiên vấn đề, xác định phạm vi, so sánh giải pháp, kiến trúc To-Be và implementation plans cho G4. Các lựa chọn kỹ thuật ở G3.3–G3.4 mang trạng thái **ACCEPTED**; các plan G3.5 mang trạng thái **APPROVED**.
 
@@ -19,7 +19,7 @@ Quy ước trong G3:
 
 Baseline chính thức đã khóa ở application SHA `510f6415b6af535ceec77213f0b0c7d5082123f7`, nhóm `kaggle-intel-xeon`, ba run hợp lệ. AFTER phải qua cùng manifest comparator; không gộp run AMD vào nhóm Intel. Mục tiêu năm run chưa đạt là stretch target, không chặn baseline tối thiểu ba run.
 
-### 2. Findings register đã ưu tiên
+### 2. Sổ phát hiện đã ưu tiên
 
 | ID | Ưu tiên | Phân loại | Finding và bằng chứng | Quyết định phạm vi |
 |---|---|---|---|---|
@@ -52,7 +52,7 @@ Năm finding đủ bằng chứng cho bốn phạm vi hẹp là AF-01, AF-02, AF
 
 G3.3 so sánh kỹ thuật theo correctness, contention/query behavior, migration risk và testability. Bốn lựa chọn được chấp thuận bằng quyết định dự án ngày 28/11/2026.
 
-### 2. G4-A — Inventory transaction/concurrency consistency
+### 2. G4-A — Rà soát tính nhất quán giao dịch và đồng thời
 
 #### Quality attribute scenarios
 
@@ -84,7 +84,7 @@ G3.3 so sánh kỹ thuật theo correctness, contention/query behavior, migratio
 4. Guard hiệu năng đề xuất để review: median-of-runs W2 checkout p95 không quá **52.591 ms** và p99 không quá **76.844 ms** (tối đa +10% so với BEFORE); server error vẫn bằng 0. Ngưỡng +10% là budget đánh đổi dự kiến cho correctness, chưa phải SLO sản phẩm.
 5. Existing sequential checkout/cancel/rollback behavior, ownership/RBAC và order snapshot phải giữ nguyên; full regression hiện có cùng targeted concurrency tests mới đều pass trên MySQL thật.
 
-### 3. G4-B — Order-list data access efficiency
+### 3. G4-B — Hiệu quả truy xuất danh sách đơn hàng
 
 #### Quality attribute scenarios
 
@@ -114,7 +114,7 @@ G3.3 so sánh kỹ thuật theo correctness, contention/query behavior, migratio
 4. Guard bắt buộc: median-of-runs p95 không quá **28.384 ms** và p99 không quá **35.670 ms** (tối đa +5% so với BEFORE). Chỉ tuyên bố **response-time improvement** nếu p95 hoặc p99 giảm ít nhất 10% (p95 ≤ **24.329 ms** hoặc p99 ≤ **30.574 ms**); nếu không đạt, chỉ tuyên bố cải thiện data-access efficiency dựa trên query count/DB telemetry.
 5. AFTER report phải ghi total order-list SELECT/request và DB query digest/time/rows; không dùng riêng endpoint latency để suy ra nguyên nhân.
 
-### 4. G4-C — Dependency boundaries
+### 4. G4-C — Ranh giới phụ thuộc
 
 #### Quality attribute scenarios
 
@@ -140,7 +140,7 @@ G3.3 so sánh kỹ thuật theo correctness, contention/query behavior, migratio
 4. Không sửa `OrderService`, `OrderRepository`, Cart/Food paths, DTO/entity, schema, endpoint/payload hoặc method ownership G4-A/G4-B.
 5. Không dùng G4-C để tuyên bố toàn hệ thống đã chuyển sang clean/hexagonal architecture; DTO/entity và hotspot refactor vẫn deferred.
 
-### 5. G4-D — Fail-closed authorization boundary
+### 5. G4-D — Ranh giới phân quyền fail-closed
 
 #### Quality attribute scenarios
 
@@ -175,7 +175,7 @@ G3.3 so sánh kỹ thuật theo correctness, contention/query behavior, migratio
 - Không coi Hikari saturation là criterion vì baseline không expose live Hikari gauges. Missing telemetry giữ `null`, không đổi thành 0.
 - G3.1–G3.2 chốt **problem scope, QAS, BEFORE và acceptance proposal**; G3.3–G3.4 ghi lựa chọn kỹ thuật `ACCEPTED`; G3.5 cụ thể hóa plan `APPROVED`. Exact contract, trade-off thresholds, ownership và merge order được chốt bằng quyết định dự án ngày 28/11/2026; việc bắt đầu G4 vẫn phụ thuộc G3-04/M1 publish hoàn tất.
 
-### 7. Decision record đã chốt cho G4
+### 7. Bản ghi quyết định đã chốt cho G4
 
 1. Bốn workstream G4-A/G4-B/G4-C/G4-D cùng owner/reviewer được giữ nguyên; không thêm AF-05/AF-06 hoặc phần DTO/entity/`OrderService` của AF-07 vào iteration.
 2. Expected loser semantics cho same-cart/same-food contention được chốt: không 5xx và invariant đúng.
@@ -288,7 +288,7 @@ Trade-offs và mitigation:
 
 Protected chain giữ nguyên thứ tự matcher và error handlers, chỉ đổi terminal rule. Role-matrix test khóa chính sách 18 endpoint; synthetic test-only controller chứng minh route chưa khai báo bị chặn trước controller. Không thêm production endpoint hoặc mở rộng sang JWT key lifecycle.
 
-### 5. Decision summary cho review
+### 5. Tóm tắt quyết định để review
 
 | Workstream | Proposed choice | Why now | Reconsider trigger |
 |---|---|---|---|
@@ -301,7 +301,7 @@ Protected chain giữ nguyên thứ tự matcher và error handlers, chỉ đổ
 
 **Architecture status: `ACCEPTED` — chờ G3-04/M1 publish để bắt đầu triển khai.** Topology vẫn là layered monolith + MySQL; không thêm service, cache, broker hay datastore. Thay đổi nằm trong transaction/fetch policy, Auth dependency boundary hẹp và HTTP authorization fallback.
 
-### 1. To-Be component view
+### 1. Sơ đồ thành phần To-Be
 
 ```mermaid
 flowchart LR
@@ -332,7 +332,7 @@ flowchart LR
 
 
 
-### 2. To-Be checkout/admin concurrency sequence
+### 2. Trình tự đồng thời khi thanh toán/quản trị To-Be
 
 ```mermaid
 sequenceDiagram
@@ -374,7 +374,7 @@ sequenceDiagram
 ```
 
 
-### 3. To-Be order-list sequence
+### 3. Trình tự liệt kê đơn hàng To-Be
 
 ```mermaid
 sequenceDiagram
@@ -413,7 +413,7 @@ sequenceDiagram
     S-->>C: OrderPage with unchanged API contract
 ```
 
-### 4. To-Be Auth dependency boundary
+### 4. Ranh giới phụ thuộc Auth To-Be
 
 ```mermaid
 flowchart LR
@@ -447,7 +447,7 @@ flowchart LR
 
 `MySqlAccountRepository` không phụ thuộc service exceptions. Mũi tên mapping là control/error translation tại `RegisterService`/`LoginService`, không phải dependency từ repository trở lại service. ArchUnit bảo vệ direction và cycle-free top-level packages.
 
-### 5. To-Be fail-closed authorization boundary
+### 5. Ranh giới phân quyền fail-closed To-Be
 
 ```mermaid
 flowchart LR
@@ -462,7 +462,7 @@ flowchart LR
 
 Public/role matchers của 18 endpoint giữ nguyên. Terminal default deny chỉ chặn route không được khai báo; test-only synthetic route không được thêm vào production matcher.
 
-### 6. ADR-001 — Serialize inventory mutations with pessimistic row locks
+### 6. ADR-001 — Tuần tự hóa thay đổi tồn kho bằng khóa hàng bi quan
 
 - **Status:** `ACCEPTED`
 - **Date:** 2026-11-22
@@ -480,7 +480,7 @@ Public/role matchers của 18 endpoint giữ nguyên. Terminal default deny ch�
 
 **Approval/validation gate.** Quyết định dự án ngày 28/11/2026 chấp thuận lock graph, conflict code và timeout policy như đã mô tả. Implementation chỉ đạt khi acceptance G3.2 cho C1/C4/C2, regression và checkout latency đều pass; nếu không, ADR được mở lại để xem atomic SQL hoặc optimistic alternative.
 
-### 7. ADR-002 — Use a two-step fetch plan for paginated order lists
+### 7. ADR-002 — Truy xuất hai bước cho danh sách đơn hàng phân trang
 
 - **Status:** `ACCEPTED`
 - **Date:** 2026-11-22
@@ -498,7 +498,9 @@ Public/role matchers của 18 endpoint giữ nguyên. Terminal default deny ch�
 
 **Approval/validation gate.** Quyết định dự án ngày 28/11/2026 chấp thuận query shape, ordering và empty-page behavior như đã mô tả. Implementation chỉ đạt khi captured SELECT `≤4` ở mọi page size, contract/page regression pass và W1 latency/resource guards G3.2 đạt; nếu không, ADR được mở lại để đánh giá batch fetching hoặc projection.
 
-### 8. ADR-003 — Remove repository-to-service dependency and enforce package boundaries
+<a id="8-adr-003--remove-repository-to-service-dependency-and-enforce-package-boundaries"></a>
+
+### 8. ADR-003 — Loại bỏ phụ thuộc từ repository đến service và bảo vệ ranh giới package
 
 - **Status:** `ACCEPTED`
 - **Date:** 2026-11-23
@@ -516,7 +518,7 @@ Public/role matchers của 18 endpoint giữ nguyên. Terminal default deny ch�
 
 **Approval/validation gate.** Quyết định dự án ngày 28/11/2026 chấp thuận repository exception contract, service mapping, hai ArchUnit rules, C/D test ownership và merge order A → B → C → D như đã mô tả. Implementation đạt khi AFTER có 0 `repository → service` dependency, 0 top-level cycle, Auth regression pass và API/error behavior không đổi. Nếu rules phát hiện cycle khác ngoài scope hoặc behavior drift, dừng và mở lại ADR; không thêm allow-list hoặc refactor rộng âm thầm.
 
-### 9. ADR-004 — Deny authorization by default for unmatched routes
+### 9. ADR-004 — Mặc định từ chối phân quyền với route không khớp
 
 - **Status:** `ACCEPTED`
 - **Date:** 2026-11-23
@@ -592,7 +594,7 @@ Những chi tiết này là **approved implementation contract**. Nếu cần th
 
 Hoàng sở hữu riêng Cart/Food locking paths, concurrency tests và D authorization fallback/tests. Huy sở hữu query-count integration và C Auth dependency boundary. Không workstream format/rename toàn file hoặc sửa method của owner khác khi resolve conflict.
 
-### 3. Merge order
+### 3. Thứ tự merge
 
 1. Ngày 28/11: quyết định dự án chấp thuận G3.5/bốn plan và ADR-001…004; publish bản approved qua G3-04 trước khi mở G4.
 2. Từ 25/11 đến 02/12: bốn workstream code/test **song song** trên ownership riêng; C/D tuân method-level ownership trong Auth tests.
@@ -603,7 +605,7 @@ Hoàng sở hữu riêng Cart/Food locking paths, concurrency tests và D author
 7. G5 combined verification chạy 03–04/12; Code Freeze 04/12 chỉ sau khi mọi gate A+B+C+D đạt. AFTER prep sau freeze 04/12; benchmark 05–07/12; buffer/evaluation 08/12.
 8. Không squash/rewrite evidence hoặc đổi BEFORE locks trong conflict resolution. Mọi protocol/config/boundary change phải quay lại architecture review.
 
-### 4. Approval gate
+### 4. Gate phê duyệt
 
 - [x] [`G4-A_CONCURRENCY.md`](implementation/G4-A_CONCURRENCY.md) được duyệt, gồm no-wait, lock graph, 409 và out-of-scope.
 - [x] [`G4-B_DATA_ACCESS.md`](implementation/G4-B_DATA_ACCESS.md) được duyệt, gồm query shapes, snapshot, reorder và query budget.

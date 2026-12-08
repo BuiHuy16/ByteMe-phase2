@@ -1,4 +1,4 @@
-# G4-A Implementation Plan — Pessimistic Locking
+# Kế hoạch triển khai G4-A — Pessimistic Locking
 
 - **Status:** `APPROVED`
 - **ADR:** ADR-001 trong [`03_ARCHITECTURE_DECISIONS.md`](../03_ARCHITECTURE_DECISIONS.md)
@@ -31,7 +31,7 @@ Ngoài phạm vi:
 
 ## 2. Các chi tiết đã chốt cho implementation
 
-### 2.1. Lock coverage
+### 2.1. Phạm vi khóa
 
 | Path | Row lock bắt buộc | Thứ tự |
 |---|---|---|
@@ -45,7 +45,7 @@ Ngoài phạm vi:
 
 Cart add/update/remove và first-cart creation không nhận lock coverage mới trong G4-A. Plan không được tuyên bố giải quyết các interleaving đó.
 
-### 2.2. Transaction boundary và isolation
+### 2.2. Ranh giới giao dịch và mức cô lập
 
 - Giữ `@Transactional` outer boundary tại `OrderService.create`, `cancel`, `confirm`, `updateStatus` và `FoodService.updateFood/deleteFood`.
 - Helper service/repository tham gia transaction caller với propagation mặc định `REQUIRED`; không dùng `REQUIRES_NEW`, không flush/commit từng food và không catch exception để commit partial state.
@@ -53,14 +53,14 @@ Cart add/update/remove và first-cart creation không nhận lock coverage mới
 - Pessimistic locking read là current/locking read; correctness đến từ row lock, không dựa vào snapshot read.
 - Không external/network I/O trong transaction. DTO cần thiết được dựng trước khi method trả về; lock được release tại commit/rollback của service transaction.
 
-### 2.3. Lock timeout
+### 2.3. Thời gian chờ khóa
 
 - Chốt semantic **fail-fast/no-wait: `jakarta.persistence.lock.timeout = 0`** trên mọi locking repository query của G4-A.
 - Primary implementation dùng `@Lock(PESSIMISTIC_WRITE)` và repository-local `@QueryHint`; không đổi global `innodb_lock_wait_timeout`, Hikari hoặc benchmark configuration.
 - MySQL integration test phải chứng minh một transaction giữ row lock làm contender fail nhanh và được map thành 409. Nếu Hibernate/MySQL dialect bỏ qua hint hoặc chờ theo DB default, dừng implementation để review ADR; không âm thầm chấp nhận 50 giây hoặc đổi sang native SQL.
 - Mọi AFTER build dùng cùng application/JAR behavior; timeout là treatment code, không phải runtime drift.
 
-### 2.4. Conflict semantics
+### 2.4. Ngữ nghĩa xung đột
 
 | Condition | HTTP/code | Retry policy |
 |---|---|---|
@@ -98,7 +98,7 @@ Không sửa `Food`, `Cart`, `Order` để thêm `@Version`; không sửa `schem
 
 ## 4. Thiết kế method-level
 
-### 4.1. Checkout
+### 4.1. Thanh toán
 
 1. `OrderService.create` validate request fields không chạm DB.
 2. `CartService.getItemsForCheckoutLocked(customerId)` lấy Cart row bằng no-wait lock rồi đọc items; trả `LinkedHashMap` snapshot. Cart không tồn tại/rỗng giữ behavior `EMPTY_CART`.
@@ -112,11 +112,11 @@ Không sửa `Food`, `Cart`, `Order` để thêm `@Version`; không sửa `schem
 4. Dựng OrderItem theo thứ tự cart snapshot để không đổi response ordering; lấy name/price từ locked Food snapshot.
 5. Save Order, clear Cart và map DTO. Bất kỳ exception nào rollback toàn bộ.
 
-### 4.2. Admin update/delete
+### 4.2. Cập nhật/xóa bởi quản trị viên
 
 `updateFood`/`deleteFood` lock Food trước khi đọc field và mutate. Category/name existence checks không giữ lock row khác ngoài Food; unique constraint tiếp tục là final guard. Nếu update chỉ thay metadata, vẫn lock để checkout snapshot không trộn metadata/status cũ và stock mới.
 
-### 4.3. Order transitions/cancellation
+### 4.3. Chuyển trạng thái/hủy đơn hàng
 
 `cancel`, `confirm`, `updateStatus` dùng `findByIdForUpdate`. Ownership và transition validation chạy sau lock. Khi transition sang `CANCELLED`, group quantities theo food ID, sort/lock foods một lần rồi release. Hai item cùng food không được lock/mutate hai lần; tổng quantity phải dùng overflow-safe addition hoặc invariant-protected sum. Order status/timestamps chỉ mutate sau khi release validation hoàn tất.
 
@@ -135,7 +135,7 @@ Không sửa `Food`, `Cart`, `Order` để thêm `@Version`; không sửa `schem
 
 ## 6. Test cần viết/cập nhật
 
-### Unit/service
+### Kiểm thử đơn vị/service
 
 - Checkout gọi locked cart snapshot trước batch Food reservation; order save trước cart clear; failure không clear.
 - Food IDs được distinct/sort ascending dù cart insertion order đảo; missing/inactive/insufficient giữ error code và không mutate row nào.
@@ -143,7 +143,7 @@ Không sửa `Food`, `Cart`, `Order` để thêm `@Version`; không sửa `schem
 - Cancellation group/sort Food IDs, release đúng một lần và giữ transition/timestamp semantics.
 - Existing rollback, ownership, snapshot price/name và order-type tests giữ pass.
 
-### MySQL integration/concurrency
+### Kiểm thử tích hợp MySQL và đồng thời
 
 - **C1:** hai cart, same food, demand > stock; synchronized contenders; 0 oversell/lost update, 0 5xx, final stock/order/cart invariants đúng.
 - **C2:** hai checkout same cart; tối đa một order; loser 409 nếu overlap tại Cart lock; 0 5xx và rollback không phá winner.
@@ -155,7 +155,7 @@ Không sửa `Food`, `Cart`, `Order` để thêm `@Version`; không sửa `schem
 
 Không dùng sleep làm synchronization chính; dùng latch/barrier/future timeout và assert final DB state. Official 45-round/three-run evidence thuộc acceptance execution, không thay thế deterministic integration tests.
 
-## 7. Acceptance criteria
+## 7. Tiêu chí nghiệm thu
 
 Giữ nguyên G3.2:
 
@@ -172,7 +172,7 @@ Implementation-specific gates:
 - Mọi lock path tuân `Cart/Order → Food.id ASC`; static review và concurrency tests không phát hiện path ngược.
 - Nếu latency hoặc lock-failure rate không đạt, ADR-001 trở lại `PROPOSED`; không tự chuyển sang atomic SQL trong cùng change set.
 
-## 8. Ownership và merge contract
+## 8. Trách nhiệm và quy ước merge
 
 - G3 approval được chốt ngày 28/11/2026; bốn workstream bắt đầu sau khi G3-04/M1 publish hoàn tất. Nguyễn Văn Huy Hoàng sở hữu G4-A; Bùi Công Huy review từng task và PR A.
 - A sở hữu `OrderService.create/cancel/confirm/updateStatus/moveTo`; B sở hữu duy nhất `OrderService.list`.
@@ -182,7 +182,7 @@ Implementation-specific gates:
 - **Merge order bắt buộc:** G4-A merge trước. G4-B rebase lên G4-A, resolve imports/constructor/shared tests theo method ownership, rồi merge sau review chéo.
 - Sau merge A, B/C/D tiếp tục theo integration contract A → B → C → D. A không sửa list fetch plan, Auth dependency boundary hoặc authorization fallback; các workstream sau không sửa locking semantics khi resolve conflict.
 
-## 9. Approval checklist
+## 9. Danh sách kiểm tra phê duyệt
 
 - [x] ADR-001 chuyển `ACCEPTED`.
 - [x] No-wait `0`, 409 semantics và no-auto-retry được chốt.

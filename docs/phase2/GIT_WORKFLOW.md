@@ -1,8 +1,8 @@
-# ByteMe Phase 2 — Git Workflow
+# ByteMe Phase 2 — Quy trình Git
 
 Tài liệu này cụ thể hóa Git strategy tại [ROADMAP.md](ROADMAP.md#9-git-workflow-and-reviewmerge-strategy) và method ownership tại [G3.5 / implementation plans](03_ARCHITECTURE_DECISIONS.md). Task ID và trạng thái công việc vẫn theo [TASK_TRACKER.md](TASK_TRACKER.md).
 
-## 1. Branching strategy
+## 1. Chiến lược nhánh
 
 - Một workstream dùng một branch xuyên suốt; không tạo branch riêng cho từng task.
 - Không commit trực tiếp lên integration branch (`main` hoặc branch tích hợp do nhóm chọn). Bắt đầu từ approved base sau M1.
@@ -31,7 +31,7 @@ Tài liệu này cụ thể hóa Git strategy tại [ROADMAP.md](ROADMAP.md#9-gi
 5. Reviewer chéo kiểm tra scope, ownership, behavior/API contract và evidence. Xử lý comment bằng commit mới trên cùng branch; không force-push/rewrite commit đã được review hoặc branch đã chia sẻ.
 6. Chỉ merge sau approval và các gate bắt buộc. Cập nhật `TASK_TRACKER.md` sau khi deliverable của task đã được commit/push và điều kiện DONE của task được chứng minh; ghi link PR/commit/evidence khi tracker có chỗ phù hợp. Local dependency gate của G4-B/G4-C không thay thế push, review hoặc các điều kiện này. Không đánh dấu task DONE chỉ vì đã hoàn thành local hoặc PR đã mở.
 
-## 4. Commit convention
+## 4. Quy ước commit
 
 Dùng dạng:
 
@@ -61,7 +61,7 @@ docs(benchmark): classify official run attempt [G6-04]
 5. G4-D phát triển song song trên `SecurityConfiguration` và test file riêng; D chỉ tích hợp D-owned blocks trong `AuthIntegrationTest` sau C-05. Sau C merge, D rebase trên integrated A+B+C, chạy 18-endpoint role matrix, synthetic-unlisted-route proof, existing security regression và impacted C gates; Huy review. Merge D cuối ngày 02/12.
 6. Sau bốn merge, cả nhóm review combined diff/evidence trước G5. Không dùng conflict resolution để thay đổi ADR, acceptance criteria, lock semantics, API contract, nới authorization matcher hoặc làm yếu architecture gates.
 
-## 6. Branch strategy cho G5–G7
+## 6. Chiến lược nhánh cho G5–G7
 
 - G5–G7 không commit trực tiếp vào `main`. Khi có thay đổi cần commit, dùng branch theo workstream hoặc fix (không tạo branch riêng cho từng task), push branch và mở PR để review trước khi merge. G5 verification/hardening diễn ra sau khi G4-A, G4-B, G4-C và G4-D merge, ngày 03–04/12; fix blocker có thể làm ngay khi phát hiện theo G5-06.
 - Tại Code Freeze 04/12, ghi application SHA và JAR checksum. Giữ nguyên lịch sử của commit đã freeze. Mọi thay đổi sau freeze phải đi qua review/regression, tạo SHA mới và tuân thủ yêu cầu benchmark cùng một application SHA; cập nhật manifest/evidence theo tracker.

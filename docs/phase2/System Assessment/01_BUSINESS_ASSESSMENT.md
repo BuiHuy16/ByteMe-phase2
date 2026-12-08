@@ -1,4 +1,4 @@
-## 1. Business & Functional Assessment
+## 1. Đánh giá nghiệp vụ và chức năng
 
 ### 1.1. Tổng quan nghiệp vụ
 
@@ -73,7 +73,7 @@ Trạng thái dưới đây xác nhận sự tồn tại và logic tĩnh của �
 - Khi hủy, mọi item được hoàn kho kể cả món đã ngừng bán vì `releaseStock` không yêu cầu `ACTIVE` (`OrderService.java:134-137`; `FoodService.java:127-130`).
 - Hủy/xác nhận/hoàn thành ghi timestamp UTC từ `Clock`, cắt tới microsecond (`OrderService.java:132-147,185-186`).
 
-### 1.4. Business rules và bất biến
+### 1.4. Quy tắc nghiệp vụ và bất biến
 
 | Nhóm | Rule/bất biến thực tế | Trạng thái và bằng chứng |
 |---|---|---|

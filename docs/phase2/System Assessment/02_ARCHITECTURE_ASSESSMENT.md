@@ -1,10 +1,10 @@
-## 2. Architecture Assessment
+## 2. Đánh giá kiến trúc
 
 Phần này khảo sát kiến trúc **As-Is** từ source hiện tại. Không lựa chọn kiến trúc cải tiến và không suy diễn các thành phần chưa tồn tại.
 
 Quy ước đường dẫn source tiếp tục theo Phần 1; riêng `ArchitectureTest.java` trong phần này là `src/test/java/org/example/ArchitectureTest.java`.
 
-### 2.1. Architectural Overview
+### 2.1. Tổng quan kiến trúc
 
 | Khía cạnh | Nhận định | Trạng thái và bằng chứng |
 |---|---|---|
@@ -23,7 +23,7 @@ Luồng request tổng quát:
 4. Repository dùng Spring Data JPA để đọc/ghi entity; Hibernate/JDBC giao tiếp MySQL (`FoodRepository.java:9-25`; `OrderRepository.java:14-31`).
 5. Entity được đổi sang DTO trong transaction; exception được filter/advice chuyển thành HTTP error (`FoodDto.java:10-12`; `OrderDto.java:18-26`; `GlobalErrors.java:20-85`).
 
-### 2.2. Layered Architecture
+### 2.2. Kiến trúc phân lớp
 
 #### API layer
 
@@ -56,7 +56,7 @@ Luồng request tổng quát:
 | Không có package cycle | **CONFIRMED** không đạt ở package level do `service ↔ repository`. | Static import graph nêu trên; ArchUnit hiện chưa có cycle/slices rule. |
 | Architecture tests đang pass | **PENDING**. | Test có trong source nhưng không chạy trong hạng mục này. |
 
-### 2.3. Component Responsibilities
+### 2.3. Trách nhiệm của các thành phần
 
 | Component/package | Trách nhiệm thực tế | Đánh giá phân tách |
 |---|---|---|
@@ -74,7 +74,7 @@ Luồng request tổng quát:
 
 Kiểu tổ chức theo tầng giúp nhận biết kỹ thuật nhanh, nhưng một thay đổi feature thường phải chạm nhiều package: controller + dto + service + repository + entity. Đây là trade-off của package-by-layer, không tự thân là defect.
 
-### 2.4. Dependency & Coupling Analysis
+### 2.4. Phân tích phụ thuộc và liên kết
 
 #### Hướng dependency quan trọng
 
@@ -98,7 +98,7 @@ Phân tích import tĩnh toàn bộ `src/main/java` phát hiện đúng một c�
 - **POTENTIAL ISSUE** — request/response DTO được dùng trực tiếp làm service API; thay đổi HTTP contract có thể buộc sửa business service, và entity mapping trong DTO làm API phụ thuộc persistence representation.
 - **PENDING** — chưa có module boundary ở build level; mọi package được compile/deploy chung, nên enforcement hiện dựa vào convention và ArchUnit chứ không phải module visibility.
 
-### 2.5. Data Flow & Transaction Boundaries
+### 2.5. Luồng dữ liệu và ranh giới giao dịch
 
 #### Transaction ownership
 
@@ -124,7 +124,7 @@ Phân tích import tĩnh toàn bộ `src/main/java` phát hiện đúng một c�
 - **POTENTIAL ISSUE** — `findById`/read-modify-write không dùng pessimistic lock hay optimistic version; checkout, cancel và Admin stock update có các race đã ghi ở Phần 1. Đây là rủi ro consistency, chưa phải defect đã tái hiện.
 - **POTENTIAL ISSUE** — query danh sách Order không fetch join/entity graph, trong khi `Order.items` là lazy và `OrderDto.fromEntity` duyệt items cho từng order (`OrderRepository.java:14-30`; `Order.java:70-74`; `OrderService.java:84-85`; `OrderDto.java:18-21`). Có khả năng N+1 query, cần xác nhận bằng SQL metrics/profiling.
 
-### 2.6. Architecture Quality Assessment
+### 2.6. Đánh giá chất lượng kiến trúc
 
 | Thuộc tính | Nhận xét sơ bộ | Phân loại / bằng chứng cần thêm |
 |---|---|---|
@@ -138,7 +138,7 @@ Phân tích import tĩnh toàn bộ `src/main/java` phát hiện đúng một c�
 
 Không quality attribute nào ngoài các đặc tính cấu trúc tĩnh được coi là “đạt” chỉ từ source. Performance, reliability, security và scalability cần test/benchmark thích hợp trên baseline đã đóng băng.
 
-### 2.7. As-Is Architecture Diagrams
+### 2.7. Sơ đồ kiến trúc hiện trạng
 
 #### A. Kiến trúc tổng thể và mô hình triển khai
 
@@ -249,7 +249,7 @@ sequenceDiagram
     API-->>Client: 201 Created + Location
 ```
 
-### 2.8. Potential Architecture Issues
+### 2.8. Các vấn đề kiến trúc tiềm ẩn
 
 | Trạng thái | Vấn đề/quan sát kiến trúc | Bằng chứng và điều cần kiểm chứng |
 |---|---|---|
@@ -265,7 +265,7 @@ sequenceDiagram
 | **PENDING** | OpenAPI viết tay có thể drift so với controller. | Swagger đọc static `/openapi.yaml` (`application.yml:34-38`); chưa xác minh contract-sync test hoặc diff toàn bộ spec trong hạng mục này. |
 | **PENDING** | Capacity/scale/recovery thực tế. | Source chỉ chứng minh topology và mechanism; baseline benchmark chưa đủ provenance, chưa có runtime failure/scale test đáng tin cậy. |
 
-### 2.9. Conclusions & Pending Questions
+### 2.9. Kết luận và câu hỏi còn mở
 
 #### Kết luận
 

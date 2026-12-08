@@ -1,8 +1,8 @@
-## 4. Database Assessment
+## 4. Đánh giá cơ sở dữ liệu
 
 Phạm vi mục này là phân tích tĩnh DDL, seed, JPA mapping, repository, transaction annotation, cấu hình và test source. Không kết nối database, không chạy `EXPLAIN`, migration, test hay benchmark. Vì vậy, cấu trúc khai báo trong repository được đánh dấu **CONFIRMED**; trạng thái schema/index/kế hoạch thực thi ở một database đang chạy là **PENDING**; rủi ro cạnh tranh chưa được tái hiện là **POTENTIAL ISSUE**.
 
-### 4.1. Database Overview
+### 4.1. Tổng quan cơ sở dữ liệu
 
 | Thuộc tính | Kết quả khảo sát |
 |---|---|
@@ -15,7 +15,7 @@ Phạm vi mục này là phân tích tĩnh DDL, seed, JPA mapping, repository, t
 
 Database lưu dữ liệu cho một nhà hàng. Tổng đơn không được lưu ở `orders`; ứng dụng tính từ snapshot `order_items.unit_price * quantity` (`OrderDto.java:18-26`; `schema.sql:105-116`). Thiết kế này tránh đồng bộ một cột tổng, nhưng tính đúng vẫn phụ thuộc tính bất biến của chi tiết đơn sau checkout.
 
-### 4.2. Schema & ERD
+### 4.2. Schema và sơ đồ ERD
 
 #### Inventory và quan hệ
 
@@ -89,7 +89,7 @@ erDiagram
 
 **CONFIRMED** — ERD trong `docs/database-design.md:13-23` khớp các FK/unique hiện hành. Tuy nhiên, database cho phép một `orders` không có `order_items`; yêu cầu “đơn có ít nhất một dòng” chỉ được bảo đảm bởi luồng checkout (`schema.sql:83-117`; `OrderService.java:37-68`).
 
-### 4.3. JPA Mapping Assessment
+### 4.3. Đánh giá ánh xạ JPA
 
 | Entity | Mapping đã xác minh | Đánh giá |
 |---|---|---|
@@ -103,7 +103,7 @@ erDiagram
 - **CONFIRMED** — `open-in-view: false`; mapping lazy sang DTO được thực hiện bên trong service transaction (`application.yml:18-21`; `OrderService.java:71-93`; `CartService.java:28-32,109-115`).
 - **PENDING** — chưa bật schema validation hoặc chạy integration test trong khảo sát này, nên chưa xác nhận runtime mapping của mọi cột/enum/timestamp trên database hiện hữu.
 
-### 4.4. Constraints & Data Integrity
+### 4.4. Ràng buộc và toàn vẹn dữ liệu
 
 | Bất biến | Lớp bảo vệ hiện tại | Trạng thái đánh giá |
 |---|---|---|
@@ -119,7 +119,7 @@ erDiagram
 
 Các FK `RESTRICT` cộng với xóa mềm food giúp giữ lịch sử order, nhưng `order_items.food_id` vẫn buộc bản ghi food phải tồn tại (`schema.sql:115-116`; `FoodService.java:95-98`). `confirmed_by` chỉ bảo đảm user tồn tại, không bảo đảm user có role EMPLOYEE (`schema.sql:94,102`); role được bảo vệ ở API/security, không phải constraint quan hệ.
 
-### 4.5. Index Assessment
+### 4.5. Đánh giá chỉ mục
 
 DDL chỉ khai báo PK và UNIQUE; không có explicit non-unique/composite index tối ưu truy vấn (`schema.sql:16-18,40-41,55-57,65-67,77-80,100-102,113-116`). InnoDB cần index cho FK và có thể tự tạo index hỗ trợ, nhưng danh sách index vật lý chỉ được xác nhận bằng `SHOW INDEX` trên runtime DB — hiện **PENDING**.
 
@@ -134,7 +134,7 @@ DDL chỉ khai báo PK và UNIQUE; không có explicit non-unique/composite inde
 
 Không có số liệu row count production, selectivity, buffer pool, query latency hay execution plan. Vì vậy mục này chỉ xác định candidate/rủi ro, không kết luận index nào phải được thêm hoặc query nào đang chậm.
 
-### 4.6. Repository & Query Analysis
+### 4.6. Phân tích repository và truy vấn
 
 - **CONFIRMED** — repository dùng Spring Data JPA/JPQL và derived query; không tìm thấy native SQL trong `src/main/java` (`UserRepository.java:8-11`; `FoodRepository.java:9-25`; `OrderRepository.java:14-31`).
 - **CONFIRMED** — Food list/search không phân trang và trả toàn bộ kết quả phù hợp (`FoodRepository.java:10-22`; `FoodService.java:28-51`). Ảnh hưởng thực tế phụ thuộc kích thước menu.
@@ -144,7 +144,7 @@ Không có số liệu row count production, selectivity, buffer pool, query lat
 - **CONFIRMED** — cart mutation gọi `saveAndFlush`, ép flush sớm (`CartRepository.java:10-12`). Điều này hỗ trợ phát hiện constraint trong transaction nhưng có thể thay đổi thời điểm lấy lock; tác động contention là **PENDING**.
 - **POTENTIAL ISSUE** — duplicate account translation phụ thuộc MySQL code `1062` và tên constraint (`MySqlAccountRepository.java:45-50`), nên schema/driver drift có thể thay đổi error mapping.
 
-### 4.7. Transaction Analysis
+### 4.7. Phân tích giao dịch
 
 | Luồng | Boundary tĩnh | Nhận xét |
 |---|---|---|
@@ -159,7 +159,7 @@ Không có số liệu row count production, selectivity, buffer pool, query lat
 
 **PENDING** — isolation level không được cấu hình trong application; giá trị runtime kế thừa datasource/server. Cần đọc `@@transaction_isolation`, autocommit và timeout trên đúng môi trường benchmark. Không có bằng chứng để kết luận deadlock/rollback behavior cụ thể dù `GlobalErrors` đã map `PessimisticLockingFailureException` thành 409 (`GlobalErrors.java:65-69`).
 
-### 4.8. Concurrency & Consistency Risks
+### 4.8. Rủi ro đồng thời và nhất quán
 
 Các interleaving dưới đây suy ra từ read-modify-write không lock/version. Chúng là **POTENTIAL ISSUE**, chưa phải lỗi đã tái hiện.
 
@@ -173,7 +173,7 @@ Các interleaving dưới đây suy ra từ read-modify-write không lock/versio
 
 Không tìm thấy concurrency integration test dùng barrier/latch cho các luồng Order/Cart; `AuthIntegrationTest` có utility concurrency nhưng không chứng minh năm kịch bản trên. Các kết quả cần đo trên cùng MySQL/config phần baseline, không suy ra từ unit test tuần tự.
 
-### 4.9. Database Lifecycle
+### 4.9. Vòng đời cơ sở dữ liệu
 
 | Môi trường | Cách khởi tạo/reset hiện có | Đánh giá tái lập |
 |---|---|---|
@@ -185,7 +185,7 @@ Không tìm thấy concurrency integration test dùng barrier/latch cho các lu�
 
 Để tái lập baseline cần ghi cùng commit/hash của jar, `schema.sql`, `seed.sql`, MySQL image/version, biến kết nối, timezone/isolation, trạng thái database sạch và lệnh seed. Hiện repository chưa có migration history để chứng minh một volume cũ đã tiến tới đúng schema hiện hành.
 
-### 4.10. Database Findings
+### 4.10. Các phát hiện về cơ sở dữ liệu
 
 Mức ảnh hưởng là sơ bộ đối với integrity/reliability/performance/reproducibility; không phải production incident severity và không chọn giải pháp Phase 2.
 
@@ -206,7 +206,7 @@ Mức ảnh hưởng là sơ bộ đối với integrity/reliability/performance
 
 Không có database defect mới được **chứng minh bằng runtime** trong khảo sát này. DB-05 đến DB-07, DB-10 và DB-12 là rủi ro/candidate cần đo hoặc test; DB-04 là khoảng trống bảo vệ ở DB boundary nhưng có thể là chủ đích Phase 1.
 
-### 4.11. Conclusions & Pending Questions
+### 4.11. Kết luận và câu hỏi còn mở
 
 #### Kết luận
 

@@ -1,6 +1,6 @@
 > **Preparation reconciliation 2026-12-06T16:44:59.450801+00:00:** Integrated source2e1d54b now has actual [G5 evidence](../Evidence/g5-20261206T082051Z-6df3d9/EXECUTION_RESULT.md):275 full-suite/45 eligible C1/C2/C4/NOWAIT/query/Arch/D gates; [G5-02 review](../Reviews/G5-02_BLACK_BOX_TECHNICAL_REVIEW.md) and [G5-04 review](../Reviews/G5-04_QUERY_PAGINATION_TECHNICAL_REVIEW.md) recommend approval, human decisions pending. Earlier C/D-unmerged/B-R01-runtime/OD01-pending wording below is historical. G6 execution/evaluation remains BLOCKED: Huy actual G5-07 freeze SHA/JAR, AFTER comparator/smoke/run archives, final minimum decision/aggregate or shortfall not supplied. Available G5 evidence is an input map, not completed G6-08/12 or a benchmark substitute. No incident/no-incident/final evaluation created here.
 
-# Criterion-by-criterion ADR acceptance ledger
+# Bảng theo dõi nghiệm thu từng tiêu chí ADR
 
 **Cập nhật hiện hành:** 2026-12-02T10:59:38.480275+00:00 · main `553e9fc35c6509f7980d8749931a00402bbc375b`.
 
@@ -10,7 +10,7 @@
 
 **Source of truth:** [TASK_TRACKER](../../phase2/TASK_TRACKER.md), [GIT_WORKFLOW](../../phase2/GIT_WORKFLOW.md), [ADRs và QAS](../../phase2/03_ARCHITECTURE_DECISIONS.md). [Execution ledger](../IMPLEMENTATION_EXECUTION_LOG.md) giữ các chiều trạng thái độc lập; tài liệu này không thay official acceptance.
 
-| Requirement | Approved criterion | Actualimplementation/tasks | Tests/protocol | Applicable evidence | Source scope | Current result | Missing proof | Owner | Reviewer |
+| Yêu cầu | Tiêu chí đã phê duyệt | Phần triển khai/task thực tế | Kiểm thử/protocol | Evidence áp dụng | Phạm vi source | Kết quả tại thời điểm ghi nhận | Bằng chứng còn thiếu | Owner | Reviewer |
 |---|---|---|---|---|---|---|---|---|---|
 | ADR001/QAS-A1 | ≥45 eligible overlappingC1,0oversell/lost update/targeted5xx | OrderService.create/Cart locked/Food reserve; A01 /04/05/06/08, G503 | OrderConcurrencyIntegrationTest C1+45repetitions | A08 /campaign45local PASS | b10fbe6 + f4385276 …→ f81378c | Local PASS / integrated PENDING | Official G5 same-source cases+review | Hoàng | Huy |
 | ADR001/QAS-A2 | 3validIntelAFTER×15C4=0/45violations/servererrors | FoodService.updateFood /admin lock/checkout; A05 /06/08, G6 | C4 targeted +W3run_c4 | Local C4 PASS; official AFTER absent | A patch for local; frozen AFTER PENDING | PENDING official criterion | Frozen JAR/group/rawW3/validity | Hoàng correctness/Huy runs | Huy/Hoàng cross review |
@@ -27,7 +27,7 @@
 | ADR004/QAS-D2/D3 | 18×4 same policy, ApiError /401 Bearer/no-store, Auth context/C gates | D03 /05/06/07 | D72 matrix/Auth/security/Arch | CD187 PASS; D standalone 168 PASS /1 FAIL | 8d4dc39 + 468c85 … vs b10fbe6 + b13ed4 … | Integrated PENDING / standalone FAIL known | D05 context/full coverage/same-source proof | Hoàng | Huy |
 | Crosscutting/DoD | AllG5/noP0/actual reviewed freeze/full SHA/JAR, source/config scope preserved | G5-01…07/fourmerges | Full/API/Docker/cleanup/integrity | No official integrated G5/freeze | Actual frozen pending | PENDING | Mandatory gates/freeze/approval record | Owners per tracker | Othermember |
 
-## Evaluation inputs và rules
+## Đầu vào và quy tắc đánh giá
 
 BEFORE: lockedIntelaggregate/source/config at `docs/phase2/evidence/g2.5/2026-11-21/before-baseline-intel.json` và markdown; actual BEFORE JAR/schema/workload/dataset/toolchain/hardware lock manifests trong run archives. AFTER: actual frozen application SHA/JARSHA256/build provenance/config/schema/workload/dataset locks, hardware group, per run manifest/raw metrics/resources/comparator/validity/minimum decision — hiện chưa có official group trong relevant artifacts.
 

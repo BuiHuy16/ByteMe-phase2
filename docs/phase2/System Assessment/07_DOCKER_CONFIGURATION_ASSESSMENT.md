@@ -1,8 +1,8 @@
-## 7. Docker & Configuration Assessment
+## 7. Đánh giá Docker và cấu hình
 
 Phạm vi phần này là khảo sát tĩnh quy trình build, container, cấu hình, vận hành và môi trường benchmark. Không build JAR/image, không chạy container/notebook và không đọc nội dung secret; vì vậy mọi hành vi runtime chưa có bằng chứng được giữ ở trạng thái **PENDING**.
 
-### 7.1. Build & Packaging Overview
+### 7.1. Tổng quan build và đóng gói
 
 | Hạng mục | Kết quả khảo sát | Trạng thái và bằng chứng |
 |---|---|---|
@@ -15,7 +15,7 @@ Phạm vi phần này là khảo sát tĩnh quy trình build, container, cấu h
 
 Chuỗi build chưa bit-for-bit reproducible: Maven và Java major được khóa, nhưng Maven distribution chưa có checksum khai báo, dependency download cần network, base image không pin digest, và không có artifact manifest/checksum được sinh tự động. Docker và Kaggle đều cố ý bỏ chạy test; lệnh test riêng có trong `README.md:181-197` nhưng không gắn vào hai đường đóng gói này.
 
-### 7.2. Dockerfile Assessment
+### 7.2. Đánh giá Dockerfile
 
 - **CONFIRMED — stages:** multi-stage build dùng `eclipse-temurin:21-jdk` để compile và `eclipse-temurin:21-jre` để chạy; runtime chỉ nhận `application.jar`, không mang source/Maven (`Dockerfile:1-14`). Cách tách này giảm bề mặt và kích thước tương đối so với chạy bằng JDK, nhưng kích thước thực tế là **PENDING**.
 - **CONFIRMED — identity/filesystem:** JAR được copy với owner `10001:10001`, tiến trình chạy non-root cùng UID/GID, workdir `/app` (`Dockerfile:9-12`). Image không tạo writable data directory và ứng dụng không khai báo nhu cầu ghi file trong container.
@@ -24,7 +24,7 @@ Chuỗi build chưa bit-for-bit reproducible: Maven và Java major được khó
 - **CONFIRMED — image provenance gap:** cả hai Temurin tags chỉ khóa Java major, không khóa patch/digest (`Dockerfile:1,9`). Không kết luận image có lỗ hổng khi chưa resolve digest/SBOM/vulnerability scan.
 - **CONFIRMED — process contract:** image expose 8080 và có fixed exec-form entrypoint `java -jar`; không khai báo `JAVA_OPTS`, heap/GC flags, healthcheck, stop signal, init, labels hoặc graceful-shutdown setting (`Dockerfile:13-14`). JVM vẫn có thể nhận standard environment như `JAVA_TOOL_OPTIONS`, nhưng repository không định nghĩa giá trị nào.
 
-### 7.3. Docker Compose Assessment
+### 7.3. Đánh giá Docker Compose
 
 | Concern | As-Is | Đánh giá tĩnh |
 |---|---|---|
@@ -37,7 +37,7 @@ Chuỗi build chưa bit-for-bit reproducible: Maven và Java major được khó
 
 Topology có một instance cho mỗi service; backend và MySQL đều là single point of failure. Điều này đơn giản và phù hợp phạm vi monolith/local Pha 1, nhưng không tạo high availability. Không có bằng chứng để kết luận thời gian phục hồi hoặc khả năng chịu lỗi.
 
-### 7.4. Application Configuration
+### 7.4. Cấu hình ứng dụng
 
 | Nhóm cấu hình | Khai báo hiện có | Mục dựa vào default/chưa khóa |
 |---|---|---|
@@ -50,7 +50,7 @@ Topology có một instance cho mỗi service; backend và MySQL đều là sing
 
 Config drift có ảnh hưởng trực tiếp đến thí nghiệm: Compose dùng Hikari/Tomcat/JVM defaults, trong khi notebook override Hikari max pool 50, Tomcat max threads 200 và heap 2–6 GiB (`kaggle/script/byteme_kaggle_benchmark.ipynb`, cell 1:35-56). Những giá trị default còn lại phụ thuộc exact Spring Boot/Tomcat/Hikari/JVM runtime và phải được ghi nhận thay vì suy đoán.
 
-### 7.5. Secrets & Environment
+### 7.5. Secret và môi trường
 
 - **CONFIRMED:** `.env.example` được đánh dấu development-only và chỉ liệt kê DB/port variables; `.gitignore` loại `.env*` trừ example và toàn bộ `.local` (`.env.example:1-9`; `.gitignore:8-17`). Không ghi giá trị credential vào phần đánh giá này.
 - **CONFIRMED:** script sinh RSA 2048-bit, không overwrite cặp hiện hữu, đặt private key mode `0600`; script chuẩn bị Docker copy atomically sang `.local/docker-keys`, private `0600`, public `0644` (`scripts/generate-keys.py:7-22`; `scripts/prepare-docker-keys.py:6-28`). Compose mount thư mục read-only và image chạy non-root (`compose.yaml:28-33`; `Dockerfile:11-12`).
@@ -58,7 +58,7 @@ Config drift có ảnh hưởng trực tiếp đến thí nghiệm: Compose dùn
 - **POTENTIAL ISSUE — SEC2-07:** Compose có development defaults và seed có sample accounts. Nếu target ngoài local không override/remove chúng, credential trở nên dự đoán được; repository không có production profile/secret abstraction (`.env.example:1-9`; `compose.yaml:4-8`; `seed.sql:1-17`).
 - **POTENTIAL ISSUE — SEC2-06:** deployment repository chỉ có HTTP/loopback, không có TLS termination hoặc reverse-proxy/forwarded-header contract (`Dockerfile:13`; `compose.yaml:30-31`). Đây là condition của deployment ngoài trusted host, không phải bằng chứng traffic hiện đang bị expose.
 
-### 7.6. Runtime & Resource Settings
+### 7.6. Thiết lập runtime và tài nguyên
 
 | Setting | Local/Compose | Kaggle | Kết luận |
 |---|---|---|---|
@@ -71,7 +71,7 @@ Config drift có ảnh hưởng trực tiếp đến thí nghiệm: Compose dùn
 
 Các biến số chưa khóa — JVM patch/ergonomics, CPU scheduling, MySQL server settings, Hikari/Tomcat defaults, warm-up và background load — có thể gây nhiễu đáng kể cho before/after benchmark. Không thể suy ra capacity hoặc reliability chỉ từ các khai báo này.
 
-### 7.7. Deployment & Operational Assessment
+### 7.7. Đánh giá triển khai và vận hành
 
 Quy trình local được mô tả là tạo key → copy key Docker → `docker compose up --build -d` → import seed thủ công; đường host JVM chỉ start MySQL rồi chạy Maven (`README.md:54-99`). README không mô tả stop/reset/backup/upgrade/rollback. Một clean deployment còn phụ thuộc Python + `cryptography==50.0.2`, network để tải Maven/image/dependency, Docker Compose, key directory, database volume rỗng và bước seed đúng thứ tự.
 
@@ -80,7 +80,7 @@ Quy trình local được mô tả là tạo key → copy key Docker → `docker
 - **PENDING:** hành vi khi DB unavailable lúc start/sau start, thời gian stop, transaction recovery, disk-full, OOM và restart chưa được fault/smoke test.
 - **POTENTIAL ISSUE:** named volume làm deployment lặp lại không đồng nghĩa clean deployment; schema change không được migration và seed không idempotent. Đây là cùng nguyên nhân với **DB-02/DB-08**, không phải finding database mới.
 
-### 7.8. Kaggle Environment Assessment
+### 7.8. Đánh giá môi trường Kaggle
 
 Notebook hiện có sáu cell: tìm dataset/cài toolchain/DB/key/start app, chờ readiness, sinh và chạy k6, vẽ biểu đồ, tính percentile. Repository notebook không lưu execution output (`execution_count` rỗng, `outputs=[]`), nên chỉ chứng minh procedure, không chứng minh một run thành công.
 
@@ -96,7 +96,7 @@ Notebook hiện có sáu cell: tìm dataset/cài toolchain/DB/key/start app, ch�
 
 Kaggle CPU là hướng phù hợp yêu cầu cùng phần cứng, nhưng nhãn “4 vCPU/30 GB” chưa khóa CPU model, OS image, apt snapshot, noisy-neighbor và exact toolchain. Pha này chỉ ghi điều kiện; chưa chốt benchmark protocol hoặc chọn cải tiến.
 
-### 7.9. Reproducibility Assessment
+### 7.9. Đánh giá khả năng tái lập
 
 | Điều kiện cần khóa | Hiện trạng | Trạng thái/việc cần xác minh trước benchmark chính thức |
 |---|---|---|
@@ -112,7 +112,7 @@ Kaggle CPU là hướng phù hợp yêu cầu cùng phần cứng, nhưng nhãn 
 
 Điều kiện so sánh công bằng kế thừa Phần 0: cùng hardware class, source/artifact provenance, data state, workload, tool versions, JVM/pool/thread/DB settings, startup/warm-up/reset và output retention. Thay đổi duy nhất giữa before/after phải được liệt kê rõ; nếu một config tuning là phần cải tiến thì phải coi chính nó là treatment, không âm thầm thay cùng lúc với code.
 
-### 7.10. Deployment Architecture Diagram
+### 7.10. Sơ đồ kiến trúc triển khai
 
 ```mermaid
 flowchart LR
@@ -128,7 +128,7 @@ flowchart LR
 
 Sơ đồ mô tả đúng topology Compose hiện hữu: không có reverse proxy, TLS terminator, load balancer, Redis, queue hay service application thứ ba.
 
-### 7.11. Docker & Configuration Findings
+### 7.11. Các phát hiện về Docker và cấu hình
 
 | ID | Trạng thái | Impact sơ bộ | Finding / quality attribute | Bằng chứng | Điều kiện kiểm chứng |
 |---|---|---|---|---|---|
@@ -149,7 +149,7 @@ Sơ đồ mô tả đúng topology Compose hiện hữu: không có reverse prox
 
 Không finding nào ở trên tự động yêu cầu Kubernetes, microservices, Redis hay cloud service. DEP-03/09/10/11/12 cùng ảnh hưởng benchmark nhưng khác nguyên nhân: config drift, toolchain drift, artifact provenance, evidence retention và database reset.
 
-### 7.12. Conclusions & Pending Questions
+### 7.12. Kết luận và câu hỏi còn mở
 
 #### Kết luận
 

@@ -1,4 +1,4 @@
-# G4-D Implementation Plan — Fail-Closed Authorization Boundary
+# Kế hoạch triển khai G4-D — Ranh giới phân quyền fail-closed
 
 - **Status:** `APPROVED`
 - **ADR:** ADR-004 trong [`03_ARCHITECTURE_DECISIONS.md`](../03_ARCHITECTURE_DECISIONS.md)
@@ -32,7 +32,7 @@ Ngoài phạm vi:
 
 ## 2. Các chi tiết đã chốt cho implementation
 
-### 2.1. Authorization policy
+### 2.1. Chính sách phân quyền
 
 Hai filter chain tiếp tục giữ trách nhiệm hiện tại:
 
@@ -42,7 +42,7 @@ Hai filter chain tiếp tục giữ trách nhiệm hiện tại:
 
 Không thêm wildcard rộng để làm synthetic test xanh. Route production mới trong tương lai phải có explicit policy và role-matrix evidence trước khi merge.
 
-### 2.2. Current-route behavior preservation
+### 2.2. Bảo toàn hành vi các route hiện có
 
 | API group | Policy phải giữ |
 |---|---|
@@ -56,7 +56,7 @@ Không thêm wildcard rộng để làm synthetic test xanh. Route production m�
 
 Role-matrix gate phải bao phủ toàn bộ **18/18** endpoint patterns và bốn caller classes: anonymous, CUSTOMER, EMPLOYEE, ADMIN. Test chỉ phân biệt security allow/deny; business response phía sau matcher có thể dùng mock để không biến D thành business integration scope.
 
-### 2.3. Synthetic unlisted-route proof
+### 2.3. Minh chứng với route chưa khai báo được tạo cho kiểm thử
 
 Test định nghĩa controller chỉ tồn tại trong test source với path không xuất hiện trong production matchers. Với valid token của CUSTOMER, EMPLOYEE và ADMIN:
 
@@ -66,7 +66,7 @@ Test định nghĩa controller chỉ tồn tại trong test source với path kh
 
 Anonymous request tới route này tiếp tục nhận `401 UNAUTHENTICATED`. Test không thêm endpoint production và không đưa synthetic path vào production allow-list.
 
-### 2.4. Auth-test integration với G4-C
+### 2.4. Tích hợp kiểm thử Auth với G4-C
 
 G4-C sở hữu duplicate/persistence cases trong `AuthWebAndServiceTest` và `AuthIntegrationTest`. G4-D sở hữu duy nhất `OtherModuleController`, method kiểm tra `/scope-check/**` và test-only security setup cần thiết để giữ mục đích kiểm tra JSON/global error ngoài Auth.
 
@@ -87,15 +87,15 @@ Không sửa controllers, services, repositories, DTO/entity, `ApiError`, `AuthE
 
 ## 4. Thiết kế method-level
 
-### 4.1. Production fallback
+### 4.1. Fallback trong production
 
 Thay đổi production duy nhất là terminal authorization decision trong `protectedApi`. Matcher có thứ tự cụ thể giữ nguyên; `denyAll` chỉ áp dụng sau khi request không match bất kỳ policy hiện hữu nào.
 
-### 4.2. Role-matrix test
+### 4.2. Kiểm thử ma trận vai trò
 
 Test dùng cases dữ liệu hóa cho method/path/role/expected security outcome. Mỗi endpoint hiện hữu phải xuất hiện đúng một policy row; test kiểm tra anonymous và các role không được phép bị chặn trước service, còn role/public caller hợp lệ đi qua security layer. Business success chi tiết vẫn thuộc existing web/integration tests.
 
-### 4.3. Error and filter-chain regression
+### 4.3. Kiểm thử hồi quy lỗi và chuỗi bộ lọc
 
 Representative cases giữ:
 
@@ -118,26 +118,26 @@ Representative cases giữ:
 
 ## 6. Test cần viết/cập nhật
 
-### Authorization matrix
+### Ma trận phân quyền
 
 - Đủ 18 endpoint patterns; không thiếu/thừa so với controller inventory đã khóa trong G1.
 - Auth public, Food public GET, protected Food writes, Cart, Order customer/employee actions giữ permission hiện hữu.
 - Anonymous, CUSTOMER, EMPLOYEE và ADMIN đều có representative allow/deny assertions; allowed requests phải đi qua security tới mocked boundary.
 
-### Fail-closed boundary
+### Ranh giới fail-closed
 
 - Test-only unlisted route: valid CUSTOMER/EMPLOYEE/ADMIN đều 403, invocation count 0.
 - Anonymous unlisted route: 401.
 - Không thêm matcher production hoặc endpoint production chỉ để phục vụ test.
 
-### Regression
+### Kiểm thử hồi quy
 
 - Existing Food/Cart/Order/Auth security tests pass.
 - G4-C Auth duplicate/persistence behavior và ArchUnit gates vẫn pass sau rebase.
 - 401/403 JSON, `WWW-Authenticate` và no-store giữ nguyên.
 - Full regression thực hiện ở G5; D targeted gate không thay thế G5.
 
-## 7. Acceptance criteria
+## 7. Tiêu chí nghiệm thu
 
 - Protected chain có terminal `.anyRequest().denyAll()` và không còn authenticated fallback cho route chưa khai báo.
 - **18/18** endpoint production giữ nguyên public/role permissions và không đổi nghiệp vụ, payload hoặc success/error contract.
@@ -146,7 +146,7 @@ Representative cases giữ:
 - G4-C architecture/Auth gates và existing security/web regression pass sau integration.
 - Review diff xác nhận D chỉ sửa production fallback, D-owned test file/blocks và không làm yếu matcher hoặc boundary rule khác.
 
-## 8. Ownership và merge contract
+## 8. Trách nhiệm và quy ước merge
 
 - Nguyễn Văn Huy Hoàng sở hữu toàn bộ G4-D; Bùi Công Huy review từng task/PR slice.
 - D phát triển song song từ 25/11 đến 02/12 trên branch riêng. Production file của D không overlap A/B/C.
@@ -154,7 +154,7 @@ Representative cases giữ:
 - **Merge order:** A merge trước B; C rebase/merge sau B; D rebase trên integrated A+B+C và merge cuối. D phụ thuộc C chỉ ở shared Auth-test integration, C không phụ thuộc D, nên không có vòng dependency.
 - G5 chỉ bắt đầu khi A/B/C/D đều merge và D role-matrix/fail-closed gates cùng C architecture/Auth gates pass.
 
-## 9. Approval checklist
+## 9. Danh sách kiểm tra phê duyệt
 
 - [x] ADR-004 chuyển `ACCEPTED` theo quyết định dự án.
 - [x] 18-endpoint policy matrix và public-route nuances phải giữ nguyên.
