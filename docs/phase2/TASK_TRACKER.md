@@ -164,7 +164,7 @@ G5-07 and M4 accepted on 08/12/2026 by Bui Cong Huy under an explicit review exc
 | Task ID | Phase | Task name | Description | Primary owner | Reviewer | Start | Due | Priority | Dependencies | Deliverable | Acceptance criteria | Status |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | G6-01 | G6 | Build AFTER bundle | Build benchmark bundle từ frozen SHA bằng existing G2 harness | Bùi Công Huy | Nguyễn Văn Huy Hoàng | 2026-12-04 | 2026-12-04 | P0 | G5-07 | AFTER bundle + provenance | Source/JAR/schema/workload/dataset checksums complete; no unreviewed drift | IN_PROGRESS |
-| G6-02 | G6 | Verify locks and comparability | Check application SHA, config/toolchain/dataset/workload and Intel manifest comparator | Bùi Công Huy | Nguyễn Văn Huy Hoàng | 2026-12-04 | 2026-12-04 | P0 | G6-01 | Compatibility report | All allowed fields match BEFORE group; only approved application treatment differs | TODO |
+| G6-02 | G6 | Verify locks and comparability | Check application SHA, config/toolchain/dataset/workload and Intel manifest comparator | Bùi Công Huy | Nguyễn Văn Huy Hoàng | 2026-12-04 | 2026-12-04 | P0 | G6-01 | Compatibility report | All allowed fields match BEFORE group; only approved application treatment differs | IN_PROGRESS |
 | G6-03 | G6 | AFTER smoke test | Run smoke/reset/telemetry/cleanup/integrity validation | Bùi Công Huy | Nguyễn Văn Huy Hoàng | 2026-12-04 | 2026-12-04 | P0 | G6-02 | Smoke evidence | W1/W2/W3 harness, resets, telemetry, cleanup and secret scan pass | TODO |
 | G6-04 | G6 | Official AFTER run attempt 1 | Execute first fresh Intel-compatible official session; archive evidence and classify attempt `VALID`, `INVALID` or `INCOMPATIBLE` | Bùi Công Huy | Nguyễn Văn Huy Hoàng | 2026-12-05 | 2026-12-05 | P0 | G6-03 | Run-1 evidence ZIP and classification | Task may be DONE once attempt was performed, evidence saved and classification recorded, even if no valid run was obtained; only G6-09 decides minimum-run gate | TODO |
 | G6-05 | G6 | Official AFTER run attempt 2 | Execute second fresh Intel-compatible official session; archive evidence and classify attempt `VALID`, `INVALID` or `INCOMPATIBLE` | Bùi Công Huy | Nguyễn Văn Huy Hoàng | 2026-12-06 | 2026-12-06 | P0 | G6-03 | Run-2 evidence ZIP and classification | Task may be DONE once attempt was performed, evidence saved and classification recorded, even if no valid run was obtained; only G6-09 decides minimum-run gate | TODO |
@@ -178,6 +178,8 @@ G5-07 and M4 accepted on 08/12/2026 by Bui Cong Huy under an explicit review exc
 | G6-13 | G6 | Publish evaluation evidence | Consolidate aggregate/limited analysis, minimum status, limitations and evidence references | Bùi Công Huy | Nguyễn Văn Huy Hoàng | 2026-12-08 | 2026-12-08 | P0 | G6-11, G6-12 | G6 evaluation report/evidence index | Report hoàn thành đúng hạn trong cả hai trường hợp; không biến `NOT_MET` thành minimum-gate PASS | TODO |
 
 G6-01 technical preparation on 08/12/2026: [AFTER bundle evidence](evidence/G6-01/README.md), [manifest](evidence/G6-01/BUNDLE_MANIFEST.json) and [provenance/checksum record](evidence/G6-01/BUNDLE_RECORD.json) bind frozen source `780193d86361833453c771c74174de83f9b55c0b` to preserved JAR SHA-256 `75cb655a9fb708252adbf19ca344f8feb374648565e0088d779c1ddf36956436`. The G2 BEFORE protocol/schema files are 18/18 byte-identical, all 21 AFTER bundle files are verified, and the BEFORE dataset checksum is recorded as the expected runtime lock. The AFTER runtime dataset/toolchain/Intel comparator remain G6-02/03 checks. Status stays IN_PROGRESS until commit/push/review under Git workflow; no benchmark was run.
+
+G6-02 static compatibility review on 08/12/2026: [report](evidence/G6-02/COMPATIBILITY_REPORT.md) and [machine-readable evidence](evidence/G6-02/COMPATIBILITY_EVIDENCE.json). The frozen source/JAR, schema, configuration and workload hashes match their accepted locks; 18/18 protocol/schema files remain identical to the selected Intel BEFORE bundle. Only the approved application JAR and its build provenance/log differ. The baseline-approved repository comparator accepts all three Intel BEFORE runs; the historical comparator embedded in the unchanged bundle can falsely reject them and must not be used for final classification. AFTER Kaggle hardware, toolchain and dataset values (28 comparator fields) remain unmeasured and must be checked at runtime. G6-02 stays IN_PROGRESS; G6-03 is technically prepared but cannot be formally opened before the G6-01/G6-02 dependency and review conditions are satisfied.
 
 ## 8. G7 — Final acceptance and delivery
 
@@ -270,15 +272,15 @@ Nominal critical path:
 | G4-C | 7 | 0 | 0 | 0 | 0 | 7 | 100% |
 | G4-D | 7 | 0 | 0 | 0 | 0 | 7 | 100% |
 | G5 | 7 | 0 | 0 | 0 | 0 | 7 | 100% |
-| G6 | 13 | 12 | 1 | 0 | 0 | 0 | 0% |
+| G6 | 13 | 11 | 2 | 0 | 0 | 0 | 0% |
 | G7 | 13 | 13 | 0 | 0 | 0 | 0 | 0% |
-| **Total** | **69** | **25** | **1** | **0** | **0** | **43** | **62.3%** |
+| **Total** | **69** | **24** | **2** | **0** | **0** | **43** | **62.3%** |
 
 ### By member
 
 | Member | Total | TODO | IN_PROGRESS | IN_REVIEW | BLOCKED | DONE | Completion |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Bùi Công Huy | 39 | 16 | 1 | 0 | 0 | 22 | 56.4% |
+| Bùi Công Huy | 39 | 15 | 2 | 0 | 0 | 22 | 56.4% |
 | Nguyễn Văn Huy Hoàng | 30 | 9 | 0 | 0 | 0 | 21 | 70.0% |
 
 ### Update rules

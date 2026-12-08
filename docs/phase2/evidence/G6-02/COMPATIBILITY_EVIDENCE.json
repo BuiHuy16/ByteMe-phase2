@@ -1,0 +1,144 @@
+{
+  "task": "G6-02",
+  "result": "STATIC_LOCKS_MATCH_RUNTIME_COMPARABILITY_PENDING",
+  "baseline_record": "docs/phase2/evidence/g2.5/2026-11-21/before-baseline-intel.json",
+  "selected_before_runs": [
+    "g25-before-20261121T103301Z",
+    "g25-before-20261121T145826Z",
+    "g25-before-20261121T151926Z"
+  ],
+  "selected_before_zip_sha256": {
+    "g25-before-20261121T103301Z": "7a2eec7738c972f4fba2706be5daa4c49781a59d04e6670362d2558e455f6a17",
+    "g25-before-20261121T145826Z": "9379e5661e7fd292230f4abec109b8f29b5034fbb0c1e092b8f7e9d0b0a7a51f",
+    "g25-before-20261121T151926Z": "c2925ebc19f8d23dd242cdc12d8f2922631739dacf569b23b859ae1c9c0222cf"
+  },
+  "selected_before_bundle_manifest_sha256": "3f88938bc8afa3b60736c7323e4d7c70e92636517fde77419bc73fefac9165a8",
+  "selected_before_group_comparable_with_approved_comparator": true,
+  "approved_comparator_path": "benchmarks/phase2/kaggle/compare_manifests.py",
+  "approved_comparator_sha256": "92c9f7bbcd5dfb773a6f910f4d6a139a6c2fe0109dadd7abc115a54ca18d3bba",
+  "approved_comparator_blob_at_baseline_lock_and_head": "b46b9e38481a9f4d69e1038abe7df6a889985f1c",
+  "official_notebook_runtime_and_protocol_unchanged_since_baseline_lock": true,
+  "bundled_historical_comparator_sha256": "b43a75b5725f40cb6e5e78140f6aa9766059e6693936ba0b3595171b1cb320f4",
+  "bundled_historical_comparator_before_mismatches": [
+    {
+      "manifest": 2,
+      "field": "hardware.memory_total_bytes",
+      "reference": 33658155008,
+      "actual": 33658159104
+    },
+    {
+      "manifest": 2,
+      "field": "toolchain.mysql_version",
+      "reference": "/kaggle/working/byteme-g25/g25-before-20261121T103301Z/toolchain/mysql/mysql-8.4.13-linux-glibc2.28-x86_64/bin/mysqld  Ver 8.4.13 for Linux on x86_64 (MySQL Community Server - GPL)",
+      "actual": "/kaggle/working/byteme-g25/g25-before-20261121T145826Z/toolchain/mysql/mysql-8.4.13-linux-glibc2.28-x86_64/bin/mysqld  Ver 8.4.13 for Linux on x86_64 (MySQL Community Server - GPL)"
+    },
+    {
+      "manifest": 3,
+      "field": "toolchain.mysql_version",
+      "reference": "/kaggle/working/byteme-g25/g25-before-20261121T103301Z/toolchain/mysql/mysql-8.4.13-linux-glibc2.28-x86_64/bin/mysqld  Ver 8.4.13 for Linux on x86_64 (MySQL Community Server - GPL)",
+      "actual": "/kaggle/working/byteme-g25/g25-before-20261121T151926Z/toolchain/mysql/mysql-8.4.13-linux-glibc2.28-x86_64/bin/mysqld  Ver 8.4.13 for Linux on x86_64 (MySQL Community Server - GPL)"
+    }
+  ],
+  "after_bundle_path": "D:\\projects\\main projects\\ByteMe-phase2-freeze-artifacts\\G6-01\\after-bundle-780193d86361833453c771c74174de83f9b55c0b",
+  "after_bundle_manifest_sha256": "de13a4428253bfb5b1d780be5054ce6e53682e03951643c9e9d1d4dbd88b6b11",
+  "after_bundle_files_verified": 21,
+  "before_after_unchanged_file_count": 18,
+  "before_after_changed_files": [
+    "application.jar",
+    "build/build-provenance.json",
+    "build/maven-build.txt"
+  ],
+  "frozen_source_sha": "780193d86361833453c771c74174de83f9b55c0b",
+  "after_repository_sha_at_packaging": "72a8addab67774dc2eba07e44765fe7a01f2cd20",
+  "current_branch_head": "7f9fe58f40f867b71a09ae726a91b1e3033a1951",
+  "frozen_jar_sha256": "75cb655a9fb708252adbf19ca344f8feb374648565e0088d779c1ddf36956436",
+  "schema_sha256": "287a0b47c078386182ff1ccc691c7ab2d908e30fb0c578531d9e56f4ee7aa870",
+  "configuration_sha256": "e257ab3d71b73377d40cc85612e10f5e999ce8b55b00b3adff6075489a5fa2e1",
+  "workload_source_sha256": "c773850351f0cc5d337ba96a5fef5774a6871abf99aa1054a722ae528164397f",
+  "workload_files_sha256": {
+    "w1_read.js": "50e0e4386d5561d3c405a5a0ee33f9d9a3ac9846727bbdd360a67460285c739b",
+    "w2_write.js": "8d491590d16176a4a506cc9c938b1a8aadfadce67807f3d054ca2ce9252a6969",
+    "w3_contention.py": "00e1cc114bb1992b17c2d8483b5b8e05de13de92421f47bfd8f3d64bdd3a2d11"
+  },
+  "before_dataset_sha256_expected_after": "ce932b243cbfb16c34935ece3deb9f9e6479da34ab6828d93b2903f9538839b4",
+  "locked_runtime_versions": {
+    "java_contains": "21.0.13",
+    "mysql_contains": "8.4.13",
+    "k6_contains": "v0.55.2"
+  },
+  "baseline_toolchain_fingerprint": {
+    "java_version": "openjdk version \"21.0.13\" 2026-10-20 LTS\nOpenJDK Runtime Environment Temurin-21.0.13+9 (build 21.0.13+9-LTS)\nOpenJDK 64-Bit Server VM Temurin-21.0.13+9 (build 21.0.13+9-LTS, mixed mode, sharing)",
+    "mysql_version": "/kaggle/working/byteme-g25/g25-before-20261121T103301Z/toolchain/mysql/mysql-8.4.13-linux-glibc2.28-x86_64/bin/mysqld  Ver 8.4.13 for Linux on x86_64 (MySQL Community Server - GPL)",
+    "k6_version": "k6 v0.55.2 (commit/9b848870aa, go1.23.4, linux/amd64)",
+    "java_executable_sha256": "7afc28801f744050aeba646b20e7314265279f76f9d0273b21a2b66411e1bf6d",
+    "mysqld_executable_sha256": "e48e2b508487a2e8db31d345385ab7c4d358c4b191fc456086e558a909813f31",
+    "k6_executable_sha256": "df3ede493661504b11f5ae34fdb38f8517e511c35587d36e55ba7d45ce4dc2a1",
+    "libaio_package_version": "0.3.113-6build1.1",
+    "libaio_package_sha256": "433212b33e26d424605c01cec1de33b63f2cc12870987b4cb7b3625baba66a19",
+    "libaio_library_sha256": "9dbba7441fe096f6654bfd31bfdbba52f41a209bd4a560468293c226ff63c998",
+    "libaio_library_soname": "libaio.so.1t64",
+    "libaio_compatibility_soname": "libaio.so.1"
+  },
+  "baseline_hardware_fingerprint": {
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "logical_cores": 4,
+    "memory_total_bytes": 33658155008,
+    "cgroup": {
+      "version": "v2",
+      "cpu_quota_raw": "400000 100000",
+      "cpu_quota_us": 400000,
+      "cpu_period_us": 100000,
+      "cpu_quota_cores": 4.0,
+      "cpuset_effective": "0-3",
+      "cpuset_cpu_count": 4,
+      "memory_limit_raw": "32212254720",
+      "memory_limit_bytes": 32212254720,
+      "resolved_cpu_limit": 4.0,
+      "resolved_memory_limit_bytes": 32212254720,
+      "quota_evidence_complete": true
+    },
+    "os_id": "ubuntu",
+    "os_version": "24.04",
+    "kernel": "6.18.55+",
+    "runtime_image_identity": "73b7688c6b0298bb811a52b1b22d66eac3bb3fdc7f0da53b3ac4b46db031c2ec"
+  },
+  "static_comparison_fields_verified": [
+    "locks.configuration_sha256",
+    "locks.workload_source_sha256"
+  ],
+  "runtime_comparison_fields_pending": [
+    "hardware.cpu_model",
+    "hardware.logical_cores",
+    "hardware.memory_total_bytes",
+    "hardware.os_id",
+    "hardware.os_version",
+    "hardware.kernel",
+    "hardware.runtime_image_identity",
+    "hardware.cgroup.version",
+    "hardware.cgroup.cpu_quota_raw",
+    "hardware.cgroup.cpu_period_us",
+    "hardware.cgroup.cpuset_effective",
+    "hardware.cgroup.cpuset_cpu_count",
+    "hardware.cgroup.memory_limit_raw",
+    "hardware.cgroup.resolved_cpu_limit",
+    "hardware.cgroup.resolved_memory_limit_bytes",
+    "hardware.cgroup.quota_evidence_complete",
+    "toolchain.java_version",
+    "toolchain.mysql_version",
+    "toolchain.k6_version",
+    "toolchain.java_executable_sha256",
+    "toolchain.mysqld_executable_sha256",
+    "toolchain.k6_executable_sha256",
+    "toolchain.libaio_package_version",
+    "toolchain.libaio_package_sha256",
+    "toolchain.libaio_library_sha256",
+    "toolchain.libaio_library_soname",
+    "toolchain.libaio_compatibility_soname",
+    "locks.dataset_sha256"
+  ],
+  "after_runtime_manifest_available": false,
+  "after_dataset_measured": false,
+  "after_toolchain_measured": false,
+  "after_hardware_measured": false,
+  "official_benchmark_executed": false
+}
