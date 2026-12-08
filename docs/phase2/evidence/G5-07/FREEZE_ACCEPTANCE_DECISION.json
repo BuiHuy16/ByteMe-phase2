@@ -1,0 +1,21 @@
+{
+  "task": "G5-07",
+  "milestone": "M4",
+  "decision": "ACCEPT_CODE_FREEZE",
+  "decision_date": "2026-12-08",
+  "decision_maker": "Bùi Công Huy",
+  "authority": "Explicit user decision in this session after PR #17 was merged",
+  "process_exception": "Assigned reviewer Nguyễn Văn Huy Hoàng did not issue a G5-07 approval; Huy accepted the independent formal technical review and PR #17 CI PASS in its place.",
+  "not_claimed": "No Hoàng approval or GitHub review is attributed to Hoàng.",
+  "technical_review_verdict": "APPROVE",
+  "candidate_pr": 17,
+  "candidate_commit": "af484d684d29fc0493fdfdd3a5e9686589ce4ee4",
+  "merge_commit": "fa7dab51ef6ac99c06c6206964b9d744d9045a0e",
+  "ci": "SUCCESS",
+  "g5_tasks_accepted": "G5-01 through G5-07, 7/7",
+  "frozen_source_sha": "780193d86361833453c771c74174de83f9b55c0b",
+  "frozen_jar_sha256": "75cb655a9fb708252adbf19ca344f8feb374648565e0088d779c1ddf36956436",
+  "frozen_jar_size_bytes": 66985480,
+  "jar_preservation": "Read-only copy outside repository and target, as recorded in ARTIFACT_COPY.json; hash rechecked after PR merge.",
+  "after_condition": "G6-01 may prepare a bundle only from the frozen source SHA and JAR bytes matching this SHA-256; remeasure after transfer. No G6 work was performed in this decision."
+}

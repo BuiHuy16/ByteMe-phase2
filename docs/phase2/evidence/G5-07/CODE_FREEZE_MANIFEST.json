@@ -1,6 +1,9 @@
 {
   "task": "G5-07",
-  "status": "CANDIDATE_PENDING_HOANG_REVIEW_AND_M4_APPROVAL",
+  "status": "FROZEN_G5_07_M4_ACCEPTED_BY_HUY_PROCESS_EXCEPTION",
+  "freeze_acceptance_record": "FREEZE_ACCEPTANCE_DECISION.json",
+  "candidate_pr": 17,
+  "candidate_pr_merge_sha": "fa7dab51ef6ac99c06c6206964b9d744d9045a0e",
   "selected_application_source_sha": "780193d86361833453c771c74174de83f9b55c0b",
   "source_branch_at_build": "test/huy-g5",
   "source_equal_to_origin_main_at_build": true,
@@ -46,10 +49,10 @@
   "after_benchmark_treatment": {
     "source_sha": "780193d86361833453c771c74174de83f9b55c0b",
     "required_jar_sha256": "75cb655a9fb708252adbf19ca344f8feb374648565e0088d779c1ddf36956436",
-    "authorization": "NOT_YET_APPROVED_FOR_AFTER",
-    "rule": "Use only the preserved copy with this measured SHA-256 after G5-07/M4 approval; verify its SHA-256 before bundling or running. The external path is local to the build host and must be transferred by verified copy when needed elsewhere. If building or extracting a Docker JAR, measure it and require the same checksum or request a reviewed new freeze. Do not substitute the historical G5-05 owner-reported JAR checksum."
+    "authorization": "APPROVED_FOR_G6_01_PREPARATION_BY_HUY_EXCEPTION",
+    "rule": "Use only the preserved copy with this measured SHA-256; verify its SHA-256 before bundling or running. The external path is local to the build host and must be transferred by verified copy when needed elsewhere. If building or extracting a Docker JAR, measure it and require the same checksum or request a reviewed new freeze. Do not substitute the historical G5-05 owner-reported JAR checksum."
   },
   "reviewer": "Nguyễn Văn Huy Hoàng",
-  "reviewer_decision": "PENDING",
-  "M4_approval": "PENDING"
+  "reviewer_decision": "NOT_OBTAINED; HUY_ACCEPTED_EXPLICIT_PROCESS_EXCEPTION",
+  "M4_approval": "APPROVED_BY_BUI_CONG_HUY_WITH_REVIEW_EXCEPTION_2026-12-08"
 }
