@@ -1,6 +1,6 @@
 # G5-07 acceptance review and Code Freeze candidate
 
-Status: **review ready; G5-07/M4 approval pending**. Owner Bùi Công Huy; reviewer Nguyễn Văn Huy Hoàng. The selected AFTER treatment is source commit `780193d86361833453c771c74174de83f9b55c0b` and the measured JAR SHA-256 in [CODE_FREEZE_MANIFEST.json](CODE_FREEZE_MANIFEST.json). No AFTER execution has started.
+Status: **G5-07/M4 accepted on 08/12/2026 by Bùi Công Huy under an explicit reviewer exception**. [Decision record](FREEZE_ACCEPTANCE_DECISION.json). PR #17 merged at `fa7dab51ef6ac99c06c6206964b9d744d9045a0e`; its CI passed. Hoàng did not approve G5-07. The selected AFTER treatment remains source commit `780193d86361833453c771c74174de83f9b55c0b` and the measured JAR SHA-256 in [CODE_FREEZE_MANIFEST.json](CODE_FREEZE_MANIFEST.json). No AFTER execution has started.
 
 | Gate | Existing acceptance evidence | Review result |
 |---|---|---|
@@ -15,4 +15,4 @@ The previous tested source `2e1d54b` and selected source `780193d` have unchange
 
 Nonblocking G5-05/06 findings remain disclosed: Windows CRLF versus Git LF hashes, cached Docker package/build steps, and the earlier owner-reported JAR checksum without a measurement transcript. The measured JAR is a new local build, not an assertion that the old Docker image contains identical bytes. [ARTIFACT_COPY.json](ARTIFACT_COPY.json) records a read-only copy outside the repository and `target/`, with matching size and SHA-256. The JAR bytes are not committed to Git. The external path is local to the build host; any transfer for AFTER must verify the checksum again. A different JAR requires a reviewed new freeze decision.
 
-**Remaining acceptance gate:** Hoàng must review the selected source/JAR evidence and record an actual G5-07/M4 approval. Until then G5-07 and M4 are not DONE and this treatment is not authorized for AFTER. No application blocker requiring code change was identified in the scoped evidence.
+**Acceptance decision:** Huy accepted the independent technical review and CI PASS as a process exception to the assigned Hoàng review, and approved G5-07/M4 in this session. The source and JAR above are frozen for G6-01 preparation. The exception and absence of Hoàng approval must remain visible in downstream provenance. No application blocker requiring code change was identified in the scoped evidence.
