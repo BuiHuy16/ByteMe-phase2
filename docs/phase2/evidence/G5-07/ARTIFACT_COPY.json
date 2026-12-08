@@ -1,0 +1,15 @@
+{
+  "task": "G5-07",
+  "source_sha": "780193d86361833453c771c74174de83f9b55c0b",
+  "source_path": "target/application.jar",
+  "preserved_path": "D:\\projects\\main projects\\ByteMe-phase2-freeze-artifacts\\G5-07\\780193d86361833453c771c74174de83f9b55c0b\\application.jar",
+  "outside_repository_and_target": true,
+  "committed_to_git": false,
+  "read_only": true,
+  "size_bytes": 66985480,
+  "source_sha256": "75cb655a9fb708252adbf19ca344f8feb374648565e0088d779c1ddf36956436",
+  "copy_sha256": "75cb655a9fb708252adbf19ca344f8feb374648565e0088d779c1ddf36956436",
+  "manifest_match": true,
+  "transfer_rule": "Verify SHA-256 against CODE_FREEZE_MANIFEST.json after copying to another host; do not rebuild or replace the candidate without reviewed re-freeze.",
+  "after_authorization": "PENDING_G5_07_M4_APPROVAL"
+}

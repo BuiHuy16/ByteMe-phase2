@@ -1,0 +1,55 @@
+{
+  "task": "G5-07",
+  "status": "CANDIDATE_PENDING_HOANG_REVIEW_AND_M4_APPROVAL",
+  "selected_application_source_sha": "780193d86361833453c771c74174de83f9b55c0b",
+  "source_branch_at_build": "test/huy-g5",
+  "source_equal_to_origin_main_at_build": true,
+  "tracked_build_inputs_clean_before_build": true,
+  "working_tree_note": "The evidence directory was untracked during the successful build; no tracked source, test, POM, wrapper or Docker input was changed.",
+  "source_identities": {
+    "src/main": "2f000eb414c4c45ebfb005a3cccbec3402535811",
+    "src/test": "167368709a9d6fe477ff49284044a46ac8fc46b6",
+    "pom.xml": "2e7469c27f2b6333c6fce9691a6a99ff0a755a0b",
+    "Dockerfile": "ab580397fb87b5e6e498deacafa82d4304e52b7b",
+    "compose.yaml": "ca9e1d331b66a8a3981e993d14125cd87ddcc7c6",
+    ".mvn": "1eb6ec9d5a3b6f58642a6685f8fcabce63c0762a",
+    "mvnw.cmd": "8366e217043bbc6236f863fea070c1da3ffa1f61"
+  },
+  "build": {
+    "command_powershell": ".\\mvnw.cmd -B '-Dmaven.test.skip=true' clean package",
+    "started_utc": "2026-12-08T07:36:47.5620353Z",
+    "ended_utc": "2026-12-08T07:37:07.1683367Z",
+    "exit_code": 0,
+    "maven": "Apache Maven 3.9.11 via repository wrapper",
+    "java": "Oracle JDK 21.0.12 on Windows 11 amd64",
+    "compiled_source_files": 71,
+    "tests_executed": 0,
+    "log": "build-success.log",
+    "log_sha256": "38cc51b8ac1f33779538d9df5068aafcc4b0dc26375a7879ac0f63d00abe1717"
+  },
+  "jar": {
+    "path_at_measurement": "target/application.jar",
+    "measurement_record": "MEASUREMENT.json",
+    "preserved_copy_record": "ARTIFACT_COPY.json",
+    "preserved_copy_path": "D:\\projects\\main projects\\ByteMe-phase2-freeze-artifacts\\G5-07\\780193d86361833453c771c74174de83f9b55c0b\\application.jar",
+    "preserved_copy_git_tracked": false,
+    "size_bytes": 66985480,
+    "sha256": "75cb655a9fb708252adbf19ca344f8feb374648565e0088d779c1ddf36956436",
+    "measurement_command_powershell": "Get-FileHash target/application.jar -Algorithm SHA256",
+    "spring_boot_repackage_observed": true
+  },
+  "failed_prebuild_attempt": {
+    "log": "build.log",
+    "reason": "PowerShell argument parsing split an optional Maven timeout property; Maven rejected the lifecycle argument before compilation.",
+    "application_test_or_compile_executed": false
+  },
+  "after_benchmark_treatment": {
+    "source_sha": "780193d86361833453c771c74174de83f9b55c0b",
+    "required_jar_sha256": "75cb655a9fb708252adbf19ca344f8feb374648565e0088d779c1ddf36956436",
+    "authorization": "NOT_YET_APPROVED_FOR_AFTER",
+    "rule": "Use only the preserved copy with this measured SHA-256 after G5-07/M4 approval; verify its SHA-256 before bundling or running. The external path is local to the build host and must be transferred by verified copy when needed elsewhere. If building or extracting a Docker JAR, measure it and require the same checksum or request a reviewed new freeze. Do not substitute the historical G5-05 owner-reported JAR checksum."
+  },
+  "reviewer": "Nguyễn Văn Huy Hoàng",
+  "reviewer_decision": "PENDING",
+  "M4_approval": "PENDING"
+}
