@@ -1,0 +1,79 @@
+{
+  "task": "G6-03",
+  "evidence_zip_path": "D:\\projects\\main projects\\ByteMe-phase2\\docs\\phase2\\evidence\\G6-03\\g603-after-smoke-20261208T141856Z-evidence.zip",
+  "evidence_zip_sha256": "01cd67c9eae22a4bf9e9f2f4a7fbdb6ebd9f5b21ba45ad5c625d2f83b42ddb5c",
+  "approved_comparator_blob": "b46b9e38481a9f4d69e1038abe7df6a889985f1c",
+  "approved_comparator_sha256": "92c9f7bbcd5dfb773a6f910f4d6a139a6c2fe0109dadd7abc115a54ca18d3bba",
+  "run_id": "g603-after-smoke-20261208T141856Z",
+  "smoke_status": "PASS",
+  "smoke_evidence_pass": true,
+  "zip_crc_and_checksum_entries_verified": 42,
+  "frozen_treatment_match": true,
+  "configuration_workload_match": true,
+  "smoke_dataset_reset_invariants_pass": true,
+  "w1_w2_w3_harness_pass": true,
+  "telemetry": {
+    "w1": {
+      "sample_rows": 12,
+      "labels": [
+        "backend",
+        "driver",
+        "mysql"
+      ],
+      "cpu_rss_complete": true,
+      "io_unavailable_with_sidecar": true
+    },
+    "w2": {
+      "sample_rows": 12,
+      "labels": [
+        "backend",
+        "driver",
+        "mysql"
+      ],
+      "cpu_rss_complete": true,
+      "io_unavailable_with_sidecar": true
+    },
+    "w3": {
+      "sample_rows": 6,
+      "labels": [
+        "backend",
+        "driver",
+        "mysql"
+      ],
+      "cpu_rss_complete": true,
+      "io_unavailable_with_sidecar": true
+    }
+  },
+  "telemetry_pass": true,
+  "database_jvm_logs_present": true,
+  "cleanup_secret_scan_pass": true,
+  "w3_violation_rounds": {
+    "same_food_checkout": [],
+    "same_cart_checkout": [],
+    "admin_stock_vs_checkout": [
+      1
+    ]
+  },
+  "w3_server_error_rounds": {
+    "same_food_checkout": [],
+    "same_cart_checkout": [],
+    "admin_stock_vs_checkout": []
+  },
+  "before_intel_comparator_result_on_smoke_manifest": {
+    "comparable": false,
+    "treatment_application_shas": [
+      "510f6415b6af535ceec77213f0b0c7d5082123f7",
+      "780193d86361833453c771c74174de83f9b55c0b"
+    ],
+    "mismatches": [
+      {
+        "manifest": 2,
+        "field": "locks.dataset_sha256",
+        "reference": "ce932b243cbfb16c34935ece3deb9f9e6479da34ab6828d93b2903f9538839b4",
+        "actual": "1563f0bc27189c805d600347a497830593289542cfc3543d3b73d29117961e50"
+      }
+    ]
+  },
+  "non_dataset_comparator_mismatches": [],
+  "note": "The smoke profile dataset is intentionally different from the official standard dataset; this comparison is a fingerprint preflight, not an official AFTER classification."
+}

@@ -1,0 +1,15 @@
+{
+  "task": "G6-03",
+  "reference": "historical G2 smoke PASS ZIP, not an AFTER result",
+  "reference_zip": "docs/phase2/evidence/g2.4-k/2026-11-21/g24k-smoke-PASS-evidence.zip",
+  "evidence_zip_sha256": "8e836ee04d0cd36cdab1b984c38bed369c584086d8f55eb84eda4178af65cdd6",
+  "zip_crc_and_checksum_entries_verified": 41,
+  "smoke_dataset_reset_invariants_pass": true,
+  "w1_w2_w3_harness_pass": true,
+  "telemetry_pass": true,
+  "database_jvm_logs_present": true,
+  "cleanup_secret_scan_pass": true,
+  "frozen_treatment_match": false,
+  "configuration_workload_match": false,
+  "smoke_evidence_pass": false
+}
