@@ -1,0 +1,30 @@
+{
+  "task": "G6-01",
+  "technical_result": "AFTER_BUNDLE_PREPARED_AND_HASH_VERIFIED",
+  "process_status": "AWAITING_COMMIT_PUSH_REVIEW",
+  "bundle_path": "D:\\projects\\main projects\\ByteMe-phase2-freeze-artifacts\\G6-01\\after-bundle-780193d86361833453c771c74174de83f9b55c0b",
+  "bundle_manifest_sha256": "de13a4428253bfb5b1d780be5054ce6e53682e03951643c9e9d1d4dbd88b6b11",
+  "bundle_file_count": 21,
+  "unchanged_before_protocol_schema_file_count": 18,
+  "reference_before_run_id": "g25-before-20261121T103301Z",
+  "reference_before_zip_sha256": "7a2eec7738c972f4fba2706be5daa4c49781a59d04e6670362d2558e455f6a17",
+  "reference_before_bundle_manifest_sha256": "3f88938bc8afa3b60736c7323e4d7c70e92636517fde77419bc73fefac9165a8",
+  "frozen_source_sha": "780193d86361833453c771c74174de83f9b55c0b",
+  "repository_sha_at_packaging": "72a8addab67774dc2eba07e44765fe7a01f2cd20",
+  "frozen_jar_sha256": "75cb655a9fb708252adbf19ca344f8feb374648565e0088d779c1ddf36956436",
+  "jar_sha256_before_copy": "75cb655a9fb708252adbf19ca344f8feb374648565e0088d779c1ddf36956436",
+  "jar_sha256_after_copy": "75cb655a9fb708252adbf19ca344f8feb374648565e0088d779c1ddf36956436",
+  "schema_sha256": "287a0b47c078386182ff1ccc691c7ab2d908e30fb0c578531d9e56f4ee7aa870",
+  "configuration_sha256": "e257ab3d71b73377d40cc85612e10f5e999ce8b55b00b3adff6075489a5fa2e1",
+  "workload_source_sha256": "c773850351f0cc5d337ba96a5fef5774a6871abf99aa1054a722ae528164397f",
+  "workload_files_sha256": {
+    "w1_read.js": "50e0e4386d5561d3c405a5a0ee33f9d9a3ac9846727bbdd360a67460285c739b",
+    "w2_write.js": "8d491590d16176a4a506cc9c938b1a8aadfadce67807f3d054ca2ce9252a6969",
+    "w3_contention.py": "00e1cc114bb1992b17c2d8483b5b8e05de13de92421f47bfd8f3d64bdd3a2d11"
+  },
+  "dataset_sha256_expected_from_before": "ce932b243cbfb16c34935ece3deb9f9e6479da34ab6828d93b2903f9538839b4",
+  "dataset_runtime_reverification": "PENDING_G6_02_G6_03",
+  "build_inputs_equal_frozen_source": true,
+  "build_reexecuted": false,
+  "official_benchmark_executed": false
+}
