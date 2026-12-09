@@ -1,3 +1,34 @@
+# Authorized G7 publication package — 2026-12-09T11:10:47.913685+00:00
+
+This session explicitly authorizes publication of the existing **21-path** G7 package. The publication branch is `docs/hoang-g7-architecture-demo`, stacked on PR23 branch `docs/hoang-g6-evaluation` at `14e5d0f4ff26f0e657c86269613faea078e08faa`; PR23 is still OPEN and unaccepted. No Huy-owned changes or duplicate benchmark archives are included. Actual commit, PR, reviewer request, remote integrity and CI status are recorded in the PR description/transport receipt after verification, without a self-referential receipt commit.
+
+**G7-01/G7-02/G7-08 remain REVIEW_READY, pending Huy acceptance.** Publication does not make them official DONE. G6-08/G6-12 remain PUBLISHED_PENDING_WORKFLOW_RECONCILIATION; G6-11 remains PREPARED_TECHNICAL_REVIEW_GATE_PENDING because G6-10 is not formally closed. G6-13 and downstream final G7 tasks remain externally gated. Rehearsal remains NOT_RUN. Nine actual predecessor approvals are not requested again or extended to new tasks.
+
+The following preparation snapshot describes the package before this authorization. Its earlier “local/unpublished/authorization needed” statements are historical; successful transport is established only by the actual receipt. No application test, benchmark, rehearsal, source/test/harness change or official tracker edit is part of publication.
+
+<details>
+<summary>Pre-publication preparation snapshot — preserved verbatim</summary>
+
+# Current deadline risks — 09/12/2026
+
+Remote main `b24b03c95cdb27ee887c6a71b5ea692d54bbe576`; local main `3db2a574525613d8b4a2a9e37427e84c219e52d2`. PR21 is OPEN/DRAFT at `eaaa8145de6c0ffc6a22462b0d62679c5542e9aa` (same whole tree as approved S21); PR23 is OPEN at `14e5d0f4ff26f0e657c86269613faea078e08faa`, without Huy review. No source or benchmark evidence changed. G6-08/G6-12 remain **PUBLISHED_PENDING_WORKFLOW_RECONCILIATION**, with Huy acceptance pending. Nine prior approvals are not extended to G6-11.
+
+G6-11 has a bounded prepared numerical review of 19 operation rows, with one retained P3 rounding note and no material numerical finding. Status **PREPARED_TECHNICAL_REVIEW_GATE_PENDING**; actual Hoàng decision is required after G6-10 reconciliation. G6-13 has no final owner publication and remains BLOCKED_EXTERNAL. G7-03/05/09/13 and remaining G7 reviewer responsibilities retain their exact external gates; quality/audit/emergency documents contain preparation only.
+
+| Risk | Evidence / effect | Action / owner |
+|---|---|---|
+| Workflow latency before submission | Deadline 09/12; no submission hour verified; G6-10/12/13 closure still pending | Huy reconciles upstream and accepts or requests changes to candidates |
+| Candidate claims mistaken for final acceptance | G6-12 20/20 technical candidate PASS only | Preserve labels in report, RTM and demo; Huy decision required |
+| Rehearsal/package absent | G7-10/11/12 have no eligible final record | Respect dependency chain; no invented execution or receipt |
+| Historical evidence scope | External JAR bytes not remeasured; C1 overlap, deadlock/Run3 causes, three-run sample and null I/O limits retained | Keep evidence limits visible; no unsupported causality |
+
+**G7-01, G7-02 and G7-08: REVIEW_READY as local documentation deliverables**, not official DONE or accepted final G7 work. Their actual direct gates are open: four G4 merges for G7-01/G7-08, G5-07 for G7-02. G7-02 adds six frozen-source diagrams and all 20 exact approved ADR acceptance paragraphs in the RTM. G7-08 is a demo/Q&A runbook; actual rehearsal remains NOT_RUN and belongs to gated G7-10.
+
+[Architecture report](G7/01_ARCHITECTURE_IMPROVEMENT_REPORT.md), [diagrams](G7/02_ARCHITECTURE_DIAGRAMS.md), [RTM](G7/03_REQUIREMENTS_TRACEABILITY_MATRIX.md), [demo](G7/05_DEMO_SCRIPT.md), [Q&A](G7/06_DEFENSE_QA.md), [remaining reviews](Reviews/G6-11_G6-13_REVIEW_READINESS.md), [validation](Evidence/g7-execution-20261209/validation.json).
+
+<details>
+<summary>Prior status snapshot — preserved verbatim</summary>
+
 <!-- G6-CURRENT-20261209 -->
 ## G6 current checkpoint — 09/12/2026
 
@@ -194,6 +225,10 @@ Cached B branch OrderService import/call PageRequest trong Spring Data, trái ru
 |Schedule |Ngày01/12,merge02/12 so với55,5–90h estimate |Highrisk/coordinationOD06 ngay,Huy owner;không giảmacceptance |
 
 [Hardeningfindings](DOCUMENTATION_HARDENING_REPORT.md) làfindingregister đầy đủseverity/document/source/impact/resolution/approval;[opendecisions](06_OPEN_DECISION_REGISTER.md) làapprovedvsrecommendedstatus. Không biến capability/preflightPASS thànhapplicationacceptancePASS.
+
+</details>
+
+</details>
 
 </details>
 

@@ -1,3 +1,63 @@
+# Architecture improvement report — current G7-01 deliverable
+
+**REVIEW_READY for G7-01**, prepared 2026-12-09T11:00:09.246270+00:00; reviewer Bùi Công Huy. This completes the architecture-report deliverable against the available evidence, with pending G6 outcomes explicitly labelled. G7-01's direct prerequisites are the four G4 merges, all DONE. It does not wait for an invented G6-13 dependency. **G7-03 final workflow remains blocked** by G7-01/G7-02 acceptance and G6-12; no final architecture acceptance or G7 task DONE is claimed.
+
+## Scope and source/artifact provenance
+
+ByteMe is a Java21/Spring Boot3.5.16 single deployable with REST JSON, MySQL/InnoDB and existing JWT/RBAC. The frozen source is `780193d86361833453c771c74174de83f9b55c0b`, source tree `2f000eb414c4c45ebfb005a3cccbec3402535811`, test tree `167368709a9d6fe477ff49284044a46ac8fc46b6`. External frozen JAR SHA-256 `75cb655a9fb708252adbf19ca344f8feb374648565e0088d779c1ddf36956436` is an owner build/copy/runtime attestation, not remeasured bytes here. Historical G5 source `2e1d54b…` has the same relevant source/test/build identities. [Freeze](../../phase2/evidence/G5-07/CODE_FREEZE_MANIFEST.json), [current diagrams](02_ARCHITECTURE_DIAGRAMS.md), [criterion/source RTM](03_REQUIREMENTS_TRACEABILITY_MATRIX.md).
+
+The application uses layered controller/service/repository packages, retained DTO/entity coupling, Spring-managed transactions and two production security chains. Auth/Food/Cart/Order are use-case areas, not independent services. Compose builds an application image and MySQL container; official Kaggle benchmark runs the preserved JAR and portable MySQL/k6 in user space. These arrangements are not interchangeable artifact attestations. No broker, payment service, external identity provider, distributed transaction or schema redesign was introduced.
+
+## Problems, decisions and implemented locations
+
+| ADR | Original problem | Frozen implementation | Evidence-backed effect | Cost / remaining risk |
+|---|---|---|---|---|
+| ADR-001 | Stale stock/cart/order mutation and lost admin updates | `OrderService.create/cancel`, locked Cart/Order access, `FoodService.reserveStocks/lockFoods/updateFood`; pessimistic NOWAIT, ascending Food IDs, one outer transaction | G5 overlap45 eligible with0targetedviolations; officialC4 37/45→0/45, C2no duplicate consumption/5xx | Checkout median latency increases, rate falls; W2deadlocks/conflicts retained; finite schedules and unknown Run3cause |
+| ADR-002 | N+1 lazy item SELECTs; captured4/8/23/53 | `OrderRepository.findPageIds/findWithItemsByIdIn/countMatching`; `OrderService.list/assemblePageContent` | Captured3/3/3/3; page/filter/owner/DTO tests; measured W1order-list p95/p99 decrease | Extra assembly logic; collection result multiplication; examined join rows increase in two runs |
+| ADR-003 | Two service exception imports in Auth adapter; top-level cycle | Repository-local exceptions, Register/Login translation with causes, two default architecture rules |0repository→service violations,0top-level cycle; Auth contracts/regression preserved | Qualitative maintainability/testability benefit; DTO/entity coupling remains; no productivity percentage |
+| ADR-004 | Authenticated fallback allowed an unmatched registered route | `SecurityConfiguration.protectedApi` terminaldenyAll, original explicit matchers; registered probe/counters |72role combinations and four unlisted counters0;82security invocations with context isolation | Matcher maintenance for every new route; scoped test proof is not total security assurance |
+
+The [RTM](03_REQUIREMENTS_TRACEABILITY_MATRIX.md) contains all20exact approved criteria and source/test mappings. [Frozen OrderService](https://github.com/BuiHuy16/ByteMe-phase2/blob/780193d86361833453c771c74174de83f9b55c0b/src/main/java/org/example/service/OrderService.java), [Auth adapter](https://github.com/BuiHuy16/ByteMe-phase2/blob/780193d86361833453c771c74174de83f9b55c0b/src/main/java/org/example/repository/MySqlAccountRepository.java), [security configuration](https://github.com/BuiHuy16/ByteMe-phase2/blob/780193d86361833453c771c74174de83f9b55c0b/src/main/java/org/example/config/SecurityConfiguration.java). Repository wrappers create Spring Data pagination objects; services keep that library boundary intact. Spring transactional interception manages commit/rollback, not explicit SQL in services.
+
+## Integrated verification and limits
+
+[G5 execution](../Evidence/g5-20261206T082051Z-6df3d9/EXECUTION_RESULT.md) records275/275 historical tests,21suites,0failures/errors/skips, plus45eligibleC1rounds within that run. Architecture7/security82/query8 are subsets, not extra campaigns. NOWAIT SQL/typed3572/conflict/rollback proof has its approved staged repository/adapter scope and production-route complement; its timer is not an API SLO. G5-02 adds live API observations; live denial does not replace registered controller-counter proof. G5-04 retains missing original targetedXML/environment limits. No test or benchmark was rerun to prepare this report.
+
+## G6 quantitative observations and technical acceptance state
+
+| Metric | BEFORE | AFTER | Interpretation |
+|---|---:|---:|---|
+| Official C4 violations |37/45 |0/45 |82.222percentage-point reduction;100%relative observed reduction; raw/supplementary both retained |
+| Official C1 violations |0/45 |0/45 |Regression observation only; do not compare targeted6/15against official0/45 |
+| Targeted G5 C1 |Different protocol |45eligible/0targetedviolations |Detailed overlap/invariant proof; finite schedules |
+| Official C2 data/server-error rounds |0/45 and1/45 |0/45 and0/45 |At most one order/stock consumption per recorded fixture |
+| Order-list medianp95/p99 |27.032/33.971ms |20.482/25.949ms |−24.230%/−23.615%; meets guard and≥10%improvement condition |
+| Checkout medianp95/p99 |47.810/69.858ms |50.716/75.608ms |+6.080%/+8.231%; within52.591/76.844ms group guard |
+| Checkout median rate |95.677RPS |88.569RPS |About−7.43%; retain cost of correctness and variability |
+| Targeted captured SELECT1/5/20/50 |4/8/23/53 |3/3/3/3 |Budget≤4; independent of official digest instrumentation |
+
+Sources: [owner quantitative report](https://github.com/BuiHuy16/ByteMe-phase2/blob/eaaa8145de6c0ffc6a22462b0d62679c5542e9aa/docs/phase2/evidence/G6-11/BEFORE_AFTER_EVALUATION.md), [published correctness report](https://github.com/BuiHuy16/ByteMe-phase2/blob/14e5d0f4ff26f0e657c86269613faea078e08faa/docs/huyhoang/G6/02_CORRECTNESS_EVALUATION.md), [reviewer evidence](https://github.com/BuiHuy16/ByteMe-phase2/blob/14e5d0f4ff26f0e657c86269613faea078e08faa/docs/huyhoang/Evidence/g6-review-20261209/offline-review.json). Three independent Intel runs per treatment, matching locks; AMD and smoke excluded. Percentiles are per-run then summarized, not pooled. Official page20 digest attribution22→3SELECT/request is not the targeted captured23→3 measurement. B5 statement time/rows are explicit in the correctness report, including join-scan growth.
+
+All four ADRs have **5/5 candidate technical PASS,20/20total**, pending Huy G6-12 acceptance and owner workflow reconciliation. This report states measured/test/source observations without calling those candidate outcomes officially accepted. G6-13 final owner publication is not yet available; no artifact or signature is invented. G6-03 remains IN_PROGRESS and G6-10 remains unreconciled. [Actual nine predecessor approvals](https://github.com/BuiHuy16/ByteMe-phase2/blob/14e5d0f4ff26f0e657c86269613faea078e08faa/docs/huyhoang/Evidence/g6-review-20261209/human-approvals.json) are not approval of G6-11 or Huy acceptance of G6-08/12.
+
+## Incident dispositions and quality conclusions
+
+[G6-08 register](https://github.com/BuiHuy16/ByteMe-phase2/blob/14e5d0f4ff26f0e657c86269613faea078e08faa/docs/huyhoang/G6/01_BENCHMARK_INCIDENT_PROCEDURE.md) recommends NO_ADDITIONAL_CODE_FIX_REQUIRED, pending Huy. AMD incompatibility was handled by an Intel replacement. Cart-add409/deadlock counts8/5/11 remain; exact graph and Run3cause are unknown. Run3 remains valid despite68.685/99.404ms checkout p95/p99. C4 smoke/AMD false positives require actor/DB interpretation and do not rewrite raw labels. Missing process I/O remainsnull with sidecars. The known smoke-validator CRLF/Windows-path assumptions are reproduction limitations.
+
+Correctness/security conclusions are scoped to actual fixtures and tests; reliability here means observed invariants/error behavior, not an uptime or availability SLO. Performance shows a read-path improvement and a write-path cost; no bottleneck causality is proven. Maintainability/modifiability/testability benefits are qualitative structural/guard improvements. [Quality preparation](04_QUALITY_ATTRIBUTE_ASSESSMENT.md) keeps G7-05 finalization separate from this architecture-report review.
+
+## G7-01 technical acceptance checklist
+
+- [x] FourG4merge prerequisites DONE; implementation matches frozen source and four approved ADRs.
+- [x] Rationale, actual architecture/source, correctness, performance, costs and remaining risks included.
+- [x] Architecture/security gates and available G6 evidence/limitations included; candidate acceptance remains labelled.
+- [x] Source/artifact/publication identities are separate; known/future slots are explicit.
+- [ ] Huy reviews this report and records actual decision; publication authorization and official DONE are separate.
+- [ ] G7-03 later finalizes under its own G7-01/G7-02/G6-12 dependencies; no claim it ran here.
+
+<details>
+<summary>Previous preparation snapshots — preserved verbatim</summary>
+
 # Architecture Improvement Report — G7-01 permitted pre-draft
 
 Updated 2026-12-06T16:44:59.450801+00:00. Owner Nguyễn Văn Huy Hoàng; reviewer Bùi Công Huy. **PERMITTED_PRE_DRAFT_COMPLETE / FINAL_G6_INPUTS_PENDING**. Four G4 merge dependencies are DONE. This is the most complete report supported by current integrated source and existing actual evidence; it is not G7-03 finalization, human acceptance or benchmark PASS.
@@ -252,6 +312,8 @@ Deferred: concurrent cart edits/first-cart race, DTO/entity coupling/OrderServic
 Pre-draft được cập nhật với [preflight](../Evidence/PREFLIGHT_EXECUTION_REPORT.md):main 90/90baselinepass;B latest26 tests/1architecturefailure (PageRequest source boundary);C selected39/39 pass;NOWAITJDBCcapability/errorconversion/rollback trênMySQL8.4.13. Đây là observations có source/provenance,không fourmergedADRs hoặc officialAFTER. Không ghi cảbốn cải tiếnPASS,tăngsecurity/performance tổng thể hoặc approvedreview cá nhân từ dữ liệu này.
 
 G7 primary dependencies giữ [taskcards](../02_CURRENT_STATE_AND_GAP_ANALYSIS.md)/[per-taskgate](../05_IMPLEMENTATION_READINESS_GATE.md). Input/output/recovery contracts ở [playbook](../07_CODING_EXECUTION_PLAYBOOK.md);đổi PLANNED refs thành existingartifacts chỉ khi thực sự có. Final claims phải linkrequirement→task→ADR→design→actualsource/test→rawapplicableevidence→criterionresult. Demo/rehearsal/submission task cần actualexecution/receipt hoặc no-incidentclosure,không templates/sign-off giả. Knownlimitations:context/testharness applicationwiring chưaverify,newlocks/denyAll chưaimplement,B-R01 chưafix,integrated/freeze/AFTER chưa có;rolepolicy/ownership không bị sửa tronghardening.
+
+</details>
 
 </details>
 

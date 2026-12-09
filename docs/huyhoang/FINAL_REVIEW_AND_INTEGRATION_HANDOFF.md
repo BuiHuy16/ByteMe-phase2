@@ -1,3 +1,67 @@
+# Authorized G7 publication package — 2026-12-09T11:10:47.913685+00:00
+
+This session explicitly authorizes publication of the existing **21-path** G7 package. The publication branch is `docs/hoang-g7-architecture-demo`, stacked on PR23 branch `docs/hoang-g6-evaluation` at `14e5d0f4ff26f0e657c86269613faea078e08faa`; PR23 is still OPEN and unaccepted. No Huy-owned changes or duplicate benchmark archives are included. Actual commit, PR, reviewer request, remote integrity and CI status are recorded in the PR description/transport receipt after verification, without a self-referential receipt commit.
+
+**G7-01/G7-02/G7-08 remain REVIEW_READY, pending Huy acceptance.** Publication does not make them official DONE. G6-08/G6-12 remain PUBLISHED_PENDING_WORKFLOW_RECONCILIATION; G6-11 remains PREPARED_TECHNICAL_REVIEW_GATE_PENDING because G6-10 is not formally closed. G6-13 and downstream final G7 tasks remain externally gated. Rehearsal remains NOT_RUN. Nine actual predecessor approvals are not requested again or extended to new tasks.
+
+The following preparation snapshot describes the package before this authorization. Its earlier “local/unpublished/authorization needed” statements are historical; successful transport is established only by the actual receipt. No application test, benchmark, rehearsal, source/test/harness change or official tracker edit is part of publication.
+
+<details>
+<summary>Pre-publication preparation snapshot — preserved verbatim</summary>
+
+# Current G7 reviewer handoff — 09/12/2026
+
+Remote main `b24b03c95cdb27ee887c6a71b5ea692d54bbe576`; local main `3db2a574525613d8b4a2a9e37427e84c219e52d2`. PR21 is OPEN/DRAFT at `eaaa8145de6c0ffc6a22462b0d62679c5542e9aa` (same whole tree as approved S21); PR23 is OPEN at `14e5d0f4ff26f0e657c86269613faea078e08faa`, without Huy review. No source or benchmark evidence changed. G6-08/G6-12 remain **PUBLISHED_PENDING_WORKFLOW_RECONCILIATION**, with Huy acceptance pending. Nine prior approvals are not extended to G6-11.
+
+**G7-01, G7-02 and G7-08: REVIEW_READY as local documentation deliverables**, not official DONE or accepted final G7 work. Their actual direct gates are open: four G4 merges for G7-01/G7-08, G5-07 for G7-02. G7-02 adds six frozen-source diagrams and all 20 exact approved ADR acceptance paragraphs in the RTM. G7-08 is a demo/Q&A runbook; actual rehearsal remains NOT_RUN and belongs to gated G7-10.
+
+G6-11 has a bounded prepared numerical review of 19 operation rows, with one retained P3 rounding note and no material numerical finding. Status **PREPARED_TECHNICAL_REVIEW_GATE_PENDING**; actual Hoàng decision is required after G6-10 reconciliation. G6-13 has no final owner publication and remains BLOCKED_EXTERNAL. G7-03/05/09/13 and remaining G7 reviewer responsibilities retain their exact external gates; quality/audit/emergency documents contain preparation only.
+
+[Architecture report](G7/01_ARCHITECTURE_IMPROVEMENT_REPORT.md), [diagrams](G7/02_ARCHITECTURE_DIAGRAMS.md), [RTM](G7/03_REQUIREMENTS_TRACEABILITY_MATRIX.md), [demo](G7/05_DEMO_SCRIPT.md), [Q&A](G7/06_DEFENSE_QA.md), [remaining reviews](Reviews/G6-11_G6-13_REVIEW_READINESS.md), [validation](Evidence/g7-execution-20261209/validation.json).
+
+## Message prepared for Huy; not sent
+
+Huy ơi, PR23 đã chứa chín APPROVE thực tế của Hoàng và G6-08/G6-12; hiện chưa có quyết định nghiệm thu của Huy. Nhờ Huy reconcile G6-03/G6-10 và các predecessor, xử lý PR21, review PR23 và cho disposition G6-08/G6-12. Hoàng đã hoàn thiện local G7-01/G7-02/G7-08 để Huy review; chưa publish lần này. Review số liệu G6-11 đã chuẩn bị, còn chờ gate G6-10 và quyết định Hoàng. Nhờ Huy cung cấp G6-13 final publication và các G7 owner deliverables đúng dependency; rehearsal/submission chưa thực hiện.
+
+No external message was sent. New publication authorization is needed before staging/commit/push/PR.
+
+## Unpublished increment: exact inventory and integration approach
+
+There are **21 paths relative to published PR23**: 15 updated Markdown documents, one new reviewer checkpoint and five new validation artifacts. Existing PR23 G6 files visible as dirty on stale local main are not additional publication changes. The inventory below excludes those unchanged published bytes.
+
+| Path relative to `docs/huyhoang/` | Change / purpose |
+|---|---|
+| `04_RISK_AND_BLOCKER_REGISTER.md` | Existing document updated; prior snapshot preserved |
+| `05_IMPLEMENTATION_READINESS_GATE.md` | Existing document updated; prior snapshot preserved |
+| `Evidence/EVIDENCE_INDEX.md` | Existing document updated; prior snapshot preserved |
+| `FINAL_REVIEW_AND_INTEGRATION_HANDOFF.md` | Existing document updated; prior snapshot preserved |
+| `FINAL_TASK_COMPLETION_MATRIX.md` | Existing document updated; prior snapshot preserved |
+| `IMPLEMENTATION_EXECUTION_LOG.md` | Existing document updated; prior snapshot preserved |
+| `README.md` | Existing document updated; prior snapshot preserved |
+| `Reviews/G6-11_G6-13_REVIEW_READINESS.md` | New remaining-review checkpoint |
+| `G7/01_ARCHITECTURE_IMPROVEMENT_REPORT.md` | Existing document updated; prior snapshot preserved |
+| `G7/02_ARCHITECTURE_DIAGRAMS.md` | Existing document updated; prior snapshot preserved |
+| `G7/03_REQUIREMENTS_TRACEABILITY_MATRIX.md` | Existing document updated; prior snapshot preserved |
+| `G7/04_QUALITY_ATTRIBUTE_ASSESSMENT.md` | Existing document updated; prior snapshot preserved |
+| `G7/05_DEMO_SCRIPT.md` | Existing document updated; prior snapshot preserved |
+| `G7/06_DEFENSE_QA.md` | Existing document updated; prior snapshot preserved |
+| `G7/07_FINAL_ACCEPTANCE_CHECKLIST.md` | Existing document updated; prior snapshot preserved |
+| `G7/08_EMERGENCY_SUBMISSION_PROCEDURE.md` | Existing document updated; prior snapshot preserved |
+| `Evidence/g7-execution-20261209/SHA256SUMS` | New validation/evidence |
+| `Evidence/g7-execution-20261209/g611-prepared-review.json` | New validation/evidence |
+| `Evidence/g7-execution-20261209/render-preview.png` | New validation/evidence |
+| `Evidence/g7-execution-20261209/source-inspection.json` | New validation/evidence |
+| `Evidence/g7-execution-20261209/validation.json` | New validation/evidence |
+
+The sixteen Markdown paths comprise eight G7 documents, seven shared records and one new reviewer checkpoint. The five evidence paths include the manifest itself. No benchmark archive is copied.
+
+Proposed publication branch: `docs/hoang-g7-deliverables`, created in an authorized isolated worktree from PR23's exact published head, with only these 21 paths copied and staged explicitly. Proposed commit: `docs(g7): prepare frozen architecture traceability and demo handoff`. Upstream dependency: PR23 must remain identifiable and eventually integrate; no assumption that its records already exist on main. Recheck PR21/23 heads, accepted gates and branch base before any Git mutation. **No staging, commit, push, worktree creation or PR is authorized/performed in this turn.** Publication authorization and actual Huy review are outstanding.
+
+Validation: six Mermaid diagrams parsed/rendered and visually inspected; 23 frozen-source file hashes; 20 exact approved criterion paragraphs; 77 current local links resolve. Prepared G6-11 recalculates 19 operation rows, retaining the one rounding note. Prior sealed G6 reviewer files remain identical to PR23; no app test, benchmark or rehearsal. See the final validation JSON and new manifest for scope and integrity. Historical snapshot links/claims remain historical rather than silently rewritten.
+
+<details>
+<summary>Prior status snapshot — preserved verbatim</summary>
+
 <!-- G6-CURRENT-20261209 -->
 # G6 approval publication and Huy handoff — 2026-12-09
 
@@ -172,5 +236,9 @@ Commandsnotruninthisdocsphase. ActualJDKavailabilitymustrevalidate; addrealuniqu
 - [ ] Final reports/RTM/quality/diagrams/rehearsal/package/receiptupdatedfromtrueinputs, no benchmark metrics/signoff/receiptinvented.
 
 This packet is ready for review; unchecked items are actual external execution/decision inputs, not generic“wait Huy”. DocumentationCOMPLETEdoesnotmarktasksDONE.
+
+</details>
+
+</details>
 
 </details>
