@@ -1,0 +1,70 @@
+{
+  "task": "G5-CA",
+  "status": "CANDIDATE_TECHNICAL_PASS_FORMAL_FREEZE_NOT_APPROVED",
+  "recorded_at_asia_saigon": "2026-12-10T00:30:15.683534+07:00",
+  "branch": "feature/g4-a-cart-concurrency",
+  "application_source_sha": "574910d8f1f11c6100c225fd4fa6961e831b81e2",
+  "source_identities": {
+    "src/main": "e37f4a78074953ac530506b1b93e2e3a3c5bf2fe",
+    "src/test": "4a5d548149150a32a30b73f0c862c5abdebd33ff",
+    "pom.xml": "2e7469c27f2b6333c6fce9691a6a99ff0a755a0b",
+    "Dockerfile": "ab580397fb87b5e6e498deacafa82d4304e52b7b",
+    "compose.yaml": "ca9e1d331b66a8a3981e993d14125cd87ddcc7c6",
+    ".mvn": "1eb6ec9d5a3b6f58642a6685f8fcabce63c0762a",
+    "mvnw.cmd": "8366e217043bbc6236f863fea070c1da3ffa1f61"
+  },
+  "regression": {
+    "command": ".\\mvnw.cmd -B test",
+    "result": "PASS",
+    "tests": 281,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "surefire_xml_count": 22,
+    "log": "full-regression.log",
+    "log_sha256": "70286d8e69557115a8ab1625c2fdbee346698bdd3c4b0f49de372a5bbfb9f434",
+    "surefire_archive": "surefire-xml.zip",
+    "surefire_archive_sha256": "18050e3facfde748e53e04653cd4a333999d623a4fdde474aa0716f5e0870c75"
+  },
+  "docker_api_openapi": {
+    "compose_project": "byteme-g5ca-574910d",
+    "mysql_health": "healthy",
+    "backend_user": "10001:10001",
+    "checks_passed": 16,
+    "checks_failed": 0,
+    "smoke_result": "smoke-results.json",
+    "smoke_result_sha256": "137fe3ea553f86dc22350a50edd46fca154a0cfc5298691ef45e35a841000b9b",
+    "compose_down_log_sha256": "88a9ce87b0f77479a199bb1bdfc58231d72bc64185f43ed0da610ea8d5276d87",
+    "teardown": "PASS; no project containers, volumes, or networks remain",
+    "docker_jar_sha256": "fd34cc1f5555aab8f728c1cd1d20fba6fc4a84c1970c486e43076ff20933eb60",
+    "binary_identity_note": "Docker Compose independently built its JAR from the same source; it is not byte-identical to the separately preserved candidate JAR."
+  },
+  "candidate_jar": {
+    "build_command": ".\\mvnw.cmd -B -Dmaven.test.skip=true clean package",
+    "build_result": "PASS",
+    "build_log": "build.log",
+    "build_log_sha256": "99888bc913cc2d9fd5d13c333583b6d844191403f34681051e9d1168f336e425",
+    "relative_build_path": "target/application.jar",
+    "preserved_copy_path": "D:\\projects\\main projects\\ByteMe-phase2-freeze-artifacts\\G5-CA-CANDIDATE\\574910d8f1f11c6100c225fd4fa6961e831b81e2\\application.jar",
+    "size_bytes": 66985963,
+    "sha256": "145de307ed6ae655a328c6872600230cb7056bae320ab6276c789b4319bd0699",
+    "copy_sha256_verified": true
+  },
+  "superseded_candidate": {
+    "source_sha": "778395f288bf47a2e5c1a0e6674346190cfc5afd",
+    "jar_sha256": "da00132eea2da780039bcdc034371b06b94a4c9e03c492c692cd899482dd2104",
+    "reason": "G4-CA first-cart gap-lock/insert deadlock confirmed by two AFTER v2 Kaggle smoke FAIL attempts",
+    "historical_artifacts_and_evidence_preserved": true
+  },
+  "previous_official_treatment": {
+    "source_sha": "780193d86361833453c771c74174de83f9b55c0b",
+    "jar_sha256": "75cb655a9fb708252adbf19ca344f8feb374648565e0088d779c1ddf36956436",
+    "evidence_preserved": true
+  },
+  "approval": {
+    "owner_authorized_g5_ca_technical_work": true,
+    "hoang_formal_review": "NOT_OBTAINED",
+    "new_code_freeze": "NOT_APPROVED",
+    "g6_ca_new_treatment": "NOT_STARTED"
+  }
+}

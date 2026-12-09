@@ -1,0 +1,110 @@
+{
+  "source_sha": "574910d8f1f11c6100c225fd4fa6961e831b81e2",
+  "base_url": "http://127.0.0.1:18086",
+  "checks": [
+    {
+      "name": "backend_readiness_public_food",
+      "pass": true,
+      "actual": 200
+    },
+    {
+      "name": "protected_cart_anonymous",
+      "pass": true,
+      "actual": 401
+    },
+    {
+      "name": "protected_unlisted_anonymous",
+      "pass": true,
+      "actual": 401
+    },
+    {
+      "name": "public_food_invalid_bearer",
+      "pass": true,
+      "actual": 401
+    },
+    {
+      "name": "swagger_ui",
+      "pass": true,
+      "actual": 200
+    },
+    {
+      "name": "openapi_served",
+      "pass": true,
+      "actual": 200
+    },
+    {
+      "name": "openapi_matches_source",
+      "pass": true,
+      "actual": "91a6846a71242aa5e37d6de59a4c743a5c97a482a526d3baf86b86c1c0e0bb02"
+    },
+    {
+      "name": "openapi_18_operations",
+      "pass": true,
+      "actual": 18
+    },
+    {
+      "name": "openapi_register_conflict_409",
+      "pass": true,
+      "actual": [
+        "201",
+        "400",
+        "409",
+        "415",
+        "500"
+      ]
+    },
+    {
+      "name": "openapi_order_conflict_409",
+      "pass": true,
+      "actual": [
+        "201",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "415",
+        "500"
+      ]
+    },
+    {
+      "name": "openapi_concurrent_update_semantics",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "name": "openapi_protected_order",
+      "pass": true,
+      "actual": [
+        {
+          "bearerAuth": []
+        }
+      ]
+    },
+    {
+      "name": "openapi_public_register",
+      "pass": true,
+      "actual": []
+    },
+    {
+      "name": "register_fixture",
+      "pass": true,
+      "actual": 201
+    },
+    {
+      "name": "duplicate_account_409",
+      "pass": true,
+      "actual": {
+        "status": 409,
+        "code": "ACCOUNT_CONFLICT"
+      }
+    },
+    {
+      "name": "conflict_no_store",
+      "pass": true,
+      "actual": "no-store"
+    }
+  ],
+  "passed": 16,
+  "failed": 0
+}
