@@ -1,8 +1,8 @@
-## 6. Security Assessment
+## 6. Đánh giá bảo mật
 
 Phạm vi mục này là review tĩnh source/config/test và đối chiếu báo cáo bảo mật cũ. Không chạy ứng dụng, test, scanner, dependency resolution hay tấn công. Nhãn **CONFIRMED** chỉ dùng cho cơ chế/khoảng trống thấy trực tiếp trong repository; chỉ gọi là vulnerability đã xác nhận khi có đường khai thác và ảnh hưởng đủ bằng chứng — khảo sát này không xác nhận vulnerability mới nào như vậy.
 
-### 6.1. Security Architecture Overview
+### 6.1. Tổng quan kiến trúc bảo mật
 
 ByteMe dùng hai Spring Security filter chain stateless. Auth register/token đi qua chain riêng và login IP filter; API còn lại đi qua OAuth2 Resource Server, JWT decoder, RBAC matcher rồi controller/service. Authentication state nằm trong token; account, ownership và dữ liệu nghiệp vụ nằm ở MySQL. RSA private/public key được đọc từ filesystem lúc khởi động; rate-limit state chỉ nằm trong memory của một JVM.
 
@@ -41,7 +41,7 @@ flowchart LR
 | Filesystem → signing/validation | Đọc cặp key, kiểm tra modulus; issuer yêu cầu RSA private key ≥2048 bit (`AdapterConfiguration.java:22-33`; `LocalRsaTokenIssuer.java:22-27`). | Permission/rotation/backup/revocation là trách nhiệm vận hành. |
 | JVM memory → abuse control | Fixed-window quota email/IP, synchronized và cleanup (`LoginRateLimiter.java:10-28`). | Không chia sẻ giữa instance, reset khi restart. |
 
-### 6.2. Authentication Assessment
+### 6.2. Đánh giá xác thực
 
 #### Registration
 
@@ -57,7 +57,7 @@ flowchart LR
 - Sensitive DTO/command/result override `toString` thành REDACTED; source không log password/token đầy đủ (`RegisterRequest.java:3-4`; `LoginRequest.java:3-4`; `AccessToken.java:11`; `TokenResponse.java:3-4`). Runtime logging configuration/interceptor chưa được kiểm chứng.
 - **POTENTIAL ISSUE:** policy chỉ yêu cầu độ dài tối thiểu 8, không thấy breached-password check hoặc composition/strength rule; cost BCrypt không cấu hình theo môi trường. Đây là authentication-hardening decision, chưa có evidence credential compromise.
 
-### 6.3. JWT Security Assessment
+### 6.3. Đánh giá bảo mật JWT
 
 | Thuộc tính | Cơ chế hiện tại | Đánh giá |
 |---|---|---|
@@ -72,7 +72,7 @@ flowchart LR
 
 Test source tạo key tạm 2048-bit, kiểm tra claim/expiry và invalid JWT/role access (`TestAuthKeys.java:20-40`; `AdaptersTest.java:28-44`; `OrderWebTest.java:57-76`). Test không được chạy; chưa có test key rotation, revoked/disabled-after-issue, tampered claim bằng decoder production hoặc clock boundary đầy đủ.
 
-### 6.4. Authorization & Access Control
+### 6.4. Phân quyền và kiểm soát truy cập
 
 Không lặp inventory Mục 5.1; coverage security của 18 endpoint được nhóm như sau:
 
@@ -97,7 +97,7 @@ Không lặp inventory Mục 5.1; coverage security của 18 endpoint được n
 
 Không có bằng chứng static về IDOR/BOLA hoặc privilege escalation đang khai thác được trên 18 endpoint. Runtime negative tests cho toàn ma trận và owner cross-access vẫn **PENDING** vì test không chạy và báo cáo cũ không cùng HEAD.
 
-### 6.5. Security Filter Chain
+### 6.5. Chuỗi bộ lọc bảo mật
 
 #### Hai chain và ordering
 
@@ -118,7 +118,7 @@ Hệ quả đã xác minh:
 - Không thấy cấu hình header tường minh cho CSP, HSTS, referrer hoặc permissions policy. Spring Security có default headers khác tùy runtime, nhưng exact response phải kiểm tra. Swagger UI vẫn public (`SecurityConfiguration.java:27`), liên quan trực tiếp SEC-02.
 - Health endpoint được permit; không thấy application config mở rộng actuator exposure/show-details. Runtime actuator surface vẫn **PENDING**.
 
-### 6.6. Input Validation & Injection Risks
+### 6.6. Xác thực đầu vào và rủi ro injection
 
 | Vector | Cơ chế/bằng chứng | Đánh giá |
 |---|---|---|
@@ -131,7 +131,7 @@ Hệ quả đã xác minh:
 
 No-store được đặt tường minh cho handled errors và Auth/Order sensitive responses (`GlobalErrors.java:24-85`; `AuthController.java:21-34`; `OrderController.java:29-69`). Food/Cart controller không tự đặt cache header; Food là dữ liệu public, còn Cart chứa giỏ của user. Cache headers cuối cùng có thể do Spring Security defaults bổ sung nên cần kiểm tra runtime. Không có evidence response chứa password hash; `AccountRecord` không có password (`AccountRecord.java:7-15`).
 
-### 6.7. Secrets & Key Management
+### 6.7. Quản lý secret và khóa
 
 #### Cơ chế hiện tại
 
@@ -148,7 +148,7 @@ No-store được đặt tường minh cho handled errors và Auth/Order sensiti
 - Compose và `.env.example` chứa development defaults; seed/README có sample accounts. Không đưa các giá trị vào báo cáo này. **POTENTIAL ISSUE:** triển khai ngoài local mà không override/xóa sample data sẽ làm credentials có thể dự đoán (`.env.example:1-9`; `compose.yaml:4-8`; `seed.sql:1-17`; `README.md:102-114`).
 - DB credential được truyền bằng environment variable, không dùng Docker/Kubernetes secret abstraction. Mức chấp nhận phụ thuộc target deployment; không thấy production configuration trong repository.
 
-### 6.8. Rate Limiting & Abuse Protection
+### 6.8. Giới hạn tốc độ và chống lạm dụng
 
 | Thuộc tính | Kết quả |
 |---|---|
@@ -167,7 +167,7 @@ No-store được đặt tường minh cho handled errors và Auth/Order sensiti
 
 Test source kiểm tra window, bucket độc lập, concurrency, malformed body và không tin forwarded header (`RateLimiterTest.java:13-29`; `LoginIpFilterTest.java:14-31`). Test pass và behavior multi-instance/proxy thật vẫn **PENDING**.
 
-### 6.9. Security Configuration & Dependencies
+### 6.9. Cấu hình bảo mật và các phụ thuộc
 
 #### Transport, exposure và headers
 
@@ -182,7 +182,7 @@ Test source kiểm tra window, bucket độc lập, concurrency, malformed body 
 - JWT implementation main source dùng Spring Security/Nimbus (`AdapterConfiguration.java:35-48`; `LocalRsaTokenIssuer.java:7-11,25-36`). Không tìm thấy import `io.jsonwebtoken` trong `src`; ba JJWT artifacts vẫn khai báo (`pom.xml:52-68`). Đây là **CONFIRMED unused-dependency candidate**, tăng dependency/scan surface cho đến khi dependency tree/runtime artifact chứng minh cần thiết.
 - Không thấy dependency vulnerability scanner, SBOM plugin hoặc policy gate trong `pom.xml`. Có thể thực hiện dependency tree/SBOM/advisory scan ở bước được phép sau, dùng source chính thức và exact resolved versions; hiện **PENDING**, không tuyên bố CVE.
 
-### 6.10. Existing SEC-01–SEC-05 Verification
+### 6.10. Xác minh SEC-01–SEC-05 hiện có
 
 Báo cáo cũ ghi scan tại commit `e163…`, còn HEAD hiện tại là commit khác và commit báo cáo không có trong object database local để diff (`security-report.md:23-28,184-190`; Git metadata). Vì vậy không kế thừa trạng thái “đã kiểm”; không có mục nào đủ bằng chứng để gọi là đã sửa.
 
@@ -196,7 +196,7 @@ Báo cáo cũ ghi scan tại commit `e163…`, còn HEAD hiện tại là commit
 
 SEC-01/04/05 cần retest trên exact HEAD; SEC-02 chưa có remediation trong application config; SEC-03 cần consumer context. Không finding cũ nào được nâng thành confirmed exploitable vulnerability từ review tĩnh này.
 
-### 6.11. Security Threat & Quality Assessment
+### 6.11. Đánh giá mối đe dọa và chất lượng bảo mật
 
 #### Threat scenarios cụ thể
 
@@ -224,7 +224,7 @@ SEC-01/04/05 cần retest trên exact HEAD; SEC-02 chưa có remediation trong a
 | Abuse resistance | Single-node limiter thread-safe/capped; chưa phù hợp multi-instance/trusted-proxy nếu không có thiết kế deployment tương ứng. |
 | Security observability | Chỉ thấy log DAO/lock/unexpected errors; không thấy structured auth failure, rate-limit, authorization-denial audit hoặc correlation policy (`GlobalErrors.java:59-80`). **POTENTIAL ISSUE** cho incident response, nhưng logging sensitive data phải được kiểm soát. |
 
-### 6.12. Security Findings
+### 6.12. Các phát hiện về bảo mật
 
 Mức ảnh hưởng là sơ bộ và có điều kiện; không finding nào dưới đây được tuyên bố là exploit đã thành công.
 
@@ -244,7 +244,7 @@ Mức ảnh hưởng là sơ bộ và có điều kiện; không finding nào d�
 
 SEC2-01/02 cùng liên quan token lifecycle nhưng khác nguyên nhân: một mục là stale issued-token authorization, một mục là signing-key/rotation/revocation capability. SEC2-04 không lặp performance finding; đây là abuse-control scope. SEC2-06/07 sẽ được đối chiếu tiếp ở Docker & Configuration Assessment.
 
-### 6.13. Conclusions & Pending Questions
+### 6.13. Kết luận và câu hỏi còn mở
 
 #### Kết luận
 

@@ -1,4 +1,4 @@
-# G4-C Implementation Plan — Dependency Boundaries
+# Kế hoạch triển khai G4-C — Ranh giới phụ thuộc
 
 - **Status:** `APPROVED`
 - **ADR:** ADR-003 trong [`03_ARCHITECTURE_DECISIONS.md`](../03_ARCHITECTURE_DECISIONS.md)
@@ -31,7 +31,7 @@ Ngoài phạm vi:
 
 ## 2. Các chi tiết đã chốt cho implementation
 
-### 2.1. Exception boundary
+### 2.1. Ranh giới exception
 
 | Layer | Exception contract | Trách nhiệm |
 |---|---|---|
@@ -41,7 +41,7 @@ Ngoài phạm vi:
 
 Repository exceptions là unchecked và không xuất hiện trong controller contract. `RegisterService` map duplicate repository exception sang `DuplicateAccountException`; cả `RegisterService` và `LoginService` map lỗi repository chung sang `AccountPersistenceException`. Existing pre-check duplicate và post-create invariant giữ nguyên.
 
-### 2.2. Dependency direction
+### 2.2. Chiều phụ thuộc
 
 Sau thay đổi, hướng dependency được phép trong lát Auth là:
 
@@ -49,7 +49,7 @@ Sau thay đổi, hướng dependency được phép trong lát Auth là:
 
 Không class trong `org.example.repository..` được phụ thuộc `org.example.service..`. G4-C không đổi lựa chọn package-by-layer hiện tại và không đưa ra tuyên bố rằng toàn bộ application đã thành clean/hexagonal architecture.
 
-### 2.3. Architecture-test policy
+### 2.3. Quy tắc kiểm thử kiến trúc
 
 `ArchitectureTest` bổ sung hai gate:
 
@@ -58,7 +58,7 @@ Không class trong `org.example.repository..` được phụ thuộc `org.exampl
 
 Test đầu tiên cho failure message trực tiếp theo boundary; test thứ hai bảo vệ graph tổng quát. Không thêm allow-list để che cycle hiện tại. Nếu cycle khác xuất hiện sau khi import full production classes, dừng và review evidence thay vì exclude package âm thầm.
 
-### 2.4. Behavior preservation
+### 2.4. Bảo toàn hành vi
 
 - Duplicate từ pre-check hoặc unique constraint race vẫn thành service `DuplicateAccountException` và HTTP `409 ACCOUNT_CONFLICT`.
 - Lỗi persistence khác vẫn thành service `AccountPersistenceException`, đi qua generic server-error policy hiện hữu và không lộ DB message.
@@ -81,17 +81,17 @@ Không sửa `OrderService.java`, `OrderRepository.java`, `OrderServiceTest.java
 
 ## 4. Thiết kế method-level
 
-### 4.1. Repository adapter
+### 4.1. Adapter repository
 
 `MySqlAccountRepository` giữ nguyên `SQLException` code/constraint inspection. Nhánh duplicate ném repository duplicate exception; các nhánh `RuntimeException` khác ném repository persistence exception với cause. Adapter không import service exception và không tự quyết HTTP/error code.
 
-### 4.2. Service mapping
+### 4.2. Ánh xạ tại service
 
 `RegisterService.register` map repository duplicate exception sang existing `DuplicateAccountException`; repository failure khác sang `AccountPersistenceException`. Mapping chỉ bao quanh repository calls, không catch service validation/hash failure và không nuốt cause.
 
 `LoginService.login` map repository failure tại credential lookup sang `AccountPersistenceException`; invalid credentials và account-state behavior sau lookup giữ nguyên.
 
-### 4.3. Architecture rules
+### 4.3. Quy tắc kiến trúc
 
 Rule direction dùng package predicate rõ ràng để failure nêu class dependency vi phạm. Cycle rule dùng production classes, top-level package slices và không include tests. Cả hai rule chạy trong existing `ArchitectureTest` để thuộc default Maven test gate.
 
@@ -108,26 +108,26 @@ Rule direction dùng package predicate rõ ràng để failure nêu class depend
 
 ## 6. Test cần viết/cập nhật
 
-### Architecture tests
+### Kiểm thử kiến trúc
 
 - BEFORE failure chỉ ra `MySqlAccountRepository` phụ thuộc hai service exception và cycle `service ↔ repository`.
 - AFTER `repositoryDoesNotDependOnServices` pass với 0 violation.
 - AFTER top-level slices cycle rule pass với 0 cycle.
 - Rules import toàn bộ production package `org.example`, không exclude Auth adapter hoặc exception classes.
 
-### Unit/web
+### Kiểm thử đơn vị/web
 
 - `RegisterService` map duplicate repository signal sang `DuplicateAccountException`.
 - General repository failure từ exists/create/login lookup thành `AccountPersistenceException` với cause được giữ.
 - Validation, invalid credential và account inactive vẫn dùng error/service path hiện hữu.
 - Registration duplicate vẫn trả `409 ACCOUNT_CONFLICT`, payload/message policy và `Cache-Control: no-store` không đổi.
 
-### MySQL integration
+### Kiểm thử tích hợp MySQL
 
 - Concurrent unique race tiếp tục cho tối đa một create success; loser nhận duplicate service behavior, không generic 500.
 - Repository mapping/transaction behavior hiện hữu giữ nguyên; không đổi schema hoặc constraint.
 
-## 7. Acceptance criteria
+## 7. Tiêu chí nghiệm thu
 
 - AFTER có **0** top-level package cycle và **0** dependency `repository → service`, được chứng minh bằng hai ArchUnit rules trong default test suite.
 - `MySqlAccountRepository` có **0** import từ `org.example.service`; repository exceptions không import controller/service.
@@ -136,7 +136,7 @@ Rule direction dùng package predicate rõ ràng để failure nêu class depend
 - Không sửa endpoint/payload/schema/transaction semantics và không đổi file/method ownership G4-A/G4-B/G4-D.
 - Review diff xác nhận không có refactor `OrderService`, DTO/entity, common error policy hoặc package/module redesign.
 
-## 8. Ownership và merge contract
+## 8. Trách nhiệm và quy ước merge
 
 - Bùi Công Huy sở hữu toàn bộ G4-C; Nguyễn Văn Huy Hoàng review từng task/PR slice.
 - G4-C phát triển từ 25/11 đến 02/12 trên branch riêng; không chạm shared files/methods của A/B và không sửa authorization fallback thuộc D.
@@ -145,7 +145,7 @@ Rule direction dùng package predicate rõ ràng để failure nêu class depend
 - Trong `AuthIntegrationTest`, C sở hữu duplicate/persistence/concurrent-insert methods và repository fixture; D chỉ sở hữu `OtherModuleController`, method `/scope-check/**` và test-only security setup liên quan sau C-05. C không sửa D-owned blocks.
 - Conflict resolution không được format/rewrite file ngoài scope hoặc đổi A/B/D semantics. G5 chỉ bắt đầu khi A, B, C và D đều merge; C architecture/Auth gates phải pass lại sau D rebase.
 
-## 9. Approval checklist
+## 9. Danh sách kiểm tra phê duyệt
 
 - [x] ADR-003 chuyển `ACCEPTED` theo quyết định dự án.
 - [x] Bùi Công Huy giữ owner responsibility; Nguyễn Văn Huy Hoàng giữ review responsibility.

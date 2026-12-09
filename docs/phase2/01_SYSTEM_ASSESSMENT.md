@@ -1,8 +1,8 @@
-# ByteMe Phase 2 — System Assessment
+# ByteMe Phase 2 — Đánh giá hệ thống
 
 Ngày hoàn tất khảo sát: 2026-11-17. Đây là entry point của Giai đoạn 1 và Final System Assessment Review. Phân tích chi tiết được bảo toàn trong tám tài liệu chuyên đề; file này chỉ tổng hợp kết quả kiểm toán, findings, nguyên nhân gốc và các exit gate.
 
-## 1. Project & Assessment Overview
+## 1. Tổng quan dự án và hoạt động đánh giá
 
 ByteMe là backend đặt món cho một nhà hàng, triển khai dưới dạng một Spring Boot layered monolith kết nối MySQL. Phạm vi hiện hành có ba role `CUSTOMER`, `EMPLOYEE`, `ADMIN`, 18 use case/18 endpoint, hỗ trợ menu, cart, checkout và vòng đời order. Stack tĩnh đã xác minh gồm Java 21, Spring Boot 3.5.16, Maven Wrapper 3.9.11, Spring Web/Data JPA/Security, JWT RS256, MySQL 8.4 và Docker Compose.
 
@@ -10,7 +10,7 @@ Giai đoạn 1 đã khảo sát đủ tám hạng mục: nghiệp vụ, kiến t
 
 Nguồn yêu cầu và baseline ban đầu: [00_REQUIREMENTS_AND_BASELINE.md](00_REQUIREMENTS_AND_BASELINE.md).
 
-## 2. Scope & Assessment Methodology
+## 2. Phạm vi và phương pháp đánh giá
 
 - Đối chiếu tài liệu với repository thực tế; source/config/test là bằng chứng ưu tiên khi tài liệu cũ khác implementation.
 - Truy vết nghiệp vụ theo Controller → Service → Repository → Entity; phân tích dependency/import, transaction, schema, API/security policy và deployment configuration.
@@ -25,7 +25,7 @@ Quy ước:
 - **PENDING**: thiếu execution evidence, provenance hoặc quyết định cần thiết để kết luận.
 - **POTENTIAL ISSUE**: có cơ sở tĩnh cho rủi ro nhưng chưa tái hiện/định lượng impact runtime.
 
-## 3. Assessment Documents & Completion Status
+## 3. Tài liệu đánh giá và trạng thái hoàn thành
 
 | # | Chuyên đề | Trạng thái | Kết quả chính |
 |---:|---|---|---|
@@ -40,9 +40,9 @@ Quy ước:
 
 **Giai đoạn 1: 8/8 assessment complete.** “Complete” ở đây là hoàn tất khảo sát tĩnh, không đồng nghĩa Phase 1 đã được runtime-verified.
 
-## 4. Final System Assessment Review
+## 4. Review đánh giá hệ thống cuối cùng
 
-### 4.1. Overall assessment
+### 4.1. Đánh giá tổng thể
 
 Kiến trúc As-Is là một layered monolith phù hợp với phạm vi một nhà hàng, nhóm hai người và thời gian 3–4 tuần: một deployable, luồng đồng bộ ngắn, responsibility theo tầng tương đối rõ, transaction tập trung ở service và MySQL giữ FK/unique chính. Không có bằng chứng cho thấy cần phân rã thành microservices ở thời điểm review.
 
@@ -57,14 +57,14 @@ Các giới hạn quyết định chất lượng chưa nằm ở số lượng 
 5. Package cycle, DTO/entity coupling, OrderService hotspot và static contract governance làm tăng change surface, nhưng impact thực tế cần gắn với quality attribute được chọn.
 6. JWT/key lifecycle, TLS/proxy, secret/sample-data policy và security observability phụ thuộc target deployment chưa được chốt.
 
-### 4.2. Decision posture
+### 4.2. Cơ sở ra quyết định
 
 - Có đủ bằng chứng để bắt đầu chọn quality attribute và thiết kế thí nghiệm Pha 2.
 - Chưa đủ bằng chứng để tuyên bố Phase 1 verified, benchmark hiện tại reproducible hoặc một performance/reliability/security target đã đạt.
 - Không nên chọn giải pháp kiến trúc trước khi khóa baseline, acceptance criteria và workload đại diện.
 - Reliability/consistency và reproducibility/measurement readiness là các gate cấp cao; performance bottleneck cụ thể vẫn **PENDING** profiling/benchmark đúng provenance.
 
-## 5. Consolidated Findings Register
+## 5. Sổ tổng hợp phát hiện
 
 Sáu chuyên đề có numbered findings, tổng cộng **70 finding IDs**: **36 CONFIRMED**, **26 POTENTIAL ISSUE**, **8 PENDING/mixed**. Business và Architecture giữ findings dạng bảng không đánh số; các issue lặp đã được chuyển tiếp sang SC/DB/API/SEC2/TEST thay vì tạo ID mới.
 
@@ -80,7 +80,7 @@ Sáu chuyên đề có numbered findings, tổng cộng **70 finding IDs**: **36
 
 Các finding informational/positive như API-01, DB-01/03, TEST-13 vẫn nằm trong register để bảo toàn traceability; tổng số finding không phải tổng số defect.
 
-## 6. Root-Cause Analysis
+## 6. Phân tích nguyên nhân gốc
 
 Final review quy 70 findings và các issue không đánh số về **11 root-cause clusters độc lập**. Mapping dưới đây dùng “primary cause”; một finding có thể ảnh hưởng nhiều quality attributes nhưng chỉ được đặt ở cụm nguyên nhân chính để tránh double counting.
 
@@ -98,7 +98,7 @@ Final review quy 70 findings và các issue không đánh số về **11 root-ca
 | RC-10 — Runtime operations/config drift | Compose/Kaggle lệch JVM/pool/thread; thiếu backend health/restart/resource/log policy và resolved runtime evidence. | DEP-03/04/14 | Reliability, performance comparability, operability. |
 | RC-11 — Verification/observability evidence thiếu | Test source chưa có official report/coverage/repetition; benchmark thiếu representative writes, raw/resource metrics và statistical protocol. | SC-10, DB-11, TEST-01/07/08/09/13 | Assurance, benchmark validity, defect detection. |
 
-## 7. Quality Attribute Mapping
+## 7. Ánh xạ thuộc tính chất lượng
 
 | Quality attribute | Evidence tích cực | Rủi ro/gap chính | Trạng thái Final Review |
 |---|---|---|---|
@@ -113,7 +113,7 @@ Final review quy 70 findings và các issue không đánh số về **11 root-ca
 | Deployability & operability | Multi-stage JRE image, non-root, MySQL health gate, loopback local ports. | RC-05/08/09/10; backend health/restart/log/resource/migration policy thiếu. | **Local-ready by design / production readiness PENDING**. |
 | Reproducibility | Source/config/notebook/test instructions có trong repo. | Provenance, versions/digests/checksums, DB reset, warm-up, repetitions và output retention chưa khóa. | **Blocking before/after conclusions**. |
 
-## 8. Verification Backlog
+## 8. Danh sách việc cần xác minh
 
 ### P0 — bắt buộc trước khi dùng baseline hoặc chốt cải tiến Pha 2
 
@@ -135,7 +135,7 @@ Final review quy 70 findings và các issue không đánh số về **11 root-ca
 10. Đánh giá refactor package cycle, error conventions, DTO/entity boundary và hotspot bằng change/test evidence; không refactor chỉ dựa vào kích thước.
 11. Chốt coverage tool/threshold, test parallel policy và flaky-test protocol nếu dùng làm quality gate.
 
-## 9. Readiness & Exit Criteria
+## 9. Mức độ sẵn sàng và tiêu chí hoàn thành
 
 ### Giai đoạn 1 exit criteria
 
@@ -150,7 +150,7 @@ Final review quy 70 findings và các issue không đánh số về **11 root-ca
 
 **Kết luận readiness:** Giai đoạn 1 **hoàn thành về khảo sát và tài liệu**. Dự án sẵn sàng bước vào hoạt động ra quyết định đầu Giai đoạn 2, nhưng chưa sẵn sàng triển khai hoặc tuyên bố hiệu quả cải tiến cho tới khi các mục P0 được đóng. Final review không chọn kiến trúc cải tiến.
 
-## 10. Documentation Integrity Audit
+## 10. Kiểm tra tính toàn vẹn tài liệu
 
 File gốc trước khi tái cấu trúc có 233.241 byte, SHA-256 `64FF240B45132B2ABD167B869B8AF43D4BE1EA9B3686395AE799DCB11D15C6FE`. Phần từ `## 1` đến EOF có 232.011 byte, SHA-256 `C4E6485170E4E5B27DEA6AC96D82D377B0058A7DCEB2862B358EA12A55EDFFEF`. Ngay sau khi tách, phép ghép tám file theo thứ tự 01→08 cho đúng 232.011 byte và cùng SHA-256, chứng minh không mất nội dung.
 

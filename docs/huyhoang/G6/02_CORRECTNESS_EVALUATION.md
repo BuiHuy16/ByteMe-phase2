@@ -1,6 +1,6 @@
 > **Preparation reconciliation 2026-12-06T16:44:59.450801+00:00:** Integrated source2e1d54b now has actual [G5 evidence](../Evidence/g5-20261206T082051Z-6df3d9/EXECUTION_RESULT.md):275 full-suite/45 eligible C1/C2/C4/NOWAIT/query/Arch/D gates; [G5-02 review](../Reviews/G5-02_BLACK_BOX_TECHNICAL_REVIEW.md) and [G5-04 review](../Reviews/G5-04_QUERY_PAGINATION_TECHNICAL_REVIEW.md) recommend approval, human decisions pending. Earlier C/D-unmerged/B-R01-runtime/OD01-pending wording below is historical. G6 execution/evaluation remains BLOCKED: Huy actual G5-07 freeze SHA/JAR, AFTER comparator/smoke/run archives, final minimum decision/aggregate or shortfall not supplied. Available G5 evidence is an input map, not completed G6-08/12 or a benchmark substitute. No incident/no-incident/final evaluation created here.
 
-# Correctness evaluation và performance boundary
+# Đánh giá tính đúng đắn và ranh giới hiệu năng
 
 **Cập nhật hiện hành:** 2026-12-02T10:59:38.480275+00:00 · main `553e9fc35c6509f7980d8749931a00402bbc375b`.
 
@@ -11,7 +11,7 @@
 **Source of truth:** [TASK_TRACKER](../../phase2/TASK_TRACKER.md), [GIT_WORKFLOW](../../phase2/GIT_WORKFLOW.md), [ADRs và QAS](../../phase2/03_ARCHITECTURE_DECISIONS.md). [Execution ledger](../IMPLEMENTATION_EXECUTION_LOG.md) giữ các chiều trạng thái độc lập; tài liệu này không thay official acceptance.
 
 
-## Current execution — CP3–CP5 (2026-12-02T14:58:54.981679+00:00)
+## Thực hiện tại thời điểm CP3–CP5 (2026-12-02T14:58:54.981679+00:00)
 
 C technical approval đã được **Nguyễn Văn Huy Hoàng trực tiếp xác nhận sau merge**: [actual decision](../Evidence/cp45-20261202T145015Z/human-C-reviewer-decision.json). CP3 mở local execution; official tracker không sửa. CP4/D05 và CP5/D06 đã LOCAL_VERIFIED trên **base245eed6 + D patch `591312005d509829844721a2fe42c8aaa77cf06c4d09eb82816a62bde9a5da14`**: [full verify275/275 PASS,0failure/error/skip,exit0](../Evidence/cp45-20261202T145015Z/attempt-02/run.json), [reviewable final patch](../Evidence/cp45-20261202T145015Z/attempt-02/complete-D-candidate.patch). Candidate ở `/home/hoang/ByteMe-phase2/target/cp45-20261202T145015Z/candidate`, không D commit/merge mới; dirty D/root refs giữ nguyên.
 
@@ -19,13 +19,13 @@ D82 gồm72 matrix +4 unlisted/counter0 +3 invalid bearer +1 context isolation (
 
 **D07 REVIEW_READY — chờ Huy review/approval và quyền publish/integration. CP6/7/8 không được mở như official execution:** D chưa merge, chưa có official G5/freeze/AFTER/final acceptance. Không performance improvement claim. [Ledger](../IMPLEMENTATION_EXECUTION_LOG.md) / [D handoff](../G4-D/07_PR_REVIEW_CHECKLIST.md) giữ detailed provenance, owner actions và [checksums](../Evidence/cp45-20261202T145015Z/SHA256SUMS). Các status prose trước execution này là historical snapshots; không dùng để kết luận C còn thiếu approval hoặc D05 chưa implement.
 
-## Actual findings có thể kết luận hiện tại
+## Những phát hiện thực tế có thể kết luận tại thời điểm ghi nhận
 
 BEFORE G2.3 C1oversell6/15, C4 lost update 12/15; officialIntelBEFOREC10/45, C437/45, C2 data 0/45/servererror 1/45. Khác protocol nên không gộpdenominator/tính100%improvement. Querydiagnostic4/8/23/53SELECT cho1/5/20/50; official latency/config baseline ở lockedaggregate.
 
 Local A164 PASS /campaign45eligible PASS /rollback/NOWAIT/real 409 proves deterministic correctness trên A patch published f81378c; noallinterleavingclaim. MainA+B đã merge, new B wrapper static fixed; recorded B08 query budget 3/nonempty và135/175 khôngrawindependentnewrunhere. C39 /CD 187 proves snapshot boundaries/Auth compatibility; D79 role/probe/invalid+32 regression PASS, standalone 168/1 scope failure. All these scopes different; official A+B+C+D/G5 and freeze/AFTER pending.
 
-## Final evaluation procedure khi inputs đủ
+## Quy trình đánh giá cuối cùng khi đủ đầu vào
 
 1. Check task dependencies G6-10+G5-01/02 and raw source/group. Freeze application SHA/JAR, docsSHAseparate; actual build toolchain/config/schema/workload/dataset locks, review and G5 gates.
 2. Review Huycomparator exact manifest reports: CPUmodel/core/quota/cpu set/cgroupmemory, runtime image/tool binary versions, lock hashes. ExistinghostMemTotaltolerance1MiB không generalconfigwaiver; useactualcomparatorrules, don'trewrite for pass.
@@ -33,7 +33,7 @@ Local A164 PASS /campaign45eligible PASS /rollback/NOWAIT/real 409 proves determ
 4. Performance only after minimum PASS ≥3 valid same-treatmentIntel. Compare median of từng run percentiles, successful/committed throughput/conflicts, CPU/RSS/GC/DB rows/digest/locktelemetry; rawmetricsmustsupportcausalclaim. Exact guards/thresholds from matrix unchanged.
 5. Missing AFTER/minimumNOT_MET→performance INCONCLUSIVE; writevalidobservations/shortfall/limitations andfinishreports/submissionduties, nofakeaggregate. Actualmetcriterioncan PASS only with its applicable scope/evidence; formal acceptance by reviewer separate.
 
-## Required output để close G6-12
+## Đầu ra cần có để hoàn tất G6-12
 
 Criterion table hoàn chỉnh với source SHA/JAR/patch, BEFORE/AFTER protocol/hardware/lockequivalence, raw refs/checksums, pass/fail/inconclusive/pending, residualtradeoffs/assumptions, Huy review. No invented throughput/latency/resource/improvementvalues. Prepared procedure complete; finaldata/evaluationacceptancependingexternally. CP7 prompt/commands available.
 

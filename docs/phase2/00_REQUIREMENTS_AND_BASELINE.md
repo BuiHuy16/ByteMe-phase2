@@ -1,4 +1,4 @@
-# ByteMe Phase 2 — Requirements and Baseline
+# ByteMe Phase 2 — Yêu cầu và baseline
 
 Ngày rà soát: 2026-11-17. Tài liệu này chỉ bao phủ Giai đoạn 0; chưa đánh giá sâu API, database, nghiệp vụ, security hay lựa chọn kiến trúc cải tiến.
 
@@ -8,7 +8,7 @@ Quy ước trạng thái:
 - **PENDING**: chưa đủ bằng chứng hoặc chưa tái chạy để xác minh.
 - **DECISION**: cần hai thành viên thống nhất trước khi tiếp tục.
 
-## 1. Project Overview
+## 1. Tổng quan dự án
 
 | Hạng mục | Trạng thái | Kết quả và bằng chứng |
 |---|---|---|
@@ -19,7 +19,7 @@ Quy ước trạng thái:
 | Nguồn lực | **CONFIRMED** | Nhóm 2 người, thời gian 3–4 tuần theo bối cảnh dự án được giao. |
 | Giới hạn xác minh | **CONFIRMED** | Chỉ đọc source/config/tài liệu và Git metadata; không build, chạy test, benchmark, migration hay deploy. Các kết luận runtime vẫn là **PENDING**. |
 
-## 2. Assignment Requirements
+## 2. Yêu cầu của đề tài
 
 `docs/2026.md` là nguồn ưu tiên cao nhất. Cột trạng thái chỉ là xác minh sơ bộ, không thay cho kiểm thử Giai đoạn 1.
 
@@ -51,7 +51,7 @@ Quy ước trạng thái:
 | P2-03 | Chỉ đánh giá trên một cấu hình phần cứng; nên dùng Kaggle CPU để cố định. | Cùng loại session/hardware, tool versions, data, workload và cách đo được ghi nhận. | **DECISION** — ưu tiên Kaggle CPU đã rõ; nhóm phải khóa protocol cụ thể. |
 | P2-04 | Triển khai kiến trúc phù hợp với từng bài toán. | Phương án được chọn có căn cứ và được hiện thực/kiểm chứng. | **DECISION** — chưa chọn thuộc tính chất lượng hay phương án kiến trúc trong Giai đoạn 0. |
 
-## 3. Scope & Constraints
+## 3. Phạm vi và ràng buộc
 
 ### Phạm vi và công nghệ hiện hữu
 
@@ -80,7 +80,7 @@ Quy ước trạng thái:
 | Kaggle runtime | **PENDING** | Notebook cài Java/MySQL/k6 từ apt mà chưa pin version; cần lưu output phiên bản, CPU/RAM/OS, notebook version và dataset version của từng run. |
 | Evidence | **PENDING** | Cần giữ k6 summary/raw CSV, server/resource log, notebook output và manifest. Baseline hiện thiếu raw CSV và `server.log`. |
 
-## 4. Phase 1 Baseline
+## 4. Baseline Phase 1
 
 ### Git snapshot khi bắt đầu Giai đoạn 0
 
@@ -109,7 +109,7 @@ Quy ước trạng thái:
 3. Lưu manifest gồm commit SHA, trạng thái clean, SHA-256 của JAR/schema/seed/notebook, dependency/runtime versions, Kaggle notebook/dataset version và cấu hình workload.
 4. Bảo toàn đầy đủ output thô và log; mọi thay đổi Phase 2 phải bắt đầu sau mốc bất biến đó.
 
-## 5. Evaluation Principles
+## 5. Nguyên tắc đánh giá
 
 1. **Cùng cấu hình:** ưu tiên Kaggle CPU, Accelerator `None`; ghi lại CPU model/count, RAM, OS và chạy before/after trên cấu hình tương đương. Không dùng mô tả “Kaggle CPU” đơn lẻ làm bằng chứng đủ.
 2. **Cùng đầu vào:** cùng schema, seed, trạng thái DB ban đầu, tài khoản/token setup, workload, VU stages, thời lượng, think time và network placement. Reset DB trước mỗi run.
@@ -127,7 +127,7 @@ Các quyết định nhóm cần xác nhận:
 - **DECISION** — số lần lặp, warm-up, cách reset DB, metric tài nguyên và format manifest/artifact.
 - **DECISION** — exact Kaggle/runtime versions và nơi lưu artifact lớn (Git, release hay Kaggle output có version).
 
-## 6. Exit Criteria
+## 6. Tiêu chí hoàn thành
 
 ### Checklist Giai đoạn 0
 

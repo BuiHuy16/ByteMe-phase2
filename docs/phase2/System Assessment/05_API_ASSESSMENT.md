@@ -1,8 +1,8 @@
-## 5. API Assessment
+## 5. Đánh giá API
 
 Phạm vi mục này là phân tích tĩnh controller, DTO, service behavior liên quan đến HTTP contract, error handler, security matcher, OpenAPI viết tay và API test source. Không chạy build/test hoặc ứng dụng. Implementation là nguồn xác nhận chính; test source chỉ chứng minh intent/coverage hiện có, không chứng minh test đang pass.
 
-### 5.1. API Overview & Inventory
+### 5.1. Tổng quan và danh mục API
 
 #### Thống kê
 
@@ -39,7 +39,7 @@ Không có PATCH. **CONFIRMED** — Pha 1 yêu cầu REST/JSON, tối thiểu PO
 | 17 | `POST /api/orders/{orderId}/confirm` | `OrderController.confirm` (`OrderController.java:57-59`) | Không body → `200 OrderDto` | EMPLOYEE |
 | 18 | `PUT /api/orders/{orderId}/status` | `OrderController.updateStatus` (`OrderController.java:62-65`) | `StatusRequest` → `200 OrderDto` | EMPLOYEE |
 
-### 5.2. REST Design Assessment
+### 5.2. Đánh giá thiết kế REST
 
 - **CONFIRMED** — resource naming nhìn chung nhất quán: danh từ số nhiều `/foods`, `/orders`; `/cart` là current-user singleton; nested `/cart/items/{id}` thể hiện ownership. Client không truyền user ID; controller lấy từ JWT (`CartController.java:22-50`; `OrderController.java:29-65`).
 - **CONFIRMED** — `GET` chỉ đọc; Food list/search không phân trang, Order list có `page/size`, lọc `status/orderType`, sort cố định mới nhất trước (`FoodController.java:21-35`; `OrderController.java:39-44`; `OrderService.java:71-86`). Không có client-controlled sort.
@@ -50,7 +50,7 @@ Không có PATCH. **CONFIRMED** — Pha 1 yêu cầu REST/JSON, tối thiểu PO
 - **POTENTIAL ISSUE** — create order không có idempotency key; retry tuần tự sau thành công thường gặp `EMPTY_CART`, còn retry đồng thời liên hệ trực tiếp DB-05 (duplicate checkout risk), không tính thành một defect độc lập (`openapi.yaml:410-422`; Mục 4.8).
 - **POTENTIAL ISSUE** — Food list/search không phân trang. Với menu Phase 1 nhỏ có thể phù hợp; impact ở tải lớn cùng nguyên nhân query/cardinality DB-06, cần benchmark trước khi kết luận (`FoodRepository.java:10-22`).
 
-### 5.3. Request & Response Contracts
+### 5.3. Hợp đồng request và response
 
 #### Request DTO và validation
 
@@ -73,7 +73,7 @@ Jackson toàn cục từ chối numeric enum và số thực cho integer (`appli
 - Mọi error qua Auth/Global/security handlers trả JSON `ApiError(status,code,message,path,fieldErrors)` và đặt `no-store`; 401 security đặt `WWW-Authenticate: Bearer`; 429 đặt `Retry-After` (`ApiError.java:5-10`; `AuthErrors.java:17-36`; `GlobalErrors.java:24-85`; `SecurityConfiguration.java:43-48`; `LoginIpFilter.java:14-18`).
 - **CONFIRMED contract gap** — `q` thực tế sau trim phải dài 1–100 (`FoodService.java:43-51`), OpenAPI description nói 1–100 nhưng machine schema chỉ có `minLength: 1`, thiếu `maxLength: 100` (`openapi.yaml:186-193`).
 
-### 5.4. Authentication & Authorization Matrix
+### 5.4. Ma trận xác thực và phân quyền
 
 | API surface | Anonymous | CUSTOMER | EMPLOYEE | ADMIN | Source of truth |
 |---|---:|---:|---:|---:|---|
@@ -90,7 +90,7 @@ Jackson toàn cục từ chối numeric enum và số thực cho integer (`appli
 - **CONFIRMED nuance** — Food GET là public nhưng Bearer token hỏng vẫn bị resource-server filter trả 401; Auth routes nằm ở filter chain riêng nên Bearer hỏng bị bỏ qua. OpenAPI mô tả đúng nuance này và Food GET liệt kê 401 (`openapi.yaml:9-14,120-142,173-224`).
 - OpenAPI `bearerAuth` mô tả authentication nhưng HTTP bearer scheme không mã hóa machine-readable role scope; role chỉ nằm trong summary/description. Đây là giới hạn contract/usability, không phải authorization defect.
 
-### 5.5. Error Handling Assessment
+### 5.5. Đánh giá xử lý lỗi
 
 | HTTP | Nguồn/ý nghĩa thực tế | Payload/header |
 |---:|---|---|
@@ -113,7 +113,7 @@ Auth dùng advice riêng cho auth-specific code nhưng vẫn cùng `ApiError`; F
 
 **CONFIRMED OpenAPI documentation gap** — implementation đặt `Cache-Control: no-store` cho mọi handled error, và prose OpenAPI cũng nói vậy (`GlobalErrors.java:24-85`; `AuthErrors.java:17-36`; `openapi.yaml:23-24`). Tuy nhiên reusable error responses `BadRequest` đến `InternalServerError` không khai báo header này, dù component `NoStore` tồn tại (`openapi.yaml:781-855`).
 
-### 5.6. OpenAPI vs Implementation Comparison
+### 5.6. Đối chiếu OpenAPI với phần triển khai
 
 OpenAPI là file static được Swagger UI đọc trực tiếp (`application.yml:34-38`), không sinh từ annotation/controller.
 
@@ -142,7 +142,7 @@ Kết quả identity: **18/18 operation khớp path và method; 0 endpoint thi�
 
 Test source có web/contract examples cho Auth, Food/Cart security và Order status/serialization/errors (`AuthIntegrationTest.java:48-65,82-93`; `FoodCartSecurityTest.java:51-162`; `OrderWebTest.java:57-217`). **CONFIRMED** — không tìm thấy test nào đọc/parse `openapi.yaml`, enumerate controller mappings hoặc fail khi spec drift; trạng thái PENDING ở Mục 2 nay được xác định thành maintainability risk. Test hiện hữu không được chạy trong khảo sát này.
 
-### 5.7. API Quality Assessment
+### 5.7. Đánh giá chất lượng API
 
 | Thuộc tính | Đánh giá tĩnh |
 |---|---|
@@ -154,7 +154,7 @@ Test source có web/contract examples cho Auth, Food/Cart security và Order sta
 | Backward compatibility | API khai báo `info.version: 1.0.0` nhưng URI không versioned, không thấy deprecation/compatibility policy (`openapi.yaml:1-5`). **POTENTIAL ISSUE** chỉ khi Phase 2 tạo breaking contract; chưa có yêu cầu phải version URI. |
 | Performance-related design | Order list có page size tối đa 100; Food list/search không phân trang; response Order chứa toàn bộ items. Đây là input cho benchmark/query-count, không phải bằng chứng hiệu năng (`OrderService.java:71-86`; Mục 4.5–4.6). |
 
-### 5.8. API Findings
+### 5.8. Các phát hiện về API
 
 Mức ảnh hưởng là sơ bộ đối với client correctness, usability và maintainability; không phải production incident severity.
 
@@ -173,7 +173,7 @@ Mức ảnh hưởng là sơ bộ đối với client correctness, usability và
 
 Không phát hiện endpoint implementation thiếu hoặc thừa so với OpenAPI. API-03 và API-05 là mismatch/gap machine contract; API-04 là lệch giữa tài liệu UC với source/OpenAPI; API-02 là REST semantics trade-off, không phải lỗi nghiệp vụ.
 
-### 5.9. Conclusions & Pending Questions
+### 5.9. Kết luận và câu hỏi còn mở
 
 #### Kết luận
 

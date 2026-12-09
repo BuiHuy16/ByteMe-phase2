@@ -1,8 +1,8 @@
-## 8. Testing Assessment
+## 8. Đánh giá kiểm thử
 
 Phần này chỉ đánh giá tĩnh test source và artifact hiện có. Không test/build/container/benchmark/scanner nào được chạy; do đó “có test source” không đồng nghĩa test đang pass hoặc behavior runtime đã được xác minh.
 
-### 8.1. Test Suite Overview & Inventory
+### 8.1. Tổng quan và danh mục bộ kiểm thử
 
 #### Số liệu chính xác
 
@@ -43,7 +43,7 @@ Security là concern xuyên suốt nhiều nhóm nên không được cộng th�
 
 Năm class dùng profile `test`: ba web slices và hai Spring integration classes. `application-test.yml` chỉ tắt SQL logging; DB integration được cấp URL/credential bằng `@DynamicPropertySource` (`src/main/resources/application-test.yml:1-4`; `AuthIntegrationTest.java:31-37`; `OrderIntegrationTest.java:46-54`). Không có `disabledWithoutDocker=true`; 32 Testcontainers methods cần Docker daemon và khả năng lấy image MySQL.
 
-### 8.2. Unit Testing
+### 8.2. Kiểm thử đơn vị
 
 #### Coverage nghiệp vụ nổi bật
 
@@ -59,7 +59,7 @@ Năm class dùng profile `test`: ba web slices và hai Spring integration classe
 - `MySqlAccountRepository` exception translation được chạm qua integration duplicate/concurrent insert, nhưng không có test cô lập từng vendor code/constraint-message branch; impact portability vẫn thuộc SC-06.
 - Manual loops bao phủ nhiều boundary/transition trong một method, nhưng một assertion fail sẽ dừng phần còn lại và report không chỉ rõ từng case như parameterized test. Đây là test diagnostics concern, không phải functional defect.
 
-### 8.3. Web & API Testing
+### 8.3. Kiểm thử web và API
 
 Ba `@WebMvcTest` classes có **21 methods** và dùng security filter chain thật với mocked `JwtDecoder`/business service (`AuthWebAndServiceTest.java:30-40`; `FoodCartSecurityTest.java:29-37`; `OrderWebTest.java:30-45`). Chúng kiểm tra:
 
@@ -74,7 +74,7 @@ Ba `@WebMvcTest` classes có **21 methods** và dùng security filter chain th�
 
 Không có automated test đọc/validate `static/openapi.yaml` hoặc diff OpenAPI với controller/DTO/security. Vì vậy **API-06** vẫn chưa được bảo vệ. Retry/idempotency semantics được chạm ở service transition (cancel lần hai bị reject; transition lặp không hợp lệ), nhưng không có một test suite HTTP replay/network-retry tổng quát; **API-02** vẫn cần quyết định contract.
 
-### 8.4. Integration & Database Testing
+### 8.4. Kiểm thử tích hợp và cơ sở dữ liệu
 
 | Class | Runtime thật | Setup/isolation | Nội dung chính |
 |---|---|---|---|
@@ -88,7 +88,7 @@ Không có automated test đọc/validate `static/openapi.yaml` hoặc diff Open
 
 Các assertion thời gian dùng cửa sổ theo wall clock dưới 2 phút/60 giây (`OrderIntegrationTest.java:92-102,246-259`); có thể nhạy với host clock/load. Exact startup time/cost của ba container và behavior khi Docker unavailable là **PENDING** vì không chạy.
 
-### 8.5. Architecture Testing
+### 8.5. Kiểm thử kiến trúc
 
 `ArchitectureTest` import production classes và định nghĩa năm ArchUnit rules (`ArchitectureTest.java:12-54`):
 
@@ -102,7 +102,7 @@ Các assertion thời gian dùng cửa sổ theo wall clock dưới 2 phút/60 g
 
 **CONFIRMED gap:** không có `slices(...).should().beFreeOfCycles()` hoặc rule `repository !→ service`; vì vậy dependency cycle `service ↔ repository` tại **SC-01** không được rule hiện tại phát hiện. Cũng không có automated rules cho DTO/entity direction, package naming, `common/shared/platform` boundaries, controller/security matcher/OpenAPI consistency hoặc transaction annotation placement. Không bổ sung rule trong assessment này.
 
-### 8.6. Security Testing
+### 8.6. Kiểm thử bảo mật
 
 | Security area | Test source hiện có | Gaps còn lại / liên hệ finding |
 |---|---|---|
@@ -116,7 +116,7 @@ Các assertion thời gian dùng cửa sổ theo wall clock dưới 2 phút/60 g
 
 Kết luận tĩnh: authentication/RBAC/ownership/single-node limiter có coverage đáng kể, nhưng không có bằng chứng penetration/scanner mới và không có negative JWT claim matrix. Không suy ra security đạt chỉ từ test source.
 
-### 8.7. Concurrency Testing
+### 8.7. Kiểm thử đồng thời
 
 Đối chiếu đúng năm kịch bản DB-05:
 
@@ -130,7 +130,7 @@ Kết luận tĩnh: authentication/RBAC/ownership/single-node limiter có covera
 
 `AuthIntegrationTest.databaseUniqueProtectsConcurrentInserts` dùng `CountDownLatch`, hai thread và MySQL thật, rồi assert đúng một account (`AuthIntegrationTest.java:100-108`); `RateLimiterTest` cũng có concurrent unit test (`RateLimiterTest.java:21-28`). Hai test này chứng minh team có pattern concurrency test nhưng không bao phủ năm scenario trên. Black-box script còn ghi rõ concurrency checks được chuyển sang Phase 2 (`scripts/test-endpoints.py:341-342`). Không có cơ sở kết luận DB-05 là defect runtime trước khi các test này được thực thi/thiết kế.
 
-### 8.8. Performance & Load Testing
+### 8.8. Kiểm thử hiệu năng và tải
 
 | Aspect | Hiện trạng đã xác minh |
 |---|---|
@@ -143,7 +143,7 @@ Kết luận tĩnh: authentication/RBAC/ownership/single-node limiter có covera
 
 K6 workload chỉ là performance test source, không phải bằng chứng benchmark hiện tại pass. Nó phù hợp đo read/auth saturation của dataset seed nhỏ, chưa đại diện luồng checkout/consistency hoặc employee order queue; protocol chính thức vẫn là quyết định sau assessment.
 
-### 8.9. Coverage & Traceability Matrix
+### 8.9. Ma trận độ bao phủ và truy vết
 
 #### UC01–UC18 và 18 endpoint patterns
 
@@ -190,7 +190,7 @@ Kết quả: **18/18 endpoint patterns có test source**, trong đó **11 COVERE
 | DEP-02 verification gate | README có commands; Docker/Kaggle bỏ test; không CI/report | **NOT VERIFIED**. |
 | DEP-03/09–12 benchmark reproducibility | Notebook/workload source có; version/config/reset/provenance/resource artifacts thiếu | **PARTIAL / PENDING**. |
 
-### 8.10. Test Quality & Reliability
+### 8.10. Chất lượng và độ tin cậy của kiểm thử
 
 #### Điểm tích cực đã xác minh từ source
 
@@ -211,7 +211,7 @@ Kết quả: **18/18 endpoint patterns có test source**, trong đó **11 COVERE
 
 Khả năng chạy độc lập: unit/web/architecture phù hợp local Java 21; integration/database cần Docker/Testcontainers/network image pull. Black-box cần Compose stack và DB có thể thay đổi tạm thời; k6 cần Kaggle Internet/package installation. Khả năng chạy trong CI là **PENDING** vì repository không có workflow và chưa ghi nhận runner prerequisites/cache/artifact retention.
 
-### 8.11. Verification Readiness
+### 8.11. Mức độ sẵn sàng xác minh
 
 Checklist dưới đây là kế hoạch cho lần chạy chính thức, không được thực thi trong assessment này.
 
@@ -231,7 +231,7 @@ Checklist dưới đây là kế hoạch cho lần chạy chính thức, không 
 
 Pass/fail/skip policy đề nghị để nhóm xác nhận: command exit 0 là cần nhưng chưa đủ; report phải discover đúng expected count, `failures=0`, `errors=0`, và mọi `skipped` phải có lý do được phê duyệt. Docker unavailable, image-pull failure hoặc test không discover không được ghi thành “pass”.
 
-### 8.12. Testing Findings
+### 8.12. Các phát hiện về kiểm thử
 
 | ID | Trạng thái | Impact sơ bộ | Finding / quality attribute | Bằng chứng | Điều kiện xác minh còn thiếu |
 |---|---|---|---|---|---|
@@ -251,7 +251,7 @@ Pass/fail/skip policy đề nghị để nhóm xác nhận: command exit 0 là c
 
 Thiếu test không được coi là production defect. TEST-03/04/05/06/08/10/12 liên kết findings trước để mô tả verification gap, không tạo lại nguyên nhân kiến trúc/database/security/deployment.
 
-### 8.13. Conclusions & Pending Questions
+### 8.13. Kết luận và câu hỏi còn mở
 
 #### Kết luận
 

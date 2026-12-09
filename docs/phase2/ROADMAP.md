@@ -1,4 +1,4 @@
-# ByteMe Phase 2 — Project Roadmap
+# ByteMe Phase 2 — Lộ trình dự án
 
 - **Thời gian:** 22/11/2026–09/12/2026
 - **Internal delivery deadline:** 08/12/2026
@@ -7,7 +7,7 @@
 - **Task-level source of truth:** [TASK_TRACKER.md](TASK_TRACKER.md)
 - **Detailed Git instructions:** [GIT_WORKFLOW.md](GIT_WORKFLOW.md)
 
-## 1. Project objectives
+## 1. Mục tiêu dự án
 
 1. Hoàn tất phê duyệt ADR-001/ADR-002/ADR-003/ADR-004 và bốn implementation plan mà không mở rộng scope ngoài G4-A/G4-B/G4-C/G4-D.
 2. Triển khai pessimistic locking để bảo vệ inventory/order consistency, two-step fetching để loại order-list N+1, dependency boundaries để xóa cycle `service ↔ repository` và fail-closed authorization để loại authenticated fallback cho route chưa khai báo.
@@ -15,7 +15,7 @@
 4. Thu tối thiểu ba official AFTER run hợp lệ trên Kaggle Intel-compatible, dùng đúng BEFORE locks/protocol và đánh giá trung thực acceptance criteria.
 5. Hoàn thiện báo cáo, tài liệu tái hiện, demo, chuẩn bị vấn đáp và submission package trước 08/12; ngày 09/12 chỉ dành cho submission hoặc emergency.
 
-## 2. Current project status
+## 2. Trạng thái dự án hiện tại
 
 Cập nhật tại 28/11/2026. Chỉ ghi trạng thái đã có; không suy diễn công việc tương lai là hoàn tất.
 
@@ -30,7 +30,7 @@ Cập nhật tại 28/11/2026. Chỉ ghi trạng thái đã có; không suy di�
 | G6 — AFTER benchmark & evaluation | **NOT STARTED** | Phụ thuộc Code Freeze SHA và G5 pass. |
 | G7 — Final acceptance & delivery | **NOT STARTED** | Có thể pre-draft trong G6; final content phụ thuộc G6 evaluation. |
 
-## 3. Team members and responsibilities
+## 3. Thành viên và trách nhiệm
 
 | Thành viên | Primary responsibilities | Cross-review/support |
 |---|---|---|
@@ -39,7 +39,7 @@ Cập nhật tại 28/11/2026. Chỉ ghi trạng thái đã có; không suy di�
 
 Approval G3 được chốt bằng quyết định dự án ngày 28/11/2026 và không yêu cầu xác nhận riêng của từng thành viên. Hai thành viên vẫn giữ nguyên trách nhiệm review chéo G4, combined acceptance, demo/vấn đáp và final submission. Reviewer của từng task là thành viên còn lại; mỗi task có đúng một primary owner và reviewer đã xác định trong tracker.
 
-## 4. Project timeline
+## 4. Lịch trình dự án
 
 ```mermaid
 gantt
@@ -83,7 +83,7 @@ gantt
     M7 Official submission                :milestone, m7, 2026-12-09, 0d
 ```
 
-### Calendar summary
+### Tổng hợp lịch
 
 | Dates | Phase | Outcome |
 |---|---|---|
@@ -100,7 +100,7 @@ gantt
 | 08/12 | G7 | Final reports/docs/demo/Q&A, acceptance and package complete |
 | 09/12 | Submission | Submit; emergency handling only |
 
-## 5. Workstreams
+## 5. Các luồng công việc
 
 | Workstream | Owner | Window | Deliverable | Hard dependency |
 |---|---|---|---|---|
@@ -116,7 +116,7 @@ gantt
 
 Parallelism rule: G4-A, G4-B, G4-C và G4-D cùng triển khai từ 25/11 đến 02/12 trên ownership riêng. C không chạm A/B hoặc authorization fallback; D không chạm Auth persistence/architecture rules của C. Ngày 02/12 merge A trước, B rebase/verify/merge sau A, C rebase trên integrated A+B, rồi D rebase trên A+B+C và merge cuối. Shared `AuthIntegrationTest` được chia method-level; D chỉ tích hợp phần mình sau C-05/C merge.
 
-## 6. Milestones and exit criteria
+## 6. Các mốc và tiêu chí hoàn thành
 
 | ID | Milestone | Deadline | Exit criteria |
 |---|---|---:|---|
@@ -132,7 +132,7 @@ Parallelism rule: G4-A, G4-B, G4-C và G4-D cùng triển khai từ 25/11 đến
 
 Không milestone nào được đánh dấu đạt chỉ vì đến deadline.
 
-## 7. Phase exit criteria and dependencies
+## 7. Tiêu chí hoàn thành và phụ thuộc theo giai đoạn
 
 | Phase | Entry dependency | Exit criteria | Blocks |
 |---|---|---|---|
@@ -148,7 +148,7 @@ Không milestone nào được đánh dấu đạt chỉ vì đến deadline.
 | G7 | Pre-draft sau khi bốn G4 merge; finalization phụ thuộc G6 report package, minimum gate có thể `PASS` hoặc `NOT_MET` | M6 | Submission |
 | Submission | M6 | M7 | — |
 
-## 8. Critical path
+## 8. Đường găng
 
 Critical path trực tiếp đến 09/12:
 
@@ -166,7 +166,9 @@ Các điểm nhạy:
 
 Critical task IDs được liệt kê riêng trong [TASK_TRACKER.md](TASK_TRACKER.md#critical-path-tasks).
 
-## 9. Git workflow and review/merge strategy
+<a id="9-git-workflow-and-reviewmerge-strategy"></a>
+
+## 9. Quy trình Git và chiến lược review/merge
 
 1. Sau M1, tạo bốn feature branches từ cùng approved base:
    - `feature/g4-a-pessimistic-locking` — Nguyễn Văn Huy Hoàng.
@@ -188,7 +190,7 @@ Critical task IDs được liệt kê riêng trong [TASK_TRACKER.md](TASK_TRACKE
 9. G5–G7: không commit trực tiếp vào `main`; nếu cần commit thì dùng branch theo workstream hoặc fix (không branch riêng cho từng task), tạo PR và review trước merge. G5 fixes có thể bắt đầu ngay khi blocker phát hiện và đi qua PR. Tại M4 ghi full application SHA/JAR checksum; không rewrite history của frozen SHA.
 10. Code change sau M4 yêu cầu regression lại, SHA mới và toàn bộ official AFTER run dùng cùng SHA; không pool run khác application version.
 
-## 10. Risk management and contingency plan
+## 10. Quản lý rủi ro và phương án dự phòng
 
 | Risk | Probability / impact | Early trigger | Prevention/mitigation | Contingency | Owner |
 |---|---|---|---|---|---|
@@ -205,14 +207,14 @@ Critical task IDs được liệt kê riêng trong [TASK_TRACKER.md](TASK_TRACKE
 | Cải tiến không đạt acceptance | Medium / High | Correctness violation, query >4 hoặc latency guard fail | Targeted gates trước official; telemetry đầy đủ | Báo fail/trade-off trung thực; chỉ code change nếu còn đủ time để re-freeze và rerun toàn bộ; không đổi threshold hồi tố | Cả hai; primary theo ADR |
 | Thiếu thời gian report/demo | High / High | G6 evaluation trễ hoặc pre-draft chưa có khung trước 05/12 | Hoàng pre-draft 03–07/12; templates/evidence refs sớm; Huy hoàn thiện phần experiment sau khi G6 chốt 08/12 | Ưu tiên required report/evidence/demo; bỏ polish/stretch; giữ acceptance; 09/12 chỉ submission/emergency | Nguyễn Văn Huy Hoàng |
 
-### Priority of contingencies
+### Thứ tự ưu tiên phương án dự phòng
 
 1. Bảo vệ M4/Code Freeze và AFTER prep 04/12, cùng toàn bộ three-run + buffer window 05–08/12.
 2. Bảo vệ evidence validity/comparability; không đánh đổi integrity lấy lịch.
 3. Bảo vệ required reports/demo/submission; bỏ target 5 runs hoặc visual polish trước khi bỏ acceptance work.
 4. Nếu không đủ ba comparable runs, báo cáo limitation và phần evidence hợp lệ; không đổi tiêu chí hoặc pool CPU/SHA khác nhau.
 
-## 11. Definition of Done — ByteMe Phase 2
+## 11. Định nghĩa hoàn thành — ByteMe Phase 2
 
 Phase 2 chỉ `DONE` khi toàn bộ điều kiện sau đạt:
 

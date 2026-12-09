@@ -1,4 +1,4 @@
-# G4-B Implementation Plan — Two-Step Fetching
+# Kế hoạch triển khai G4-B — Two-Step Fetching
 
 - **Status:** `APPROVED`
 - **ADR:** ADR-002 trong [`03_ARCHITECTURE_DECISIONS.md`](../03_ARCHITECTURE_DECISIONS.md)
@@ -28,7 +28,7 @@ Ngoài phạm vi:
 
 ## 2. Các chi tiết đã chốt cho implementation
 
-### 2.1. Fetch plan và pagination consistency
+### 2.1. Kế hoạch truy xuất và tính nhất quán phân trang
 
 1. `OrderService.list` giữ validation `page/size`, role mapping, owner scoping, statuses và type như hiện tại.
 2. Bước 1 query **Order IDs** bằng cùng FILTER và sort `createdAt DESC, id DESC`; chỉ query này nhận `Pageable`/offset/limit.
@@ -37,21 +37,21 @@ Ngoài phạm vi:
 5. Item order giữ theo `OrderItem.id ASC`, tương đương `@OrderBy("id")`; test không được dựa vào DB incidental order.
 6. Count dùng cùng owner/status/type FILTER. Empty page không chạy fetch query nhưng vẫn chạy count và trả đúng metadata.
 
-### 2.2. Transaction isolation và snapshot
+### 2.2. Mức cô lập giao dịch và snapshot
 
 - Giữ một `@Transactional(readOnly = true, isolation = Isolation.DEFAULT)` logic boundary tại `OrderService.list`; annotation có thể giữ cú pháp hiện tại nếu DEFAULT là implicit.
 - Baseline MySQL/InnoDB `REPEATABLE READ` được giữ nguyên. Page IDs, fetch graph và count chạy trên cùng persistence context/transaction snapshot.
 - Không dùng `REQUIRES_NEW`, không tách count/fetch sang async transaction, không bật Open Session in View và không nâng lên `SERIALIZABLE`.
 - DTO mapping hoàn tất trong transaction để không lazy-load sau service return.
 
-### 2.3. Query budget
+### 2.3. Giới hạn số truy vấn
 
 - Non-empty page: ba application SELECT — page IDs, Orders+items, count.
 - Empty page: hai application SELECT — page IDs và count.
 - Acceptance vẫn dùng captured total `≤4` để cho phép một environment/driver stable-version SELECT đã có trong BEFORE diagnostic.
 - Không thêm fallback lazy collection access; query-count test phải fail nếu `OrderDto.fromEntity` kích hoạt item SELECT/order.
 
-### 2.4. API/consistency semantics
+### 2.4. Ngữ nghĩa API và tính nhất quán
 
 - `OrderPage(content,page,size,totalElements)` và toàn bộ `OrderDto`/`OrderItemDto` fields giữ nguyên.
 - Customer chỉ thấy own orders; employee queue/default statuses và explicit filters giữ nguyên.
@@ -89,13 +89,13 @@ Không sửa `Order`, `OrderItem`, `OrderDto`, `OrderPage`, `schema.sql`, `appli
 - không giả định DB trả đúng page order;
 - không thêm filter/status/owner lần hai vì ID page đã scoped trong cùng snapshot, nhưng result set phải được đối chiếu chính xác với requested IDs.
 
-### 4.2. Service reorder/invariant
+### 4.2. Sắp xếp lại kết quả và bất biến tại service
 
 `OrderService.list` tạo map `id → Order`. Duplicate root ID, unexpected ID hoặc thiếu ID phải ném internal invariant exception để rollback/read fail rõ ràng; không silently drop/duplicate. Content được tạo bằng `pageIds.stream().map(byId::get).map(OrderDto::fromEntity)`.
 
 Count có thể chạy trước hoặc sau fetch, nhưng phải ở cùng transaction. Plan chọn **sau fetch** để giữ sequence trong ADR/diagram; test không phụ thuộc thứ tự count nếu query budget và snapshot semantics vẫn đúng.
 
-### 4.3. Query counting
+### 4.3. Đếm truy vấn
 
 Test-only configuration bật Hibernate statistics cho class query-count; clear statistics ngay trước một service call và đọc `prepareStatementCount` sau call. Không bật statistics trong production. Đồng thời inspect captured SQL/digest ít nhất một test để chứng minh không còn pattern `where order_id=?` lặp theo N; statement count đơn lẻ không đủ nếu fixture không có items.
 
@@ -113,7 +113,7 @@ Test-only configuration bật Hibernate statistics cho class query-count; clear 
 
 ## 6. Test cần viết/cập nhật
 
-### Unit/service
+### Kiểm thử đơn vị/service
 
 - Customer/employee owner/status/type mapping được truyền nguyên vẹn vào `findPageIds` và `countMatching`.
 - Page IDs bị trả khác thứ tự từ fetch query vẫn được output theo `createdAt DESC,id DESC` của page IDs.
@@ -121,7 +121,7 @@ Test-only configuration bật Hibernate statistics cho class query-count; clear 
 - Duplicate/missing/unexpected fetch result fail rõ ràng, không trả partial page.
 - Size/page validation và overflow behavior giữ nguyên.
 
-### MySQL integration/query count
+### Kiểm thử tích hợp MySQL và số truy vấn
 
 - Page size 1/5/20/50 trên fixture có ít nhất một item/order: captured SELECT hằng và `≤4`; không còn one-item-query-per-order.
 - Order có 0, 1 và nhiều items: full DTO fields, item set/order và `totalAmount` đúng.
@@ -131,12 +131,12 @@ Test-only configuration bật Hibernate statistics cho class query-count; clear 
 - Root row multiplication từ join không làm duplicate Order; item order `id ASC`.
 - Detail endpoint query behavior/contract không đổi.
 
-### Official AFTER
+### AFTER chính thức
 
 - W1 order-list request rate/error/latency/query digest được thu đúng locked protocol; không dùng targeted integration latency làm performance claim.
 - DB query digest/time/rows và backend heap/RSS được giữ để phát hiện row-multiplication/resource regression.
 
-## 7. Acceptance criteria
+## 7. Tiêu chí nghiệm thu
 
 Giữ nguyên G3.2:
 
@@ -153,7 +153,7 @@ Implementation-specific gates:
 - Không thêm batch-size/global Hibernate config, projection DTO, schema/index hoặc production statistics.
 - Nếu heap/RSS/result rows hoặc latency regression không đạt, ADR-002 trở lại `PROPOSED`; không tự chuyển sang batch/projection trong cùng change set.
 
-## 8. Ownership và merge contract
+## 8. Trách nhiệm và quy ước merge
 
 - G3 approval được chốt ngày 28/11/2026; bốn workstream code/test song song sau khi G3-04/M1 publish hoàn tất trên method ownership riêng. Bùi Công Huy sở hữu G4-B. B không chờ A merge để triển khai, nhưng B không được merge trước A.
 - B sở hữu `OrderService.list` và private helper chỉ phục vụ list; A sở hữu mọi mutation method.
@@ -163,7 +163,7 @@ Implementation-specific gates:
 - **Merge order bắt buộc:** A merge trước; B rebase, resolve shared files theo method ownership, chạy targeted B + targeted A, rồi merge.
 - Sau B, C rồi D rebase/merge theo dependency thực tế. Conflict resolution không được format toàn file hoặc đổi method signature của owner kia. Mọi cross-owner change cần explicit review comment của cả hai.
 
-## 9. Approval checklist
+## 9. Danh sách kiểm tra phê duyệt
 
 - [x] ADR-002 chuyển `ACCEPTED`.
 - [x] Page-ID/fetch/count query shapes và invariant behavior được chốt.
