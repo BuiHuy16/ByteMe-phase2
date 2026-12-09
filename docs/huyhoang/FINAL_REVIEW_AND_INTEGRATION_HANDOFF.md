@@ -1,3 +1,60 @@
+<!-- G6-CURRENT-20261209 -->
+# G6 approval publication and Huy handoff — 2026-12-09
+
+**PUBLISHED_PENDING_WORKFLOW_RECONCILIATION** is the intended publication outcome, subject to the actual remote verification receipt. Nguyễn Văn Huy Hoàng supplied nine explicit APPROVE decisions dated 2026-12-09; see [human approval record](Evidence/g6-review-20261209/human-approvals.json) and [scope/criteria review](Reviews/G6_PREREQUISITE_TECHNICAL_REVIEW.md). Huy has not accepted G6-08/G6-12. Owner workflow reconciliation remains pending; neither primary task is claimed DONE or REVIEW_READY.
+
+## Primary deliverables and gate reconciliation
+
+- [G6-08 incident register](G6/01_BENCHMARK_INCIDENT_PROCEDURE.md): six evidence-backed findings; technical recommendation **NO_ADDITIONAL_CODE_FIX_REQUIRED**, pending Huy disposition. Unknown deadlock graph/Run3 cause and all raw conflicts/labels remain visible; no no-incident closure.
+- [G6-12 correctness report](G6/02_CORRECTNESS_EVALUATION.md) and [20-criterion matrix](G6/03_ADR_ACCEPTANCE_MATRIX.md): 5/5 candidate technical PASS per ADR, 20/20 total, unchanged applicable evidence. B5 includes measured SELECT/digest/time/rows and the examined-row increase in two fetch-join runs.
+- G6-03/main row remains IN_PROGRESS despite merged evidence and newly supplied approval; Huy must reconcile owner acceptance/status. G6-10 remains IN_PROGRESS on draft PR21; its publication/integration and owner completion need reconciliation. G5-01/02 are already DONE. G6-11 is not an added gate.
+
+## Safe publication base and dependencies
+
+Publish branch `docs/hoang-g6-evaluation` from main `3db2a574525613d8b4a2a9e37427e84c219e52d2` in isolated `/tmp/byteme-hoang-g6-publication`, with only the inventory below. A Hoàng documentation-only PR to main is safe because owner evidence is referenced at immutable S19/S20/S21 revisions. No Huy-owned tracker, benchmark file, notebook or archive is included or duplicated.
+
+PR22 is OPEN from `test/g6-benchmark-after` at `cb8fc657c630be6e0acf2cd84742f87f30e400a9` to main, integrating the retained PR20 evidence. PR21 remains DRAFT at `7f8571106825d72d71e02e975380afe538b12362`, base `test/g6-official-runs`. Huy chooses/reconciles the PR21 integration route after PR22; this package does not retarget, merge, rebase or approve those PRs through GitHub events. Publication of these review records is allowed while gates remain pending; it does not itself open those gates.
+
+## Exact final publication inventory — 16 files
+
+The original 15-file package is retained. The sole addition is `human-approvals.json`, required to preserve the actual supplied identity/date/scope/criteria/limitations and distinguish approval from publication/reconciliation. The existing reviewer manifest now covers verifier, derived JSON and the new approval record. Raw evidence and all old sealed manifests remain unchanged.
+
+- `docs/huyhoang/04_RISK_AND_BLOCKER_REGISTER.md`
+- `docs/huyhoang/05_IMPLEMENTATION_READINESS_GATE.md`
+- `docs/huyhoang/Evidence/EVIDENCE_INDEX.md`
+- `docs/huyhoang/Evidence/g6-review-20261209/SHA256SUMS`
+- `docs/huyhoang/Evidence/g6-review-20261209/human-approvals.json`
+- `docs/huyhoang/Evidence/g6-review-20261209/offline-review.json`
+- `docs/huyhoang/Evidence/g6-review-20261209/verify_evidence.py`
+- `docs/huyhoang/FINAL_REVIEW_AND_INTEGRATION_HANDOFF.md`
+- `docs/huyhoang/FINAL_TASK_COMPLETION_MATRIX.md`
+- `docs/huyhoang/G6/01_BENCHMARK_INCIDENT_PROCEDURE.md`
+- `docs/huyhoang/G6/02_CORRECTNESS_EVALUATION.md`
+- `docs/huyhoang/G6/03_ADR_ACCEPTANCE_MATRIX.md`
+- `docs/huyhoang/G7/03_REQUIREMENTS_TRACEABILITY_MATRIX.md`
+- `docs/huyhoang/IMPLEMENTATION_EXECUTION_LOG.md`
+- `docs/huyhoang/README.md`
+- `docs/huyhoang/Reviews/G6_PREREQUISITE_TECHNICAL_REVIEW.md`
+
+## Authorized publication and receipt strategy
+
+User explicitly authorized isolated worktree creation, exact staging, commit, non-force push, PR creation and requesting BuiHuy16 review. No merge is authorized. One coherent commit uses primary Task ID G6-12, with G6-08 and all nine review tasks referenced in its body, matching the workflow's coherent multi-task commit rule. Suggested title: `docs: G6 prerequisite approvals, incident disposition and ADR evaluation`.
+
+After transport, record commit/PR/reviewer/CI/blob checks in the PR description and a temporary external receipt. Do not add a self-referential receipt commit. Missing or pending CI is not PASS. The original main worktree retains its authorized documentation edits; old dirty worktrees are preserved.
+
+## Huy actions and reviewer checklist
+
+- [x] Actual Hoàng APPROVE for G6-01/02/03 at S19 (02 includes S20 runtime), G6-04/05/06/07/09 at S20, G6-10 at S21; all listed limitations retained.
+- [ ] Huy reconciles exact approved predecessor evidence, owner statuses and PR22/PR21 integration. No automatic official DONE increment.
+- [ ] Confirm G6-03 gate for08 and G6-10/G5-01/02 gates for12 before promoting primary workflow readiness.
+- [ ] Huy issues actual decisions on G6-08 NO_ADDITIONAL_CODE_FIX_REQUIRED recommendation and G6-12 20-criterion evaluation.
+- [ ] Huy completes G6-13 only after its G6-11/G6-12 dependencies; no G6-11 prerequisite is imposed on G6-12.
+
+Handoff message, to be completed with actual PR URL after creation: “Huy, PR này công bố chín actual Hoàng approvals và incident/ADR package. G6-08 đề xuất NO_ADDITIONAL_CODE_FIX_REQUIRED; G6-12 có20/20candidatePASS với retained limitations. Formal gates còn chờ anh reconcile G6-03/G6-10 và PR22/21. Nhờ anh review/disposition hai primary tasks; sau đó hoàn tất G6-13 theo dependencies. Không có code/tests/benchmark mới.” No message is sent externally beyond the authorized GitHub review request.
+
+<details>
+<summary>Historical snapshots preserved verbatim</summary>
+
 > **Independent completion 2026-12-06T16:47:30.897085+00:00:** [G5-02 technical review](Reviews/G5-02_BLACK_BOX_TECHNICAL_REVIEW.md) and [G5-04 technical review](Reviews/G5-04_QUERY_PAGINATION_TECHNICAL_REVIEW.md) complete, both RECOMMEND_APPROVAL / TECHNICAL_REVIEW_COMPLETE_PENDING_HUMAN_DECISION. G7-01/08 permitted pre-drafts complete; final G6/frozen source/rehearsal pending. Existing G5-01/03/06 remain technically complete/local-only, evidence unchanged. Current69 classes A36/C5/D2/F26; official36 unchanged, technical deliverables41, immediate independent next actions0. [Current matrix](FINAL_TASK_COMPLETION_MATRIX.md), [publication/handoff](G5/07_REVIEWER_HANDOFF.md). No tracker/ADR/source change, new application test, human approval or Git publication. Earlier remaining-independent-work statements below are historical.
 
 > **Current G5 execution 2026-12-06T08:29:30.110918+00:00:** [Actual package g5-20261206T082051Z-6df3d9](Evidence/g5-20261206T082051Z-6df3d9/EXECUTION_RESULT.md), tested `2e1d54b1daedc2babb0fef9b64d557f4df8852cb`. G5-01 **275/275 PASS**, G5-03 **45/45 eligible C1 PASS** with C2/C4/NOWAIT/required DB checks, G5-06 **NO_FIX_NEEDED (tested scope)**; all **REVIEW_READY**, Huy decision pending. Environment blocker resolved through copied JDK21 + authorized elevated Docker, without system security changes. Earlier G5 NOT_RUN/NO_GO/candidate-only statements below are historical. Remaining: Huy-owned G5-02/04/05 evidence, human review and G5-07; no tracker update/freeze/AFTER or source change. [RTM26](Evidence/g5-20261206T082051Z-6df3d9/analysis/rtm-results.json).
@@ -110,3 +167,5 @@ Commandsnotruninthisdocsphase. ActualJDKavailabilitymustrevalidate; addrealuniqu
 - [ ] Final reports/RTM/quality/diagrams/rehearsal/package/receiptupdatedfromtrueinputs, no benchmark metrics/signoff/receiptinvented.
 
 This packet is ready for review; unchecked items are actual external execution/decision inputs, not generic“wait Huy”. DocumentationCOMPLETEdoesnotmarktasksDONE.
+
+</details>

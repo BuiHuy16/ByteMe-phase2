@@ -1,0 +1,5558 @@
+{
+  "kind": "REVIEWER_DERIVED_EVIDENCE_NOT_OWNER_AGGREGATE_OR_HUMAN_APPROVAL",
+  "reviewed_head": "7f8571106825d72d71e02e975380afe538b12362",
+  "comparisons": [
+    {
+      "before": "g25-before-20261121T103301Z",
+      "after": "g604-after-run1-20261208T145307Z",
+      "comparable": true,
+      "treatment_application_shas": [
+        "510f6415b6af535ceec77213f0b0c7d5082123f7",
+        "780193d86361833453c771c74174de83f9b55c0b"
+      ],
+      "mismatches": []
+    },
+    {
+      "before": "g25-before-20261121T103301Z",
+      "after": "g605-after-run2-20261208T155303Z",
+      "comparable": true,
+      "treatment_application_shas": [
+        "510f6415b6af535ceec77213f0b0c7d5082123f7",
+        "780193d86361833453c771c74174de83f9b55c0b"
+      ],
+      "mismatches": []
+    },
+    {
+      "before": "g25-before-20261121T103301Z",
+      "after": "g606-after-run3-20261208T164511Z",
+      "comparable": true,
+      "treatment_application_shas": [
+        "510f6415b6af535ceec77213f0b0c7d5082123f7",
+        "780193d86361833453c771c74174de83f9b55c0b"
+      ],
+      "mismatches": []
+    },
+    {
+      "before": "g25-before-20261121T145826Z",
+      "after": "g604-after-run1-20261208T145307Z",
+      "comparable": true,
+      "treatment_application_shas": [
+        "510f6415b6af535ceec77213f0b0c7d5082123f7",
+        "780193d86361833453c771c74174de83f9b55c0b"
+      ],
+      "mismatches": []
+    },
+    {
+      "before": "g25-before-20261121T145826Z",
+      "after": "g605-after-run2-20261208T155303Z",
+      "comparable": true,
+      "treatment_application_shas": [
+        "510f6415b6af535ceec77213f0b0c7d5082123f7",
+        "780193d86361833453c771c74174de83f9b55c0b"
+      ],
+      "mismatches": []
+    },
+    {
+      "before": "g25-before-20261121T145826Z",
+      "after": "g606-after-run3-20261208T164511Z",
+      "comparable": true,
+      "treatment_application_shas": [
+        "510f6415b6af535ceec77213f0b0c7d5082123f7",
+        "780193d86361833453c771c74174de83f9b55c0b"
+      ],
+      "mismatches": []
+    },
+    {
+      "before": "g25-before-20261121T151926Z",
+      "after": "g604-after-run1-20261208T145307Z",
+      "comparable": true,
+      "treatment_application_shas": [
+        "510f6415b6af535ceec77213f0b0c7d5082123f7",
+        "780193d86361833453c771c74174de83f9b55c0b"
+      ],
+      "mismatches": []
+    },
+    {
+      "before": "g25-before-20261121T151926Z",
+      "after": "g605-after-run2-20261208T155303Z",
+      "comparable": true,
+      "treatment_application_shas": [
+        "510f6415b6af535ceec77213f0b0c7d5082123f7",
+        "780193d86361833453c771c74174de83f9b55c0b"
+      ],
+      "mismatches": []
+    },
+    {
+      "before": "g25-before-20261121T151926Z",
+      "after": "g606-after-run3-20261208T164511Z",
+      "comparable": true,
+      "treatment_application_shas": [
+        "510f6415b6af535ceec77213f0b0c7d5082123f7",
+        "780193d86361833453c771c74174de83f9b55c0b"
+      ],
+      "mismatches": []
+    }
+  ],
+  "exclusion": {
+    "comparable": false,
+    "treatment_application_shas": [
+      "510f6415b6af535ceec77213f0b0c7d5082123f7",
+      "780193d86361833453c771c74174de83f9b55c0b"
+    ],
+    "mismatches": [
+      {
+        "manifest": 2,
+        "field": "hardware.cpu_model",
+        "reference": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+        "actual": "AMD EPYC 7B12"
+      }
+    ]
+  },
+  "aggregate_field_matches": {
+    "w1_w2_operations": true,
+    "w3_scenarios": true,
+    "resources": true,
+    "jvm_gc": true,
+    "mysql": true,
+    "mysql_query_digests": true
+  },
+  "metrics": [
+    {
+      "workload": "w1",
+      "operation": "order_list",
+      "metric": "latency_p50_ms",
+      "before": {
+        "median": 17.974716,
+        "min": 16.734302,
+        "max": 19.041165,
+        "mean": 17.916727666666667,
+        "population_stddev": 0.942665090861837,
+        "cv": 0.052613686405226026
+      },
+      "after": {
+        "median": 13.908014999999999,
+        "min": 13.569867,
+        "max": 13.911782,
+        "mean": 13.796554666666667,
+        "population_stddev": 0.16029976343574392,
+        "cv": 0.011618825663992628
+      },
+      "delta": -4.066701000000002,
+      "percentage_change": -22.62456330325331
+    },
+    {
+      "workload": "w1",
+      "operation": "order_list",
+      "metric": "latency_p95_ms",
+      "before": {
+        "median": 27.032217,
+        "min": 25.02763995,
+        "max": 28.397822,
+        "mean": 26.81922631666667,
+        "population_stddev": 1.3840894807118147,
+        "cv": 0.05160810622831724
+      },
+      "after": {
+        "median": 20.48234,
+        "min": 20.004297,
+        "max": 21.019140049999997,
+        "mean": 20.501925683333333,
+        "population_stddev": 0.41453934535984144,
+        "cv": 0.020219532143599256
+      },
+      "delta": -6.549876999999999,
+      "percentage_change": -24.229892058057978
+    },
+    {
+      "workload": "w1",
+      "operation": "order_list",
+      "metric": "latency_p99_ms",
+      "before": {
+        "median": 33.971056,
+        "min": 32.125794,
+        "max": 35.18193608,
+        "mean": 33.75959536,
+        "population_stddev": 1.2565926958747318,
+        "cv": 0.037221793758926494
+      },
+      "after": {
+        "median": 25.948725,
+        "min": 25.608032,
+        "max": 31.32542673999998,
+        "mean": 27.627394579999994,
+        "population_stddev": 2.618600048672047,
+        "cv": 0.094782736066169
+      },
+      "delta": -8.022330999999998,
+      "percentage_change": -23.615194652765574
+    },
+    {
+      "workload": "w1",
+      "operation": "order_list",
+      "metric": "request_rate_rps",
+      "before": {
+        "median": 5.004303601538897,
+        "min": 4.999107423033844,
+        "max": 5.005066120817076,
+        "mean": 5.002825715129939,
+        "population_stddev": 0.0026475940016437933,
+        "cv": 0.00052921971549733
+      },
+      "after": {
+        "median": 5.004372912696122,
+        "min": 4.999430442608738,
+        "max": 5.005044888406486,
+        "mean": 5.002949414570449,
+        "population_stddev": 0.002503365812835222,
+        "cv": 0.0005003779981353579
+      },
+      "delta": 6.931115722519365e-05,
+      "percentage_change": 0.0013850310201779016
+    },
+    {
+      "workload": "w2",
+      "operation": "checkout",
+      "metric": "latency_p50_ms",
+      "before": {
+        "median": 25.485393,
+        "min": 21.061458,
+        "max": 28.235249,
+        "mean": 24.927366666666664,
+        "population_stddev": 2.955149671273334,
+        "cv": 0.11855041532425543
+      },
+      "after": {
+        "median": 27.729639,
+        "min": 24.367397500000003,
+        "max": 35.630047000000005,
+        "mean": 29.24236116666667,
+        "population_stddev": 4.720738974998589,
+        "cv": 0.16143494528683114
+      },
+      "delta": 2.2442460000000004,
+      "percentage_change": 8.806008995034922
+    },
+    {
+      "workload": "w2",
+      "operation": "checkout",
+      "metric": "latency_p95_ms",
+      "before": {
+        "median": 47.809504000000004,
+        "min": 41.99557499999997,
+        "max": 51.515739299999986,
+        "mean": 47.10693943333332,
+        "population_stddev": 3.9182121605395808,
+        "cv": 0.08317696304776312
+      },
+      "after": {
+        "median": 50.716279749999984,
+        "min": 50.29683,
+        "max": 68.68498029999999,
+        "mean": 56.56603001666666,
+        "population_stddev": 8.571102671209525,
+        "cv": 0.15152385042196048
+      },
+      "delta": 2.90677574999998,
+      "percentage_change": 6.079911956417661
+    },
+    {
+      "workload": "w2",
+      "operation": "checkout",
+      "metric": "latency_p99_ms",
+      "before": {
+        "median": 69.85787740000013,
+        "min": 60.579221060000094,
+        "max": 73.40735136,
+        "mean": 67.94814994000008,
+        "population_stddev": 5.408359330829308,
+        "cv": 0.07959538759487969
+      },
+      "after": {
+        "median": 75.60763310000002,
+        "min": 71.73962786000001,
+        "max": 99.40413023999984,
+        "mean": 82.25046373333329,
+        "population_stddev": 12.231832026877449,
+        "cv": 0.14871444453534804
+      },
+      "delta": 5.749755699999881,
+      "percentage_change": 8.230647586208896
+    },
+    {
+      "workload": "w2",
+      "operation": "checkout",
+      "metric": "request_rate_rps",
+      "before": {
+        "median": 95.67748634383807,
+        "min": 86.65830870857059,
+        "max": 114.84152172491831,
+        "mean": 99.05910559244232,
+        "population_stddev": 11.751592389632593,
+        "cv": 0.11863212694431169
+      },
+      "after": {
+        "median": 88.56924226821731,
+        "min": 66.75304984655273,
+        "max": 98.6104501292437,
+        "mean": 84.64424741467124,
+        "population_stddev": 13.298563246786525,
+        "cv": 0.15711124681204866
+      },
+      "delta": -7.10824407562076,
+      "percentage_change": -7.429380042527166
+    }
+  ],
+  "manifests": [
+    {
+      "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/SHA256SUMS",
+      "verified": 337
+    },
+    {
+      "path": "docs/huyhoang/Evidence/g506-final-20261207T193326Z/SHA256SUMS",
+      "verified": 17
+    }
+  ],
+  "smoke": {
+    "task": "G6-03",
+    "evidence_zip_sha256": "01cd67c9eae22a4bf9e9f2f4a7fbdb6ebd9f5b21ba45ad5c625d2f83b42ddb5c",
+    "approved_comparator_blob": "b46b9e38481a9f4d69e1038abe7df6a889985f1c",
+    "approved_comparator_sha256": "92c9f7bbcd5dfb773a6f910f4d6a139a6c2fe0109dadd7abc115a54ca18d3bba",
+    "run_id": "g603-after-smoke-20261208T141856Z",
+    "smoke_status": "PASS",
+    "smoke_evidence_pass": true,
+    "zip_crc_and_checksum_entries_verified": 42,
+    "frozen_treatment_match": true,
+    "configuration_workload_match": true,
+    "smoke_dataset_reset_invariants_pass": true,
+    "w1_w2_w3_harness_pass": true,
+    "telemetry": {
+      "w1": {
+        "sample_rows": 12,
+        "labels": [
+          "backend",
+          "driver",
+          "mysql"
+        ],
+        "cpu_rss_complete": true,
+        "io_unavailable_with_sidecar": true
+      },
+      "w2": {
+        "sample_rows": 12,
+        "labels": [
+          "backend",
+          "driver",
+          "mysql"
+        ],
+        "cpu_rss_complete": true,
+        "io_unavailable_with_sidecar": true
+      },
+      "w3": {
+        "sample_rows": 6,
+        "labels": [
+          "backend",
+          "driver",
+          "mysql"
+        ],
+        "cpu_rss_complete": true,
+        "io_unavailable_with_sidecar": true
+      }
+    },
+    "telemetry_pass": true,
+    "database_jvm_logs_present": true,
+    "cleanup_secret_scan_pass": true,
+    "w3_violation_rounds": {
+      "same_food_checkout": [],
+      "same_cart_checkout": [],
+      "admin_stock_vs_checkout": [
+        1
+      ]
+    },
+    "w3_server_error_rounds": {
+      "same_food_checkout": [],
+      "same_cart_checkout": [],
+      "admin_stock_vs_checkout": []
+    },
+    "before_intel_comparator_result_on_smoke_manifest": {
+      "comparable": false,
+      "treatment_application_shas": [
+        "510f6415b6af535ceec77213f0b0c7d5082123f7",
+        "780193d86361833453c771c74174de83f9b55c0b"
+      ],
+      "mismatches": [
+        {
+          "manifest": 2,
+          "field": "locks.dataset_sha256",
+          "reference": "ce932b243cbfb16c34935ece3deb9f9e6479da34ab6828d93b2903f9538839b4",
+          "actual": "1563f0bc27189c805d600347a497830593289542cfc3543d3b73d29117961e50"
+        }
+      ]
+    },
+    "non_dataset_comparator_mismatches": [],
+    "note": "The smoke profile dataset is intentionally different from the official standard dataset; this comparison is a fingerprint preflight, not an official AFTER classification.",
+    "c4_rounds": [
+      {
+        "round": 1,
+        "before": {
+          "orders": 0,
+          "committed_quantity": 0,
+          "stock": 10,
+          "cart_items": 1
+        },
+        "statuses": [
+          201,
+          409
+        ],
+        "codes": [
+          null,
+          "CONCURRENT_UPDATE"
+        ],
+        "after": {
+          "orders": 1,
+          "committed_quantity": 3,
+          "stock": 7,
+          "cart_items": 0
+        },
+        "raw_violations": [
+          "NON_SERIALIZABLE_FINAL_STOCK"
+        ],
+        "supplementary_valid": true
+      },
+      {
+        "round": 2,
+        "before": {
+          "orders": 0,
+          "committed_quantity": 0,
+          "stock": 10,
+          "cart_items": 1
+        },
+        "statuses": [
+          409,
+          200
+        ],
+        "codes": [
+          "CONCURRENT_UPDATE",
+          null
+        ],
+        "after": {
+          "orders": 0,
+          "committed_quantity": 0,
+          "stock": 20,
+          "cart_items": 1
+        },
+        "raw_violations": [],
+        "supplementary_valid": true
+      }
+    ]
+  },
+  "validator_portability": {
+    "lf_sha256": "ec3da075f9e276eedb23eb15b38df2654a9762cdd96f650ab30b2ef109fca1ef",
+    "recorded_crlf_sha256": "92c9f7bbcd5dfb773a6f910f4d6a139a6c2fe0109dadd7abc115a54ca18d3bba",
+    "approved_git_blob": "b46b9e38481a9f4d69e1038abe7df6a889985f1c",
+    "adaptation": "Temporary CRLF comparator and POSIX baseline paths; repository files unchanged"
+  },
+  "records": [
+    {
+      "run_id": "g25-before-20261121T103301Z",
+      "sha256": "7a2eec7738c972f4fba2706be5daa4c49781a59d04e6670362d2558e455f6a17",
+      "integrity": {
+        "zip_entries": 63,
+        "checksums_verified": 62,
+        "crc_valid": true
+      },
+      "source": {
+        "protocol_baseline_sha": "510f6415b6af535ceec77213f0b0c7d5082123f7",
+        "repository_sha": "4418a8dd76192f6da3437968d9d8a31a4566e72b",
+        "application_sha": "510f6415b6af535ceec77213f0b0c7d5082123f7",
+        "application_jar_sha256": "f802904a9a47cc14e8745dd7c39a1fb24b6219ef8be60be3805be4cf9af8cd98"
+      },
+      "locks": {
+        "configuration_sha256": "e257ab3d71b73377d40cc85612e10f5e999ce8b55b00b3adff6075489a5fa2e1",
+        "workload_source_sha256": "c773850351f0cc5d337ba96a5fef5774a6871abf99aa1054a722ae528164397f",
+        "dataset_sha256": "ce932b243cbfb16c34935ece3deb9f9e6479da34ab6828d93b2903f9538839b4"
+      },
+      "started_at_utc": "2026-11-21T10:33:01.340879+00:00",
+      "finished_at_utc": "2026-11-21T10:43:04.431641+00:00",
+      "operations": {
+        "w1": {
+          "food_list": {
+            "requests": 1801,
+            "request_rate_rps": 10.00376940987106,
+            "latency_p50_ms": 34.146386,
+            "latency_p95_ms": 45.26867,
+            "latency_p99_ms": 51.439379,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "food_search": {
+            "requests": 901,
+            "request_rate_rps": 5.004661986837215,
+            "latency_p50_ms": 23.802551,
+            "latency_p95_ms": 29.631036,
+            "latency_p99_ms": 33.90039,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "order_list": {
+            "requests": 900,
+            "request_rate_rps": 4.999107423033844,
+            "latency_p50_ms": 16.734302,
+            "latency_p95_ms": 25.02763995,
+            "latency_p99_ms": 35.18193608,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          }
+        },
+        "w2": {
+          "cart_add": {
+            "requests": 20689,
+            "request_rate_rps": 114.89705706111683,
+            "latency_p50_ms": 19.279253,
+            "latency_p95_ms": 37.45517359999997,
+            "latency_p99_ms": 53.68236148,
+            "errors": 10,
+            "error_rate": 0.00048334863937358016,
+            "business_rejections": 10,
+            "server_errors": 0
+          },
+          "cart_update": {
+            "requests": 20679,
+            "request_rate_rps": 114.84152172491831,
+            "latency_p50_ms": 18.436765,
+            "latency_p95_ms": 34.369234999999996,
+            "latency_p99_ms": 49.906528540000075,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "checkout": {
+            "requests": 20679,
+            "request_rate_rps": 114.84152172491831,
+            "latency_p50_ms": 21.061458,
+            "latency_p95_ms": 41.99557499999997,
+            "latency_p99_ms": 60.579221060000094,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "cancel": {
+            "requests": 20679,
+            "request_rate_rps": 114.84152172491831,
+            "latency_p50_ms": 18.872797,
+            "latency_p95_ms": 35.0328641,
+            "latency_p99_ms": 48.68034512000022,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          }
+        }
+      },
+      "w3": {
+        "same_food_checkout": {
+          "rounds": 15,
+          "violation_rounds": [],
+          "invariant_violations": 0,
+          "violation_rate": 0.0,
+          "server_error_rounds": [],
+          "server_errors": 0
+        },
+        "same_cart_checkout": {
+          "rounds": 15,
+          "violation_rounds": [],
+          "invariant_violations": 0,
+          "violation_rate": 0.0,
+          "server_error_rounds": [
+            14
+          ],
+          "server_errors": 1
+        },
+        "admin_stock_vs_checkout": {
+          "rounds": 15,
+          "violation_rounds": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "invariant_violations": 12,
+          "violation_rate": 0.8,
+          "server_error_rounds": [],
+          "server_errors": 0
+        }
+      },
+      "c4_rounds": [
+        {
+          "round": 1,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 20,
+            "cart_items": 0
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 2,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 20,
+            "cart_items": 0
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 3,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 20,
+            "cart_items": 0
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 4,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 7,
+            "cart_items": 0
+          },
+          "raw_violations": [
+            "NON_SERIALIZABLE_FINAL_STOCK"
+          ],
+          "supplementary_valid": false
+        },
+        {
+          "round": 5,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 7,
+            "cart_items": 0
+          },
+          "raw_violations": [
+            "NON_SERIALIZABLE_FINAL_STOCK"
+          ],
+          "supplementary_valid": false
+        },
+        {
+          "round": 6,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 7,
+            "cart_items": 0
+          },
+          "raw_violations": [
+            "NON_SERIALIZABLE_FINAL_STOCK"
+          ],
+          "supplementary_valid": false
+        },
+        {
+          "round": 7,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 7,
+            "cart_items": 0
+          },
+          "raw_violations": [
+            "NON_SERIALIZABLE_FINAL_STOCK"
+          ],
+          "supplementary_valid": false
+        },
+        {
+          "round": 8,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 7,
+            "cart_items": 0
+          },
+          "raw_violations": [
+            "NON_SERIALIZABLE_FINAL_STOCK"
+          ],
+          "supplementary_valid": false
+        },
+        {
+          "round": 9,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 7,
+            "cart_items": 0
+          },
+          "raw_violations": [
+            "NON_SERIALIZABLE_FINAL_STOCK"
+          ],
+          "supplementary_valid": false
+        },
+        {
+          "round": 10,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 7,
+            "cart_items": 0
+          },
+          "raw_violations": [
+            "NON_SERIALIZABLE_FINAL_STOCK"
+          ],
+          "supplementary_valid": false
+        },
+        {
+          "round": 11,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 7,
+            "cart_items": 0
+          },
+          "raw_violations": [
+            "NON_SERIALIZABLE_FINAL_STOCK"
+          ],
+          "supplementary_valid": false
+        },
+        {
+          "round": 12,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 7,
+            "cart_items": 0
+          },
+          "raw_violations": [
+            "NON_SERIALIZABLE_FINAL_STOCK"
+          ],
+          "supplementary_valid": false
+        },
+        {
+          "round": 13,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 7,
+            "cart_items": 0
+          },
+          "raw_violations": [
+            "NON_SERIALIZABLE_FINAL_STOCK"
+          ],
+          "supplementary_valid": false
+        },
+        {
+          "round": 14,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 7,
+            "cart_items": 0
+          },
+          "raw_violations": [
+            "NON_SERIALIZABLE_FINAL_STOCK"
+          ],
+          "supplementary_valid": false
+        },
+        {
+          "round": 15,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 7,
+            "cart_items": 0
+          },
+          "raw_violations": [
+            "NON_SERIALIZABLE_FINAL_STOCK"
+          ],
+          "supplementary_valid": false
+        }
+      ],
+      "cart_add_deadlock_events": 10,
+      "first_lock_event_utc": "2026-11-21T10:39:17.302Z",
+      "last_lock_event_utc": "2026-11-21T10:41:46.880Z",
+      "io_sidecar_rows": {
+        "w2/resources.unavailable.jsonl": 183,
+        "warmup/resources.unavailable.jsonl": 63,
+        "w1/resources.unavailable.jsonl": 183,
+        "w3/resources.unavailable.jsonl": 6
+      },
+      "w2_resources": {
+        "backend": {
+          "samples": 183,
+          "cpu_samples": 183,
+          "rss_samples": 183,
+          "cpu_mean_percent": 163.66666666666666,
+          "cpu_max_percent": 322.0,
+          "rss_median_bytes": 805404672.0,
+          "rss_max_bytes": 805429248.0
+        },
+        "driver": {
+          "samples": 183,
+          "cpu_samples": 183,
+          "rss_samples": 183,
+          "cpu_mean_percent": 33.060109289617486,
+          "cpu_max_percent": 112.0,
+          "rss_median_bytes": 284692480.0,
+          "rss_max_bytes": 559235072.0
+        },
+        "mysql": {
+          "samples": 183,
+          "cpu_samples": 183,
+          "rss_samples": 183,
+          "cpu_mean_percent": 74.68306010928961,
+          "cpu_max_percent": 88.0,
+          "rss_median_bytes": 551653376.0,
+          "rss_max_bytes": 555810816.0
+        }
+      },
+      "whole_lifecycle_gc": {
+        "pause_count": 126,
+        "pause_total_ms": 954.986,
+        "pause_max_ms": 57.636,
+        "pause_p95_ms": 24.087
+      },
+      "c1_c2_state_review": null
+    },
+    {
+      "run_id": "g25-before-20261121T145826Z",
+      "sha256": "9379e5661e7fd292230f4abec109b8f29b5034fbb0c1e092b8f7e9d0b0a7a51f",
+      "integrity": {
+        "zip_entries": 63,
+        "checksums_verified": 62,
+        "crc_valid": true
+      },
+      "source": {
+        "protocol_baseline_sha": "510f6415b6af535ceec77213f0b0c7d5082123f7",
+        "repository_sha": "4418a8dd76192f6da3437968d9d8a31a4566e72b",
+        "application_sha": "510f6415b6af535ceec77213f0b0c7d5082123f7",
+        "application_jar_sha256": "f802904a9a47cc14e8745dd7c39a1fb24b6219ef8be60be3805be4cf9af8cd98"
+      },
+      "locks": {
+        "configuration_sha256": "e257ab3d71b73377d40cc85612e10f5e999ce8b55b00b3adff6075489a5fa2e1",
+        "workload_source_sha256": "c773850351f0cc5d337ba96a5fef5774a6871abf99aa1054a722ae528164397f",
+        "dataset_sha256": "ce932b243cbfb16c34935ece3deb9f9e6479da34ab6828d93b2903f9538839b4"
+      },
+      "started_at_utc": "2026-11-21T14:58:26.137900+00:00",
+      "finished_at_utc": "2026-11-21T15:08:49.007871+00:00",
+      "operations": {
+        "w1": {
+          "food_list": {
+            "requests": 1801,
+            "request_rate_rps": 10.00305303703835,
+            "latency_p50_ms": 40.389651,
+            "latency_p95_ms": 52.317253,
+            "latency_p99_ms": 59.637696,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "food_search": {
+            "requests": 901,
+            "request_rate_rps": 5.004303601538897,
+            "latency_p50_ms": 26.022678,
+            "latency_p95_ms": 32.097615,
+            "latency_p99_ms": 40.422817,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "order_list": {
+            "requests": 901,
+            "request_rate_rps": 5.004303601538897,
+            "latency_p50_ms": 19.041165,
+            "latency_p95_ms": 28.397822,
+            "latency_p99_ms": 33.971056,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          }
+        },
+        "w2": {
+          "cart_add": {
+            "requests": 15622,
+            "request_rate_rps": 86.74159663261932,
+            "latency_p50_ms": 26.2883005,
+            "latency_p95_ms": 48.12896615,
+            "latency_p99_ms": 64.51305581,
+            "errors": 15,
+            "error_rate": 0.0009601843553962361,
+            "business_rejections": 15,
+            "server_errors": 0
+          },
+          "cart_update": {
+            "requests": 15607,
+            "request_rate_rps": 86.65830870857059,
+            "latency_p50_ms": 24.987565,
+            "latency_p95_ms": 42.81615939999999,
+            "latency_p99_ms": 58.05476572000001,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "checkout": {
+            "requests": 15607,
+            "request_rate_rps": 86.65830870857059,
+            "latency_p50_ms": 28.235249,
+            "latency_p95_ms": 51.515739299999986,
+            "latency_p99_ms": 73.40735136,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "cancel": {
+            "requests": 15607,
+            "request_rate_rps": 86.65830870857059,
+            "latency_p50_ms": 25.568448,
+            "latency_p95_ms": 43.39954049999995,
+            "latency_p99_ms": 58.233927900000026,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          }
+        }
+      },
+      "w3": {
+        "same_food_checkout": {
+          "rounds": 15,
+          "violation_rounds": [],
+          "invariant_violations": 0,
+          "violation_rate": 0.0,
+          "server_error_rounds": [],
+          "server_errors": 0
+        },
+        "same_cart_checkout": {
+          "rounds": 15,
+          "violation_rounds": [],
+          "invariant_violations": 0,
+          "violation_rate": 0.0,
+          "server_error_rounds": [],
+          "server_errors": 0
+        },
+        "admin_stock_vs_checkout": {
+          "rounds": 15,
+          "violation_rounds": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "invariant_violations": 12,
+          "violation_rate": 0.8,
+          "server_error_rounds": [],
+          "server_errors": 0
+        }
+      },
+      "c4_rounds": [
+        {
+          "round": 1,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 20,
+            "cart_items": 0
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 2,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 20,
+            "cart_items": 0
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 3,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 7,
+            "cart_items": 0
+          },
+          "raw_violations": [
+            "NON_SERIALIZABLE_FINAL_STOCK"
+          ],
+          "supplementary_valid": false
+        },
+        {
+          "round": 4,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 7,
+            "cart_items": 0
+          },
+          "raw_violations": [
+            "NON_SERIALIZABLE_FINAL_STOCK"
+          ],
+          "supplementary_valid": false
+        },
+        {
+          "round": 5,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 7,
+            "cart_items": 0
+          },
+          "raw_violations": [
+            "NON_SERIALIZABLE_FINAL_STOCK"
+          ],
+          "supplementary_valid": false
+        },
+        {
+          "round": 6,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 7,
+            "cart_items": 0
+          },
+          "raw_violations": [
+            "NON_SERIALIZABLE_FINAL_STOCK"
+          ],
+          "supplementary_valid": false
+        },
+        {
+          "round": 7,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 7,
+            "cart_items": 0
+          },
+          "raw_violations": [
+            "NON_SERIALIZABLE_FINAL_STOCK"
+          ],
+          "supplementary_valid": false
+        },
+        {
+          "round": 8,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 7,
+            "cart_items": 0
+          },
+          "raw_violations": [
+            "NON_SERIALIZABLE_FINAL_STOCK"
+          ],
+          "supplementary_valid": false
+        },
+        {
+          "round": 9,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 7,
+            "cart_items": 0
+          },
+          "raw_violations": [
+            "NON_SERIALIZABLE_FINAL_STOCK"
+          ],
+          "supplementary_valid": false
+        },
+        {
+          "round": 10,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 7,
+            "cart_items": 0
+          },
+          "raw_violations": [
+            "NON_SERIALIZABLE_FINAL_STOCK"
+          ],
+          "supplementary_valid": false
+        },
+        {
+          "round": 11,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 7,
+            "cart_items": 0
+          },
+          "raw_violations": [
+            "NON_SERIALIZABLE_FINAL_STOCK"
+          ],
+          "supplementary_valid": false
+        },
+        {
+          "round": 12,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 7,
+            "cart_items": 0
+          },
+          "raw_violations": [
+            "NON_SERIALIZABLE_FINAL_STOCK"
+          ],
+          "supplementary_valid": false
+        },
+        {
+          "round": 13,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 7,
+            "cart_items": 0
+          },
+          "raw_violations": [
+            "NON_SERIALIZABLE_FINAL_STOCK"
+          ],
+          "supplementary_valid": false
+        },
+        {
+          "round": 14,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 7,
+            "cart_items": 0
+          },
+          "raw_violations": [
+            "NON_SERIALIZABLE_FINAL_STOCK"
+          ],
+          "supplementary_valid": false
+        },
+        {
+          "round": 15,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 20,
+            "cart_items": 0
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        }
+      ],
+      "cart_add_deadlock_events": 15,
+      "first_lock_event_utc": "2026-11-21T15:05:26.550Z",
+      "last_lock_event_utc": "2026-11-21T15:07:31.792Z",
+      "io_sidecar_rows": {
+        "warmup/resources.unavailable.jsonl": 63,
+        "w3/resources.unavailable.jsonl": 7,
+        "w2/resources.unavailable.jsonl": 183,
+        "w1/resources.unavailable.jsonl": 183
+      },
+      "w2_resources": {
+        "backend": {
+          "samples": 183,
+          "cpu_samples": 183,
+          "rss_samples": 183,
+          "cpu_mean_percent": 163.59016393442624,
+          "cpu_max_percent": 321.0,
+          "rss_median_bytes": 833986560.0,
+          "rss_max_bytes": 834064384.0
+        },
+        "driver": {
+          "samples": 183,
+          "cpu_samples": 183,
+          "rss_samples": 183,
+          "cpu_mean_percent": 29.87431693989071,
+          "cpu_max_percent": 112.0,
+          "rss_median_bytes": 241643520.0,
+          "rss_max_bytes": 437219328.0
+        },
+        "mysql": {
+          "samples": 183,
+          "cpu_samples": 183,
+          "rss_samples": 183,
+          "cpu_mean_percent": 69.44808743169399,
+          "cpu_max_percent": 82.0,
+          "rss_median_bytes": 550813696.0,
+          "rss_max_bytes": 555515904.0
+        }
+      },
+      "whole_lifecycle_gc": {
+        "pause_count": 109,
+        "pause_total_ms": 1076.63,
+        "pause_max_ms": 61.583,
+        "pause_p95_ms": 26.859999999999992
+      },
+      "c1_c2_state_review": null
+    },
+    {
+      "run_id": "g25-before-20261121T151926Z",
+      "sha256": "c2925ebc19f8d23dd242cdc12d8f2922631739dacf569b23b859ae1c9c0222cf",
+      "integrity": {
+        "zip_entries": 63,
+        "checksums_verified": 62,
+        "crc_valid": true
+      },
+      "source": {
+        "protocol_baseline_sha": "510f6415b6af535ceec77213f0b0c7d5082123f7",
+        "repository_sha": "4418a8dd76192f6da3437968d9d8a31a4566e72b",
+        "application_sha": "510f6415b6af535ceec77213f0b0c7d5082123f7",
+        "application_jar_sha256": "f802904a9a47cc14e8745dd7c39a1fb24b6219ef8be60be3805be4cf9af8cd98"
+      },
+      "locks": {
+        "configuration_sha256": "e257ab3d71b73377d40cc85612e10f5e999ce8b55b00b3adff6075489a5fa2e1",
+        "workload_source_sha256": "c773850351f0cc5d337ba96a5fef5774a6871abf99aa1054a722ae528164397f",
+        "dataset_sha256": "ce932b243cbfb16c34935ece3deb9f9e6479da34ab6828d93b2903f9538839b4"
+      },
+      "started_at_utc": "2026-11-21T15:19:26.090535+00:00",
+      "finished_at_utc": "2026-11-21T15:29:38.139333+00:00",
+      "operations": {
+        "w1": {
+          "food_list": {
+            "requests": 1800,
+            "request_rate_rps": 9.999022216948653,
+            "latency_p50_ms": 38.40016,
+            "latency_p95_ms": 50.7263989,
+            "latency_p99_ms": 57.8196664,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "food_search": {
+            "requests": 901,
+            "request_rate_rps": 5.005066120817076,
+            "latency_p50_ms": 25.150211,
+            "latency_p95_ms": 31.120773,
+            "latency_p99_ms": 38.730569,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "order_list": {
+            "requests": 901,
+            "request_rate_rps": 5.005066120817076,
+            "latency_p50_ms": 17.974716,
+            "latency_p95_ms": 27.032217,
+            "latency_p99_ms": 32.125794,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          }
+        },
+        "w2": {
+          "cart_add": {
+            "requests": 17235,
+            "request_rate_rps": 95.69969689141948,
+            "latency_p50_ms": 23.52288,
+            "latency_p95_ms": 43.674226699999984,
+            "latency_p99_ms": 61.350652499999995,
+            "errors": 4,
+            "error_rate": 0.00023208587177255585,
+            "business_rejections": 4,
+            "server_errors": 0
+          },
+          "cart_update": {
+            "requests": 17231,
+            "request_rate_rps": 95.67748634383807,
+            "latency_p50_ms": 22.380557,
+            "latency_p95_ms": 39.3038985,
+            "latency_p99_ms": 54.803024300000025,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "checkout": {
+            "requests": 17231,
+            "request_rate_rps": 95.67748634383807,
+            "latency_p50_ms": 25.485393,
+            "latency_p95_ms": 47.809504000000004,
+            "latency_p99_ms": 69.85787740000013,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "cancel": {
+            "requests": 17231,
+            "request_rate_rps": 95.67748634383807,
+            "latency_p50_ms": 22.926583,
+            "latency_p95_ms": 40.3137485,
+            "latency_p99_ms": 54.86663930000006,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          }
+        }
+      },
+      "w3": {
+        "same_food_checkout": {
+          "rounds": 15,
+          "violation_rounds": [],
+          "invariant_violations": 0,
+          "violation_rate": 0.0,
+          "server_error_rounds": [],
+          "server_errors": 0
+        },
+        "same_cart_checkout": {
+          "rounds": 15,
+          "violation_rounds": [],
+          "invariant_violations": 0,
+          "violation_rate": 0.0,
+          "server_error_rounds": [],
+          "server_errors": 0
+        },
+        "admin_stock_vs_checkout": {
+          "rounds": 15,
+          "violation_rounds": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "invariant_violations": 13,
+          "violation_rate": 0.8666666666666667,
+          "server_error_rounds": [],
+          "server_errors": 0
+        }
+      },
+      "c4_rounds": [
+        {
+          "round": 1,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 20,
+            "cart_items": 0
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 2,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 20,
+            "cart_items": 0
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 3,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 7,
+            "cart_items": 0
+          },
+          "raw_violations": [
+            "NON_SERIALIZABLE_FINAL_STOCK"
+          ],
+          "supplementary_valid": false
+        },
+        {
+          "round": 4,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 7,
+            "cart_items": 0
+          },
+          "raw_violations": [
+            "NON_SERIALIZABLE_FINAL_STOCK"
+          ],
+          "supplementary_valid": false
+        },
+        {
+          "round": 5,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 7,
+            "cart_items": 0
+          },
+          "raw_violations": [
+            "NON_SERIALIZABLE_FINAL_STOCK"
+          ],
+          "supplementary_valid": false
+        },
+        {
+          "round": 6,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 7,
+            "cart_items": 0
+          },
+          "raw_violations": [
+            "NON_SERIALIZABLE_FINAL_STOCK"
+          ],
+          "supplementary_valid": false
+        },
+        {
+          "round": 7,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 7,
+            "cart_items": 0
+          },
+          "raw_violations": [
+            "NON_SERIALIZABLE_FINAL_STOCK"
+          ],
+          "supplementary_valid": false
+        },
+        {
+          "round": 8,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 7,
+            "cart_items": 0
+          },
+          "raw_violations": [
+            "NON_SERIALIZABLE_FINAL_STOCK"
+          ],
+          "supplementary_valid": false
+        },
+        {
+          "round": 9,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 7,
+            "cart_items": 0
+          },
+          "raw_violations": [
+            "NON_SERIALIZABLE_FINAL_STOCK"
+          ],
+          "supplementary_valid": false
+        },
+        {
+          "round": 10,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 7,
+            "cart_items": 0
+          },
+          "raw_violations": [
+            "NON_SERIALIZABLE_FINAL_STOCK"
+          ],
+          "supplementary_valid": false
+        },
+        {
+          "round": 11,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 7,
+            "cart_items": 0
+          },
+          "raw_violations": [
+            "NON_SERIALIZABLE_FINAL_STOCK"
+          ],
+          "supplementary_valid": false
+        },
+        {
+          "round": 12,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 7,
+            "cart_items": 0
+          },
+          "raw_violations": [
+            "NON_SERIALIZABLE_FINAL_STOCK"
+          ],
+          "supplementary_valid": false
+        },
+        {
+          "round": 13,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 7,
+            "cart_items": 0
+          },
+          "raw_violations": [
+            "NON_SERIALIZABLE_FINAL_STOCK"
+          ],
+          "supplementary_valid": false
+        },
+        {
+          "round": 14,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 7,
+            "cart_items": 0
+          },
+          "raw_violations": [
+            "NON_SERIALIZABLE_FINAL_STOCK"
+          ],
+          "supplementary_valid": false
+        },
+        {
+          "round": 15,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 7,
+            "cart_items": 0
+          },
+          "raw_violations": [
+            "NON_SERIALIZABLE_FINAL_STOCK"
+          ],
+          "supplementary_valid": false
+        }
+      ],
+      "cart_add_deadlock_events": 4,
+      "first_lock_event_utc": "2026-11-21T15:27:00.404Z",
+      "last_lock_event_utc": "2026-11-21T15:28:39.257Z",
+      "io_sidecar_rows": {
+        "warmup/resources.unavailable.jsonl": 63,
+        "w3/resources.unavailable.jsonl": 7,
+        "w1/resources.unavailable.jsonl": 183,
+        "w2/resources.unavailable.jsonl": 183
+      },
+      "w2_resources": {
+        "backend": {
+          "samples": 183,
+          "cpu_samples": 183,
+          "rss_samples": 183,
+          "cpu_mean_percent": 166.79234972677597,
+          "cpu_max_percent": 329.0,
+          "rss_median_bytes": 812404736.0,
+          "rss_max_bytes": 823001088.0
+        },
+        "driver": {
+          "samples": 183,
+          "cpu_samples": 183,
+          "rss_samples": 183,
+          "cpu_mean_percent": 31.459016393442624,
+          "cpu_max_percent": 121.0,
+          "rss_median_bytes": 263757824.0,
+          "rss_max_bytes": 495874048.0
+        },
+        "mysql": {
+          "samples": 183,
+          "cpu_samples": 183,
+          "rss_samples": 183,
+          "cpu_mean_percent": 72.4153005464481,
+          "cpu_max_percent": 84.0,
+          "rss_median_bytes": 551219200.0,
+          "rss_max_bytes": 554057728.0
+        }
+      },
+      "whole_lifecycle_gc": {
+        "pause_count": 114,
+        "pause_total_ms": 1030.92,
+        "pause_max_ms": 79.235,
+        "pause_p95_ms": 26.755249999999982
+      },
+      "c1_c2_state_review": null
+    },
+    {
+      "run_id": "g604-after-run1-20261208T145307Z",
+      "sha256": "d2312d0ece85cf1fd445499aa9770ac283e373105bcbc4be82bed92a46ad56ef",
+      "integrity": {
+        "zip_entries": 64,
+        "checksums_verified": 63,
+        "crc_valid": true
+      },
+      "source": {
+        "protocol_baseline_sha": "510f6415b6af535ceec77213f0b0c7d5082123f7",
+        "repository_sha": "72a8addab67774dc2eba07e44765fe7a01f2cd20",
+        "application_sha": "780193d86361833453c771c74174de83f9b55c0b",
+        "application_jar_sha256": "75cb655a9fb708252adbf19ca344f8feb374648565e0088d779c1ddf36956436"
+      },
+      "locks": {
+        "configuration_sha256": "e257ab3d71b73377d40cc85612e10f5e999ce8b55b00b3adff6075489a5fa2e1",
+        "workload_source_sha256": "c773850351f0cc5d337ba96a5fef5774a6871abf99aa1054a722ae528164397f",
+        "dataset_sha256": "ce932b243cbfb16c34935ece3deb9f9e6479da34ab6828d93b2903f9538839b4"
+      },
+      "started_at_utc": "2026-12-08T14:53:07.762668+00:00",
+      "finished_at_utc": "2026-12-08T15:03:27.935525+00:00",
+      "operations": {
+        "w1": {
+          "food_list": {
+            "requests": 1801,
+            "request_rate_rps": 10.003191582425877,
+            "latency_p50_ms": 38.55444,
+            "latency_p95_ms": 50.217569,
+            "latency_p99_ms": 56.084168,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "food_search": {
+            "requests": 901,
+            "request_rate_rps": 5.004372912696122,
+            "latency_p50_ms": 25.309173,
+            "latency_p95_ms": 31.291154,
+            "latency_p99_ms": 35.684682,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "order_list": {
+            "requests": 901,
+            "request_rate_rps": 5.004372912696122,
+            "latency_p50_ms": 13.911782,
+            "latency_p95_ms": 20.48234,
+            "latency_p99_ms": 25.608032,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          }
+        },
+        "w2": {
+          "cart_add": {
+            "requests": 15958,
+            "request_rate_rps": 88.61366571261517,
+            "latency_p50_ms": 25.442255,
+            "latency_p95_ms": 46.12379225,
+            "latency_p99_ms": 63.94141255000007,
+            "errors": 8,
+            "error_rate": 0.0005013159543802481,
+            "business_rejections": 8,
+            "server_errors": 0
+          },
+          "cart_update": {
+            "requests": 15950,
+            "request_rate_rps": 88.56924226821731,
+            "latency_p50_ms": 24.2820225,
+            "latency_p95_ms": 41.380539899999995,
+            "latency_p99_ms": 57.194617810000004,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "checkout": {
+            "requests": 15950,
+            "request_rate_rps": 88.56924226821731,
+            "latency_p50_ms": 27.729639,
+            "latency_p95_ms": 50.716279749999984,
+            "latency_p99_ms": 71.73962786000001,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "cancel": {
+            "requests": 15950,
+            "request_rate_rps": 88.56924226821731,
+            "latency_p50_ms": 25.120601,
+            "latency_p95_ms": 43.55136049999999,
+            "latency_p99_ms": 58.132243830000014,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          }
+        }
+      },
+      "w3": {
+        "same_food_checkout": {
+          "rounds": 15,
+          "violation_rounds": [],
+          "invariant_violations": 0,
+          "violation_rate": 0.0,
+          "server_error_rounds": [],
+          "server_errors": 0
+        },
+        "same_cart_checkout": {
+          "rounds": 15,
+          "violation_rounds": [],
+          "invariant_violations": 0,
+          "violation_rate": 0.0,
+          "server_error_rounds": [],
+          "server_errors": 0
+        },
+        "admin_stock_vs_checkout": {
+          "rounds": 15,
+          "violation_rounds": [],
+          "invariant_violations": 0,
+          "violation_rate": 0.0,
+          "server_error_rounds": [],
+          "server_errors": 0
+        }
+      },
+      "c4_rounds": [
+        {
+          "round": 1,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 20,
+            "cart_items": 0
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 2,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 3,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 4,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 5,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 6,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 7,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 8,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 9,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 10,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 11,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 12,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 13,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 14,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 15,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        }
+      ],
+      "cart_add_deadlock_events": 8,
+      "first_lock_event_utc": "2026-12-08T14:59:33.759Z",
+      "last_lock_event_utc": "2026-12-08T15:02:06.308Z",
+      "io_sidecar_rows": {
+        "w3/resources.unavailable.jsonl": 7,
+        "warmup/resources.unavailable.jsonl": 64,
+        "w2/resources.unavailable.jsonl": 183,
+        "w1/resources.unavailable.jsonl": 183
+      },
+      "w2_resources": {
+        "backend": {
+          "samples": 183,
+          "cpu_samples": 183,
+          "rss_samples": 183,
+          "cpu_mean_percent": 166.7431693989071,
+          "cpu_max_percent": 321.0,
+          "rss_median_bytes": 835035136.0,
+          "rss_max_bytes": 840355840.0
+        },
+        "driver": {
+          "samples": 183,
+          "cpu_samples": 183,
+          "rss_samples": 183,
+          "cpu_mean_percent": 30.497267759562842,
+          "cpu_max_percent": 122.0,
+          "rss_median_bytes": 238243840.0,
+          "rss_max_bytes": 485756928.0
+        },
+        "mysql": {
+          "samples": 183,
+          "cpu_samples": 183,
+          "rss_samples": 183,
+          "cpu_mean_percent": 70.4207650273224,
+          "cpu_max_percent": 82.0,
+          "rss_median_bytes": 552361984.0,
+          "rss_max_bytes": 558444544.0
+        }
+      },
+      "whole_lifecycle_gc": {
+        "pause_count": 111,
+        "pause_total_ms": 913.6560000000001,
+        "pause_max_ms": 79.153,
+        "pause_p95_ms": 26.8185
+      },
+      "c1_c2_state_review": {
+        "same_food_checkout": {
+          "rounds": 15,
+          "states_match": 15
+        },
+        "same_cart_checkout": {
+          "rounds": 15,
+          "states_match": 15
+        }
+      }
+    },
+    {
+      "run_id": "g605-after-run2-20261208T155303Z",
+      "sha256": "66fe926471708707257988d63f4e0982391b0e15d9fc2b20357381f4cfb9bbf6",
+      "integrity": {
+        "zip_entries": 63,
+        "checksums_verified": 62,
+        "crc_valid": true
+      },
+      "source": {
+        "protocol_baseline_sha": "510f6415b6af535ceec77213f0b0c7d5082123f7",
+        "repository_sha": "72a8addab67774dc2eba07e44765fe7a01f2cd20",
+        "application_sha": "780193d86361833453c771c74174de83f9b55c0b",
+        "application_jar_sha256": "75cb655a9fb708252adbf19ca344f8feb374648565e0088d779c1ddf36956436"
+      },
+      "locks": {
+        "configuration_sha256": "e257ab3d71b73377d40cc85612e10f5e999ce8b55b00b3adff6075489a5fa2e1",
+        "workload_source_sha256": "c773850351f0cc5d337ba96a5fef5774a6871abf99aa1054a722ae528164397f",
+        "dataset_sha256": "ce932b243cbfb16c34935ece3deb9f9e6479da34ab6828d93b2903f9538839b4"
+      },
+      "started_at_utc": "2026-12-08T15:53:03.175566+00:00",
+      "finished_at_utc": "2026-12-08T16:03:18.976532+00:00",
+      "operations": {
+        "w1": {
+          "food_list": {
+            "requests": 1800,
+            "request_rate_rps": 9.99897979925824,
+            "latency_p50_ms": 33.7814925,
+            "latency_p95_ms": 44.7977429,
+            "latency_p99_ms": 49.97996815,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "food_search": {
+            "requests": 901,
+            "request_rate_rps": 5.005044888406486,
+            "latency_p50_ms": 23.284253,
+            "latency_p95_ms": 27.862583,
+            "latency_p99_ms": 33.42654,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "order_list": {
+            "requests": 901,
+            "request_rate_rps": 5.005044888406486,
+            "latency_p50_ms": 13.569867,
+            "latency_p95_ms": 20.004297,
+            "latency_p99_ms": 25.948725,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          }
+        },
+        "w2": {
+          "cart_add": {
+            "requests": 17761,
+            "request_rate_rps": 98.63821833439386,
+            "latency_p50_ms": 22.287047,
+            "latency_p95_ms": 44.142884,
+            "latency_p99_ms": 63.42959740000002,
+            "errors": 5,
+            "error_rate": 0.00028151568042339957,
+            "business_rejections": 5,
+            "server_errors": 0
+          },
+          "cart_update": {
+            "requests": 17756,
+            "request_rate_rps": 98.6104501292437,
+            "latency_p50_ms": 21.219406,
+            "latency_p95_ms": 40.175994249999995,
+            "latency_p99_ms": 57.41536655,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "checkout": {
+            "requests": 17756,
+            "request_rate_rps": 98.6104501292437,
+            "latency_p50_ms": 24.367397500000003,
+            "latency_p95_ms": 50.29683,
+            "latency_p99_ms": 75.60763310000002,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "cancel": {
+            "requests": 17756,
+            "request_rate_rps": 98.6104501292437,
+            "latency_p50_ms": 22.079099,
+            "latency_p95_ms": 42.09632,
+            "latency_p99_ms": 59.79346545000005,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          }
+        }
+      },
+      "w3": {
+        "same_food_checkout": {
+          "rounds": 15,
+          "violation_rounds": [],
+          "invariant_violations": 0,
+          "violation_rate": 0.0,
+          "server_error_rounds": [],
+          "server_errors": 0
+        },
+        "same_cart_checkout": {
+          "rounds": 15,
+          "violation_rounds": [],
+          "invariant_violations": 0,
+          "violation_rate": 0.0,
+          "server_error_rounds": [],
+          "server_errors": 0
+        },
+        "admin_stock_vs_checkout": {
+          "rounds": 15,
+          "violation_rounds": [],
+          "invariant_violations": 0,
+          "violation_rate": 0.0,
+          "server_error_rounds": [],
+          "server_errors": 0
+        }
+      },
+      "c4_rounds": [
+        {
+          "round": 1,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 20,
+            "cart_items": 0
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 2,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 3,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 4,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 5,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 6,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 7,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 8,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 9,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 10,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 11,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 12,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 13,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 14,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 15,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        }
+      ],
+      "cart_add_deadlock_events": 5,
+      "first_lock_event_utc": "2026-12-08T15:59:34.379Z",
+      "last_lock_event_utc": "2026-12-08T16:01:56.072Z",
+      "io_sidecar_rows": {
+        "warmup/resources.unavailable.jsonl": 63,
+        "w2/resources.unavailable.jsonl": 183,
+        "w1/resources.unavailable.jsonl": 183,
+        "w3/resources.unavailable.jsonl": 6
+      },
+      "w2_resources": {
+        "backend": {
+          "samples": 183,
+          "cpu_samples": 183,
+          "rss_samples": 183,
+          "cpu_mean_percent": 175.02185792349727,
+          "cpu_max_percent": 327.0,
+          "rss_median_bytes": 850026496.0,
+          "rss_max_bytes": 850309120.0
+        },
+        "driver": {
+          "samples": 183,
+          "cpu_samples": 183,
+          "rss_samples": 183,
+          "cpu_mean_percent": 31.879781420765028,
+          "cpu_max_percent": 131.0,
+          "rss_median_bytes": 261505024.0,
+          "rss_max_bytes": 493228032.0
+        },
+        "mysql": {
+          "samples": 183,
+          "cpu_samples": 183,
+          "rss_samples": 183,
+          "cpu_mean_percent": 72.6775956284153,
+          "cpu_max_percent": 85.0,
+          "rss_median_bytes": 553914368.0,
+          "rss_max_bytes": 559747072.0
+        }
+      },
+      "whole_lifecycle_gc": {
+        "pause_count": 116,
+        "pause_total_ms": 867.049,
+        "pause_max_ms": 68.24,
+        "pause_p95_ms": 26.20225
+      },
+      "c1_c2_state_review": {
+        "same_food_checkout": {
+          "rounds": 15,
+          "states_match": 15
+        },
+        "same_cart_checkout": {
+          "rounds": 15,
+          "states_match": 15
+        }
+      }
+    },
+    {
+      "run_id": "g606-after-run3-20261208T164511Z",
+      "sha256": "14a9a50805553bbe614274dfca2e7ec8a847287a92f8f959b84a0669ed3eaf7d",
+      "integrity": {
+        "zip_entries": 63,
+        "checksums_verified": 62,
+        "crc_valid": true
+      },
+      "source": {
+        "protocol_baseline_sha": "510f6415b6af535ceec77213f0b0c7d5082123f7",
+        "repository_sha": "72a8addab67774dc2eba07e44765fe7a01f2cd20",
+        "application_sha": "780193d86361833453c771c74174de83f9b55c0b",
+        "application_jar_sha256": "75cb655a9fb708252adbf19ca344f8feb374648565e0088d779c1ddf36956436"
+      },
+      "locks": {
+        "configuration_sha256": "e257ab3d71b73377d40cc85612e10f5e999ce8b55b00b3adff6075489a5fa2e1",
+        "workload_source_sha256": "c773850351f0cc5d337ba96a5fef5774a6871abf99aa1054a722ae528164397f",
+        "dataset_sha256": "ce932b243cbfb16c34935ece3deb9f9e6479da34ab6828d93b2903f9538839b4"
+      },
+      "started_at_utc": "2026-12-08T16:45:11.341008+00:00",
+      "finished_at_utc": "2026-12-08T16:55:31.641762+00:00",
+      "operations": {
+        "w1": {
+          "food_list": {
+            "requests": 1800,
+            "request_rate_rps": 9.998860885217477,
+            "latency_p50_ms": 36.8188465,
+            "latency_p95_ms": 49.5768906,
+            "latency_p99_ms": 56.77826177,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "food_search": {
+            "requests": 901,
+            "request_rate_rps": 5.004985365322748,
+            "latency_p50_ms": 24.770411,
+            "latency_p95_ms": 30.703807,
+            "latency_p99_ms": 38.000028,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "order_list": {
+            "requests": 900,
+            "request_rate_rps": 4.999430442608738,
+            "latency_p50_ms": 13.908014999999999,
+            "latency_p95_ms": 21.019140049999997,
+            "latency_p99_ms": 31.32542673999998,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          }
+        },
+        "w2": {
+          "cart_add": {
+            "requests": 12033,
+            "request_rate_rps": 66.81412816532765,
+            "latency_p50_ms": 33.73434,
+            "latency_p95_ms": 65.91893179999998,
+            "latency_p99_ms": 91.06686288000006,
+            "errors": 11,
+            "error_rate": 0.0009141527466134796,
+            "business_rejections": 11,
+            "server_errors": 0
+          },
+          "cart_update": {
+            "requests": 12022,
+            "request_rate_rps": 66.75304984655273,
+            "latency_p50_ms": 31.951113499999998,
+            "latency_p95_ms": 59.18158579999999,
+            "latency_p99_ms": 80.97685917999979,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "checkout": {
+            "requests": 12022,
+            "request_rate_rps": 66.75304984655273,
+            "latency_p50_ms": 35.630047000000005,
+            "latency_p95_ms": 68.68498029999999,
+            "latency_p99_ms": 99.40413023999984,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "cancel": {
+            "requests": 12022,
+            "request_rate_rps": 66.75304984655273,
+            "latency_p50_ms": 32.7779865,
+            "latency_p95_ms": 60.202696849999995,
+            "latency_p99_ms": 80.77144642999991,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          }
+        }
+      },
+      "w3": {
+        "same_food_checkout": {
+          "rounds": 15,
+          "violation_rounds": [],
+          "invariant_violations": 0,
+          "violation_rate": 0.0,
+          "server_error_rounds": [],
+          "server_errors": 0
+        },
+        "same_cart_checkout": {
+          "rounds": 15,
+          "violation_rounds": [],
+          "invariant_violations": 0,
+          "violation_rate": 0.0,
+          "server_error_rounds": [],
+          "server_errors": 0
+        },
+        "admin_stock_vs_checkout": {
+          "rounds": 15,
+          "violation_rounds": [],
+          "invariant_violations": 0,
+          "violation_rate": 0.0,
+          "server_error_rounds": [],
+          "server_errors": 0
+        }
+      },
+      "c4_rounds": [
+        {
+          "round": 1,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 20,
+            "cart_items": 0
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 2,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 3,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 4,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 5,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 6,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 7,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 8,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 9,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 10,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 11,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 12,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 13,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 14,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 15,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        }
+      ],
+      "cart_add_deadlock_events": 11,
+      "first_lock_event_utc": "2026-12-08T16:52:07.843Z",
+      "last_lock_event_utc": "2026-12-08T16:54:29.478Z",
+      "io_sidecar_rows": {
+        "w3/resources.unavailable.jsonl": 8,
+        "w1/resources.unavailable.jsonl": 183,
+        "warmup/resources.unavailable.jsonl": 63,
+        "w2/resources.unavailable.jsonl": 183
+      },
+      "w2_resources": {
+        "backend": {
+          "samples": 183,
+          "cpu_samples": 183,
+          "rss_samples": 183,
+          "cpu_mean_percent": 152.14754098360655,
+          "cpu_max_percent": 328.0,
+          "rss_median_bytes": 859611136.0,
+          "rss_max_bytes": 860385280.0
+        },
+        "driver": {
+          "samples": 183,
+          "cpu_samples": 183,
+          "rss_samples": 183,
+          "cpu_mean_percent": 23.55191256830601,
+          "cpu_max_percent": 98.0,
+          "rss_median_bytes": 185982976.0,
+          "rss_max_bytes": 363745280.0
+        },
+        "mysql": {
+          "samples": 183,
+          "cpu_samples": 183,
+          "rss_samples": 183,
+          "cpu_mean_percent": 59.82513661202186,
+          "cpu_max_percent": 75.0,
+          "rss_median_bytes": 551280640.0,
+          "rss_max_bytes": 555499520.0
+        }
+      },
+      "whole_lifecycle_gc": {
+        "pause_count": 100,
+        "pause_total_ms": 1136.405,
+        "pause_max_ms": 74.665,
+        "pause_p95_ms": 32.49204999999999
+      },
+      "c1_c2_state_review": {
+        "same_food_checkout": {
+          "rounds": 15,
+          "states_match": 15
+        },
+        "same_cart_checkout": {
+          "rounds": 15,
+          "states_match": 15
+        }
+      }
+    },
+    {
+      "run_id": "g606-after-run3-20261208T162726Z",
+      "sha256": "aa48289baf6a5d54ccd055ac6d408573f0cfd463b23aa66a2007bd962447dcb1",
+      "integrity": {
+        "zip_entries": 63,
+        "checksums_verified": 62,
+        "crc_valid": true
+      },
+      "source": {
+        "protocol_baseline_sha": "510f6415b6af535ceec77213f0b0c7d5082123f7",
+        "repository_sha": "72a8addab67774dc2eba07e44765fe7a01f2cd20",
+        "application_sha": "780193d86361833453c771c74174de83f9b55c0b",
+        "application_jar_sha256": "75cb655a9fb708252adbf19ca344f8feb374648565e0088d779c1ddf36956436"
+      },
+      "locks": {
+        "configuration_sha256": "e257ab3d71b73377d40cc85612e10f5e999ce8b55b00b3adff6075489a5fa2e1",
+        "workload_source_sha256": "c773850351f0cc5d337ba96a5fef5774a6871abf99aa1054a722ae528164397f",
+        "dataset_sha256": "ce932b243cbfb16c34935ece3deb9f9e6479da34ab6828d93b2903f9538839b4"
+      },
+      "started_at_utc": "2026-12-08T16:27:26.342757+00:00",
+      "finished_at_utc": "2026-12-08T16:37:03.437622+00:00",
+      "operations": {
+        "w1": {
+          "food_list": {
+            "requests": 1801,
+            "request_rate_rps": 10.003861602003951,
+            "latency_p50_ms": 24.205189,
+            "latency_p95_ms": 31.971968,
+            "latency_p99_ms": 35.903683,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "food_search": {
+            "requests": 901,
+            "request_rate_rps": 5.004708108498368,
+            "latency_p50_ms": 16.372756,
+            "latency_p95_ms": 20.066455,
+            "latency_p99_ms": 24.849866,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "order_list": {
+            "requests": 901,
+            "request_rate_rps": 5.004708108498368,
+            "latency_p50_ms": 10.245064,
+            "latency_p95_ms": 15.904634,
+            "latency_p99_ms": 20.584395,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          }
+        },
+        "w2": {
+          "cart_add": {
+            "requests": 17714,
+            "request_rate_rps": 98.37758524174464,
+            "latency_p50_ms": 23.580893500000002,
+            "latency_p95_ms": 39.9372325,
+            "latency_p99_ms": 55.348143299999954,
+            "errors": 16,
+            "error_rate": 0.0009032403748447555,
+            "business_rejections": 16,
+            "server_errors": 0
+          },
+          "cart_update": {
+            "requests": 17698,
+            "request_rate_rps": 98.28872663477456,
+            "latency_p50_ms": 22.709519,
+            "latency_p95_ms": 35.134567499999996,
+            "latency_p99_ms": 47.82945486999997,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "checkout": {
+            "requests": 17698,
+            "request_rate_rps": 98.28872663477456,
+            "latency_p50_ms": 25.1565935,
+            "latency_p95_ms": 39.588033499999995,
+            "latency_p99_ms": 56.85231489999994,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "cancel": {
+            "requests": 17698,
+            "request_rate_rps": 98.28872663477456,
+            "latency_p50_ms": 23.2446285,
+            "latency_p95_ms": 35.92078299999999,
+            "latency_p99_ms": 48.535265299999736,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          }
+        }
+      },
+      "w3": {
+        "same_food_checkout": {
+          "rounds": 15,
+          "violation_rounds": [],
+          "invariant_violations": 0,
+          "violation_rate": 0.0,
+          "server_error_rounds": [],
+          "server_errors": 0
+        },
+        "same_cart_checkout": {
+          "rounds": 15,
+          "violation_rounds": [],
+          "invariant_violations": 0,
+          "violation_rate": 0.0,
+          "server_error_rounds": [],
+          "server_errors": 0
+        },
+        "admin_stock_vs_checkout": {
+          "rounds": 15,
+          "violation_rounds": [
+            2,
+            5
+          ],
+          "invariant_violations": 2,
+          "violation_rate": 0.13333333333333333,
+          "server_error_rounds": [],
+          "server_errors": 0
+        }
+      },
+      "c4_rounds": [
+        {
+          "round": 1,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            200
+          ],
+          "codes": [
+            null,
+            null
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 20,
+            "cart_items": 0
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 2,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            409
+          ],
+          "codes": [
+            null,
+            "CONCURRENT_UPDATE"
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 7,
+            "cart_items": 0
+          },
+          "raw_violations": [
+            "NON_SERIALIZABLE_FINAL_STOCK"
+          ],
+          "supplementary_valid": true
+        },
+        {
+          "round": 3,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 4,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 5,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            201,
+            409
+          ],
+          "codes": [
+            null,
+            "CONCURRENT_UPDATE"
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 7,
+            "cart_items": 0
+          },
+          "raw_violations": [
+            "NON_SERIALIZABLE_FINAL_STOCK"
+          ],
+          "supplementary_valid": true
+        },
+        {
+          "round": 6,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 7,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 8,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 9,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 10,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 11,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 12,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 13,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 14,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        },
+        {
+          "round": 15,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "statuses": [
+            409,
+            200
+          ],
+          "codes": [
+            "CONCURRENT_UPDATE",
+            null
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "raw_violations": [],
+          "supplementary_valid": true
+        }
+      ],
+      "cart_add_deadlock_events": 16,
+      "first_lock_event_utc": "2026-12-08T16:33:30.364Z",
+      "last_lock_event_utc": "2026-12-08T16:35:55.171Z",
+      "io_sidecar_rows": {
+        "w2/resources.unavailable.jsonl": 183,
+        "warmup/resources.unavailable.jsonl": 62,
+        "w3/resources.unavailable.jsonl": 6,
+        "w1/resources.unavailable.jsonl": 183
+      },
+      "w2_resources": {
+        "backend": {
+          "samples": 183,
+          "cpu_samples": 183,
+          "rss_samples": 183,
+          "cpu_mean_percent": 135.2568306010929,
+          "cpu_max_percent": 324.0,
+          "rss_median_bytes": 847785984.0,
+          "rss_max_bytes": 847933440.0
+        },
+        "driver": {
+          "samples": 183,
+          "cpu_samples": 183,
+          "rss_samples": 183,
+          "cpu_mean_percent": 26.540983606557376,
+          "cpu_max_percent": 113.0,
+          "rss_median_bytes": 271904768.0,
+          "rss_max_bytes": 517812224.0
+        },
+        "mysql": {
+          "samples": 183,
+          "cpu_samples": 183,
+          "rss_samples": 183,
+          "cpu_mean_percent": 62.31147540983606,
+          "cpu_max_percent": 71.0,
+          "rss_median_bytes": 554504192.0,
+          "rss_max_bytes": 558231552.0
+        }
+      },
+      "whole_lifecycle_gc": {
+        "pause_count": 117,
+        "pause_total_ms": 773.088,
+        "pause_max_ms": 53.042,
+        "pause_p95_ms": 17.534799999999997
+      },
+      "c1_c2_state_review": null
+    }
+  ],
+  "b5": [
+    {
+      "group": "BEFORE",
+      "run_id": "g25-before-20261121T103301Z",
+      "requests": 900,
+      "digests": [
+        {
+          "digest": "184b29add4f16d8bf1a0b5555672cbcbc559274014eb187fb9e63ab776ba5ff9",
+          "query": "SELECT `o1_0` . `id` , `o1_0` . `cancelled_at` , `o1_0` . `completed_at` , `o1_0` . `confirmed_at` , `o1_0` . `confirmed_by` , `o1_0` . `created_at` , `o1_0` . `note` , `o1_0` . `order_type` , `o1_0` . `payment_method` , `o1_0` . `recipient_name` , `o1_0` . `shipping_address` , `o1_0` . `shipping_phone` , `o1_0` . `status` , `o1_0` . `table_number` , `o1_0` . `updated_at` , `o1_0` . `user_id` FROM `orders` `o1_0` WHERE ( ? IS NULL OR `o1_0` . `user_id` = ? ) AND ( ? IS NULL OR `o1_0` . `order_ty",
+          "delta": {
+            "count_star": 900.0,
+            "sum_timer_wait_ms": 2194.754,
+            "sum_rows_affected": 0.0,
+            "sum_rows_sent": 18000.0,
+            "sum_rows_examined": 468000.0,
+            "sum_created_tmp_disk_tables": 0.0,
+            "sum_no_index_used": 900.0
+          },
+          "present_before": true,
+          "present_after": true
+        },
+        {
+          "digest": "639f09cc4841cbce8dc66770e9e8265f220ce6feaeec6df1f067c83e232c9370",
+          "query": "SELECT COUNT ( `o1_0` . `id` ) FROM `orders` `o1_0` WHERE ( ? IS NULL OR `o1_0` . `user_id` = ? ) AND ( ? IS NULL OR `o1_0` . `order_type` = ? ) AND `o1_0` . `status` IN (...)",
+          "delta": {
+            "count_star": 900.0,
+            "sum_timer_wait_ms": 1253.903,
+            "sum_rows_affected": 0.0,
+            "sum_rows_sent": 900.0,
+            "sum_rows_examined": 450000.0,
+            "sum_created_tmp_disk_tables": 0.0,
+            "sum_no_index_used": 900.0
+          },
+          "present_before": true,
+          "present_after": true
+        },
+        {
+          "digest": "f4757c7eabd5cf1c761189dd2dc1d5c17ee80bf086369b45651204a8079e5f07",
+          "query": "SELECT `i1_0` . `order_id` , `i1_0` . `id` , `i1_0` . `food_id` , `i1_0` . `food_name` , `i1_0` . `quantity` , `i1_0` . `unit_price` FROM `order_items` `i1_0` WHERE `i1_0` . `order_id` = ? ORDER BY `i1_0` . `id`",
+          "delta": {
+            "count_star": 18000.0,
+            "sum_timer_wait_ms": 4415.7119999999995,
+            "sum_rows_affected": 0.0,
+            "sum_rows_sent": 36000.0,
+            "sum_rows_examined": 72000.0,
+            "sum_created_tmp_disk_tables": 0.0,
+            "sum_no_index_used": 0.0
+          },
+          "present_before": true,
+          "present_after": true
+        }
+      ],
+      "totals": {
+        "count_star": 19800.0,
+        "sum_timer_wait_ms": 7864.369,
+        "sum_rows_examined": 990000.0,
+        "sum_rows_sent": 54900.0
+      },
+      "attributed_selects_per_request": 22.0
+    },
+    {
+      "group": "BEFORE",
+      "run_id": "g25-before-20261121T145826Z",
+      "requests": 901,
+      "digests": [
+        {
+          "digest": "184b29add4f16d8bf1a0b5555672cbcbc559274014eb187fb9e63ab776ba5ff9",
+          "query": "SELECT `o1_0` . `id` , `o1_0` . `cancelled_at` , `o1_0` . `completed_at` , `o1_0` . `confirmed_at` , `o1_0` . `confirmed_by` , `o1_0` . `created_at` , `o1_0` . `note` , `o1_0` . `order_type` , `o1_0` . `payment_method` , `o1_0` . `recipient_name` , `o1_0` . `shipping_address` , `o1_0` . `shipping_phone` , `o1_0` . `status` , `o1_0` . `table_number` , `o1_0` . `updated_at` , `o1_0` . `user_id` FROM `orders` `o1_0` WHERE ( ? IS NULL OR `o1_0` . `user_id` = ? ) AND ( ? IS NULL OR `o1_0` . `order_ty",
+          "delta": {
+            "count_star": 901.0,
+            "sum_timer_wait_ms": 2325.513,
+            "sum_rows_affected": 0.0,
+            "sum_rows_sent": 18020.0,
+            "sum_rows_examined": 468520.0,
+            "sum_created_tmp_disk_tables": 0.0,
+            "sum_no_index_used": 901.0
+          },
+          "present_before": true,
+          "present_after": true
+        },
+        {
+          "digest": "639f09cc4841cbce8dc66770e9e8265f220ce6feaeec6df1f067c83e232c9370",
+          "query": "SELECT COUNT ( `o1_0` . `id` ) FROM `orders` `o1_0` WHERE ( ? IS NULL OR `o1_0` . `user_id` = ? ) AND ( ? IS NULL OR `o1_0` . `order_type` = ? ) AND `o1_0` . `status` IN (...)",
+          "delta": {
+            "count_star": 901.0,
+            "sum_timer_wait_ms": 1321.201,
+            "sum_rows_affected": 0.0,
+            "sum_rows_sent": 901.0,
+            "sum_rows_examined": 450500.0,
+            "sum_created_tmp_disk_tables": 0.0,
+            "sum_no_index_used": 901.0
+          },
+          "present_before": true,
+          "present_after": true
+        },
+        {
+          "digest": "f4757c7eabd5cf1c761189dd2dc1d5c17ee80bf086369b45651204a8079e5f07",
+          "query": "SELECT `i1_0` . `order_id` , `i1_0` . `id` , `i1_0` . `food_id` , `i1_0` . `food_name` , `i1_0` . `quantity` , `i1_0` . `unit_price` FROM `order_items` `i1_0` WHERE `i1_0` . `order_id` = ? ORDER BY `i1_0` . `id`",
+          "delta": {
+            "count_star": 18020.0,
+            "sum_timer_wait_ms": 4543.365,
+            "sum_rows_affected": 0.0,
+            "sum_rows_sent": 36040.0,
+            "sum_rows_examined": 72080.0,
+            "sum_created_tmp_disk_tables": 0.0,
+            "sum_no_index_used": 0.0
+          },
+          "present_before": true,
+          "present_after": true
+        }
+      ],
+      "totals": {
+        "count_star": 19822.0,
+        "sum_timer_wait_ms": 8190.079,
+        "sum_rows_examined": 991100.0,
+        "sum_rows_sent": 54961.0
+      },
+      "attributed_selects_per_request": 22.0
+    },
+    {
+      "group": "BEFORE",
+      "run_id": "g25-before-20261121T151926Z",
+      "requests": 901,
+      "digests": [
+        {
+          "digest": "184b29add4f16d8bf1a0b5555672cbcbc559274014eb187fb9e63ab776ba5ff9",
+          "query": "SELECT `o1_0` . `id` , `o1_0` . `cancelled_at` , `o1_0` . `completed_at` , `o1_0` . `confirmed_at` , `o1_0` . `confirmed_by` , `o1_0` . `created_at` , `o1_0` . `note` , `o1_0` . `order_type` , `o1_0` . `payment_method` , `o1_0` . `recipient_name` , `o1_0` . `shipping_address` , `o1_0` . `shipping_phone` , `o1_0` . `status` , `o1_0` . `table_number` , `o1_0` . `updated_at` , `o1_0` . `user_id` FROM `orders` `o1_0` WHERE ( ? IS NULL OR `o1_0` . `user_id` = ? ) AND ( ? IS NULL OR `o1_0` . `order_ty",
+          "delta": {
+            "count_star": 901.0,
+            "sum_timer_wait_ms": 2252.2940000000003,
+            "sum_rows_affected": 0.0,
+            "sum_rows_sent": 18020.0,
+            "sum_rows_examined": 468520.0,
+            "sum_created_tmp_disk_tables": 0.0,
+            "sum_no_index_used": 901.0
+          },
+          "present_before": true,
+          "present_after": true
+        },
+        {
+          "digest": "639f09cc4841cbce8dc66770e9e8265f220ce6feaeec6df1f067c83e232c9370",
+          "query": "SELECT COUNT ( `o1_0` . `id` ) FROM `orders` `o1_0` WHERE ( ? IS NULL OR `o1_0` . `user_id` = ? ) AND ( ? IS NULL OR `o1_0` . `order_type` = ? ) AND `o1_0` . `status` IN (...)",
+          "delta": {
+            "count_star": 901.0,
+            "sum_timer_wait_ms": 1289.142,
+            "sum_rows_affected": 0.0,
+            "sum_rows_sent": 901.0,
+            "sum_rows_examined": 450500.0,
+            "sum_created_tmp_disk_tables": 0.0,
+            "sum_no_index_used": 901.0
+          },
+          "present_before": true,
+          "present_after": true
+        },
+        {
+          "digest": "f4757c7eabd5cf1c761189dd2dc1d5c17ee80bf086369b45651204a8079e5f07",
+          "query": "SELECT `i1_0` . `order_id` , `i1_0` . `id` , `i1_0` . `food_id` , `i1_0` . `food_name` , `i1_0` . `quantity` , `i1_0` . `unit_price` FROM `order_items` `i1_0` WHERE `i1_0` . `order_id` = ? ORDER BY `i1_0` . `id`",
+          "delta": {
+            "count_star": 18020.0,
+            "sum_timer_wait_ms": 4281.171,
+            "sum_rows_affected": 0.0,
+            "sum_rows_sent": 36040.0,
+            "sum_rows_examined": 72080.0,
+            "sum_created_tmp_disk_tables": 0.0,
+            "sum_no_index_used": 0.0
+          },
+          "present_before": true,
+          "present_after": true
+        }
+      ],
+      "totals": {
+        "count_star": 19822.0,
+        "sum_timer_wait_ms": 7822.607000000001,
+        "sum_rows_examined": 991100.0,
+        "sum_rows_sent": 54961.0
+      },
+      "attributed_selects_per_request": 22.0
+    },
+    {
+      "group": "AFTER",
+      "run_id": "g604-after-run1-20261208T145307Z",
+      "requests": 901,
+      "digests": [
+        {
+          "digest": "33667ee5ca23b320b8b684111335c01c2c4e361cdabd177612c49efb3fc33e45",
+          "query": "SELECT `o1_0` . `id` FROM `orders` `o1_0` WHERE ( ? IS NULL OR `o1_0` . `user_id` = ? ) AND ( ? IS NULL OR `o1_0` . `order_type` = ? ) AND `o1_0` . `status` IN (...) ORDER BY `o1_0` . `created_at` DESC , `o1_0` . `id` DESC LIMIT ?",
+          "delta": {
+            "count_star": 901.0,
+            "sum_timer_wait_ms": 2023.671,
+            "sum_rows_affected": 0.0,
+            "sum_rows_sent": 18020.0,
+            "sum_rows_examined": 468520.0,
+            "sum_created_tmp_disk_tables": 0.0,
+            "sum_no_index_used": 901.0
+          },
+          "present_before": true,
+          "present_after": true
+        },
+        {
+          "digest": "639f09cc4841cbce8dc66770e9e8265f220ce6feaeec6df1f067c83e232c9370",
+          "query": "SELECT COUNT ( `o1_0` . `id` ) FROM `orders` `o1_0` WHERE ( ? IS NULL OR `o1_0` . `user_id` = ? ) AND ( ? IS NULL OR `o1_0` . `order_type` = ? ) AND `o1_0` . `status` IN (...)",
+          "delta": {
+            "count_star": 901.0,
+            "sum_timer_wait_ms": 1397.9569999999999,
+            "sum_rows_affected": 0.0,
+            "sum_rows_sent": 901.0,
+            "sum_rows_examined": 450500.0,
+            "sum_created_tmp_disk_tables": 0.0,
+            "sum_no_index_used": 901.0
+          },
+          "present_before": true,
+          "present_after": true
+        },
+        {
+          "digest": "376ffb1974160477d8c6287502c0a9218fe96ca8d11ac2002cae877e273e5422",
+          "query": "SELECT DISTINCTROW `o1_0` . `id` , `o1_0` . `cancelled_at` , `o1_0` . `completed_at` , `o1_0` . `confirmed_at` , `o1_0` . `confirmed_by` , `o1_0` . `created_at` , `i1_0` . `order_id` , `i1_0` . `id` , `i1_0` . `food_id` , `i1_0` . `food_name` , `i1_0` . `quantity` , `i1_0` . `unit_price` , `o1_0` . `note` , `o1_0` . `order_type` , `o1_0` . `payment_method` , `o1_0` . `recipient_name` , `o1_0` . `shipping_address` , `o1_0` . `shipping_phone` , `o1_0` . `status` , `o1_0` . `table_number` , `o1_0` ",
+          "delta": {
+            "count_star": 901.0,
+            "sum_timer_wait_ms": 2088.586,
+            "sum_rows_affected": 0.0,
+            "sum_rows_sent": 36040.0,
+            "sum_rows_examined": 955060.0,
+            "sum_created_tmp_disk_tables": 0.0,
+            "sum_no_index_used": 901.0
+          },
+          "present_before": true,
+          "present_after": true
+        }
+      ],
+      "totals": {
+        "count_star": 2703.0,
+        "sum_timer_wait_ms": 5510.214,
+        "sum_rows_examined": 1874080.0,
+        "sum_rows_sent": 54961.0
+      },
+      "attributed_selects_per_request": 3.0
+    },
+    {
+      "group": "AFTER",
+      "run_id": "g605-after-run2-20261208T155303Z",
+      "requests": 901,
+      "digests": [
+        {
+          "digest": "33667ee5ca23b320b8b684111335c01c2c4e361cdabd177612c49efb3fc33e45",
+          "query": "SELECT `o1_0` . `id` FROM `orders` `o1_0` WHERE ( ? IS NULL OR `o1_0` . `user_id` = ? ) AND ( ? IS NULL OR `o1_0` . `order_type` = ? ) AND `o1_0` . `status` IN (...) ORDER BY `o1_0` . `created_at` DESC , `o1_0` . `id` DESC LIMIT ?",
+          "delta": {
+            "count_star": 901.0,
+            "sum_timer_wait_ms": 1955.617,
+            "sum_rows_affected": 0.0,
+            "sum_rows_sent": 18020.0,
+            "sum_rows_examined": 468520.0,
+            "sum_created_tmp_disk_tables": 0.0,
+            "sum_no_index_used": 901.0
+          },
+          "present_before": true,
+          "present_after": true
+        },
+        {
+          "digest": "639f09cc4841cbce8dc66770e9e8265f220ce6feaeec6df1f067c83e232c9370",
+          "query": "SELECT COUNT ( `o1_0` . `id` ) FROM `orders` `o1_0` WHERE ( ? IS NULL OR `o1_0` . `user_id` = ? ) AND ( ? IS NULL OR `o1_0` . `order_type` = ? ) AND `o1_0` . `status` IN (...)",
+          "delta": {
+            "count_star": 901.0,
+            "sum_timer_wait_ms": 1356.4660000000001,
+            "sum_rows_affected": 0.0,
+            "sum_rows_sent": 901.0,
+            "sum_rows_examined": 450500.0,
+            "sum_created_tmp_disk_tables": 0.0,
+            "sum_no_index_used": 901.0
+          },
+          "present_before": true,
+          "present_after": true
+        },
+        {
+          "digest": "376ffb1974160477d8c6287502c0a9218fe96ca8d11ac2002cae877e273e5422",
+          "query": "SELECT DISTINCTROW `o1_0` . `id` , `o1_0` . `cancelled_at` , `o1_0` . `completed_at` , `o1_0` . `confirmed_at` , `o1_0` . `confirmed_by` , `o1_0` . `created_at` , `i1_0` . `order_id` , `i1_0` . `id` , `i1_0` . `food_id` , `i1_0` . `food_name` , `i1_0` . `quantity` , `i1_0` . `unit_price` , `o1_0` . `note` , `o1_0` . `order_type` , `o1_0` . `payment_method` , `o1_0` . `recipient_name` , `o1_0` . `shipping_address` , `o1_0` . `shipping_phone` , `o1_0` . `status` , `o1_0` . `table_number` , `o1_0` ",
+          "delta": {
+            "count_star": 901.0,
+            "sum_timer_wait_ms": 2002.0339999999999,
+            "sum_rows_affected": 0.0,
+            "sum_rows_sent": 36040.0,
+            "sum_rows_examined": 955060.0,
+            "sum_created_tmp_disk_tables": 0.0,
+            "sum_no_index_used": 901.0
+          },
+          "present_before": true,
+          "present_after": true
+        }
+      ],
+      "totals": {
+        "count_star": 2703.0,
+        "sum_timer_wait_ms": 5314.117,
+        "sum_rows_examined": 1874080.0,
+        "sum_rows_sent": 54961.0
+      },
+      "attributed_selects_per_request": 3.0
+    },
+    {
+      "group": "AFTER",
+      "run_id": "g606-after-run3-20261208T164511Z",
+      "requests": 900,
+      "digests": [
+        {
+          "digest": "33667ee5ca23b320b8b684111335c01c2c4e361cdabd177612c49efb3fc33e45",
+          "query": "SELECT `o1_0` . `id` FROM `orders` `o1_0` WHERE ( ? IS NULL OR `o1_0` . `user_id` = ? ) AND ( ? IS NULL OR `o1_0` . `order_type` = ? ) AND `o1_0` . `status` IN (...) ORDER BY `o1_0` . `created_at` DESC , `o1_0` . `id` DESC LIMIT ?",
+          "delta": {
+            "count_star": 900.0,
+            "sum_timer_wait_ms": 2111.2459999999996,
+            "sum_rows_affected": 0.0,
+            "sum_rows_sent": 18000.0,
+            "sum_rows_examined": 468000.0,
+            "sum_created_tmp_disk_tables": 0.0,
+            "sum_no_index_used": 900.0
+          },
+          "present_before": true,
+          "present_after": true
+        },
+        {
+          "digest": "639f09cc4841cbce8dc66770e9e8265f220ce6feaeec6df1f067c83e232c9370",
+          "query": "SELECT COUNT ( `o1_0` . `id` ) FROM `orders` `o1_0` WHERE ( ? IS NULL OR `o1_0` . `user_id` = ? ) AND ( ? IS NULL OR `o1_0` . `order_type` = ? ) AND `o1_0` . `status` IN (...)",
+          "delta": {
+            "count_star": 900.0,
+            "sum_timer_wait_ms": 1454.125,
+            "sum_rows_affected": 0.0,
+            "sum_rows_sent": 900.0,
+            "sum_rows_examined": 450000.0,
+            "sum_created_tmp_disk_tables": 0.0,
+            "sum_no_index_used": 900.0
+          },
+          "present_before": true,
+          "present_after": true
+        },
+        {
+          "digest": "376ffb1974160477d8c6287502c0a9218fe96ca8d11ac2002cae877e273e5422",
+          "query": "SELECT DISTINCTROW `o1_0` . `id` , `o1_0` . `cancelled_at` , `o1_0` . `completed_at` , `o1_0` . `confirmed_at` , `o1_0` . `confirmed_by` , `o1_0` . `created_at` , `i1_0` . `order_id` , `i1_0` . `id` , `i1_0` . `food_id` , `i1_0` . `food_name` , `i1_0` . `quantity` , `i1_0` . `unit_price` , `o1_0` . `note` , `o1_0` . `order_type` , `o1_0` . `payment_method` , `o1_0` . `recipient_name` , `o1_0` . `shipping_address` , `o1_0` . `shipping_phone` , `o1_0` . `status` , `o1_0` . `table_number` , `o1_0` ",
+          "delta": {
+            "count_star": 900.0,
+            "sum_timer_wait_ms": 1406.739,
+            "sum_rows_affected": 0.0,
+            "sum_rows_sent": 36000.0,
+            "sum_rows_examined": 90000.0,
+            "sum_created_tmp_disk_tables": 0.0,
+            "sum_no_index_used": 0.0
+          },
+          "present_before": true,
+          "present_after": true
+        }
+      ],
+      "totals": {
+        "count_star": 2700.0,
+        "sum_timer_wait_ms": 4972.11,
+        "sum_rows_examined": 1008000.0,
+        "sum_rows_sent": 54900.0
+      },
+      "attributed_selects_per_request": 3.0
+    }
+  ],
+  "source_identities": {
+    "2e1d54b1daedc2babb0fef9b64d557f4df8852cb": {
+      "src/main": "2f000eb414c4c45ebfb005a3cccbec3402535811",
+      "src/test": "167368709a9d6fe477ff49284044a46ac8fc46b6",
+      "pom.xml": "2e7469c27f2b6333c6fce9691a6a99ff0a755a0b",
+      "Dockerfile": "ab580397fb87b5e6e498deacafa82d4304e52b7b",
+      "compose.yaml": "ca9e1d331b66a8a3981e993d14125cd87ddcc7c6",
+      ".mvn": "1eb6ec9d5a3b6f58642a6685f8fcabce63c0762a",
+      "mvnw": "1ddd97b9ee3cecbaa82f0f1a6fd814f406209391",
+      "mvnw.cmd": "8366e217043bbc6236f863fea070c1da3ffa1f61"
+    },
+    "780193d86361833453c771c74174de83f9b55c0b": {
+      "src/main": "2f000eb414c4c45ebfb005a3cccbec3402535811",
+      "src/test": "167368709a9d6fe477ff49284044a46ac8fc46b6",
+      "pom.xml": "2e7469c27f2b6333c6fce9691a6a99ff0a755a0b",
+      "Dockerfile": "ab580397fb87b5e6e498deacafa82d4304e52b7b",
+      "compose.yaml": "ca9e1d331b66a8a3981e993d14125cd87ddcc7c6",
+      ".mvn": "1eb6ec9d5a3b6f58642a6685f8fcabce63c0762a",
+      "mvnw": "1ddd97b9ee3cecbaa82f0f1a6fd814f406209391",
+      "mvnw.cmd": "8366e217043bbc6236f863fea070c1da3ffa1f61"
+    },
+    "HEAD": {
+      "src/main": "2f000eb414c4c45ebfb005a3cccbec3402535811",
+      "src/test": "167368709a9d6fe477ff49284044a46ac8fc46b6",
+      "pom.xml": "2e7469c27f2b6333c6fce9691a6a99ff0a755a0b",
+      "Dockerfile": "ab580397fb87b5e6e498deacafa82d4304e52b7b",
+      "compose.yaml": "ca9e1d331b66a8a3981e993d14125cd87ddcc7c6",
+      ".mvn": "1eb6ec9d5a3b6f58642a6685f8fcabce63c0762a",
+      "mvnw": "1ddd97b9ee3cecbaa82f0f1a6fd814f406209391",
+      "mvnw.cmd": "8366e217043bbc6236f863fea070c1da3ffa1f61"
+    }
+  },
+  "g5_cases": {
+    "xml_suites": 21,
+    "xml_totals": {
+      "tests": 275,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "matrix_cases": 72,
+    "unlisted_cases": [
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/D-UNLISTED-EMPLOYEE-e92b5953-cf97-44c1-b21b-8649080b2d7e.json",
+        "id": "D-UNLISTED",
+        "caller": "EMPLOYEE",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "controllerInvocations": 0
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/D-UNLISTED-ADMIN-c8390d29-de61-4a61-8f40-7955b3a3043a.json",
+        "id": "D-UNLISTED",
+        "caller": "ADMIN",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "controllerInvocations": 0
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/D-UNLISTED-ANONYMOUS-5413b2a8-fad3-42e2-a01e-1f959ec04e07.json",
+        "id": "D-UNLISTED",
+        "caller": "ANONYMOUS",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "controllerInvocations": 0
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/D-UNLISTED-CUSTOMER-6451e453-a534-490d-8517-46ec97eb3db3.json",
+        "id": "D-UNLISTED",
+        "caller": "CUSTOMER",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "controllerInvocations": 0
+      }
+    ],
+    "security_cases": [
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC11-ADMIN-077eaff3-bbd0-4e03-a539-e97b8f6c3655.json",
+        "id": "UC11",
+        "caller": "ADMIN",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "controllerInvocations": 0
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC03-ANONYMOUS-d952ad4a-f1aa-484f-8fe0-e6cbd1192525.json",
+        "id": "UC03",
+        "caller": "ANONYMOUS",
+        "expectedStatus": 200,
+        "actualStatus": 200,
+        "controllerInvocations": 1
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC03-CUSTOMER-d7a95833-2e2e-48bd-9d98-683406bad32f.json",
+        "id": "UC03",
+        "caller": "CUSTOMER",
+        "expectedStatus": 200,
+        "actualStatus": 200,
+        "controllerInvocations": 1
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/D-INVALID-INVALID-7aa0aea1-d4ea-4bbe-9448-8620e873d49a.json",
+        "id": "D-INVALID",
+        "caller": "INVALID",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "controllerInvocations": 0
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC08-EMPLOYEE-b1705bf8-4ba7-4e97-9c15-1f05fb13b69f.json",
+        "id": "UC08",
+        "caller": "EMPLOYEE",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "controllerInvocations": 0
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC07-CUSTOMER-f5a5f0a6-2e8e-43e4-81f1-7758c3560745.json",
+        "id": "UC07",
+        "caller": "CUSTOMER",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "controllerInvocations": 0
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC12-EMPLOYEE-eb1fd723-f58b-4a6b-a7d0-cbc99a73abf3.json",
+        "id": "UC12",
+        "caller": "EMPLOYEE",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "controllerInvocations": 0
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC02-CUSTOMER-07b87619-ce7e-4688-b933-57f0021cc141.json",
+        "id": "UC02",
+        "caller": "CUSTOMER",
+        "expectedStatus": 200,
+        "actualStatus": 200,
+        "controllerInvocations": 1
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC07-EMPLOYEE-36bd181f-282b-4f03-92f8-46318a9d29bb.json",
+        "id": "UC07",
+        "caller": "EMPLOYEE",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "controllerInvocations": 0
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC01-CUSTOMER-cd8c8fb6-ba08-4248-86f2-da8f781c9a62.json",
+        "id": "UC01",
+        "caller": "CUSTOMER",
+        "expectedStatus": 201,
+        "actualStatus": 201,
+        "controllerInvocations": 1
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC03-ADMIN-48c6a27d-cd15-46bf-889e-d9f61351621d.json",
+        "id": "UC03",
+        "caller": "ADMIN",
+        "expectedStatus": 200,
+        "actualStatus": 200,
+        "controllerInvocations": 1
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC14-ANONYMOUS-dff7b9ff-4e6b-469c-b8be-0b1c3f9ceda3.json",
+        "id": "UC14",
+        "caller": "ANONYMOUS",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "controllerInvocations": 0
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC12-ADMIN-3441ca4b-becd-4e50-9005-52ada8064cb3.json",
+        "id": "UC12",
+        "caller": "ADMIN",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "controllerInvocations": 0
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC10-ANONYMOUS-2074381d-06f4-4255-a2bc-7d0a801d3144.json",
+        "id": "UC10",
+        "caller": "ANONYMOUS",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "controllerInvocations": 0
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC05-ANONYMOUS-3b921121-5480-4d8c-bb33-d3a1e4568424.json",
+        "id": "UC05",
+        "caller": "ANONYMOUS",
+        "expectedStatus": 200,
+        "actualStatus": 200,
+        "controllerInvocations": 1
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC05-ADMIN-7956d797-1696-4c8b-ba71-842bbc3fd7cb.json",
+        "id": "UC05",
+        "caller": "ADMIN",
+        "expectedStatus": 200,
+        "actualStatus": 200,
+        "controllerInvocations": 1
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC10-EMPLOYEE-29a3b46e-a440-4b64-bfd5-6b2a95967038.json",
+        "id": "UC10",
+        "caller": "EMPLOYEE",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "controllerInvocations": 0
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC05-CUSTOMER-a4bb1cfa-ff1f-4f70-b3d7-f74b24612a1f.json",
+        "id": "UC05",
+        "caller": "CUSTOMER",
+        "expectedStatus": 200,
+        "actualStatus": 200,
+        "controllerInvocations": 1
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC06-CUSTOMER-afa8f5b4-f172-4299-9cf2-f6edcbf72c8a.json",
+        "id": "UC06",
+        "caller": "CUSTOMER",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "controllerInvocations": 0
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC07-ANONYMOUS-b4d6e820-5818-47fa-9456-bbb9589b2f72.json",
+        "id": "UC07",
+        "caller": "ANONYMOUS",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "controllerInvocations": 0
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC07-ADMIN-bd050c2b-6ad4-4805-a050-d61430b8663c.json",
+        "id": "UC07",
+        "caller": "ADMIN",
+        "expectedStatus": 200,
+        "actualStatus": 200,
+        "controllerInvocations": 1
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC16-ANONYMOUS-1c559bcf-2576-4801-8aac-a444f411df3f.json",
+        "id": "UC16",
+        "caller": "ANONYMOUS",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "controllerInvocations": 0
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC01-ANONYMOUS-23e8a2ca-375d-4217-b834-ca61d6df2ca2.json",
+        "id": "UC01",
+        "caller": "ANONYMOUS",
+        "expectedStatus": 201,
+        "actualStatus": 201,
+        "controllerInvocations": 1
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/D-UNLISTED-EMPLOYEE-e92b5953-cf97-44c1-b21b-8649080b2d7e.json",
+        "id": "D-UNLISTED",
+        "caller": "EMPLOYEE",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "controllerInvocations": 0
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC08-ANONYMOUS-47e97128-5a5b-482d-beb4-f79c0d4d8228.json",
+        "id": "UC08",
+        "caller": "ANONYMOUS",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "controllerInvocations": 0
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC09-ADMIN-7ac6fc9b-e4a4-4c4e-b3c8-7dd4509340f7.json",
+        "id": "UC09",
+        "caller": "ADMIN",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "controllerInvocations": 0
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC02-EMPLOYEE-0f92608f-08ab-40c2-8905-73682f4c8c33.json",
+        "id": "UC02",
+        "caller": "EMPLOYEE",
+        "expectedStatus": 200,
+        "actualStatus": 200,
+        "controllerInvocations": 1
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC18-ADMIN-fe3c0c42-4b09-4847-8bc3-6454cb455b1c.json",
+        "id": "UC18",
+        "caller": "ADMIN",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "controllerInvocations": 0
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC13-EMPLOYEE-89c2ce99-0a7f-4fe2-8927-74dfd294abeb.json",
+        "id": "UC13",
+        "caller": "EMPLOYEE",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "controllerInvocations": 0
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC01-EMPLOYEE-2455d3db-1040-4cca-a809-8953befcb36e.json",
+        "id": "UC01",
+        "caller": "EMPLOYEE",
+        "expectedStatus": 201,
+        "actualStatus": 201,
+        "controllerInvocations": 1
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC10-ADMIN-2e75b567-0827-44c8-9bee-1adb4e5b5e00.json",
+        "id": "UC10",
+        "caller": "ADMIN",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "controllerInvocations": 0
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC06-ANONYMOUS-64f2c1be-864c-4fac-84e9-5ea5a3fef18a.json",
+        "id": "UC06",
+        "caller": "ANONYMOUS",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "controllerInvocations": 0
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC04-CUSTOMER-eadc2ecc-ea43-4ea8-923d-3d93b6921d56.json",
+        "id": "UC04",
+        "caller": "CUSTOMER",
+        "expectedStatus": 200,
+        "actualStatus": 200,
+        "controllerInvocations": 1
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC12-ANONYMOUS-ba3f7782-4400-4fd1-b16e-7cdf29f0952a.json",
+        "id": "UC12",
+        "caller": "ANONYMOUS",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "controllerInvocations": 0
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC18-CUSTOMER-53880ab0-98ad-4f45-b151-e73d71cdf14c.json",
+        "id": "UC18",
+        "caller": "CUSTOMER",
+        "expectedStatus": 200,
+        "actualStatus": 200,
+        "controllerInvocations": 1
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC17-CUSTOMER-ddc8a81b-4c88-4e00-82fb-cbf9bf57034e.json",
+        "id": "UC17",
+        "caller": "CUSTOMER",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "controllerInvocations": 0
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC13-ADMIN-3b88f6ec-410d-48a9-a4a1-10746936faa3.json",
+        "id": "UC13",
+        "caller": "ADMIN",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "controllerInvocations": 0
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC09-ANONYMOUS-f2749907-c63f-453d-922c-653c7530f3aa.json",
+        "id": "UC09",
+        "caller": "ANONYMOUS",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "controllerInvocations": 0
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC15-CUSTOMER-f00b4dfa-b00d-412c-bf37-60f845585802.json",
+        "id": "UC15",
+        "caller": "CUSTOMER",
+        "expectedStatus": 200,
+        "actualStatus": 200,
+        "controllerInvocations": 1
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC12-CUSTOMER-b10841b5-31f3-4706-8415-727a65c502ab.json",
+        "id": "UC12",
+        "caller": "CUSTOMER",
+        "expectedStatus": 200,
+        "actualStatus": 200,
+        "controllerInvocations": 1
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC15-EMPLOYEE-521fc61b-5294-4f0d-bc95-328613244013.json",
+        "id": "UC15",
+        "caller": "EMPLOYEE",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "controllerInvocations": 0
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC14-ADMIN-c2310880-7cda-42bc-9ac8-874911f81d8a.json",
+        "id": "UC14",
+        "caller": "ADMIN",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "controllerInvocations": 0
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC18-EMPLOYEE-0b268838-6911-485c-988a-fafb68352b2b.json",
+        "id": "UC18",
+        "caller": "EMPLOYEE",
+        "expectedStatus": 200,
+        "actualStatus": 200,
+        "controllerInvocations": 1
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC16-ADMIN-7fa5ff76-0bbd-4098-acc3-ca4c29ad39c1.json",
+        "id": "UC16",
+        "caller": "ADMIN",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "controllerInvocations": 0
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC02-ANONYMOUS-50e9fed9-75ba-4794-85ea-a8b539eb70ed.json",
+        "id": "UC02",
+        "caller": "ANONYMOUS",
+        "expectedStatus": 200,
+        "actualStatus": 200,
+        "controllerInvocations": 1
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/D-INVALID-INVALID-d354e27a-ca13-43b0-aaff-84abd4d0cf9a.json",
+        "id": "D-INVALID",
+        "caller": "INVALID",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "controllerInvocations": 0
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC14-EMPLOYEE-9c498f94-c5a4-4d59-8e42-f99c00458dc4.json",
+        "id": "UC14",
+        "caller": "EMPLOYEE",
+        "expectedStatus": 200,
+        "actualStatus": 200,
+        "controllerInvocations": 1
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC10-CUSTOMER-f2760f61-cbbf-4e89-9fbf-9d5bac06ee11.json",
+        "id": "UC10",
+        "caller": "CUSTOMER",
+        "expectedStatus": 200,
+        "actualStatus": 200,
+        "controllerInvocations": 1
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC04-EMPLOYEE-50aa134a-6c2b-42d1-9509-ef1641a7e283.json",
+        "id": "UC04",
+        "caller": "EMPLOYEE",
+        "expectedStatus": 200,
+        "actualStatus": 200,
+        "controllerInvocations": 1
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/D-UNLISTED-ADMIN-c8390d29-de61-4a61-8f40-7955b3a3043a.json",
+        "id": "D-UNLISTED",
+        "caller": "ADMIN",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "controllerInvocations": 0
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC03-EMPLOYEE-0e7bedd1-e407-4ac3-83cb-e15d8ba53716.json",
+        "id": "UC03",
+        "caller": "EMPLOYEE",
+        "expectedStatus": 200,
+        "actualStatus": 200,
+        "controllerInvocations": 1
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC04-ADMIN-d38883e1-d20d-4916-879d-d815f0384df1.json",
+        "id": "UC04",
+        "caller": "ADMIN",
+        "expectedStatus": 200,
+        "actualStatus": 200,
+        "controllerInvocations": 1
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC14-CUSTOMER-6623340d-4c06-428c-a1a1-c8b306601e25.json",
+        "id": "UC14",
+        "caller": "CUSTOMER",
+        "expectedStatus": 200,
+        "actualStatus": 200,
+        "controllerInvocations": 1
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC02-ADMIN-d8d7b3ab-5b38-4dee-9a88-b258934926ef.json",
+        "id": "UC02",
+        "caller": "ADMIN",
+        "expectedStatus": 200,
+        "actualStatus": 200,
+        "controllerInvocations": 1
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC15-ADMIN-42bcc63a-1901-4ca0-85fd-72599788d0db.json",
+        "id": "UC15",
+        "caller": "ADMIN",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "controllerInvocations": 0
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC08-CUSTOMER-2388b116-5d70-4e4f-9049-cf561785373d.json",
+        "id": "UC08",
+        "caller": "CUSTOMER",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "controllerInvocations": 0
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC15-ANONYMOUS-b7159cc8-8a34-4f55-bd3b-17159efee43a.json",
+        "id": "UC15",
+        "caller": "ANONYMOUS",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "controllerInvocations": 0
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC17-ADMIN-decf3870-969e-403b-8c93-31dee7674955.json",
+        "id": "UC17",
+        "caller": "ADMIN",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "controllerInvocations": 0
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/D-INFRA-ANONYMOUS-03b7b171-91b8-488b-9b39-84334cc0b0c4.json",
+        "id": "D-INFRA",
+        "caller": "ANONYMOUS",
+        "expectedStatus": 200,
+        "actualStatus": 200,
+        "controllerInvocations": 1
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/D-INVALID-INVALID-7ec296f2-0a42-4b4c-a68c-884d5b18769d.json",
+        "id": "D-INVALID",
+        "caller": "INVALID",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "controllerInvocations": 0
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC16-EMPLOYEE-eabe19fe-0ab9-4974-81a5-4a50e7502a50.json",
+        "id": "UC16",
+        "caller": "EMPLOYEE",
+        "expectedStatus": 200,
+        "actualStatus": 200,
+        "controllerInvocations": 1
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC11-ANONYMOUS-1283ce7a-4bed-4c59-a137-d4b60a8c7e09.json",
+        "id": "UC11",
+        "caller": "ANONYMOUS",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "controllerInvocations": 0
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC11-CUSTOMER-123a0f9e-f2f2-4f52-8056-de8ee6c75ba0.json",
+        "id": "UC11",
+        "caller": "CUSTOMER",
+        "expectedStatus": 200,
+        "actualStatus": 200,
+        "controllerInvocations": 1
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC09-EMPLOYEE-a60bee97-00a8-4140-99b4-1300f9918b8b.json",
+        "id": "UC09",
+        "caller": "EMPLOYEE",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "controllerInvocations": 0
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/D-UNLISTED-ANONYMOUS-5413b2a8-fad3-42e2-a01e-1f959ec04e07.json",
+        "id": "D-UNLISTED",
+        "caller": "ANONYMOUS",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "controllerInvocations": 0
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC06-ADMIN-a60804ab-d356-45ed-86af-424e4bee079f.json",
+        "id": "UC06",
+        "caller": "ADMIN",
+        "expectedStatus": 201,
+        "actualStatus": 201,
+        "controllerInvocations": 1
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC06-EMPLOYEE-ca9ba05c-41d4-468c-8ac3-a10d6bd0aa33.json",
+        "id": "UC06",
+        "caller": "EMPLOYEE",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "controllerInvocations": 0
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC18-ANONYMOUS-52cfb736-9c53-4e1f-b87d-b4e5a6919c8b.json",
+        "id": "UC18",
+        "caller": "ANONYMOUS",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "controllerInvocations": 0
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC08-ADMIN-54010b8e-91b6-4859-a2d2-3ce519bbc0ba.json",
+        "id": "UC08",
+        "caller": "ADMIN",
+        "expectedStatus": 204,
+        "actualStatus": 204,
+        "controllerInvocations": 1
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC13-CUSTOMER-c81846de-234b-46df-a591-b6528a84ef70.json",
+        "id": "UC13",
+        "caller": "CUSTOMER",
+        "expectedStatus": 201,
+        "actualStatus": 201,
+        "controllerInvocations": 1
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC11-EMPLOYEE-b6fa2bc0-7d79-4d8f-a7c5-e2a0e620fb44.json",
+        "id": "UC11",
+        "caller": "EMPLOYEE",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "controllerInvocations": 0
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC09-CUSTOMER-936d9502-80cc-460f-8b54-487580bffd48.json",
+        "id": "UC09",
+        "caller": "CUSTOMER",
+        "expectedStatus": 200,
+        "actualStatus": 200,
+        "controllerInvocations": 1
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC16-CUSTOMER-0e71f7af-d94f-4357-b58c-7e9a71d79991.json",
+        "id": "UC16",
+        "caller": "CUSTOMER",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "controllerInvocations": 0
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC17-ANONYMOUS-f6d1d27d-eb66-43bd-8f12-9a9e2d5aa85c.json",
+        "id": "UC17",
+        "caller": "ANONYMOUS",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "controllerInvocations": 0
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC13-ANONYMOUS-a9c88454-447a-4383-bcf6-fa578145c6b6.json",
+        "id": "UC13",
+        "caller": "ANONYMOUS",
+        "expectedStatus": 401,
+        "actualStatus": 401,
+        "controllerInvocations": 0
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/D-INFRA-ANONYMOUS-df97e078-43a1-4a8a-a459-978ce8e0e9ec.json",
+        "id": "D-INFRA",
+        "caller": "ANONYMOUS",
+        "expectedStatus": 200,
+        "actualStatus": 200,
+        "controllerInvocations": 1
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/D-UNLISTED-CUSTOMER-6451e453-a534-490d-8517-46ec97eb3db3.json",
+        "id": "D-UNLISTED",
+        "caller": "CUSTOMER",
+        "expectedStatus": 403,
+        "actualStatus": 403,
+        "controllerInvocations": 0
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC05-EMPLOYEE-9f3004f5-e6d8-434f-8ffe-dbe046136568.json",
+        "id": "UC05",
+        "caller": "EMPLOYEE",
+        "expectedStatus": 200,
+        "actualStatus": 200,
+        "controllerInvocations": 1
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC01-ADMIN-64ded6b2-cfa2-4fd5-8b4a-6068b8bc0b76.json",
+        "id": "UC01",
+        "caller": "ADMIN",
+        "expectedStatus": 201,
+        "actualStatus": 201,
+        "controllerInvocations": 1
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC04-ANONYMOUS-e38149f1-91cd-4ce0-b39a-21a4eeabf2e4.json",
+        "id": "UC04",
+        "caller": "ANONYMOUS",
+        "expectedStatus": 200,
+        "actualStatus": 200,
+        "controllerInvocations": 1
+      },
+      {
+        "path": "docs/huyhoang/Evidence/g5-20261206T082051Z-6df3d9/raw/2026-12-06T08-24-42.372970216Z-b57f0f84-37f8-4d92-9cf2-1a5cbbe3cc65/UC17-EMPLOYEE-3d1f0d69-b4d8-4c9a-a29f-371aa1d3e90b.json",
+        "id": "UC17",
+        "caller": "EMPLOYEE",
+        "expectedStatus": 200,
+        "actualStatus": 200,
+        "controllerInvocations": 1
+      }
+    ]
+  }
+}

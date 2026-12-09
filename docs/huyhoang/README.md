@@ -1,3 +1,27 @@
+<!-- G6-CURRENT-20261209 -->
+## G6 current checkpoint — 09/12/2026
+
+This section supersedes older current-state prose below for G6 only. G5-01…07/M4 are DONE in the official tracker. G6 evidence is available; the remaining blocker is owner workflow reconciliation, not missing benchmark archives. No global ownership audit or task-count rewrite is performed.
+
+| Scope | Current status | Required next action |
+|---|---|---|
+| Hoàng prerequisite review: G6-01/02/03/04/05/06/07/09/10 | HUMAN_APPROVED_PENDING_OWNER_WORKFLOW_RECONCILIATION; RECOMMEND_APPROVAL | Nine actual Hoàng APPROVE decisions recorded; owner workflow reconciliation remains |
+| Hoàng primary G6-08 | PUBLISHED_PENDING_WORKFLOW_RECONCILIATION | Open G6-03 gate; Huy reviews incident disposition |
+| Hoàng primary G6-12 | PUBLISHED_PENDING_WORKFLOW_RECONCILIATION | Open G6-10 gate; Huy reviews 20-criterion evaluation |
+| Official task status / publication | Unchanged by this package | Huy coordinates accepted statuses and stacked integration; no fabricated approval/DONE |
+
+[Prerequisite review](Reviews/G6_PREREQUISITE_TECHNICAL_REVIEW.md) · [Incident candidate](G6/01_BENCHMARK_INCIDENT_PROCEDURE.md) · [Correctness candidate](G6/02_CORRECTNESS_EVALUATION.md) · [20-criterion matrix](G6/03_ADR_ACCEPTANCE_MATRIX.md) · [Reviewer evidence](Evidence/g6-review-20261209/offline-review.json).
+
+Three Intel official AFTER runs and one AMD incompatible attempt are preserved at immutable PR21 head `7f8571106825d72d71e02e975380afe538b12362`. Main remains `3db2a57`; PR20 merged into a stacked branch, PR21 is draft. Frozen application remains `780193d` / JAR `75cb655…`; these identities are not publication heads. No code, test, harness, workload, frozen artifact or official tracker changed. No new runtime campaign. G7 is not finalized.
+
+
+## Actual approval checkpoint — 2026-12-09
+
+Nguyễn Văn Huy Hoàng explicitly approved all nine prerequisite scopes at S19/S20/S21; [decision record](Evidence/g6-review-20261209/human-approvals.json) contains full SHAs, exact task titles/criteria, retained findings and the actual recording date. No reapproval is requested for these unchanged scopes, and no GitHub APPROVED event is invented. This package publishes the approvals; actual remote verification is recorded in the PR receipt. The owner tracker/integration is not changed here. Status: **PUBLISHED_PENDING_WORKFLOW_RECONCILIATION**; Huy primary acceptance remains pending. PR22 now provides the existing PR20-to-main route; PR21 remains draft.
+
+<details>
+<summary>Historical snapshots preserved verbatim</summary>
+
 > **Independent completion 2026-12-06T16:47:30.897085+00:00:** [G5-02 technical review](Reviews/G5-02_BLACK_BOX_TECHNICAL_REVIEW.md) and [G5-04 technical review](Reviews/G5-04_QUERY_PAGINATION_TECHNICAL_REVIEW.md) complete, both RECOMMEND_APPROVAL / TECHNICAL_REVIEW_COMPLETE_PENDING_HUMAN_DECISION. G7-01/08 permitted pre-drafts complete; final G6/frozen source/rehearsal pending. Existing G5-01/03/06 remain technically complete/local-only, evidence unchanged. Current69 classes A36/C5/D2/F26; official36 unchanged, technical deliverables41, immediate independent next actions0. [Current matrix](FINAL_TASK_COMPLETION_MATRIX.md), [publication/handoff](G5/07_REVIEWER_HANDOFF.md). No tracker/ADR/source change, new application test, human approval or Git publication. Earlier remaining-independent-work statements below are historical.
 
 > **Current G5 execution 2026-12-06T08:29:30.110918+00:00:** [Actual package g5-20261206T082051Z-6df3d9](Evidence/g5-20261206T082051Z-6df3d9/EXECUTION_RESULT.md), tested `2e1d54b1daedc2babb0fef9b64d557f4df8852cb`. G5-01 **275/275 PASS**, G5-03 **45/45 eligible C1 PASS** with C2/C4/NOWAIT/required DB checks, G5-06 **NO_FIX_NEEDED (tested scope)**; all **REVIEW_READY**, Huy decision pending. Environment blocker resolved through copied JDK21 + authorized elevated Docker, without system security changes. Earlier G5 NOT_RUN/NO_GO/candidate-only statements below are historical. Remaining: Huy-owned G5-02/04/05 evidence, human review and G5-07; no tracker update/freeze/AFTER or source change. [RTM26](Evidence/g5-20261206T082051Z-6df3d9/analysis/rtm-results.json).
@@ -168,5 +192,7 @@ Giữ46 tài liệu ban đầu, chỉ thêm5 tài liệu tổng hợp cho harden
 4. G5 full/concurrency/API/query/security/Docker/fix/freeze → Huy official AFTER → Hoàng bốn-ADR evaluation → G7 finalization/rehearsal/acceptance/package/submission.
 
 Nếu hint0 không đúng MySQL hoặc cần đổi policy/ownership, ghi failure và mở architecture/coordination review; không tự đổi approved architecture. Nếu minimum AFTER thiếu, final report ghi NOT_MET/INCONCLUSIVE và vẫn hoàn thành nghĩa vụ báo cáo/nộp đúng hạn. [Validation report](VALIDATION_REPORT.md) phân biệt documentation coverage với task completion.
+
+</details>
 
 </details>

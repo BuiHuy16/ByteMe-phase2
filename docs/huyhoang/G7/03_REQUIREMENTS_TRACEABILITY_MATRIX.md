@@ -1,3 +1,24 @@
+<!-- G6-CURRENT-20261209 -->
+## G6 input traceability update — 09/12/2026
+
+This updates G6 input references only and does not finalize any G7 deliverable. Official task statuses are unchanged. Source applicability: tested `2e1d54b` / frozen `780193d`, same executable/test/build identities; external JAR not remeasured in this review.
+
+| Requirement/task | Actual prepared output | Evidence | Acceptance status |
+|---|---|---|---|
+| G6-08 incident diagnosis / frozen-lock preservation | [Incident register and disposition candidate](../G6/01_BENCHMARK_INCIDENT_PROCEDURE.md) | [Reviewer JSON](../Evidence/g6-review-20261209/offline-review.json), exact four archives and smoke | PUBLISHED_PENDING_WORKFLOW_RECONCILIATION; G6-03 human approval recorded, owner workflow pending |
+| G6-12 correctness / four ADRs | [Evaluation](../G6/02_CORRECTNESS_EVALUATION.md), [20 exact criteria](../G6/03_ADR_ACCEPTANCE_MATRIX.md) | G5 sealed evidence + locked BEFORE + Intel AFTER + owner aggregate; B5 concrete DB table | PUBLISHED_PENDING_WORKFLOW_RECONCILIATION; G6-10 human approval recorded, owner workflow pending |
+| Prerequisite reviewer responsibilities | [Technical review](../Reviews/G6_PREREQUISITE_TECHNICAL_REVIEW.md) | PR19 head627f677, PR20 aedee49, PR21 7f85711 | Actual Hoàng APPROVE dated 2026-12-09; owner reconciliation pending |
+
+No targeted C1 rounds are pooled with official benchmark data; no HTTP denial substitutes for controller counters; no G6-11 prerequisite is introduced. G7 final architecture/quality conclusions remain gated by their own official tasks.
+
+
+## Actual approval checkpoint — 2026-12-09
+
+Nguyễn Văn Huy Hoàng explicitly approved all nine prerequisite scopes at S19/S20/S21; [decision record](../Evidence/g6-review-20261209/human-approvals.json) contains full SHAs, exact task titles/criteria, retained findings and the actual recording date. No reapproval is requested for these unchanged scopes, and no GitHub APPROVED event is invented. This package publishes the approvals; actual remote verification is recorded in the PR receipt. The owner tracker/integration is not changed here. Status: **PUBLISHED_PENDING_WORKFLOW_RECONCILIATION**; Huy primary acceptance remains pending. PR22 now provides the existing PR20-to-main route; PR21 remains draft.
+
+<details>
+<summary>Historical snapshots preserved verbatim</summary>
+
 > **Independent completion 2026-12-06T16:47:30.897085+00:00:** [G5-02 technical review](../Reviews/G5-02_BLACK_BOX_TECHNICAL_REVIEW.md) and [G5-04 technical review](../Reviews/G5-04_QUERY_PAGINATION_TECHNICAL_REVIEW.md) complete, both RECOMMEND_APPROVAL / TECHNICAL_REVIEW_COMPLETE_PENDING_HUMAN_DECISION. G7-01/08 permitted pre-drafts complete; final G6/frozen source/rehearsal pending. Existing G5-01/03/06 remain technically complete/local-only, evidence unchanged. Current69 classes A36/C5/D2/F26; official36 unchanged, technical deliverables41, immediate independent next actions0. [Current matrix](../FINAL_TASK_COMPLETION_MATRIX.md), [publication/handoff](../G5/07_REVIEWER_HANDOFF.md). No tracker/ADR/source change, new application test, human approval or Git publication. Earlier remaining-independent-work statements below are historical.
 
 > **Current G5 execution 2026-12-06T08:29:30.110918+00:00:** [Actual package g5-20261206T082051Z-6df3d9](../Evidence/g5-20261206T082051Z-6df3d9/EXECUTION_RESULT.md), tested `2e1d54b1daedc2babb0fef9b64d557f4df8852cb`. G5-01 **275/275 PASS**, G5-03 **45/45 eligible C1 PASS** with C2/C4/NOWAIT/required DB checks, G5-06 **NO_FIX_NEEDED (tested scope)**; all **REVIEW_READY**, Huy decision pending. Environment blocker resolved through copied JDK21 + authorized elevated Docker, without system security changes. Earlier G5 NOT_RUN/NO_GO/candidate-only statements below are historical. Remaining: Huy-owned G5-02/04/05 evidence, human review and G5-07; no tracker update/freeze/AFTER or source change. [RTM26](../Evidence/g5-20261206T082051Z-6df3d9/analysis/rtm-results.json).
@@ -252,5 +273,7 @@ Test-IDssau làspecificationIDs(PLANNED),khôngexistingJUnitmethodclaim;matching
 |QAS-C1/C2/C3 |reviewC-01…06 |ExistingbranchArchUnit+repository/service/Authtests |0reverse/cycle,Authcontract/cause/no-storepreserved |PF21C01twoRED;PF17C39 pass,integratedPENDING |
 
 Mọi A/D case spec cómappingởbảng;mọi QAS-A/B/C/D cótest/evidence/acceptancepointer. ParameterizedDIDs mở rộng theo18UC×4caller,mỗirowruntimephảiunique;không tính additionalinfrastructurecases thay18businessoperations. OfficialW1/W2latency/C2-C4three-runthresholds vẫn ledgerG6vàfrozenAFTERevidence PENDING. Không quyđổi preflight90 hoặccomponent124.8 ms thành officialperformanceclaim.
+
+</details>
 
 </details>
