@@ -1,0 +1,439 @@
+{
+  "task": "G6-11",
+  "status": "PREPARED_TECHNICAL_REVIEW_GATE_PENDING",
+  "recommendation": "RECOMMEND_APPROVAL_WHEN_PREREQUISITE_WORKFLOW_OPENS",
+  "reviewed_sha": "eaaa8145de6c0ffc6a22462b0d62679c5542e9aa",
+  "equivalent_original_s21": "7f8571106825d72d71e02e975380afe538b12362",
+  "report_sha256": "434745fca9236f09e7fffd29502f27ab61c60a7b9384a0c6bd02ce51692a7f02",
+  "reviewed_at_utc": "2026-12-09T10:57:12.536858+00:00",
+  "basis": "Existing sealed reviewer JSON reused; no benchmark/raw-data campaign or G6-10 regeneration",
+  "checks": [
+    {
+      "workload": "w1",
+      "operation": "food_list",
+      "metric": "latency_p95_ms",
+      "before": {
+        "median": 50.7263989,
+        "min": 45.26867,
+        "max": 52.317253,
+        "population_cv": 0.061056242416869314
+      },
+      "after": {
+        "median": 49.5768906,
+        "min": 44.7977429,
+        "max": 50.217569,
+        "population_cv": 0.050170930657537825
+      },
+      "delta": -1.1495083000000008,
+      "percentage_change": -2.2660948242474213,
+      "report_row": "| `food_list` p95 (ms) | 50,726 | 49,577 | −1,150 ms | −2,27% | 6,1% → 5,0% |",
+      "result": "PASS"
+    },
+    {
+      "workload": "w1",
+      "operation": "food_list",
+      "metric": "latency_p99_ms",
+      "before": {
+        "median": 57.8196664,
+        "min": 51.439379,
+        "max": 59.637696,
+        "population_cv": 0.06244264691475124
+      },
+      "after": {
+        "median": 56.084168,
+        "min": 49.97996815,
+        "max": 56.77826177,
+        "population_cv": 0.056268878026492775
+      },
+      "delta": -1.7354984000000044,
+      "percentage_change": -3.0015711055711045,
+      "report_row": "| `food_list` p99 (ms) | 57,820 | 56,084 | −1,736 ms | −3,00% | 6,2% → 5,6% |",
+      "result": "PASS"
+    },
+    {
+      "workload": "w1",
+      "operation": "food_search",
+      "metric": "latency_p95_ms",
+      "before": {
+        "median": 31.120773,
+        "min": 29.631036,
+        "max": 32.097615,
+        "population_cv": 0.03276942236996452
+      },
+      "after": {
+        "median": 30.703807,
+        "min": 27.862583,
+        "max": 31.291154,
+        "population_cv": 0.04998350546370851
+      },
+      "delta": -0.4169659999999986,
+      "percentage_change": -1.3398317580350547,
+      "report_row": "| `food_search` p95 (ms) | 31,121 | 30,704 | −0,417 ms | −1,34% | 3,3% → 5,0% |",
+      "result": "PASS"
+    },
+    {
+      "workload": "w1",
+      "operation": "food_search",
+      "metric": "latency_p99_ms",
+      "before": {
+        "median": 38.730569,
+        "min": 33.90039,
+        "max": 40.422817,
+        "population_cv": 0.07333449000801617
+      },
+      "after": {
+        "median": 35.684682,
+        "min": 33.42654,
+        "max": 38.000028,
+        "population_cv": 0.05229611287159748
+      },
+      "delta": -3.0458870000000005,
+      "percentage_change": -7.864297062095835,
+      "report_row": "| `food_search` p99 (ms) | 38,731 | 35,685 | −3,046 ms | −7,86% | 7,3% → 5,2% |",
+      "result": "PASS"
+    },
+    {
+      "workload": "w1",
+      "operation": "order_list",
+      "metric": "latency_p50_ms",
+      "before": {
+        "median": 17.974716,
+        "min": 16.734302,
+        "max": 19.041165,
+        "population_cv": 0.052613686405226026
+      },
+      "after": {
+        "median": 13.908014999999999,
+        "min": 13.569867,
+        "max": 13.911782,
+        "population_cv": 0.011618825663992628
+      },
+      "delta": -4.066701000000002,
+      "percentage_change": -22.62456330325331,
+      "report_row": "| **`order_list` p50 (ms)** | **17,975** | **13,908** | **−4,067 ms** | **−22,62%** | 5,3% → 1,2% |",
+      "result": "PASS"
+    },
+    {
+      "workload": "w1",
+      "operation": "order_list",
+      "metric": "latency_p95_ms",
+      "before": {
+        "median": 27.032217,
+        "min": 25.02763995,
+        "max": 28.397822,
+        "population_cv": 0.05160810622831724
+      },
+      "after": {
+        "median": 20.48234,
+        "min": 20.004297,
+        "max": 21.019140049999997,
+        "population_cv": 0.020219532143599256
+      },
+      "delta": -6.549876999999999,
+      "percentage_change": -24.229892058057978,
+      "report_row": "| **`order_list` p95 (ms)** | **27,032** | **20,482** | **−6,550 ms** | **−24,23%** | 5,2% → 2,0% |",
+      "result": "PASS"
+    },
+    {
+      "workload": "w1",
+      "operation": "order_list",
+      "metric": "latency_p99_ms",
+      "before": {
+        "median": 33.971056,
+        "min": 32.125794,
+        "max": 35.18193608,
+        "population_cv": 0.037221793758926494
+      },
+      "after": {
+        "median": 25.948725,
+        "min": 25.608032,
+        "max": 31.32542673999998,
+        "population_cv": 0.094782736066169
+      },
+      "delta": -8.022330999999998,
+      "percentage_change": -23.615194652765574,
+      "report_row": "| **`order_list` p99 (ms)** | **33,971** | **25,949** | **−8,022 ms** | **−23,62%** | 3,7% → 9,5% |",
+      "result": "PASS"
+    },
+    {
+      "workload": "w1",
+      "operation": "order_list",
+      "metric": "request_rate_rps",
+      "before": {
+        "median": 5.004303601538897,
+        "min": 4.999107423033844,
+        "max": 5.005066120817076,
+        "population_cv": 0.00052921971549733
+      },
+      "after": {
+        "median": 5.004372912696122,
+        "min": 4.999430442608738,
+        "max": 5.005044888406486,
+        "population_cv": 0.0005003779981353579
+      },
+      "delta": 6.931115722519365e-05,
+      "percentage_change": 0.0013850310201779016,
+      "report_row": "| `order_list` request rate (RPS) | 5,0043 | 5,0044 | +0,0001 RPS | ≈0,00% | ≈0,1% → ≈0,1% |",
+      "result": "PASS"
+    },
+    {
+      "workload": "w2",
+      "operation": "cart_add",
+      "metric": "latency_p95_ms",
+      "before": {
+        "median": 43.674226699999984,
+        "min": 37.45517359999997,
+        "max": 48.12896615,
+        "population_cv": 0.10159548609338295
+      },
+      "after": {
+        "median": 46.12379225,
+        "min": 44.142884,
+        "max": 65.91893179999998,
+        "population_cv": 0.18884721208193714
+      },
+      "delta": 2.449565550000017,
+      "percentage_change": 5.60872105836282,
+      "report_row": "| `cart_add` p95 (ms) | 43,674 | 46,124 | +2,450 ms | +5,61% | 10,2% → 18,9% |",
+      "result": "PASS"
+    },
+    {
+      "workload": "w2",
+      "operation": "cart_add",
+      "metric": "latency_p99_ms",
+      "before": {
+        "median": 61.350652499999995,
+        "min": 53.68236148,
+        "max": 64.51305581,
+        "population_cv": 0.07598116410422769
+      },
+      "after": {
+        "median": 63.94141255000007,
+        "min": 63.42959740000002,
+        "max": 91.06686288000006,
+        "population_cv": 0.1772959994845751
+      },
+      "delta": 2.590760050000071,
+      "percentage_change": 4.222872853715893,
+      "report_row": "| `cart_add` p99 (ms) | 61,351 | 63,941 | +2,591 ms | +4,22% | 7,6% → 17,7% |",
+      "result": "PASS"
+    },
+    {
+      "workload": "w2",
+      "operation": "cart_update",
+      "metric": "latency_p95_ms",
+      "before": {
+        "median": 39.3038985,
+        "min": 34.369234999999996,
+        "max": 42.81615939999999,
+        "population_cv": 0.08922798337310363
+      },
+      "after": {
+        "median": 41.380539899999995,
+        "min": 40.175994249999995,
+        "max": 59.18158579999999,
+        "population_cv": 0.1852234561431507
+      },
+      "delta": 2.0766413999999926,
+      "percentage_change": 5.283550688998427,
+      "report_row": "| `cart_update` p95 (ms) | 39,304 | 41,381 | +2,077 ms | +5,28% | 8,9% → 18,5% |",
+      "result": "PASS"
+    },
+    {
+      "workload": "w2",
+      "operation": "cart_update",
+      "metric": "latency_p99_ms",
+      "before": {
+        "median": 54.803024300000025,
+        "min": 49.906528540000075,
+        "max": 58.05476572000001,
+        "population_cv": 0.06172761019744099
+      },
+      "after": {
+        "median": 57.41536655,
+        "min": 57.194617810000004,
+        "max": 80.97685917999979,
+        "population_cv": 0.17116778639977684
+      },
+      "delta": 2.612342249999976,
+      "percentage_change": 4.766784832347245,
+      "report_row": "| `cart_update` p99 (ms) | 54,803 | 57,415 | +2,612 ms | +4,77% | 6,2% → 17,1% |",
+      "result": "PASS"
+    },
+    {
+      "workload": "w2",
+      "operation": "checkout",
+      "metric": "latency_p50_ms",
+      "before": {
+        "median": 25.485393,
+        "min": 21.061458,
+        "max": 28.235249,
+        "population_cv": 0.11855041532425543
+      },
+      "after": {
+        "median": 27.729639,
+        "min": 24.367397500000003,
+        "max": 35.630047000000005,
+        "population_cv": 0.16143494528683114
+      },
+      "delta": 2.2442460000000004,
+      "percentage_change": 8.806008995034922,
+      "report_row": "| **`checkout` p50 (ms)** | **25,485** | **27,730** | **+2,244 ms** | **+8,81%** | 11,9% → 16,1% |",
+      "result": "PASS"
+    },
+    {
+      "workload": "w2",
+      "operation": "checkout",
+      "metric": "latency_p95_ms",
+      "before": {
+        "median": 47.809504000000004,
+        "min": 41.99557499999997,
+        "max": 51.515739299999986,
+        "population_cv": 0.08317696304776312
+      },
+      "after": {
+        "median": 50.716279749999984,
+        "min": 50.29683,
+        "max": 68.68498029999999,
+        "population_cv": 0.15152385042196048
+      },
+      "delta": 2.90677574999998,
+      "percentage_change": 6.079911956417661,
+      "report_row": "| **`checkout` p95 (ms)** | **47,810** | **50,716** | **+2,907 ms** | **+6,08%** | 8,3% → 15,2% |",
+      "result": "PASS"
+    },
+    {
+      "workload": "w2",
+      "operation": "checkout",
+      "metric": "latency_p99_ms",
+      "before": {
+        "median": 69.85787740000013,
+        "min": 60.579221060000094,
+        "max": 73.40735136,
+        "population_cv": 0.07959538759487969
+      },
+      "after": {
+        "median": 75.60763310000002,
+        "min": 71.73962786000001,
+        "max": 99.40413023999984,
+        "population_cv": 0.14871444453534804
+      },
+      "delta": 5.749755699999881,
+      "percentage_change": 8.230647586208896,
+      "report_row": "| **`checkout` p99 (ms)** | **69,858** | **75,608** | **+5,750 ms** | **+8,23%** | 8,0% → 14,9% |",
+      "result": "PASS"
+    },
+    {
+      "workload": "w2",
+      "operation": "cancel",
+      "metric": "latency_p95_ms",
+      "before": {
+        "median": 40.3137485,
+        "min": 35.0328641,
+        "max": 43.39954049999995,
+        "population_cv": 0.08727806037773045
+      },
+      "after": {
+        "median": 43.55136049999999,
+        "min": 42.09632,
+        "max": 60.202696849999995,
+        "population_cv": 0.16895353177003528
+      },
+      "delta": 3.2376119999999844,
+      "percentage_change": 8.031036855825956,
+      "report_row": "| `cancel` p95 (ms) | 40,314 | 43,551 | +3,238 ms | +8,03% | 8,7% → 16,9% |",
+      "result": "PASS"
+    },
+    {
+      "workload": "w2",
+      "operation": "cancel",
+      "metric": "latency_p99_ms",
+      "before": {
+        "median": 54.86663930000006,
+        "min": 48.68034512000022,
+        "max": 58.233927900000026,
+        "population_cv": 0.07336638182894502
+      },
+      "after": {
+        "median": 59.79346545000005,
+        "min": 58.132243830000014,
+        "max": 80.77144642999991,
+        "population_cv": 0.1555585496275831
+      },
+      "delta": 4.9268261499999895,
+      "percentage_change": 8.979639017183223,
+      "report_row": "| `cancel` p99 (ms) | 54,867 | 59,793 | +4,927 ms | +8,98% | 7,3% → 15,6% |",
+      "result": "PASS"
+    },
+    {
+      "workload": "w2",
+      "operation": "checkout",
+      "metric": "request_rate_rps",
+      "before": {
+        "median": 95.67748634383807,
+        "min": 86.65830870857059,
+        "max": 114.84152172491831,
+        "population_cv": 0.11863212694431169
+      },
+      "after": {
+        "median": 88.56924226821731,
+        "min": 66.75304984655273,
+        "max": 98.6104501292437,
+        "population_cv": 0.15711124681204866
+      },
+      "delta": -7.10824407562076,
+      "percentage_change": -7.429380042527166,
+      "report_row": "| `checkout` request rate (RPS) | 95,677 | 88,569 | −7,108 RPS | −7,43% | 11,9% → 15,7% |",
+      "result": "PASS"
+    },
+    {
+      "workload": "w2",
+      "operation": "cart_add",
+      "metric": "errors",
+      "before": {
+        "median": 10,
+        "min": 4,
+        "max": 15,
+        "population_cv": 0.4651978470080015
+      },
+      "after": {
+        "median": 8,
+        "min": 5,
+        "max": 11,
+        "population_cv": 0.30618621784789724
+      },
+      "delta": -2,
+      "percentage_change": -20.0,
+      "report_row": "| `cart_add` lỗi 409/run (median) | 10 | 8 | −2 | −20,00% | 46,5% → 30,6% |",
+      "result": "PASS"
+    }
+  ],
+  "rounding_notes": [
+    {
+      "row": "`food_list` p99 (ms)",
+      "reported_cell": "−1,736 ms",
+      "unrounded_recalculation": -1.7354984000000044,
+      "difference": 0.00050159999999555,
+      "classification": "P3_DISPLAY_ROUNDING_NOTE; no guard or acceptance outcome changed"
+    }
+  ],
+  "comparability_pairs_reused": 9,
+  "all_aggregate_sections_match_reused": {
+    "w1_w2_operations": true,
+    "w3_scenarios": true,
+    "resources": true,
+    "jvm_gc": true,
+    "mysql": true,
+    "mysql_query_digests": true
+  },
+  "mandatory_dependency": "G6-10 owner workflow remains unreconciled; formal assigned review/acceptance cannot be closed",
+  "human_decision": "NOT_OBTAINED",
+  "retained_findings": [
+    "No material numerical discrepancy; small displayed-delta rounding notes explicitly retained",
+    "Group-median guards, Run3 excursion and8/5/11conflicts preserved",
+    "C1 targeted versus client-barrier protocol remains separate",
+    "C4 raw and supplementary outcomes retained",
+    "Missing process I/O remainsnull; only3runs/treatment",
+    "G6-12candidate results are not Huy acceptance"
+  ]
+}

@@ -1,3 +1,23 @@
+# Authorized G7 publication package — 2026-12-09T11:10:47.913685+00:00
+
+This session explicitly authorizes publication of the existing **21-path** G7 package. The publication branch is `docs/hoang-g7-architecture-demo`, stacked on PR23 branch `docs/hoang-g6-evaluation` at `14e5d0f4ff26f0e657c86269613faea078e08faa`; PR23 is still OPEN and unaccepted. No Huy-owned changes or duplicate benchmark archives are included. Actual commit, PR, reviewer request, remote integrity and CI status are recorded in the PR description/transport receipt after verification, without a self-referential receipt commit.
+
+**G7-01/G7-02/G7-08 remain REVIEW_READY, pending Huy acceptance.** Publication does not make them official DONE. G6-08/G6-12 remain PUBLISHED_PENDING_WORKFLOW_RECONCILIATION; G6-11 remains PREPARED_TECHNICAL_REVIEW_GATE_PENDING because G6-10 is not formally closed. G6-13 and downstream final G7 tasks remain externally gated. Rehearsal remains NOT_RUN. Nine actual predecessor approvals are not requested again or extended to new tasks.
+
+The following preparation snapshot describes the package before this authorization. Its earlier “local/unpublished/authorization needed” statements are historical; successful transport is established only by the actual receipt. No application test, benchmark, rehearsal, source/test/harness change or official tracker edit is part of publication.
+
+<details>
+<summary>Pre-publication preparation snapshot — preserved verbatim</summary>
+
+# Current G7 evidence increment — 2026-12-09T11:03:41.149293+00:00
+
+New evidence is confined to [g7-execution-20261209](g7-execution-20261209/validation.json): frozen-source inspection (23 relevant files), prepared G6-11 numerical review (19 operation rows), six-diagram render contact sheet, validation and manifest. [SHA256SUMS](g7-execution-20261209/SHA256SUMS). This is documentation/reviewer evidence, not new application tests or benchmark observations.
+
+Current deliverables: [G7-01](../G7/01_ARCHITECTURE_IMPROVEMENT_REPORT.md), [G7-02 diagrams](../G7/02_ARCHITECTURE_DIAGRAMS.md), [20-criterion RTM](../G7/03_REQUIREMENTS_TRACEABILITY_MATRIX.md), [G7-08 demo](../G7/05_DEMO_SCRIPT.md) and [Q&A](../G7/06_DEFENSE_QA.md). Local REVIEW_READY does not supply Huy acceptance. [Remaining reviewer checkpoint](../Reviews/G6-11_G6-13_REVIEW_READINESS.md) retains formal gates. All prior sealed G5/G6 raw evidence and published PR23 approval records remain unchanged.
+
+<details>
+<summary>Prior status snapshot — preserved verbatim</summary>
+
 <!-- G6-CURRENT-20261209 -->
 ## G6 reviewer-derived evidence and candidate reports — 09/12/2026
 
@@ -286,6 +306,10 @@ Evidence run [executionmetadata](hardening-20261201T061747Z/execution.json),[pre
 |PF22/PF23 / staticbytecode |A-03 compatibility |MySQLDialect/Springtranslationlocalartifactinspection;[ledger](hardening-20261201T061747Z/execution.json) |Notruntimeapp generatedSQLproof |
 
 ExistingE-BRANCH-B/Cparagraphsngày30/11“rawpending”làhistorical;PF17/PF21 bổ sungrawđộc lập. Integratedpost-mergeevidence/appA03/Dnewgates/G5freeze/officialAFTER vẫnPENDING. ExploratoryPF18logs khôngcaptureexecutiontimestamp,nêuNOT_CAPTURED,khôngtimedproof;PF22/23làrecordedstaticcommands. HashmanifestSHA256SUMS cho rawrun tạo sau validation,khôngbămthamchiếutới filechưa có nhưproof.
+
+</details>
+
+</details>
 
 </details>
 

@@ -1,3 +1,22 @@
+# Quality-attribute evidence preparation — G7-05
+
+**PREPARATION_ONLY / BLOCKED_EXTERNAL** for final G7-05 execution. Official direct dependencies G7-03 and G7-04 are not complete. Prepared 2026-12-09T11:00:09.246270+00:00; no final quality acceptance is asserted and no Huy experimental report is created here.
+
+| Attribute | Available actual evidence | Bounded conclusion / trade-off |
+|---|---|---|
+| Correctness |G5overlap45, atomicity/rollback, officialC2/C4, candidateADR001 |No observed target invariant violation in selected AFTER scope; not all schedules |
+| Reliability |0targetedunexpected5xx and0officialAFTERW3server-error rounds |Observed error handling/invariants, not measured uptime, availability or failure-recoverySLO |
+| Security |72matrixcases,4registeredunlistedcounter0,invalidbearer/context checks |Default-deny policy preservation in tested scope, not complete vulnerability assurance |
+| Performance |Order-listp95/p99−24.23%/−23.62%; checkout+6.08%/+8.23%, rate−7.43% |Read-path benefit and write cost; median guard passes; Run3variance/409remain; no causal bottleneck claim |
+| Maintainability |0reverse dependency/top-levelcycle; repository-local exception contracts |Qualitative narrower coupling with executable guards; no maintenance-time percentage |
+| Modifiability |Explicit authorization matchers plus terminaldenyAll and regression guards |New legitimate routes require matcher maintenance; fail-closed addition risk is bounded, no measured delivery-speed claim |
+| Testability |Actualcontrollercounters,overlapobservers,ArchUnit/query tests |Executable focused guards with stated mocks/fixtures/provenance; not exhaustive behavior proof |
+
+Frozen source780193d/JAR75cb655 and candidate20/20criteria remain as documented in [report](01_ARCHITECTURE_IMPROVEMENT_REPORT.md), [matrix](https://github.com/BuiHuy16/ByteMe-phase2/blob/14e5d0f4ff26f0e657c86269613faea078e08faa/docs/huyhoang/G6/03_ADR_ACCEPTANCE_MATRIX.md) and [incident register](https://github.com/BuiHuy16/ByteMe-phase2/blob/14e5d0f4ff26f0e657c86269613faea078e08faa/docs/huyhoang/G6/01_BENCHMARK_INCIDENT_PROCEDURE.md). Final G7-05 must incorporate the actual accepted G7-03/G7-04 outputs and Huy decisions; these prepared observations do not bypass those dependencies.
+
+<details>
+<summary>Previous preparation snapshots — preserved verbatim</summary>
+
 # Quality attributes — evidence và giới hạn kết luận
 
 **Cập nhật hiện hành:** 2026-12-02T10:59:38.480275+00:00 · main `553e9fc35c6509f7980d8749931a00402bbc375b`.
@@ -98,5 +117,7 @@ Locks vs reject/latency; two-step fetch vs memory/root multiplication; exception
 Pre-draft được cập nhật với [preflight](../Evidence/PREFLIGHT_EXECUTION_REPORT.md):main 90/90baselinepass;B latest26 tests/1architecturefailure (PageRequest source boundary);C selected39/39 pass;NOWAITJDBCcapability/errorconversion/rollback trênMySQL8.4.13. Đây là observations có source/provenance,không fourmergedADRs hoặc officialAFTER. Không ghi cảbốn cải tiếnPASS,tăngsecurity/performance tổng thể hoặc approvedreview cá nhân từ dữ liệu này.
 
 G7 primary dependencies giữ [taskcards](../02_CURRENT_STATE_AND_GAP_ANALYSIS.md)/[per-taskgate](../05_IMPLEMENTATION_READINESS_GATE.md). Input/output/recovery contracts ở [playbook](../07_CODING_EXECUTION_PLAYBOOK.md);đổi PLANNED refs thành existingartifacts chỉ khi thực sự có. Final claims phải linkrequirement→task→ADR→design→actualsource/test→rawapplicableevidence→criterionresult. Demo/rehearsal/submission task cần actualexecution/receipt hoặc no-incidentclosure,không templates/sign-off giả. Knownlimitations:context/testharness applicationwiring chưaverify,newlocks/denyAll chưaimplement,B-R01 chưafix,integrated/freeze/AFTER chưa có;rolepolicy/ownership không bị sửa tronghardening.
+
+</details>
 
 </details>

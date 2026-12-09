@@ -1,3 +1,12 @@
+# G7-13 current readiness — 2026-12-09T11:00:09.246270+00:00
+
+**BLOCKED_EXTERNAL; no actual incident or no-incident closure created.** Mandatory G7-11approved submission package/checksums is not available. Frozen application780193d/JAR75cb655 is an input identity, not the identity of an approved final submission archive. PR23is evidence/documentation, not a submission receipt.
+
+Keep this existing procedure ready, but preserve accepted content only after a real G7-11package exists. Huy owns upload/submission; Hoàng supports authorized access/upload incidents without changing accepted content. Record actual packagehash/action/time/receipt if an incident occurs; otherwise a no-incident closure requires the real submission window and receipt. Nothing is uploaded or sent in this preparation.
+
+<details>
+<summary>Previous preparation snapshots — preserved verbatim</summary>
+
 # Emergency submission support và receipt verification
 
 **Cập nhật hiện hành:** 2026-12-02T10:59:38.480275+00:00 · main `553e9fc35c6509f7980d8749931a00402bbc375b`.
@@ -83,5 +92,7 @@ Không có unauthorized content change, mọi action có log/review và submissi
 Pre-draft được cập nhật với [preflight](../Evidence/PREFLIGHT_EXECUTION_REPORT.md):main 90/90baselinepass;B latest26 tests/1architecturefailure (PageRequest source boundary);C selected39/39 pass;NOWAITJDBCcapability/errorconversion/rollback trênMySQL8.4.13. Đây là observations có source/provenance,không fourmergedADRs hoặc officialAFTER. Không ghi cảbốn cải tiếnPASS,tăngsecurity/performance tổng thể hoặc approvedreview cá nhân từ dữ liệu này.
 
 G7 primary dependencies giữ [taskcards](../02_CURRENT_STATE_AND_GAP_ANALYSIS.md)/[per-taskgate](../05_IMPLEMENTATION_READINESS_GATE.md). Input/output/recovery contracts ở [playbook](../07_CODING_EXECUTION_PLAYBOOK.md);đổi PLANNED refs thành existingartifacts chỉ khi thực sự có. Final claims phải linkrequirement→task→ADR→design→actualsource/test→rawapplicableevidence→criterionresult. Demo/rehearsal/submission task cần actualexecution/receipt hoặc no-incidentclosure,không templates/sign-off giả. Knownlimitations:context/testharness applicationwiring chưaverify,newlocks/denyAll chưaimplement,B-R01 chưafix,integrated/freeze/AFTER chưa có;rolepolicy/ownership không bị sửa tronghardening.
+
+</details>
 
 </details>

@@ -1,3 +1,18 @@
+# G7-09 readiness checkpoint — 2026-12-09T11:00:09.246270+00:00
+
+**BLOCKED_EXTERNAL; final audit/signature NOT_PERFORMED.** Required G7-06/G7-07/G7-08 are not officially complete. This is a limited input-readiness update, not a repeated project-wide audit or signed final acceptance.
+
+| Required input | Current state |
+|---|---|
+| G7-06finalREADME/docs |Huy-owned final deliverable/gate not complete |
+| G7-07reproduction/deployment guide |Huy-owned final frozen-artifact guide not supplied/accepted |
+| G7-08demo/Q&A |Document refreshed for review; actual Huy acceptance/publication pending; rehearsalNOT_RUN |
+
+Do not sign from templates or treat PR23as the release package. Once inputs open, inspect the actual final package and requirement/evidence links, then record a real human decision. [Current source traceability](03_REQUIREMENTS_TRACEABILITY_MATRIX.md), [reviewer blockers](../Reviews/G6-11_G6-13_REVIEW_READINESS.md).
+
+<details>
+<summary>Previous preparation snapshots — preserved verbatim</summary>
+
 # Final acceptance và requirements audit
 
 **Cập nhật hiện hành:** 2026-12-02T10:59:38.480275+00:00 · main `553e9fc35c6509f7980d8749931a00402bbc375b`.
@@ -99,5 +114,7 @@ Kiểm link/source/test names trên frozen branch, raw reports/hash, unchanged B
 Pre-draft được cập nhật với [preflight](../Evidence/PREFLIGHT_EXECUTION_REPORT.md):main 90/90baselinepass;B latest26 tests/1architecturefailure (PageRequest source boundary);C selected39/39 pass;NOWAITJDBCcapability/errorconversion/rollback trênMySQL8.4.13. Đây là observations có source/provenance,không fourmergedADRs hoặc officialAFTER. Không ghi cảbốn cải tiếnPASS,tăngsecurity/performance tổng thể hoặc approvedreview cá nhân từ dữ liệu này.
 
 G7 primary dependencies giữ [taskcards](../02_CURRENT_STATE_AND_GAP_ANALYSIS.md)/[per-taskgate](../05_IMPLEMENTATION_READINESS_GATE.md). Input/output/recovery contracts ở [playbook](../07_CODING_EXECUTION_PLAYBOOK.md);đổi PLANNED refs thành existingartifacts chỉ khi thực sự có. Final claims phải linkrequirement→task→ADR→design→actualsource/test→rawapplicableevidence→criterionresult. Demo/rehearsal/submission task cần actualexecution/receipt hoặc no-incidentclosure,không templates/sign-off giả. Knownlimitations:context/testharness applicationwiring chưaverify,newlocks/denyAll chưaimplement,B-R01 chưafix,integrated/freeze/AFTER chưa có;rolepolicy/ownership không bị sửa tronghardening.
+
+</details>
 
 </details>

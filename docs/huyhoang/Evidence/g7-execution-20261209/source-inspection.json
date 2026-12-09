@@ -1,0 +1,121 @@
+{
+  "frozen_source": "780193d86361833453c771c74174de83f9b55c0b",
+  "inspected_at_utc": "2026-12-09T10:36:53.730850+00:00",
+  "files": [
+    {
+      "path": "src/main/java/org/example/controller/AuthController.java",
+      "git_blob": "0483a322192c372c4623e671a55776b39d1f8466",
+      "sha256": "d50cfc3c18dcde390dd3526662cd42a2535a3e1051166e074c390696ae561a48"
+    },
+    {
+      "path": "src/main/java/org/example/controller/CartController.java",
+      "git_blob": "c6a4236c4b251679e439fbf4405d1d3118d61c2b",
+      "sha256": "d5a51c8dc955aa4f2fb259707a6df69474fd94dc13d1b98737ab0be409123dd3"
+    },
+    {
+      "path": "src/main/java/org/example/controller/FoodController.java",
+      "git_blob": "2a874e5eb28d89304b289f179ac264292c811ecc",
+      "sha256": "03a10d50faed9f52b8a6c406846b8bffda1f0828b9638154e314e1b39a4b3eb5"
+    },
+    {
+      "path": "src/main/java/org/example/controller/OrderController.java",
+      "git_blob": "e77a17af2de3b96ecbc5e2f6a82be76a0fa278b7",
+      "sha256": "5f2a37f5a5781c20f5e29e554601ef8ae4fa65866299f2f1b365715541bdc8ed"
+    },
+    {
+      "path": "src/main/java/org/example/controller/AuthErrors.java",
+      "git_blob": "7220e697fc655574bbdc31f03f1ef0b7ba176e35",
+      "sha256": "7f613bec0ded10f2c4806cbdffb55ba32547f87ab4d96f4b1895a11ffccd1b7a"
+    },
+    {
+      "path": "src/main/java/org/example/service/OrderService.java",
+      "git_blob": "63042050b3a1c21ed62cde3d8915aa228b74e84a",
+      "sha256": "160414bbdaad65e36f2bcc3db256a827dcdebb25f2d82ab2586476c6c7d624a6"
+    },
+    {
+      "path": "src/main/java/org/example/service/CartService.java",
+      "git_blob": "3bb004eaca4dc876f81c7c1a1cc64f0c2f1cbd40",
+      "sha256": "bfb9aaefe9f58c77d1733242e70ca1022f2f36559af5c22e72ba02afe749cadb"
+    },
+    {
+      "path": "src/main/java/org/example/service/FoodService.java",
+      "git_blob": "de7132deb3bc07bc1b8ebd3d7b5a0cfcac31ac44",
+      "sha256": "64ce2cbbd2cfc743c8ec31de9781274deede7b3883069811b24f1412c2295aaf"
+    },
+    {
+      "path": "src/main/java/org/example/service/RegisterService.java",
+      "git_blob": "a82c835ed61720e312f536c972cb648a28f65e41",
+      "sha256": "b3b9e24ffd011b73cbe5a6840d34ff0136d0de0faaa8872efd434d42d220293e"
+    },
+    {
+      "path": "src/main/java/org/example/service/LoginService.java",
+      "git_blob": "82f727c8ea77b15f986ba4f30cf5877b5b5d7789",
+      "sha256": "24af8b7b32208f5c98196410559e86260e9b3474300f987131914bdb8d7764bb"
+    },
+    {
+      "path": "src/main/java/org/example/repository/CartRepository.java",
+      "git_blob": "29bd71693103b160ce8dc3e40bb25a5bd78407e8",
+      "sha256": "8f83cbe24ff837b233f9401a5b1698dc1a6443a047f3cf50311e552ffd2ad0e6"
+    },
+    {
+      "path": "src/main/java/org/example/repository/FoodRepository.java",
+      "git_blob": "0265dc16b3bf17e8194c74541048b4905e9c5635",
+      "sha256": "19718fc26c8108bcb7bd50a664e65274c5f118535165168726e7d347a7032a5a"
+    },
+    {
+      "path": "src/main/java/org/example/repository/OrderRepository.java",
+      "git_blob": "0ff78a2362f96b170a24dc761cf94907193f09f1",
+      "sha256": "0d826f983552a14b3e527f25da745cad8dc38a384f0d36ca1e91d42fb0ddea13"
+    },
+    {
+      "path": "src/main/java/org/example/repository/MySqlAccountRepository.java",
+      "git_blob": "9ade6c1b34babf12eeac5d52299e8e22e61a4ed6",
+      "sha256": "c1443e5909100e2fe4ba8bedf797fad7ed1d3f64d40fb91d3074ad2f2acf708c"
+    },
+    {
+      "path": "src/main/java/org/example/repository/AccountRepositoryException.java",
+      "git_blob": "52d4d7bfa36c5ede97c071540204a11f09b5a856",
+      "sha256": "c222f8a7fbf1a1c22d76bc135750ec8963503749a0f638c84a22904d3882e41c"
+    },
+    {
+      "path": "src/main/java/org/example/repository/DuplicateAccountRecordException.java",
+      "git_blob": "023304ecf9c3587de981e06ef4dabc4ade2491af",
+      "sha256": "295f45cf08962a00b9f46cc399fce9f2cd698c2a1bb2b35bbeb8b71ccaae6ae9"
+    },
+    {
+      "path": "src/main/java/org/example/config/SecurityConfiguration.java",
+      "git_blob": "5b6db83108890b6f549966873170cc1d4f69f72a",
+      "sha256": "20c7e7c009af5ce9e0896ca853a994f50b10200b8a5811b8c2788ee997bac85a"
+    },
+    {
+      "path": "src/main/java/org/example/common/GlobalErrors.java",
+      "git_blob": "1cd29587f8a6b061166957ee3b36f7db64e0614b",
+      "sha256": "99e47e73df96896c47fc45c6fe2427ac9f616272f60861bc2361b0e9594653de"
+    },
+    {
+      "path": "src/main/resources/application.yml",
+      "git_blob": "1e0d91693db06bf293bf65eb0839c292fd8186c7",
+      "sha256": "985a216b6c2e0cb98620f0958e2b81edf1acc8e5cd97468443d79e9827e65b8c"
+    },
+    {
+      "path": "compose.yaml",
+      "git_blob": "ca9e1d331b66a8a3981e993d14125cd87ddcc7c6",
+      "sha256": "9f07447c3aeda1e52e73a94230075708838def32ca23631d411abff28236fd11"
+    },
+    {
+      "path": "Dockerfile",
+      "git_blob": "ab580397fb87b5e6e498deacafa82d4304e52b7b",
+      "sha256": "24af47b1e41fc2a9e9ae1b76eb3df3a6232c162c4c6cea145588ebe7e79e3fdd"
+    },
+    {
+      "path": "src/test/java/org/example/ArchitectureTest.java",
+      "git_blob": "bee54f197f964830ae16ba9c17d274398a8c2502",
+      "sha256": "717a92625f5e154b68f91b9a492aa4ca12fe852dec9034c74e30ed04bececd94"
+    },
+    {
+      "path": "src/test/java/org/example/FailClosedAuthorizationTest.java",
+      "git_blob": "6cad336cc5ee9b7ca60562f339bbd2ba72e9e5fb",
+      "sha256": "b0f394ab87ff960512bec31cc0f3893ccf00db87c37aae549b26390a1cddbf36"
+    }
+  ]
+}
