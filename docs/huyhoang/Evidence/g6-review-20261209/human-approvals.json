@@ -49,7 +49,8 @@
       "official_main_status": "IN_PROGRESS",
       "stacked_owner_tracker_status": "IN_PROGRESS",
       "official_workflow_reconciliation": "PENDING_OWNER_RECONCILIATION; not changed by this approval record",
-      "github_approved_review_event": "NOT_CREATED_OR_CLAIMED"
+      "github_approved_review_event": "NOT_CREATED_OR_CLAIMED",
+      "official_main_status_at_initial_recording": "IN_PROGRESS"
     },
     {
       "task_id": "G6-02",
@@ -84,7 +85,8 @@
       "official_main_status": "IN_PROGRESS",
       "stacked_owner_tracker_status": "IN_PROGRESS",
       "official_workflow_reconciliation": "PENDING_OWNER_RECONCILIATION; not changed by this approval record",
-      "github_approved_review_event": "NOT_CREATED_OR_CLAIMED"
+      "github_approved_review_event": "NOT_CREATED_OR_CLAIMED",
+      "official_main_status_at_initial_recording": "IN_PROGRESS"
     },
     {
       "task_id": "G6-03",
@@ -119,7 +121,8 @@
       "official_main_status": "IN_PROGRESS",
       "stacked_owner_tracker_status": "IN_PROGRESS",
       "official_workflow_reconciliation": "PENDING_OWNER_RECONCILIATION; not changed by this approval record",
-      "github_approved_review_event": "NOT_CREATED_OR_CLAIMED"
+      "github_approved_review_event": "NOT_CREATED_OR_CLAIMED",
+      "official_main_status_at_initial_recording": "IN_PROGRESS"
     },
     {
       "task_id": "G6-04",
@@ -151,10 +154,11 @@
       "technical_review_status": "COMPLETE",
       "human_approval_status": "ACTUAL_EXPLICIT_APPROVE",
       "approval_record_publication": "INCLUDED_IN_THIS_PUBLICATION_PAYLOAD; actual remote transport verification is recorded in the PR description and external receipt",
-      "official_main_status": "TODO",
+      "official_main_status": "IN_PROGRESS",
       "stacked_owner_tracker_status": "IN_PROGRESS",
       "official_workflow_reconciliation": "PENDING_OWNER_RECONCILIATION; not changed by this approval record",
-      "github_approved_review_event": "NOT_CREATED_OR_CLAIMED"
+      "github_approved_review_event": "NOT_CREATED_OR_CLAIMED",
+      "official_main_status_at_initial_recording": "TODO"
     },
     {
       "task_id": "G6-05",
@@ -186,10 +190,11 @@
       "technical_review_status": "COMPLETE",
       "human_approval_status": "ACTUAL_EXPLICIT_APPROVE",
       "approval_record_publication": "INCLUDED_IN_THIS_PUBLICATION_PAYLOAD; actual remote transport verification is recorded in the PR description and external receipt",
-      "official_main_status": "TODO",
+      "official_main_status": "IN_PROGRESS",
       "stacked_owner_tracker_status": "IN_PROGRESS",
       "official_workflow_reconciliation": "PENDING_OWNER_RECONCILIATION; not changed by this approval record",
-      "github_approved_review_event": "NOT_CREATED_OR_CLAIMED"
+      "github_approved_review_event": "NOT_CREATED_OR_CLAIMED",
+      "official_main_status_at_initial_recording": "TODO"
     },
     {
       "task_id": "G6-06",
@@ -221,10 +226,11 @@
       "technical_review_status": "COMPLETE",
       "human_approval_status": "ACTUAL_EXPLICIT_APPROVE",
       "approval_record_publication": "INCLUDED_IN_THIS_PUBLICATION_PAYLOAD; actual remote transport verification is recorded in the PR description and external receipt",
-      "official_main_status": "TODO",
+      "official_main_status": "IN_PROGRESS",
       "stacked_owner_tracker_status": "IN_PROGRESS",
       "official_workflow_reconciliation": "PENDING_OWNER_RECONCILIATION; not changed by this approval record",
-      "github_approved_review_event": "NOT_CREATED_OR_CLAIMED"
+      "github_approved_review_event": "NOT_CREATED_OR_CLAIMED",
+      "official_main_status_at_initial_recording": "TODO"
     },
     {
       "task_id": "G6-07",
@@ -256,10 +262,11 @@
       "technical_review_status": "COMPLETE",
       "human_approval_status": "ACTUAL_EXPLICIT_APPROVE",
       "approval_record_publication": "INCLUDED_IN_THIS_PUBLICATION_PAYLOAD; actual remote transport verification is recorded in the PR description and external receipt",
-      "official_main_status": "TODO",
+      "official_main_status": "IN_PROGRESS",
       "stacked_owner_tracker_status": "IN_PROGRESS",
       "official_workflow_reconciliation": "PENDING_OWNER_RECONCILIATION; not changed by this approval record",
-      "github_approved_review_event": "NOT_CREATED_OR_CLAIMED"
+      "github_approved_review_event": "NOT_CREATED_OR_CLAIMED",
+      "official_main_status_at_initial_recording": "TODO"
     },
     {
       "task_id": "G6-09",
@@ -291,10 +298,11 @@
       "technical_review_status": "COMPLETE",
       "human_approval_status": "ACTUAL_EXPLICIT_APPROVE",
       "approval_record_publication": "INCLUDED_IN_THIS_PUBLICATION_PAYLOAD; actual remote transport verification is recorded in the PR description and external receipt",
-      "official_main_status": "TODO",
+      "official_main_status": "IN_PROGRESS",
       "stacked_owner_tracker_status": "IN_PROGRESS",
       "official_workflow_reconciliation": "PENDING_OWNER_RECONCILIATION; not changed by this approval record",
-      "github_approved_review_event": "NOT_CREATED_OR_CLAIMED"
+      "github_approved_review_event": "NOT_CREATED_OR_CLAIMED",
+      "official_main_status_at_initial_recording": "TODO"
     },
     {
       "task_id": "G6-10",
@@ -329,7 +337,8 @@
       "official_main_status": "TODO",
       "stacked_owner_tracker_status": "IN_PROGRESS",
       "official_workflow_reconciliation": "PENDING_OWNER_RECONCILIATION; not changed by this approval record",
-      "github_approved_review_event": "NOT_CREATED_OR_CLAIMED"
+      "github_approved_review_event": "NOT_CREATED_OR_CLAIMED",
+      "official_main_status_at_initial_recording": "TODO"
     }
   ],
   "not_authorized_by_these_decisions": [
@@ -337,5 +346,17 @@
     "G6-08/G6-12 acceptance on behalf of Huy",
     "GitHub APPROVED events",
     "Mandatory integration or tracker bypass"
-  ]
+  ],
+  "post_publication_source_refresh": {
+    "observed_at_utc": "2026-12-09T10:24:04.206297+00:00",
+    "latest_main": "b24b03c95cdb27ee887c6a71b5ea692d54bbe576",
+    "pr22_state": "MERGED",
+    "pr21_head": "eaaa8145de6c0ffc6a22462b0d62679c5542e9aa",
+    "approved_s21": "7f8571106825d72d71e02e975380afe538b12362",
+    "approved_and_latest_pr21_tree": "81d5f98a12f27c4e894f49e4b306ffa95663507d",
+    "whole_tree_equal": true,
+    "material_evidence_change": false,
+    "reapproval_required": false,
+    "scope_rule": "Actual approvals remain attached to S19/S20/S21; ancestry-only PR21 change introduces no new evidence to approve"
+  }
 }

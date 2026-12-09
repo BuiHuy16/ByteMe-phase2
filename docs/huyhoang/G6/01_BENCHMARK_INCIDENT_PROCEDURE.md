@@ -17,7 +17,7 @@ G6-08 depends on **G6-03**. Scope: diagnose application/harness errors without s
 
 | Role | Identity |
 |---|---|
-| Observed local/remote main | `3db2a574525613d8b4a2a9e37427e84c219e52d2` |
+| Observed local main / refreshed remote main | `3db2a574525613d8b4a2a9e37427e84c219e52d2` / `b24b03c95cdb27ee887c6a71b5ea692d54bbe576` |
 | Historical integrated G5 tested source | `2e1d54b1daedc2babb0fef9b64d557f4df8852cb` |
 | Frozen application source | `780193d86361833453c771c74174de83f9b55c0b` |
 | Frozen JAR SHA-256 / size | `75cb655a9fb708252adbf19ca344f8feb374648565e0088d779c1ddf36956436` / 66,985,480 bytes |
@@ -123,7 +123,7 @@ For every record: frozen source/JAR are the identities above; no patch, focused 
 |---|---|
 | Category / operational severity | Workflow/publication; P1 process gate blocker, not software defect |
 | Run/time | PR19/20/21 snapshot 09/12/2026 |
-| Symptom / expected behavior | PR20 merged into stacked branch; PR21 draft targets official-runs; actual Hoàng approvals are recorded, with owner reconciliation pending. Expected direct predecessors accepted under Git workflow. |
+| Symptom / expected behavior | PR20 originally merged into the stacked branch; PR22 has now integrated those runs into main. PR21 remains draft targeting official-runs; actual Hoàng approvals are recorded, with owner reconciliation pending. Expected direct predecessors accepted under Git workflow. |
 | Root cause status / confirmed cause / hypotheses | Confirmed branch targets/statuses and owner workflow records not yet reconciled. Earlier Huy transition exceptions do not include new automatic approvals. |
 | Affected owner | Huy integration/owner; Hoàng approved prerequisite review |
 | Correctness / performance / validity / comparability impact | No benchmark metric changes; essential gate blocks REVIEW_READY/DONE. No claim that merged PR20 evidence is on main. |
@@ -153,7 +153,12 @@ Handoff: [review packet](../Reviews/G6_PREREQUISITE_TECHNICAL_REVIEW.md), [integ
 
 ## Actual approval checkpoint — 2026-12-09
 
-Nguyễn Văn Huy Hoàng explicitly approved all nine prerequisite scopes at S19/S20/S21; [decision record](../Evidence/g6-review-20261209/human-approvals.json) contains full SHAs, exact task titles/criteria, retained findings and the actual recording date. No reapproval is requested for these unchanged scopes, and no GitHub APPROVED event is invented. This package publishes the approvals; actual remote verification is recorded in the PR receipt. The owner tracker/integration is not changed here. Status: **PUBLISHED_PENDING_WORKFLOW_RECONCILIATION**; Huy primary acceptance remains pending. PR22 now provides the existing PR20-to-main route; PR21 remains draft.
+Nguyễn Văn Huy Hoàng explicitly approved all nine prerequisite scopes at S19/S20/S21; [decision record](../Evidence/g6-review-20261209/human-approvals.json) contains full SHAs, exact task titles/criteria, retained findings and the actual recording date. No reapproval is requested for these unchanged scopes, and no GitHub APPROVED event is invented. This package publishes the approvals; actual remote verification is recorded in the PR receipt. The owner tracker/integration is not changed here. Status: **PUBLISHED_PENDING_WORKFLOW_RECONCILIATION**; Huy primary acceptance remains pending. PR22 is now merged into main; PR21 remains draft with an ancestry-only head update and identical reviewed tree.
+
+
+## Post-publication upstream refresh — 09/12/2026
+
+Observed 2026-12-09T10:24:04.206297+00:00: PR22 merged the retained official-run evidence into remote main `b24b03c95cdb27ee887c6a71b5ea692d54bbe576`. PR21 head advanced to `eaaa8145de6c0ffc6a22462b0d62679c5542e9aa`, but its entire Git tree `81d5f98a12f27c4e894f49e4b306ffa95663507d` equals the explicitly approved S21 tree. No source, archive, aggregate, report or acceptance criterion changed; no new approval is required, and the actual decisions remain pinned to S19/S20/S21. This is a metadata refresh, not another technical review. G6-03 remains IN_PROGRESS on main; G6-10 remains TODO on main / IN_PROGRESS on its owner branch, so both mandatory workflow gates still require Huy reconciliation. Official completion remains43/69. The PR description/remote receipt carries actual transport and CI state; no self-referential receipt commit is created.
 
 <details>
 <summary>Historical snapshots preserved verbatim</summary>

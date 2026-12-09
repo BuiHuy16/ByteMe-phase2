@@ -13,7 +13,7 @@
 
 Publish branch `docs/hoang-g6-evaluation` from main `3db2a574525613d8b4a2a9e37427e84c219e52d2` in isolated `/tmp/byteme-hoang-g6-publication`, with only the inventory below. A Hoàng documentation-only PR to main is safe because owner evidence is referenced at immutable S19/S20/S21 revisions. No Huy-owned tracker, benchmark file, notebook or archive is included or duplicated.
 
-PR22 is OPEN from `test/g6-benchmark-after` at `cb8fc657c630be6e0acf2cd84742f87f30e400a9` to main, integrating the retained PR20 evidence. PR21 remains DRAFT at `7f8571106825d72d71e02e975380afe538b12362`, base `test/g6-official-runs`. Huy chooses/reconciles the PR21 integration route after PR22; this package does not retarget, merge, rebase or approve those PRs through GitHub events. Publication of these review records is allowed while gates remain pending; it does not itself open those gates.
+PR22 is now MERGED into main at `b24b03c95cdb27ee887c6a71b5ea692d54bbe576`, integrating the retained PR20 evidence. PR21 remains DRAFT at `eaaa8145de6c0ffc6a22462b0d62679c5542e9aa`, base `test/g6-official-runs`; its whole tree is identical to the approved S21 tree. Huy chooses/reconciles the PR21 integration route after PR22; this package does not retarget, merge, rebase or approve those PRs through GitHub events. Publication of these review records is allowed while gates remain pending; it does not itself open those gates.
 
 ## Exact final publication inventory — 16 files
 
@@ -51,6 +51,11 @@ After transport, record commit/PR/reviewer/CI/blob checks in the PR description 
 - [ ] Huy completes G6-13 only after its G6-11/G6-12 dependencies; no G6-11 prerequisite is imposed on G6-12.
 
 Handoff message, to be completed with actual PR URL after creation: “Huy, PR này công bố chín actual Hoàng approvals và incident/ADR package. G6-08 đề xuất NO_ADDITIONAL_CODE_FIX_REQUIRED; G6-12 có20/20candidatePASS với retained limitations. Formal gates còn chờ anh reconcile G6-03/G6-10 và PR22/21. Nhờ anh review/disposition hai primary tasks; sau đó hoàn tất G6-13 theo dependencies. Không có code/tests/benchmark mới.” No message is sent externally beyond the authorized GitHub review request.
+
+
+## Post-publication upstream refresh — 09/12/2026
+
+Observed 2026-12-09T10:24:04.206297+00:00: PR22 merged the retained official-run evidence into remote main `b24b03c95cdb27ee887c6a71b5ea692d54bbe576`. PR21 head advanced to `eaaa8145de6c0ffc6a22462b0d62679c5542e9aa`, but its entire Git tree `81d5f98a12f27c4e894f49e4b306ffa95663507d` equals the explicitly approved S21 tree. No source, archive, aggregate, report or acceptance criterion changed; no new approval is required, and the actual decisions remain pinned to S19/S20/S21. This is a metadata refresh, not another technical review. G6-03 remains IN_PROGRESS on main; G6-10 remains TODO on main / IN_PROGRESS on its owner branch, so both mandatory workflow gates still require Huy reconciliation. Official completion remains43/69. The PR description/remote receipt carries actual transport and CI state; no self-referential receipt commit is created.
 
 <details>
 <summary>Historical snapshots preserved verbatim</summary>

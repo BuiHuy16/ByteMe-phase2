@@ -1,7 +1,7 @@
 <!-- G6-CURRENT-20261209 -->
 # Current Hoàng responsibility matrix — 2026-12-09
 
-This current table supersedes historical rows below. It is recalculated from the actual official main tracker at `3db2a574525613d8b4a2a9e37427e84c219e52d2`, owner stacked tracker at `7f8571106825d72d71e02e975380afe538b12362`, and [nine actual Hoàng approvals](Evidence/g6-review-20261209/human-approvals.json). No official tracker is edited and no eleven-task completion increment is assumed. G6-08/G6-12 remain **PUBLISHED_PENDING_WORKFLOW_RECONCILIATION**; their analytical package and Huy acceptance are separate dimensions.
+This current table supersedes historical rows below. It is recalculated from the actual official main tracker at `b24b03c95cdb27ee887c6a71b5ea692d54bbe576`, owner stacked tracker at `7f8571106825d72d71e02e975380afe538b12362`, and [nine actual Hoàng approvals](Evidence/g6-review-20261209/human-approvals.json). No official tracker is edited and no eleven-task completion increment is assumed. G6-08/G6-12 remain **PUBLISHED_PENDING_WORKFLOW_RECONCILIATION**; their analytical package and Huy acceptance are separate dimensions.
 
 | Class | Meaning | Total | Primary | Reviewer |
 |---|---|---:|---:|---:|
@@ -61,12 +61,12 @@ Official completion remains **43/69 (62.32%)**: primary21/30, reviewer22/39. Nin
 | G6-01 | REVIEWER | Tạo bundle AFTER | IN_PROGRESS | IN_PROGRESS | REVIEW_COMPLETE | ACTUAL_HOANG_APPROVE 2026-12-09 | THIS_APPROVAL_PUBLICATION; transport receipt in PR | B |
 | G6-02 | REVIEWER | Xác minh các khóa và tính tương thích | IN_PROGRESS | IN_PROGRESS | REVIEW_COMPLETE | ACTUAL_HOANG_APPROVE 2026-12-09 | THIS_APPROVAL_PUBLICATION; transport receipt in PR | B |
 | G6-03 | REVIEWER | Chạy smoke AFTER | IN_PROGRESS | IN_PROGRESS | REVIEW_COMPLETE | ACTUAL_HOANG_APPROVE 2026-12-09 | THIS_APPROVAL_PUBLICATION; transport receipt in PR | B |
-| G6-04 | REVIEWER | Lần chạy AFTER chính thức thứ 1 | TODO | IN_PROGRESS | REVIEW_COMPLETE | ACTUAL_HOANG_APPROVE 2026-12-09 | THIS_APPROVAL_PUBLICATION; transport receipt in PR | B |
-| G6-05 | REVIEWER | Lần chạy AFTER chính thức thứ 2 | TODO | IN_PROGRESS | REVIEW_COMPLETE | ACTUAL_HOANG_APPROVE 2026-12-09 | THIS_APPROVAL_PUBLICATION; transport receipt in PR | B |
-| G6-06 | REVIEWER | Lần chạy AFTER chính thức thứ 3 | TODO | IN_PROGRESS | REVIEW_COMPLETE | ACTUAL_HOANG_APPROVE 2026-12-09 | THIS_APPROVAL_PUBLICATION; transport receipt in PR | B |
-| G6-07 | REVIEWER | Xác minh run trước giai đoạn chạy bù | TODO | IN_PROGRESS | REVIEW_COMPLETE | ACTUAL_HOANG_APPROVE 2026-12-09 | THIS_APPROVAL_PUBLICATION; transport receipt in PR | B |
+| G6-04 | REVIEWER | Lần chạy AFTER chính thức thứ 1 | IN_PROGRESS | IN_PROGRESS | REVIEW_COMPLETE | ACTUAL_HOANG_APPROVE 2026-12-09 | THIS_APPROVAL_PUBLICATION; transport receipt in PR | B |
+| G6-05 | REVIEWER | Lần chạy AFTER chính thức thứ 2 | IN_PROGRESS | IN_PROGRESS | REVIEW_COMPLETE | ACTUAL_HOANG_APPROVE 2026-12-09 | THIS_APPROVAL_PUBLICATION; transport receipt in PR | B |
+| G6-06 | REVIEWER | Lần chạy AFTER chính thức thứ 3 | IN_PROGRESS | IN_PROGRESS | REVIEW_COMPLETE | ACTUAL_HOANG_APPROVE 2026-12-09 | THIS_APPROVAL_PUBLICATION; transport receipt in PR | B |
+| G6-07 | REVIEWER | Xác minh run trước giai đoạn chạy bù | IN_PROGRESS | IN_PROGRESS | REVIEW_COMPLETE | ACTUAL_HOANG_APPROVE 2026-12-09 | THIS_APPROVAL_PUBLICATION; transport receipt in PR | B |
 | G6-08 | PRIMARY | Hỗ trợ sự cố benchmark | TODO | TODO | CANDIDATE_ANALYSIS_COMPLETE_GATE_PENDING | HUY_ACCEPTANCE_PENDING | THIS_REVIEW_PACKAGE | F |
-| G6-09 | REVIEWER | Chạy bù và quyết định cuối cùng về số run tối thiểu | TODO | IN_PROGRESS | REVIEW_COMPLETE | ACTUAL_HOANG_APPROVE 2026-12-09 | THIS_APPROVAL_PUBLICATION; transport receipt in PR | B |
+| G6-09 | REVIEWER | Chạy bù và quyết định cuối cùng về số run tối thiểu | IN_PROGRESS | IN_PROGRESS | REVIEW_COMPLETE | ACTUAL_HOANG_APPROVE 2026-12-09 | THIS_APPROVAL_PUBLICATION; transport receipt in PR | B |
 | G6-10 | REVIEWER | Tổng hợp kết quả hoặc ghi rõ phần evidence còn thiếu | TODO | IN_PROGRESS | REVIEW_COMPLETE | ACTUAL_HOANG_APPROVE 2026-12-09 | THIS_APPROVAL_PUBLICATION; transport receipt in PR | B |
 | G6-11 | REVIEWER | Đánh giá định lượng BEFORE/AFTER | TODO | IN_PROGRESS | FINAL_EXECUTION_GATE_PENDING | NOT_COMPLETED_BY_THIS_PACKAGE | EXISTING_SCOPE_UNCHANGED | F |
 | G6-12 | PRIMARY | Đánh giá tính đúng đắn và ADR | TODO | TODO | CANDIDATE_ANALYSIS_COMPLETE_GATE_PENDING | HUY_ACCEPTANCE_PENDING | THIS_REVIEW_PACKAGE | F |
@@ -86,6 +86,11 @@ Official completion remains **43/69 (62.32%)**: primary21/30, reviewer22/39. Nin
 | G7-13 | PRIMARY | Emergency submission support | TODO | TODO | FINAL_EXECUTION_GATE_PENDING | NOT_COMPLETED_BY_THIS_PACKAGE | EXISTING_SCOPE_UNCHANGED | F |
 
 G3/G4/G5 accepted rows retain their actual existing decision bases, including explicitly recorded project/reviewer exceptions; this table does not invent personal Hoàng approvals for those exceptions. Only the nine G6 decisions were newly supplied in this session. Unrelated G7 final work is not executed or finalized here. A remote receipt, not a prospective label in this matrix, establishes successful transport of this package.
+
+
+## Post-publication upstream refresh — 09/12/2026
+
+Observed 2026-12-09T10:24:04.206297+00:00: PR22 merged the retained official-run evidence into remote main `b24b03c95cdb27ee887c6a71b5ea692d54bbe576`. PR21 head advanced to `eaaa8145de6c0ffc6a22462b0d62679c5542e9aa`, but its entire Git tree `81d5f98a12f27c4e894f49e4b306ffa95663507d` equals the explicitly approved S21 tree. No source, archive, aggregate, report or acceptance criterion changed; no new approval is required, and the actual decisions remain pinned to S19/S20/S21. This is a metadata refresh, not another technical review. G6-03 remains IN_PROGRESS on main; G6-10 remains TODO on main / IN_PROGRESS on its owner branch, so both mandatory workflow gates still require Huy reconciliation. Official completion remains43/69. The PR description/remote receipt carries actual transport and CI state; no self-referential receipt commit is created.
 
 <details>
 <summary>Historical snapshots preserved verbatim</summary>
