@@ -31,6 +31,7 @@ import org.testcontainers.containers.MySQLContainer;
 import org.testcontainers.junit.jupiter.*;
 
 import java.util.*;
+import java.sql.Connection;
 import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
@@ -62,6 +63,7 @@ class CartMutationConcurrencyIntegrationTest {
     static final ThreadLocal<Boolean> worker = ThreadLocal.withInitial(() -> false);
     static final ThreadLocal<String> actor = new ThreadLocal<>();
     static volatile boolean firstCartRace;
+    static volatile boolean differentUserFirstCartRace;
     static final class Gate {
         final CyclicBarrier barrier = new CyclicBarrier(2);
         final AtomicInteger activeTransactions = new AtomicInteger();
@@ -75,16 +77,16 @@ class CartMutationConcurrencyIntegrationTest {
         }
     }
     @TestConfiguration static class LockObserverConfiguration {
-        @Bean SmartInitializingSingleton cartLockObserver(CartRepository carts, UserRepository users) {
+        @Bean SmartInitializingSingleton cartLockObserver(CartRepository carts, UserRepository users, JdbcTemplate db) {
             return () -> {
-                install(carts, "findByUserIdForUpdate", false);
-                install(users, "findByIdForUpdate", true);
+                install(carts, "findByUserIdForUpdate", false, db);
+                install(users, "findByIdForUpdate", true, db);
             };
         }
-        private void install(Object bean, String method, boolean firstOnly) {
+        private void install(Object bean, String method, boolean firstOnly, JdbcTemplate db) {
             ((Advised) bean).addAdvice(0, (MethodInterceptor) invocation -> {
                 Gate g = gate.get();
-                if (worker.get() && g != null && firstCartRace == firstOnly
+                if (worker.get() && g != null && !differentUserFirstCartRace && firstCartRace == firstOnly
                         && invocation.getMethod().getName().equals(method)) {
                     if (!TransactionSynchronizationManager.isActualTransactionActive())
                         throw new AssertionError("Lock call outside service transaction");
@@ -100,6 +102,20 @@ class CartMutationConcurrencyIntegrationTest {
                 }
                 try {
                     Object result=invocation.proceed();
+                    if (worker.get() && g!=null && differentUserFirstCartRace
+                            && method.equals("findByUserIdForUpdate")
+                            && invocation.getMethod().getName().equals(method)) {
+                        Integer springIsolation=TransactionSynchronizationManager.getCurrentTransactionIsolationLevel();
+                        String mysqlIsolation=db.queryForObject("SELECT @@session.transaction_isolation", String.class);
+                        org.junit.jupiter.api.Assertions.assertEquals(Connection.TRANSACTION_READ_COMMITTED, springIsolation);
+                        org.junit.jupiter.api.Assertions.assertEquals("READ-COMMITTED", mysqlIsolation);
+                        g.events.add(actor.get()+":ISOLATION:"+mysqlIsolation);
+                        if (((Optional<?>) result).isEmpty()) {
+                            g.activeTransactions.incrementAndGet();
+                            g.events.add(actor.get()+":EMPTY_CART_LOCKING_READ");
+                            g.barrier.await(10, TimeUnit.SECONDS);
+                        }
+                    }
                     if (worker.get() && g!=null && invocation.getMethod().getName().equals(method))
                         g.events.add(actor.get()+":LOCK_ACQUIRED:"+method);
                     return result;
@@ -114,7 +130,7 @@ class CartMutationConcurrencyIntegrationTest {
     record Outcome(boolean ok, String type) {}
     record State(int stock, int cart1, int cart2, int orders, int ordered1, int ordered2) {}
 
-    @BeforeEach void resetRaceMode() { firstCartRace=false; }
+    @BeforeEach void resetRaceMode() { firstCartRace=false; differentUserFirstCartRace=false; }
     void reset() {
         for (String t: List.of("order_items","orders","cart_items","carts","foods","categories","users")) db.update("DELETE FROM " + t);
         new ResourceDatabasePopulator(new ClassPathResource("db/seed.sql")).execute(Objects.requireNonNull(db.getDataSource()));
@@ -133,10 +149,12 @@ class CartMutationConcurrencyIntegrationTest {
         catch (Exception e) { return new Outcome(false,e.getClass().getSimpleName()); } }
     Outcome remove(long id) { try { cart.removeCartItem(4,id); return new Outcome(true,"200"); }
         catch (Exception e) { return new Outcome(false,e.getClass().getSimpleName()); } }
-    String bearer() { return "Bearer "+tokens.issue(new AuthenticatedUser("4",Role.CUSTOMER)).value(); }
+    String bearer() { return bearer(4); }
+    String bearer(long userId) { return "Bearer "+tokens.issue(new AuthenticatedUser(Long.toString(userId),Role.CUSTOMER)).value(); }
     Outcome httpUpdate(long id,int qty) { try { var r=http.perform(put("/api/cart/items/"+id).header("Authorization",bearer()).contentType("application/json").content("{\"quantity\":"+qty+"}")).andReturn().getResponse(); return new Outcome(r.getStatus()==200,r.getStatus()+":"+r.getContentAsString()); }
         catch(Exception e) { return new Outcome(false,e.getClass().getSimpleName()); } }
-    Outcome httpAdd(long food,int qty) { try { var r=http.perform(post("/api/cart/items").header("Authorization",bearer()).contentType("application/json").content("{\"foodId\":"+food+",\"quantity\":"+qty+"}")).andReturn().getResponse(); return new Outcome(r.getStatus()==200,r.getStatus()+":"+r.getContentAsString()); }
+    Outcome httpAdd(long food,int qty) { return httpAdd(4, food, qty); }
+    Outcome httpAdd(long userId,long food,int qty) { try { var r=http.perform(post("/api/cart/items").header("Authorization",bearer(userId)).contentType("application/json").content("{\"foodId\":"+food+",\"quantity\":"+qty+"}")).andReturn().getResponse(); return new Outcome(r.getStatus()==200,r.getStatus()+":"+r.getContentAsString()); }
         catch(Exception e) { return new Outcome(false,e.getClass().getSimpleName()); } }
     Outcome httpRemove(long id) { try { var r=http.perform(delete("/api/cart/items/"+id).header("Authorization",bearer())).andReturn().getResponse(); return new Outcome(r.getStatus()==200,r.getStatus()+":"+r.getContentAsString()); }
         catch(Exception e) { return new Outcome(false,e.getClass().getSimpleName()); } }
@@ -226,6 +244,24 @@ class CartMutationConcurrencyIntegrationTest {
         }
         firstCartRace=false;
         System.out.println("G4-CA first-cart: 45 concurrent-start rounds PASS");
+    }
+    @Test void firstCartDifferentUsers() throws Exception {
+        differentUserFirstCartRace=true;
+        for(int i=0;i<45;i++) { reset();
+            List<Outcome> outcomes=race(()->httpAdd(4,1,1),()->httpAdd(5,2,1));
+            int carts=db.queryForObject("SELECT COUNT(*) FROM carts WHERE user_id IN (4,5)", Integer.class);
+            int first=db.queryForObject("SELECT COUNT(*) FROM cart_items ci JOIN carts c ON c.id=ci.cart_id WHERE c.user_id=4 AND ci.food_id=1 AND ci.quantity=1",Integer.class);
+            int second=db.queryForObject("SELECT COUNT(*) FROM cart_items ci JOIN carts c ON c.id=ci.cart_id WHERE c.user_id=5 AND ci.food_id=2 AND ci.quantity=1",Integer.class);
+            int orders=db.queryForObject("SELECT COUNT(*) FROM orders WHERE user_id IN (4,5)",Integer.class);
+            boolean valid=outcomes.stream().allMatch(Outcome::ok) && carts==2 && first==1 && second==1 && orders==0;
+            System.out.println("G4-CA-ROUND scenario=first-cart-different-users round="+i+" overlap=2 http="
+                    +outcomes.stream().map(x->x.type().split(":",2)[0]).toList()
+                    +" carts="+carts+" items="+first+","+second+" orders="+orders+" serial="+valid
+                    +" timeline="+lastEvents);
+            org.junit.jupiter.api.Assertions.assertTrue(valid, "Different-user first-cart round "+i);
+        }
+        differentUserFirstCartRace=false;
+        System.out.println("G4-CA first-cart-different-users: 45 overlapping rounds PASS");
     }
 }
 

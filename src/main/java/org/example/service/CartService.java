@@ -13,6 +13,7 @@ import org.example.common.BusinessException;
 import org.example.dto.FoodDto;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.annotation.Isolation;
 
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -34,7 +35,7 @@ public class CartService {
                 .orElseGet(() -> new CartDto(null, userId, List.of()));
     }
 
-    @Transactional
+    @Transactional(isolation = Isolation.READ_COMMITTED)
     public CartDto addToCart(long userId, AddToCartRequest request) {
         Cart cart = cartForAdd(userId);
         FoodDto food = foodService.getAvailableFood(request.foodId());
@@ -115,7 +116,7 @@ public class CartService {
         // A missing Cart row cannot be locked. Serialize first creation on its User row.
         userRepository.findByIdForUpdate(userId)
                 .orElseThrow(() -> BusinessException.notFound("USER_NOT_FOUND", "Không tìm thấy người dùng."));
-        // This locking read sees the latest committed Cart under REPEATABLE READ.
+        // READ COMMITTED keeps this current read fresh without locking the gap for other users.
         return cartRepository.findByUserIdForUpdate(userId)
                 .orElseGet(() -> cartRepository.save(Cart.builder().userId(userId).build()));
     }
