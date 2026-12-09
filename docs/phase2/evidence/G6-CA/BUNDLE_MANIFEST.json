@@ -1,0 +1,116 @@
+{
+  "schema_version": 2,
+  "protocol_baseline_sha": "510f6415b6af535ceec77213f0b0c7d5082123f7",
+  "repository_sha": "58b88d9ec6e8fd207d2308d377d062905ba4bff9",
+  "application_sha": "778395f288bf47a2e5c1a0e6674346190cfc5afd",
+  "application_jar_sha256": "da00132eea2da780039bcdc034371b06b94a4c9e03c492c692cd899482dd2104",
+  "build_provenance_path": "build/build-provenance.json",
+  "generated_at_utc": "2026-12-09T13:36:13.296542+00:00",
+  "files": [
+    {
+      "path": "application.jar",
+      "sha256": "da00132eea2da780039bcdc034371b06b94a4c9e03c492c692cd899482dd2104",
+      "bytes": 66985922
+    },
+    {
+      "path": "benchmark-kit/benchmarks/phase2/kaggle/compare_manifests.py",
+      "sha256": "b43a75b5725f40cb6e5e78140f6aa9766059e6693936ba0b3595171b1cb320f4",
+      "bytes": 3534
+    },
+    {
+      "path": "benchmark-kit/benchmarks/phase2/kaggle/configuration-lock.json",
+      "sha256": "e257ab3d71b73377d40cc85612e10f5e999ce8b55b00b3adff6075489a5fa2e1",
+      "bytes": 2786
+    },
+    {
+      "path": "benchmark-kit/benchmarks/phase2/kaggle/generate_notebook.py",
+      "sha256": "5d9166ab3c64bbcd51cb8d5c23e3395119dc9642f1037c6e72b3afac5366c695",
+      "bytes": 5400
+    },
+    {
+      "path": "benchmark-kit/benchmarks/phase2/kaggle/generate_official_notebook.py",
+      "sha256": "a039f5108bf788a2ff294f9f5c6b6d68db4a89b6309129dae85ed17d3077da79",
+      "bytes": 4820
+    },
+    {
+      "path": "benchmark-kit/benchmarks/phase2/kaggle/kaggle_runtime.py",
+      "sha256": "f0d95e079b847b1ff0306059ed468e4e3f48ca688f3648ec39ae3aa2b7f950a6",
+      "bytes": 126429
+    },
+    {
+      "path": "benchmark-kit/benchmarks/phase2/kaggle/prepare_bundle.ps1",
+      "sha256": "0507cad9f54c676c4be74098a23948139d9a14d2b2ddcb6759d91ae6c29d1da5",
+      "bytes": 5634
+    },
+    {
+      "path": "benchmark-kit/benchmarks/phase2/kaggle/README.md",
+      "sha256": "1081526d397c89d9663b30b8dbc10b2a951df7dbe17dcf7f0900d21cb94833d4",
+      "bytes": 8084
+    },
+    {
+      "path": "benchmark-kit/benchmarks/phase2/kaggle/tests/test_official_runner.py",
+      "sha256": "e6efe97b59d6d7395352013559aae894a8f03bca2031ea0413256170588be1a1",
+      "bytes": 26003
+    },
+    {
+      "path": "benchmark-kit/benchmarks/phase2/kaggle/tests/test_proc_io.py",
+      "sha256": "ab32f0bd4bc405b2c8129aacf3e004f2d5869b2fd5d1c6fbdf5550b78b184c01",
+      "bytes": 11704
+    },
+    {
+      "path": "benchmark-kit/benchmarks/phase2/kaggle/tests/test_remediation.py",
+      "sha256": "9c0b21feff259f241bcfca3aa581c36c9f0c51ae96e39d69f88c91a247ce9abb",
+      "bytes": 59989
+    },
+    {
+      "path": "benchmark-kit/benchmarks/phase2/kaggle/tests/test_sampler_lifecycle.py",
+      "sha256": "dc51454963df0754885dc36bc5c6bd8a132ca1e925ef22de24fec5a7dc96839b",
+      "bytes": 14661
+    },
+    {
+      "path": "benchmark-kit/benchmarks/phase2/prepare_dataset.py",
+      "sha256": "95b523ea9961b1f3f124564f11742278f751278fcb03bc159f34e2969466b9c2",
+      "bytes": 21023
+    },
+    {
+      "path": "benchmark-kit/benchmarks/phase2/profiles.json",
+      "sha256": "441b521d864799a4779caede7595b4b0322265f47936f134d00c4aeb329dad3b",
+      "bytes": 432
+    },
+    {
+      "path": "benchmark-kit/benchmarks/phase2/README.md",
+      "sha256": "ba4a6a1416adcfe3f2afdb44055cb811f0cabbf0e4f039bc4c6f3ebe4f55c0d5",
+      "bytes": 7910
+    },
+    {
+      "path": "benchmark-kit/benchmarks/phase2/workloads/w1_read.js",
+      "sha256": "50e0e4386d5561d3c405a5a0ee33f9d9a3ac9846727bbdd360a67460285c739b",
+      "bytes": 3280
+    },
+    {
+      "path": "benchmark-kit/benchmarks/phase2/workloads/w2_write.js",
+      "sha256": "8d491590d16176a4a506cc9c938b1a8aadfadce67807f3d054ca2ce9252a6969",
+      "bytes": 4376
+    },
+    {
+      "path": "benchmark-kit/benchmarks/phase2/workloads/w3_contention.py",
+      "sha256": "00e1cc114bb1992b17c2d8483b5b8e05de13de92421f47bfd8f3d64bdd3a2d11",
+      "bytes": 11087
+    },
+    {
+      "path": "build/build-provenance.json",
+      "sha256": "cd7656402f5bbe976be2cb25dda3fa4a865e87667199df151f039b0656be80da",
+      "bytes": 663
+    },
+    {
+      "path": "build/maven-build.txt",
+      "sha256": "342d4059abbe08dbc74c39caa1764bd17b405da1736633f55f24e3975a4ee56a",
+      "bytes": 4070
+    },
+    {
+      "path": "schema.sql",
+      "sha256": "287a0b47c078386182ff1ccc691c7ab2d908e30fb0c578531d9e56f4ee7aa870",
+      "bytes": 6636
+    }
+  ]
+}
