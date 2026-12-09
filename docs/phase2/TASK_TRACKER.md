@@ -209,14 +209,14 @@ Chủ dự án chấp nhận [thiết kế bổ sung ADR-001](implementation/G3-
 
 | Task ID | Giai đoạn | Tên công việc | Người phụ trách chính | Người review/nghiệm thu | Phụ thuộc | Sản phẩm và tiêu chí nghiệm thu | Trạng thái |
 |---|---|---|---|---|---|---|---|
-| G3-CA | G3 bổ sung | Chốt cart concurrency cho ADR-001 | Bùi Công Huy | Nguyễn Văn Huy Hoàng | Diagnostic frozen 12/12 và PR #22 | Thiết kế nguyên nhân BEFORE/frozen, Cart/User lock graph, first-cart, invariant, HTTP contract, ≥45 overlap/scenario, regression/refreeze/benchmark; publish và review trước G4-CA. Tài liệu đã soạn local, chưa công bố/review. | IN_PROGRESS |
-| G4-CA | G4-A bổ sung | Triển khai và chứng minh cart concurrency | Bùi Công Huy | Nguyễn Văn Huy Hoàng | G3-CA technical PASS và chủ dự án cho phép chuyển tiếp; formal review sau | Regression đỏ trước fix; Cart lock cho mutation, User lock khi tạo đầu; MySQL/HTTP ≥45 overlap hợp lệ mỗi scenario, 0 lost 2xx, 0 unexpected 5xx, final order/cart/stock tuần tự; impacted G4-A gates và PR review. [Technical review/evidence](evidence/G4-CA/TECHNICAL_REVIEW.md) đạt; chưa commit/push/PR/formal review. | IN_PROGRESS |
-| G5-CA | G5 bổ sung | Regression tích hợp và refreeze | Bùi Công Huy | Nguyễn Văn Huy Hoàng | G4-CA review/merge | Targeted/full impacted regression, deadlock/latency review, smoke, source/JAR/manifest mới và quyết định refreeze; giữ nguyên freeze `780193d` và evidence cũ. | TODO |
+| G3-CA | G3 bổ sung | Chốt cart concurrency cho ADR-001 | Bùi Công Huy | Nguyễn Văn Huy Hoàng | Diagnostic frozen 12/12 và PR #22 | Thiết kế nguyên nhân BEFORE/frozen, Cart/User lock graph, first-cart, invariant, HTTP contract, ≥45 overlap/scenario, regression/refreeze/benchmark; commit local `9496aa9`, chưa push/PR/formal review. | IN_PROGRESS |
+| G4-CA | G4-A bổ sung | Triển khai và chứng minh cart concurrency | Bùi Công Huy | Nguyễn Văn Huy Hoàng | G3-CA technical PASS và chủ dự án cho phép chuyển tiếp; formal review sau | Regression đỏ trước fix; Cart lock cho mutation, User lock khi tạo đầu; MySQL/HTTP ≥45 overlap hợp lệ mỗi scenario, 0 lost 2xx, 0 unexpected 5xx, final order/cart/stock tuần tự; impacted G4-A gates và PR review. [Technical review/evidence](evidence/G4-CA/TECHNICAL_REVIEW.md) đạt; commit local `778395f`, chưa push/PR/formal review. | IN_PROGRESS |
+| G5-CA | G5 bổ sung | Regression tích hợp và refreeze | Bùi Công Huy | Nguyễn Văn Huy Hoàng | G4-CA review/merge theo quy trình; chủ dự án cho phép chuyển tiếp kỹ thuật từ G4-CA PASS, formal review sau | Targeted/full impacted regression, deadlock/latency review, smoke, source/JAR/manifest mới và quyết định refreeze; giữ nguyên freeze `780193d` và evidence cũ. [Báo cáo kỹ thuật](evidence/G5-CA/TECHNICAL_REPORT.md): 280/280 regression, 16/16 Docker/API smoke PASS, candidate JAR/manifest đã lưu; chưa đo W2/latency mới, chưa nghiệm thu freeze. | IN_PROGRESS |
 | G6-CA | G6 bổ sung | AFTER benchmark cho treatment mới | Bùi Công Huy | Nguyễn Văn Huy Hoàng | G5-CA refreeze | Bundle/comparator/smoke và official Intel runs mới, minimum-run/evaluation riêng, cùng G2 protocol/acceptance; cart workload mới chỉ khi có BEFORE tương ứng. Không pool treatment hoặc sửa raw ZIP cũ. | TODO |
 
 Diagnostic **CONFIRMED trên frozen treatment**: 12/12 cặp HTTP update cart `200`/checkout `201` đã báo thành công nhưng order dùng quantity cũ, cart rỗng và stock giảm theo quantity cũ. Đường mutation không khóa đã tồn tại trong source BEFORE `510f641`; **không có số đo BEFORE tương đương**. Technical review G3-CA `PASS` sau khi chốt current/locking reread cart dưới `REPEATABLE READ`, tránh gap lock trước User và xác định mapping stale CartItem riêng; chủ dự án cho phép chuyển tiếp G4-CA, Hoàng formal review sau, không ghi approval của Hoàng. G6 W2 8/5/11 `cart_add` 409/deadlock là finding riêng, nguyên nhân lock cycle chưa đủ evidence. Kết quả official treatment cũ và G6-09 minimum gate được giữ nguyên; G6-CA dùng application identity mới sau refreeze, không sửa ngưỡng C1/C2/C4, W1/W2/W3 hoặc điều kiện ≥3 Intel run.
 
-G3-CA được commit local tại `9496aa9` (`docs(architecture): extend cart concurrency design [G3-CA]`); chưa push hoặc có formal approval của Hoàng. G4-CA [technical review](evidence/G4-CA/TECHNICAL_REVIEW.md) ghi 225/225 vòng overlap tại lock boundary trên MySQL/HTTP, 0 sai invariant/5xx, cùng 98/98 invocation G4-A impacted PASS. Đây là **targeted correctness PASS** trên working tree chưa commit; đánh giá hiệu năng/root cause deadlock W2 và formal review còn thiếu, nên task không `DONE`; G5-CA chưa mở.
+G3-CA được commit local tại `9496aa9` (`docs(architecture): extend cart concurrency design [G3-CA]`); chưa push hoặc có formal approval của Hoàng. G4-CA commit local `778395f` (`fix(concurrency): serialize cart mutations and checkout [G4-CA]`); [technical review](evidence/G4-CA/TECHNICAL_REVIEW.md) ghi 225/225 vòng overlap tại lock boundary trên MySQL/HTTP, 0 sai invariant/5xx, cùng 98/98 invocation G4-A impacted PASS. Chủ dự án cho phép mở G5-CA trên technical PASS, Hoàng formal review sau; không coi đó là approval của Hoàng hoặc `DONE` cho G4-CA. G5-CA [evidence mới](evidence/G5-CA/TECHNICAL_REPORT.md) ghi full regression 280/280, Docker/API smoke 16/16, teardown và source/JAR/checksum/manifest ứng viên mới; chưa đánh giá W2/latency bằng official benchmark, chưa nghiệm thu Code Freeze mới. Freeze và G6 evidence cũ không đổi; G6-CA chưa bắt đầu.
 
 ## 8. G7 — Final acceptance and delivery
 
@@ -312,14 +312,14 @@ Nominal critical path:
 | G5 | 7 | 0 | 0 | 0 | 0 | 7 | 100% |
 | G6 | 13 | 5 | 8 | 0 | 0 | 0 | 0% |
 | G7 | 13 | 13 | 0 | 0 | 0 | 0 | 0% |
-| CA bổ sung | 4 | 2 | 2 | 0 | 0 | 0 | 0% |
-| **Total** | **73** | **20** | **10** | **0** | **0** | **43** | **58.9%** |
+| CA bổ sung | 4 | 1 | 3 | 0 | 0 | 0 | 0% |
+| **Total** | **73** | **19** | **11** | **0** | **0** | **43** | **58.9%** |
 
 ### Theo thành viên
 
 | Member | Total | TODO | IN_PROGRESS | IN_REVIEW | BLOCKED | DONE | Completion |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Bùi Công Huy | 43 | 11 | 10 | 0 | 0 | 22 | 51.2% |
+| Bùi Công Huy | 43 | 10 | 11 | 0 | 0 | 22 | 51.2% |
 | Nguyễn Văn Huy Hoàng | 30 | 9 | 0 | 0 | 0 | 21 | 70.0% |
 
 ### Quy tắc cập nhật
