@@ -237,6 +237,10 @@ Trade-offs và mitigation:
 - **Mitigation:** khóa đủ row một lần ở đầu mutation phase, deterministic ordering, không gọi external service, bounded timeout, log conflict theo code/path không chứa PII, và dùng latency guard G3.2 để quyết định có cần xem lại atomic SQL hay không.
 - **Rủi ro còn lại:** checkout đồng thời cart add/update không nằm trong scenario G4-A; thiết kế không được tuyên bố bao phủ mọi cart race. Nếu targeted test phát hiện cross-path này do vùng code đã chạm, phải ghi finding mới thay vì mở scope âm thầm.
 
+### Bổ sung G3-CA cho ADR-001 — cart mutation ↔ checkout (09/12/2026)
+
+Chủ dự án chấp nhận hướng **Cart row lock cho add/update/remove/checkout và User row lock khi tạo cart đầu tiên** để tiếp tục thiết kế bổ sung. [Bản thiết kế, invariant, conflict semantics, định lượng acceptance và kế hoạch refreeze](implementation/G3-CA_CART_CONCURRENCY.md) là phụ lục có phạm vi riêng. Diagnostic trên frozen treatment ghi 12/12 cặp HTTP update/checkout đều 2xx nhưng update quantity bị mất; nguyên nhân đường cart mutation không khóa đã tồn tại ở source BEFORE, song BEFORE chưa có phép đo tương đương. Phụ lục không thay đổi hồi tố lựa chọn, ngưỡng, protocol hoặc evidence của bốn ADR và treatment `780193d` hiện hữu. Huy triển khai chuỗi G3-CA…G6-CA; Hoàng review/nghiệm thu. G4-CA chưa bắt đầu tại thời điểm ghi thiết kế.
+
 ### 2. G4-B — So sánh chiến lược loại N+1
 
 | Phương án | Pagination & API contract | Query-count predictability | Chi phí/rủi ro | Kết luận |

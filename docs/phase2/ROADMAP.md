@@ -214,6 +214,19 @@ Critical task IDs được liệt kê riêng trong [TASK_TRACKER.md](TASK_TRACKE
 3. Bảo vệ required reports/demo/submission; bỏ target 5 runs hoặc visual polish trước khi bỏ acceptance work.
 4. Nếu không đủ ba comparable runs, báo cáo limitation và phần evidence hợp lệ; không đổi tiêu chí hoặc pool CPU/SHA khác nhau.
 
+### Kế hoạch bổ sung ADR-001: cart concurrency (09/12/2026)
+
+[Thiết kế G3-CA](implementation/G3-CA_CART_CONCURRENCY.md) và [task tracker](TASK_TRACKER.md) mở chuỗi **G3-CA → G4-CA → G5-CA → G6-CA** trên nhánh `feature/g4-a-cart-concurrency`. Huy triển khai toàn bộ chuỗi bổ sung G3–G6; Hoàng chỉ review/nghiệm thu. G6-08/12 và các công việc hiện hữu của Hoàng tiếp tục độc lập. Các mốc lịch sử M4/M5, ngưỡng ADR-001…004, G2 protocol và evidence frozen `780193d` không được viết lại.
+
+| Cổng | Điều kiện chuyển tiếp và sản phẩm | Owner / reviewer |
+|---|---|---|
+| G3-CA | Publish/review thiết kế Cart row lock, User row lock khi first-cart, invariant và ≥45 overlap/scenario; diagnostic 12/12 là frozen-only, BEFORE chưa được đo tương đương. | Huy / Hoàng |
+| G4-CA | Regression đỏ trước fix; sửa phạm vi cart nhỏ nhất; 0 thao tác 2xx bị mất, 0 unexpected 5xx, trạng thái order/cart/stock tuần tự; kiểm lock order, rollback, deadlock và impacted G4-A gates. | Huy / Hoàng |
+| G5-CA | Regression tích hợp/smoke, đánh giá latency và deadlock; review quyết định mở lại Code Freeze, tạo SHA/JAR/manifest mới sau fix. Giữ nguyên treatment và raw evidence cũ. | Huy / Hoàng |
+| G6-CA | Bundle/comparator/smoke, tối thiểu ba official Intel AFTER run hợp lệ cùng SHA mới, minimum-run decision và evaluation riêng; không gộp treatment. Nếu thêm cart workload thì version hóa và có BEFORE tương ứng. | Huy / Hoàng |
+
+Ngày hoàn thành mới phải được chốt khi G3-CA được review; không dùng deadline lịch sử 08–09/12 để coi CA đã đạt. G6-CA không chặn Hoàng tiếp tục G6-08/12 trên evidence hiện có. Không bắt đầu benchmark mới trước khi có G5-CA refreeze.
+
 ## 11. Định nghĩa hoàn thành — ByteMe Phase 2
 
 Phase 2 chỉ `DONE` khi toàn bộ điều kiện sau đạt:

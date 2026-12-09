@@ -203,6 +203,19 @@ G6-07 được Huy cho phép chuyển tiếp trên `test/g6-official-runs` dựa
 
 G6-09 có [decision record](evidence/G6-09/MINIMUM_RUN_DECISION.md) ngày 09/12/2026: **minimum-run gate `PASS`** dựa trên ba Intel AFTER run `VALID` G6-04/05/06 cùng frozen source SHA `780193d86361833453c771c74174de83f9b55c0b`; còn thiếu 0 run. Attempt AMD G6-06 giữ `INCOMPATIBLE` và evidence gốc, không cộng vào nhóm Intel. Huy quyết định không chạy bù hoặc stretch run 4–5 vì đã đủ mẫu tối thiểu. W2 8/5/11 HTTP 409 và checkout latency Run 3 Intel vượt ngưỡng theo dõi vẫn được giữ để đánh giá sau; W3 C1/C2/C4 0/45 raw violation và 0 server-error, C4 sau phân định 0/45. Đây là quyết định về **số run tối thiểu**, không phải aggregate hay kết luận hiệu năng/M5. G6-09 giữ `IN_PROGRESS` đến công bố/review theo Git workflow; không ghi approval của Hoàng. G6-08/10 chưa triển khai.
 
+### Workstream bổ sung G3-CA → G6-CA (09/12/2026)
+
+Chủ dự án chấp nhận [thiết kế bổ sung ADR-001](implementation/G3-CA_CART_CONCURRENCY.md) trên nhánh `feature/g4-a-cart-concurrency` từ `origin/main` sau PR #22. Huy phụ trách **toàn bộ triển khai bổ sung G3 đến hết G6**; Hoàng chỉ review/nghiệm thu. Bốn task này không đổi ownership hoặc trạng thái G6-08/12 hiện hữu. G6-10/11 đang nằm trên `test/g6-evaluation`, không bị thay đổi bởi nhánh này.
+
+| Task ID | Giai đoạn | Tên công việc | Người phụ trách chính | Người review/nghiệm thu | Phụ thuộc | Sản phẩm và tiêu chí nghiệm thu | Trạng thái |
+|---|---|---|---|---|---|---|---|
+| G3-CA | G3 bổ sung | Chốt cart concurrency cho ADR-001 | Bùi Công Huy | Nguyễn Văn Huy Hoàng | Diagnostic frozen 12/12 và PR #22 | Thiết kế nguyên nhân BEFORE/frozen, Cart/User lock graph, first-cart, invariant, HTTP contract, ≥45 overlap/scenario, regression/refreeze/benchmark; publish và review trước G4-CA. Tài liệu đã soạn local, chưa công bố/review. | IN_PROGRESS |
+| G4-CA | G4-A bổ sung | Triển khai và chứng minh cart concurrency | Bùi Công Huy | Nguyễn Văn Huy Hoàng | G3-CA publish/review | Regression đỏ trước fix; Cart lock cho mutation, User lock khi tạo đầu; MySQL/HTTP ≥45 overlap hợp lệ mỗi scenario, 0 lost 2xx, 0 unexpected 5xx, final order/cart/stock tuần tự; impacted G4-A gates và PR review. | TODO |
+| G5-CA | G5 bổ sung | Regression tích hợp và refreeze | Bùi Công Huy | Nguyễn Văn Huy Hoàng | G4-CA review/merge | Targeted/full impacted regression, deadlock/latency review, smoke, source/JAR/manifest mới và quyết định refreeze; giữ nguyên freeze `780193d` và evidence cũ. | TODO |
+| G6-CA | G6 bổ sung | AFTER benchmark cho treatment mới | Bùi Công Huy | Nguyễn Văn Huy Hoàng | G5-CA refreeze | Bundle/comparator/smoke và official Intel runs mới, minimum-run/evaluation riêng, cùng G2 protocol/acceptance; cart workload mới chỉ khi có BEFORE tương ứng. Không pool treatment hoặc sửa raw ZIP cũ. | TODO |
+
+Diagnostic **CONFIRMED trên frozen treatment**: 12/12 cặp HTTP update cart `200`/checkout `201` đã báo thành công nhưng order dùng quantity cũ, cart rỗng và stock giảm theo quantity cũ. Đường mutation không khóa đã tồn tại trong source BEFORE `510f641`; **không có số đo BEFORE tương đương**. Technical review G3-CA `PASS` sau khi chốt current/locking reread cart dưới `REPEATABLE READ`, tránh gap lock trước User và xác định mapping stale CartItem riêng; chủ dự án cho phép chuyển tiếp G4-CA, Hoàng formal review sau, không ghi approval của Hoàng. G6 W2 8/5/11 `cart_add` 409/deadlock là finding riêng, nguyên nhân lock cycle chưa đủ evidence. Kết quả official treatment cũ và G6-09 minimum gate được giữ nguyên; G6-CA dùng application identity mới sau refreeze, không sửa ngưỡng C1/C2/C4, W1/W2/W3 hoặc điều kiện ≥3 Intel run.
+
 ## 8. G7 — Final acceptance and delivery
 
 | Task ID | Phase | Task name | Description | Primary owner | Reviewer | Start | Due | Priority | Dependencies | Deliverable | Acceptance criteria | Status |
@@ -225,11 +238,11 @@ G6-09 có [decision record](evidence/G6-09/MINIMUM_RUN_DECISION.md) ngày 09/12/
 
 | Primary owner | Task count | Task IDs |
 |---|---:|---|
-| **Bùi Công Huy** | **39** | G3-01, G3-03; G4-B-01…09; G4-C-01…07; G5-02,04,05,07; G6-01…07,09,10,11,13; G7-04,06,07,10,11,12 |
+| **Bùi Công Huy** | **43** | G3-01, G3-03; G4-B-01…09; G4-C-01…07; G5-02,04,05,07; G6-01…07,09,10,11,13; G7-04,06,07,10,11,12; G3-CA, G4-CA, G5-CA, G6-CA |
 | **Nguyễn Văn Huy Hoàng** | **30** | G3-02, G3-04; G4-A-01…09; G4-D-01…07; G5-01,03,06; G6-08,12; G7-01,02,03,05,08,09,13 |
-| **Total** | **69** | G3–G7 |
+| **Total** | **73** | G3–G7 và 4 task CA bổ sung |
 
-Huy điều phối dự án, sở hữu G4-B/G4-C, integration, toàn bộ Kaggle/AFTER benchmark, aggregation và đánh giá BEFORE/AFTER. Hoàng sở hữu G4-A/G4-D, dẫn kiểm thử tích hợp/correctness evidence và báo cáo kiến trúc để cung cấp kết quả cho Huy tổng hợp. Reviewer của mọi task là thành viên còn lại.
+Huy điều phối dự án, sở hữu G4-B/G4-C, integration, toàn bộ Kaggle/AFTER benchmark, aggregation và đánh giá BEFORE/AFTER; đồng thời triển khai toàn bộ G3-CA…G6-CA. Hoàng sở hữu các task G4-A/G4-D/G6-08/G6-12 hiện hữu và chỉ review/nghiệm thu chuỗi CA. Reviewer của mọi task là thành viên còn lại.
 
 ## 10. Các mốc hoàn thành
 
@@ -256,6 +269,7 @@ Nominal critical path:
 - `G4-A-01…08`, `G4-B-01…07`, `G4-C-01…06` và `G4-D-01…06` phát triển song song; final integration là `G4-A-09 → G4-B-08/09 → G4-C-07 → G4-D-07`
 - `G5-01…07`
 - `G6-01…07 → G6-09 → G6-10 → G6-11/G6-12 → G6-13`
+- Chuỗi bổ sung `G3-CA → G4-CA → G5-CA (refreeze) → G6-CA`; không thay dependency hoặc trạng thái chuỗi G6 hiện hữu.
 - G7 pre-drafts `G7-01/G7-02/G7-08` can start after all G4 merges and run during G5/G6; finalization depends on C/D architecture-security evidence và G6 evidence: `G6-12/G6-13 → G7-03/G7-04 → G7-05 → G7-06/G7-07 → G7-09 → G7-10/G7-11 → G7-12`
 
 `G6-08` và `G7-13` là conditional critical tasks khi có incident. Hoàng pre-draft G7-01/02/08 trong G5/G6; Huy dùng các ngày benchmark/evaluation để chuẩn bị trước G7-04/07 và bảng kết quả sau khi có dữ liệu. Chỉ bản cuối đã đối chiếu đầy đủ evidence mới được nghiệm thu.
@@ -296,13 +310,14 @@ Nominal critical path:
 | G5 | 7 | 0 | 0 | 0 | 0 | 7 | 100% |
 | G6 | 13 | 5 | 8 | 0 | 0 | 0 | 0% |
 | G7 | 13 | 13 | 0 | 0 | 0 | 0 | 0% |
-| **Total** | **69** | **18** | **8** | **0** | **0** | **43** | **62.3%** |
+| CA bổ sung | 4 | 3 | 1 | 0 | 0 | 0 | 0% |
+| **Total** | **73** | **21** | **9** | **0** | **0** | **43** | **58.9%** |
 
 ### Theo thành viên
 
 | Member | Total | TODO | IN_PROGRESS | IN_REVIEW | BLOCKED | DONE | Completion |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Bùi Công Huy | 39 | 9 | 8 | 0 | 0 | 22 | 56.4% |
+| Bùi Công Huy | 43 | 12 | 9 | 0 | 0 | 22 | 51.2% |
 | Nguyễn Văn Huy Hoàng | 30 | 9 | 0 | 0 | 0 | 21 | 70.0% |
 
 ### Quy tắc cập nhật
