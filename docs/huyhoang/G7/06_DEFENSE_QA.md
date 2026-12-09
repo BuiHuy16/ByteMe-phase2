@@ -1,3 +1,29 @@
+# Defense Q&A — current G7-08 evidence-backed answers
+
+Prepared 2026-12-09T11:00:09.246270+00:00; part of the REVIEW_READY runbook document, **not an actual rehearsal**. Pending acceptance is not hidden. The old questions/answers below are historical snapshots.
+
+| Question | Current answer and evidence scope |
+|---|---|
+| What is frozen? |Application source780193d and owner-attested JAR75cb655; publication14e5d0f and benchmark repository72a8add are different identities. No new JAR measurement here. |
+| Why pessimistic NOWAIT? |Serialize protected stock/cart/order writes with immediate typed conflicts; G5 supplies real overlap/rollback and officialC4 improves37/45→0/45. Finite tests do not prove all interleavings. |
+| Did C1 improve100%? |Not from official data: BEFORE/AFTER official0/45; targeted BEFORE6/15uses a different protocol. G5 separately has45eligibleoverlaprounds with0violations. |
+| Does checkout get faster? |No. Groupmedianp95/p99increase6.08%/8.23%; rate falls7.43%. Approvedmedian guard still passes; Run3is slower and remains valid. |
+| Are409/deadlocks defects? |8/5/11cart-add conflicts are retained; typed409/no5xx is expected handling. No exact deadlock graph or new mandatory defect is established; Huy disposition is pending. |
+| Does every DB cost improve? |No. TargetedSELECTdrops4/8/23/53→3/3/3/3, and order-listp95improves24.23%, but fetch-join rows examined increase in two runs. Digest22→3at page20is separate instrumentation. |
+| What did ADR-003 measure? |Onecycle/tworeverseimports before; zero after under default architecture rules and preserved Auth tests. Maintenance-time productivity was not measured. |
+| Why denial plus controller counter? |403alone could be a missing route. The registered probe and production-controller spies prove invocation0;72matrixcases plus boundary/context checks yield82invocations,81rawJSONrecords. |
+| Is default deny total security? |No. It preserves18-operationpolicy and rejects unmatched routes; broader security concerns remain outside this ADR. |
+| Why retain AMD and raw C4 labels? |AMD is structurally measured but incompatible with Intel; preserve it outside the group. C4supplementary actor/DB interpretation does not rewrite raw harness labels. |
+| What do missing I/O and three runs mean? |MissingI/Ostaysnull with sidecars, not zero. Three runs meet minimum; limited sample/variance does not support strong causal or universal claims. |
+| Are20/20ADRcriteria officially accepted? |They are candidate technical PASS in published G6-12. Huy acceptance and owner workflow reconciliation remain pending; no taskDONE is invented. |
+| Why can G7-02 proceed now? |Its direct prerequisite is G5-07/M4, alreadyDONE. It is a traceability draft with labelled pending final claims; G6-13is not an added dependency. |
+| What remains before submission? |OwnerG6reconciliation/G6-11decision/G6-08/12acceptance→G6-13; G7finalreport+experiment/quality→docs/guide/demoacceptance→G7-09→rehearsal/package→actualsubmissionreceipt. No rehearsal or submission is claimed here. |
+
+See [architecture report](01_ARCHITECTURE_IMPROVEMENT_REPORT.md), [RTM](03_REQUIREMENTS_TRACEABILITY_MATRIX.md), [correctness evidence](https://github.com/BuiHuy16/ByteMe-phase2/blob/14e5d0f4ff26f0e657c86269613faea078e08faa/docs/huyhoang/G6/02_CORRECTNESS_EVALUATION.md) and [remaining reviewer checkpoint](../Reviews/G6-11_G6-13_REVIEW_READINESS.md).
+
+<details>
+<summary>Previous preparation snapshots — preserved verbatim</summary>
+
 # G7-08 defense Q&A — current evidence-bound answers
 
 Updated 2026-12-06T16:44:59.450801+00:00. **PERMITTED_PRE_DRAFT_COMPLETE / NOT_REHEARSED / HUMAN_REVIEW_PENDING**. Use with [demo script](05_DEMO_SCRIPT.md) and [architecture pre-draft](01_ARCHITECTURE_IMPROVEMENT_REPORT.md). Current integrated reference2e1d54b; actual G5 package337 verified. Final AFTER numbers/frozen source/rehearsal remain external inputs.
@@ -219,6 +245,8 @@ Concurrent cart CRUD/first-cart race, broad clean architecture, food search/inde
 Pre-draft được cập nhật với [preflight](../Evidence/PREFLIGHT_EXECUTION_REPORT.md):main 90/90baselinepass;B latest26 tests/1architecturefailure (PageRequest source boundary);C selected39/39 pass;NOWAITJDBCcapability/errorconversion/rollback trênMySQL8.4.13. Đây là observations có source/provenance,không fourmergedADRs hoặc officialAFTER. Không ghi cảbốn cải tiếnPASS,tăngsecurity/performance tổng thể hoặc approvedreview cá nhân từ dữ liệu này.
 
 G7 primary dependencies giữ [taskcards](../02_CURRENT_STATE_AND_GAP_ANALYSIS.md)/[per-taskgate](../05_IMPLEMENTATION_READINESS_GATE.md). Input/output/recovery contracts ở [playbook](../07_CODING_EXECUTION_PLAYBOOK.md);đổi PLANNED refs thành existingartifacts chỉ khi thực sự có. Final claims phải linkrequirement→task→ADR→design→actualsource/test→rawapplicableevidence→criterionresult. Demo/rehearsal/submission task cần actualexecution/receipt hoặc no-incidentclosure,không templates/sign-off giả. Knownlimitations:context/testharness applicationwiring chưaverify,newlocks/denyAll chưaimplement,B-R01 chưafix,integrated/freeze/AFTER chưa có;rolepolicy/ownership không bị sửa tronghardening.
+
+</details>
 
 </details>
 

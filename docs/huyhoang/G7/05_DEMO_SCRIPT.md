@@ -1,3 +1,59 @@
+# Demo runbook — G7-08
+
+**REVIEW_READY document**, prepared 2026-12-09T11:00:09.246270+00:00; Huy review pending. The four G4 merge prerequisites are DONE. This runbook covers all four ADRs, measured observations, trade-offs, limits and fallback. **Rehearsal NOT_RUN**: G7-10 belongs to Huy and requires G7-09. No application/test/benchmark was started here. This document is not a completed demo or proof that a live fallback was exercised.
+
+## Delivery identity and default demonstration mode
+
+Use frozen application `780193d86361833453c771c74174de83f9b55c0b` and owner-attested JAR `75cb655…`; show [freeze manifest](../../phase2/evidence/G5-07/CODE_FREEZE_MANIFEST.json) and [diagrams](02_ARCHITECTURE_DIAGRAMS.md). Default under the current unverified live environment is an **explicitly labelled evidence walkthrough**, not a live benchmark/test claim. No runtime secrets, JWTs, private keys or connection credentials are displayed. Source and evidence links pin their real revisions.
+
+Operators: Hoàng explains architecture/A/D/correctness; Huy explains owner B/C/benchmark/reproduction material when present. Showing existing owner evidence is not taking over the benchmark task. If Huy is unavailable, keep the source/evidence narrative within documented results; do not improvise an owner acceptance.
+
+## Twelve-minute walkthrough
+
+| Time | Action / existing artifact | Exact claim and limitation |
+|---|---|---|
+|0–1min | Show freeze and source identity; open D1/D2 | Single layered deployable; user-space Kaggle differs from Compose; external JAR bytes not remeasured here |
+|1–4min | Show D3, G5campaign45 and official C4 evidence |45eligibleG5overlaprounds with0targetedviolations; C4 37/45→0/45; officialC1 0→0is regression only; no live run implied |
+|4–6min | Show D4, query-count result and B5 table |Captured4/8/23/53→3/3/3/3; official page20digest22→3is separate; rows examined can rise |
+|6–8min | Show D5/ArchitectureTest evidence |Zero reverse dependency/cycle; local exceptions and cause-preserving translation; qualitative maintainability benefit |
+|8–10min | Show D6, matrix/probe raw paths |72role combinations;4unlisted actualcounter0;82testinvocationsvs81rawJSONfiles; no absolute-security claim |
+|10–12min | Show group metrics, incident register and acceptance status |Order-listp95about−24.23%; checkoutp95/p99+6.08%/+8.23%, rate−7.43%;20/20candidatecriteria not final acceptance; Run3/409/I/Olimits retained |
+
+Artifacts: [G5 result](../Evidence/g5-20261206T082051Z-6df3d9/EXECUTION_RESULT.md), [G5 campaign](../Evidence/g5-20261206T082051Z-6df3d9/analysis/campaign-summary.json), [query result](../../phase2/evidence/G5-04/result.json), [published G6 report](https://github.com/BuiHuy16/ByteMe-phase2/blob/14e5d0f4ff26f0e657c86269613faea078e08faa/docs/huyhoang/G6/02_CORRECTNESS_EVALUATION.md), [raw-record index](https://github.com/BuiHuy16/ByteMe-phase2/blob/14e5d0f4ff26f0e657c86269613faea078e08faa/docs/huyhoang/Evidence/g6-review-20261209/offline-review.json), [candidate matrix](https://github.com/BuiHuy16/ByteMe-phase2/blob/14e5d0f4ff26f0e657c86269613faea078e08faa/docs/huyhoang/G6/03_ADR_ACCEPTANCE_MATRIX.md), [incident dispositions](https://github.com/BuiHuy16/ByteMe-phase2/blob/14e5d0f4ff26f0e657c86269613faea078e08faa/docs/huyhoang/G6/01_BENCHMARK_INCIDENT_PROCEDURE.md), [Q&A](06_DEFENSE_QA.md).
+
+## Safe read-only preparation commands
+
+These display already existing identity/evidence; they do not start tests or a rehearsal. Replace no values with secrets.
+
+```bash
+git show 780193d86361833453c771c74174de83f9b55c0b:src/main/java/org/example/service/OrderService.java
+git show 780193d86361833453c771c74174de83f9b55c0b:src/main/java/org/example/config/SecurityConfiguration.java
+```
+
+Before any later live demonstration, confirm G7-10's actual prerequisites, authorization, isolated environment, operator/window and approved artifact; preserve the command/source/exit/evidence. Existing test selectors in the historical snapshot are **not instructions to run now**. Do not repeat275tests/45rounds merely for display. A future application fix would invoke the frozen-change workflow, not a demo shortcut.
+
+## Fallback and stop conditions
+
+| Trigger | Required response |
+|---|---|
+| Missing JAR/runtime/Docker permission or slow startup | State “archived evidence walkthrough”; show known hashes/source/results. Never call archived output live. |
+| Source/JAR or evidence checksum mismatch | Stop affected live claim; preserve mismatch and escalate to owner. Use only clearly scoped verified archive. |
+| Unexpected5xx, invariant or role/counter mismatch | Preserve all evidence; do not rerun until green or hide a failed attempt. |
+| Missing network access | Use existing local G5/baseline/diagrams and pinned downloaded material if already available; mark unavailable remote material rather than fabricate it. |
+| Time overrun | Keep four-ADR source/evidence/status narrative; omit optional live work or polish, not limitations. |
+| Submission package not yet approved | Do not claim demo preparation is G7-11package or G7-12receipt. |
+
+## Review checklist and unperformed work
+
+- [x] Four ADRs, evidence, metrics, negative results, limitations and fallback covered.
+- [x] Actual known source/artifact references; candidate results clearly labelled.
+- [x] No claim of new application execution, successful rehearsal or submission.
+- [ ] Huy reviews runbook; publish only after new authorization.
+- [ ] Huy later runs eligible G7-10rehearsal and records actual success/failure/fallback evidence.
+
+<details>
+<summary>Previous preparation snapshots — preserved verbatim</summary>
+
 # G7-08 demo preparation — current integrated source
 
 Updated 2026-12-06T16:44:59.450801+00:00. Owner Nguyễn Văn Huy Hoàng; reviewer Bùi Công Huy. **PERMITTED_PRE_DRAFT_COMPLETE / REHEARSAL_NOT_RUN / FINAL_INPUTS_PENDING**. Audience: project reviewer/class defense; objective: demonstrate four approved mechanisms, exact evidence and limitations in15 minutes. This session prepares commands only; it runs no application tests, deployment, rehearsal or benchmark.
@@ -220,6 +276,8 @@ Date/operators/source/JAR, scenario outcomes, elapsed thực tế, fallback used
 Pre-draft được cập nhật với [preflight](../Evidence/PREFLIGHT_EXECUTION_REPORT.md):main 90/90baselinepass;B latest26 tests/1architecturefailure (PageRequest source boundary);C selected39/39 pass;NOWAITJDBCcapability/errorconversion/rollback trênMySQL8.4.13. Đây là observations có source/provenance,không fourmergedADRs hoặc officialAFTER. Không ghi cảbốn cải tiếnPASS,tăngsecurity/performance tổng thể hoặc approvedreview cá nhân từ dữ liệu này.
 
 G7 primary dependencies giữ [taskcards](../02_CURRENT_STATE_AND_GAP_ANALYSIS.md)/[per-taskgate](../05_IMPLEMENTATION_READINESS_GATE.md). Input/output/recovery contracts ở [playbook](../07_CODING_EXECUTION_PLAYBOOK.md);đổi PLANNED refs thành existingartifacts chỉ khi thực sự có. Final claims phải linkrequirement→task→ADR→design→actualsource/test→rawapplicableevidence→criterionresult. Demo/rehearsal/submission task cần actualexecution/receipt hoặc no-incidentclosure,không templates/sign-off giả. Knownlimitations:context/testharness applicationwiring chưaverify,newlocks/denyAll chưaimplement,B-R01 chưafix,integrated/freeze/AFTER chưa có;rolepolicy/ownership không bị sửa tronghardening.
+
+</details>
 
 </details>
 

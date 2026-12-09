@@ -1,3 +1,63 @@
+# Authorized G7 publication package — 2026-12-09T11:10:47.913685+00:00
+
+This session explicitly authorizes publication of the existing **21-path** G7 package. The publication branch is `docs/hoang-g7-architecture-demo`, stacked on PR23 branch `docs/hoang-g6-evaluation` at `14e5d0f4ff26f0e657c86269613faea078e08faa`; PR23 is still OPEN and unaccepted. No Huy-owned changes or duplicate benchmark archives are included. Actual commit, PR, reviewer request, remote integrity and CI status are recorded in the PR description/transport receipt after verification, without a self-referential receipt commit.
+
+**G7-01/G7-02/G7-08 remain REVIEW_READY, pending Huy acceptance.** Publication does not make them official DONE. G6-08/G6-12 remain PUBLISHED_PENDING_WORKFLOW_RECONCILIATION; G6-11 remains PREPARED_TECHNICAL_REVIEW_GATE_PENDING because G6-10 is not formally closed. G6-13 and downstream final G7 tasks remain externally gated. Rehearsal remains NOT_RUN. Nine actual predecessor approvals are not requested again or extended to new tasks.
+
+The following preparation snapshot describes the package before this authorization. Its earlier “local/unpublished/authorization needed” statements are historical; successful transport is established only by the actual receipt. No application test, benchmark, rehearsal, source/test/harness change or official tracker edit is part of publication.
+
+<details>
+<summary>Pre-publication preparation snapshot — preserved verbatim</summary>
+
+# Current G7 execution — 2026-12-09T11:03:41.149293+00:00
+
+Remote main `b24b03c95cdb27ee887c6a71b5ea692d54bbe576`; local main `3db2a574525613d8b4a2a9e37427e84c219e52d2`. PR21 is OPEN/DRAFT at `eaaa8145de6c0ffc6a22462b0d62679c5542e9aa` (same whole tree as approved S21); PR23 is OPEN at `14e5d0f4ff26f0e657c86269613faea078e08faa`, without Huy review. No source or benchmark evidence changed. G6-08/G6-12 remain **PUBLISHED_PENDING_WORKFLOW_RECONCILIATION**, with Huy acceptance pending. Nine prior approvals are not extended to G6-11.
+
+**G7-01, G7-02 and G7-08: REVIEW_READY as local documentation deliverables**, not official DONE or accepted final G7 work. Their actual direct gates are open: four G4 merges for G7-01/G7-08, G5-07 for G7-02. G7-02 adds six frozen-source diagrams and all 20 exact approved ADR acceptance paragraphs in the RTM. G7-08 is a demo/Q&A runbook; actual rehearsal remains NOT_RUN and belongs to gated G7-10.
+
+G6-11 has a bounded prepared numerical review of 19 operation rows, with one retained P3 rounding note and no material numerical finding. Status **PREPARED_TECHNICAL_REVIEW_GATE_PENDING**; actual Hoàng decision is required after G6-10 reconciliation. G6-13 has no final owner publication and remains BLOCKED_EXTERNAL. G7-03/05/09/13 and remaining G7 reviewer responsibilities retain their exact external gates; quality/audit/emergency documents contain preparation only.
+
+[Architecture report](G7/01_ARCHITECTURE_IMPROVEMENT_REPORT.md), [diagrams](G7/02_ARCHITECTURE_DIAGRAMS.md), [RTM](G7/03_REQUIREMENTS_TRACEABILITY_MATRIX.md), [demo](G7/05_DEMO_SCRIPT.md), [Q&A](G7/06_DEFENSE_QA.md), [remaining reviews](Reviews/G6-11_G6-13_REVIEW_READINESS.md), [validation](Evidence/g7-execution-20261209/validation.json).
+
+No application tests, benchmark, rehearsal, code change, staging or publication. Existing dirty worktrees and sealed evidence preserved.
+
+<details>
+<summary>Prior status snapshot — preserved verbatim</summary>
+
+<!-- G6-CURRENT-20261209 -->
+## G6 current checkpoint — 09/12/2026
+
+This section supersedes older current-state prose below for G6 only. G5-01…07/M4 are DONE in the official tracker. G6 evidence is available; the remaining blocker is owner workflow reconciliation, not missing benchmark archives. No global ownership audit or task-count rewrite is performed.
+
+| Scope | Current status | Required next action |
+|---|---|---|
+| Hoàng prerequisite review: G6-01/02/03/04/05/06/07/09/10 | HUMAN_APPROVED_PENDING_OWNER_WORKFLOW_RECONCILIATION; RECOMMEND_APPROVAL | Nine actual Hoàng APPROVE decisions recorded; owner workflow reconciliation remains |
+| Hoàng primary G6-08 | PUBLISHED_PENDING_WORKFLOW_RECONCILIATION | Open G6-03 gate; Huy reviews incident disposition |
+| Hoàng primary G6-12 | PUBLISHED_PENDING_WORKFLOW_RECONCILIATION | Open G6-10 gate; Huy reviews 20-criterion evaluation |
+| Official task status / publication | Unchanged by this package | Huy coordinates accepted statuses and stacked integration; no fabricated approval/DONE |
+
+[Prerequisite review](Reviews/G6_PREREQUISITE_TECHNICAL_REVIEW.md) · [Incident candidate](G6/01_BENCHMARK_INCIDENT_PROCEDURE.md) · [Correctness candidate](G6/02_CORRECTNESS_EVALUATION.md) · [20-criterion matrix](G6/03_ADR_ACCEPTANCE_MATRIX.md) · [Reviewer evidence](Evidence/g6-review-20261209/offline-review.json).
+
+Prior technical-review phase: reconciled PR heads; reused existing G6-01/02/03 review; checked raw official evidence, 9 cross-group comparator pairs, 6 aggregate sections, G5 manifests 337/337 and 17/17, 21 XML suites / 275 tests, 72 matrix records and four unlisted controller counters. Candidate documentation was prepared while human decisions were pending. This finalization phase records the actual nine APPROVE decisions dated 09/12/2026; only owner workflow reconciliation and Huy primary acceptance remain pending. Existing offline evidence is reused, with lightweight identity/manifest/document checks rather than another technical review or runtime campaign.
+
+Reproduction portability: existing smoke validator assumes CRLF comparator bytes and Windows baseline paths. Temporary review-only copies supply that representation; repository files/raw evidence are unchanged. Artifact attestations remain owner records, not newly measured external JAR bytes. The prior technical-review phase performed no Git publication or runtime campaign. The current finalization phase is explicitly authorized to publish via an isolated worktree; no merge or runtime campaign is authorized.
+
+
+Actual human approval checkpoint 2026-12-09, recorded 2026-12-09T09:31:32.024262+00:00: Hoàng explicitly approved nine tasks at S19/S20/S21; [authoritative decisions](Evidence/g6-review-20261209/human-approvals.json). This is not a GitHub APPROVED event. Publication is authorized in the same instruction; no merge or official tracker edit is authorized/performed.
+
+
+## Actual approval checkpoint — 2026-12-09
+
+Nguyễn Văn Huy Hoàng explicitly approved all nine prerequisite scopes at S19/S20/S21; [decision record](Evidence/g6-review-20261209/human-approvals.json) contains full SHAs, exact task titles/criteria, retained findings and the actual recording date. No reapproval is requested for these unchanged scopes, and no GitHub APPROVED event is invented. This package publishes the approvals; actual remote verification is recorded in the PR receipt. The owner tracker/integration is not changed here. Status: **PUBLISHED_PENDING_WORKFLOW_RECONCILIATION**; Huy primary acceptance remains pending. PR22 is now merged into main; PR21 remains draft with an ancestry-only head update and identical reviewed tree.
+
+
+## Post-publication upstream refresh — 09/12/2026
+
+Observed 2026-12-09T10:24:04.206297+00:00: PR22 merged the retained official-run evidence into remote main `b24b03c95cdb27ee887c6a71b5ea692d54bbe576`. PR21 head advanced to `eaaa8145de6c0ffc6a22462b0d62679c5542e9aa`, but its entire Git tree `81d5f98a12f27c4e894f49e4b306ffa95663507d` equals the explicitly approved S21 tree. No source, archive, aggregate, report or acceptance criterion changed; no new approval is required, and the actual decisions remain pinned to S19/S20/S21. This is a metadata refresh, not another technical review. G6-03 remains IN_PROGRESS on main; G6-10 remains TODO on main / IN_PROGRESS on its owner branch, so both mandatory workflow gates still require Huy reconciliation. Official completion remains43/69. The PR description/remote receipt carries actual transport and CI state; no self-referential receipt commit is created.
+
+<details>
+<summary>Historical snapshots preserved verbatim</summary>
+
 > **Current publication verified — 2026-12-08T05:46:55.308742+00:00:** [PR #15](https://github.com/BuiHuy16/ByteMe-phase2/pull/15) from `docs/hoang-g5-finalization`, exact prepared51-path payload commit `11413c539015755c2127ec88af34f9540829d31f`. Fresh GitHub clone verified **51/51 raw blob bytes**, all manifests final17/review19/G5 337/CP2 23/CP45 404/owner05 9 unchanged. G5-05 actual Hoàng **APPROVE08/12/2026** published; G5-06 final **NO_FIX_NEEDED / REVIEW_READY** published, actual Huy acceptance pending. Requested GitHub review from `BuiHuy16`; no separate handoff message sent, no merge or tracker edit. Current **A40/B2/C0/D2/F25=69**, primary A20/B1/D2/F7=30, reviewer A20/B1/F18=39; official40, technical42,29 formal open, pending publication0. B05 awaits official reconciliation, B06 awaits Huy acceptance/reconciliation. No new G5-07/G6/G7 gate opened; no new independent technical task available. Freeze and G6-10 remain unavailable; pre-drafts/tests/benchmark not repeated. Original sealed inventories/manifests below describe their original snapshots; new status text stays within the same51 authorized paths.
 
 > **Current final post-G5-05 result — 08/12/2026 (2026-12-07T19:35:16.983345+00:00):** Nguyễn Văn Huy Hoàng explicitly **APPROVE**d G5-05 for PR14 head67698f5/owner4571318/merge `2363c38aac01cd872966d2a620250c34b6aa75c3`; findings and all CRLF/cached-build/owner-JAR/freeze-attestation limits retained. [Actual decision](Evidence/g506-final-20261207T193326Z/g505-human-approval.json). Owner deliverable already published/merged plus actual approval opens technical final G5-06; no extra tracker-DONE prerequisite was invented. Official tracker remains05 IN_PROGRESS/06 TODO, publication/reconciliation pending. **G5-06 final NO_FIX_NEEDED / REVIEW_READY**, now covering all applicable G5-01…05 and CI, zero unresolved G5-06 remediation targets; Huy acceptance pending. [Final disposition](Evidence/g506-final-20261207T193326Z/g506-final-disposition.json), [consolidated findings](Evidence/g506-final-20261207T193326Z/consolidated-defect-register.json), [applicability](Evidence/g506-final-20261207T193326Z/evidence-applicability.json). No source/test/config fix or new test/build/runtime/benchmark execution. **A40/C2/D2/F25=69** (primary A20/C1/D2/F7=30; reviewer A20/C1/F18=39), official40, technical42 (21/21);29 formally open. Current G5-07 **NOT_FREEZE_READY**: final06 Huy acceptance, publication/official reconciliation, selected source/JAR binding remain. Earlier pending05/final06-gated summaries below are historical.
@@ -327,5 +387,11 @@ env JAVA_HOME="$TASK_JDK" PATH="$TASK_JDK/bin:$PATH" ./mvnw test
 ## Additional reviewer work completed
 
 B02…06 and C02…06 technical snapshot reviews are [REVIEW_READY](Evidence/deferred-20261201T103453Z/cross-workstream-technical-review.json), alongside B01/C01. B04/B06 still carry blocking B-R01 finding; no architecture rule or owner code was changed. Thus12reviewer packages ready,25reviewer tasks remain external,2historicalG3 reviewed artifacts. No human approval was generated.
+
+</details>
+
+</details>
+
+</details>
 
 </details>

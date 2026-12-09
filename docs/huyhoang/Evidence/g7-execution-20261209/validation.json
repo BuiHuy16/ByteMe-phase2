@@ -1,0 +1,109 @@
+{
+  "recorded_at_utc": "2026-12-09T11:03:41.149293+00:00",
+  "scope": "G7 documentation and bounded reviewer preparation only",
+  "frozen_source": "780193d86361833453c771c74174de83f9b55c0b",
+  "source_files_inspected": 23,
+  "mermaid": {
+    "results": [
+      {
+        "id": "D1",
+        "parse": "PASS",
+        "render": "PASS",
+        "viewBox": "0 0 1624.14453125 633.5999755859375",
+        "text_nodes": 7,
+        "svg_sha256": "6f6c58ab314de93c213addb68e7dcbdd5b7ec63e8a069ac79474f0f96e836bea"
+      },
+      {
+        "id": "D2",
+        "parse": "PASS",
+        "render": "PASS",
+        "viewBox": "0 0 1055.74609375 830",
+        "text_nodes": 18,
+        "svg_sha256": "6cc332d69cfd6c7640146cf2c1be97f8af4bc324356245326bfe60438df75ed1"
+      },
+      {
+        "id": "D3",
+        "parse": "PASS",
+        "render": "PASS",
+        "viewBox": "-158 -10 2077.5 1192",
+        "text_nodes": 35,
+        "svg_sha256": "55ecb45496bc8b5157fcb8ae142b6c22170a8666f273b24b73eb6f3f6b512298"
+      },
+      {
+        "id": "D4",
+        "parse": "PASS",
+        "render": "PASS",
+        "viewBox": "-50 -10 1415 923",
+        "text_nodes": 25,
+        "svg_sha256": "d89d37d51737613c9be1fc0393f9e352d01dc363882125c9577b9c3cddc3aac3"
+      },
+      {
+        "id": "D5",
+        "parse": "PASS",
+        "render": "PASS",
+        "viewBox": "-50 -10 1933 569",
+        "text_nodes": 21,
+        "svg_sha256": "6b611f929997e5eb6b9f6d456f92c3f73c96537d95c31979400684f5438f8657"
+      },
+      {
+        "id": "D6",
+        "parse": "PASS",
+        "render": "PASS",
+        "viewBox": "0 0 915.333984375 1826.5999755859375",
+        "text_nodes": 12,
+        "svg_sha256": "a7dce082411fdb1a6d9b1ee0f9c25809296629bd29064ffba9e5905a6a74646f"
+      }
+    ],
+    "complete": true
+  },
+  "renderer": {
+    "mermaid": "11.17.2",
+    "node": "v20.20.2",
+    "chrome": "147.0.7727.55"
+  },
+  "visual_overview": "Six rendered diagrams inspected; no error placeholders or clipped nodes observed in contact sheet",
+  "initial_render_correction": "D4 Mermaid sequence note semicolon changed to comma after first parse failure; final six PASS",
+  "preview_sha256": "c25968b7f9e113bd123a597667032bd5f6436370874a26fbc35360d00b95ccf9",
+  "statuses": {
+    "G7-01": "REVIEW_READY",
+    "G7-02": "REVIEW_READY",
+    "G7-08": "REVIEW_READY",
+    "G6-11": "PREPARED_TECHNICAL_REVIEW_GATE_PENDING",
+    "G6-13": "BLOCKED_EXTERNAL"
+  },
+  "application_tests_run": false,
+  "benchmark_run": false,
+  "rehearsal_run": false,
+  "git_publication_performed": false,
+  "official_tracker_modified": false,
+  "limitations": [
+    "External frozen JAR not remeasured",
+    "G6 candidates not Huy accepted",
+    "Source-derived diagrams do not prove runtime deployment",
+    "Prior G5/G6 provenance and measurement limitations retained"
+  ],
+  "final_checks": {
+    "current_local_file_links": 77,
+    "missing_current_local_file_links": 0,
+    "exact_pinned_file_references_checked": 24,
+    "pinned_head_object_limitation": "PR21 paths verified against GitHub exact-head recursive tree; other available Git objects checked locally",
+    "approved_criterion_paragraphs_exact": 20,
+    "g7_prior_snapshots_preserved": [
+      "docs/huyhoang/G7/08_EMERGENCY_SUBMISSION_PROCEDURE.md",
+      "docs/huyhoang/G7/07_FINAL_ACCEPTANCE_CHECKLIST.md",
+      "docs/huyhoang/G7/04_QUALITY_ATTRIBUTE_ASSESSMENT.md",
+      "docs/huyhoang/G7/01_ARCHITECTURE_IMPROVEMENT_REPORT.md",
+      "docs/huyhoang/G7/02_ARCHITECTURE_DIAGRAMS.md",
+      "docs/huyhoang/G7/05_DEMO_SCRIPT.md",
+      "docs/huyhoang/G7/06_DEFENSE_QA.md",
+      "docs/huyhoang/G7/03_REQUIREMENTS_TRACEABILITY_MATRIX.md"
+    ],
+    "prior_sealed_g6_files_byte_identical_to_pr23": 4,
+    "secret_pattern_scan_added_text": "NO_MATCH",
+    "git_diff_check": "PASS",
+    "publication_inventory_paths": 21,
+    "official_completion": 43,
+    "total_responsibilities": 69,
+    "technical_obligations_including_new_documents": 55
+  }
+}
