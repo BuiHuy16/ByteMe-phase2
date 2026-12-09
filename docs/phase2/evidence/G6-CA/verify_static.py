@@ -1,4 +1,4 @@
-"""Static compatibility of G6-CA candidate; does not execute the bundle."""
+"""Kiểm tra tĩnh khả năng so sánh của ứng viên G6-CA; không chạy bundle."""
 import hashlib
 import json
 import runpy

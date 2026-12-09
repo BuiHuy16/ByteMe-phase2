@@ -1,16 +1,16 @@
-# G5-CA — Báo cáo regression tích hợp và ứng viên refreeze
+# G5-CA — Báo cáo hồi quy tích hợp và ứng viên đóng băng lại mã nguồn
 
-**Ngày 09/12/2026 (Asia/Saigon).** Owner: Bùi Công Huy. Reviewer formal: Nguyễn Văn Huy Hoàng, **chưa review**. Trạng thái: các gate kỹ thuật đã chạy `PASS`; JAR và manifest là **ứng viên Code Freeze**, chưa được nghiệm thu hoặc dùng làm treatment official cho G6-CA.
+**Ngày 09/12/2026 (Asia/Saigon).** Người phụ trách: Bùi Công Huy. Người thẩm định chính thức: Nguyễn Văn Huy Hoàng, **chưa thẩm định tại thời điểm lập báo cáo**. Trạng thái: các cổng kỹ thuật đã chạy `PASS`; JAR và manifest là **ứng viên Code Freeze**, chưa được nghiệm thu hoặc dùng làm phiên bản đánh giá chính thức cho G6-CA.
 
 ## Định danh và phạm vi
 
 - Nhánh `feature/g4-a-cart-concurrency`, HEAD `778395f288bf47a2e5c1a0e6674346190cfc5afd` là commit G4-CA. Trước và sau các gate G5-CA, không có diff tracked ở `src/main`, `src/test`, `pom.xml`, `Dockerfile`, `compose.yaml`. Source/test tree lần lượt `4f4ba403db73ebee87e01cd23c04e77bc403fab2` và `b94da04f38e4f6028d7e99de48d1c48d4b6e2421`.
-- User cho phép chuyển tiếp G5-CA dựa trên technical PASS của G4-CA, dù điều kiện review/merge thông thường trong tracker còn chờ. Quyết định này chỉ mở công việc kỹ thuật; không ghi approval của Hoàng, không đổi G4-CA hay G5-CA thành `DONE`.
+- Chủ dự án cho phép chuyển tiếp G5-CA dựa trên kết quả kỹ thuật `PASS` của G4-CA, dù điều kiện thẩm định/merge thông thường trong tracker còn chờ. Quyết định này chỉ mở công việc kỹ thuật; không ghi nhận Hoàng đã phê duyệt, không đổi G4-CA hay G5-CA thành `DONE`.
 - Treatment frozen cũ vẫn là source `780193d86361833453c771c74174de83f9b55c0b`, JAR SHA-256 `75cb655a9fb708252adbf19ca344f8feb374648565e0088d779c1ddf36956436`, theo [manifest G5-07](../G5-07/CODE_FREEZE_MANIFEST.json). Không sửa manifest, JAR, ZIP, aggregate hay evidence cũ.
 
-## Gate đã thực hiện
+## Các cổng kiểm chứng đã thực hiện
 
-| Gate | Kết quả | Evidence |
+| Cổng kiểm chứng | Kết quả | Bằng chứng |
 |---|---|---|
 | Full Maven regression trên source mới | **280/280 PASS**, 0 failure/error/skip, `BUILD SUCCESS`; 22 Surefire XML | [Log](full-regression.log), [XML ZIP](surefire-xml.zip) |
 | ADR-001 và G4-CA | `CartMutationConcurrencyIntegrationTest` 5/5, `OrderConcurrencyIntegrationTest` 61/61, `RepositoryNowaitIntegrationTest` 4/4; [G4-CA targeted](../G4-CA/TECHNICAL_REVIEW.md) có 225/225 vòng overlap, 0 lost 2xx/5xx | XML ZIP và G4-CA evidence |
@@ -28,4 +28,4 @@ Các test chứng minh regression/correctness và API contract trong điều ki�
 - `target/application.jar`: **66,985,922 bytes**, SHA-256 **`da00132eea2da780039bcdc034371b06b94a4c9e03c492c692cd899482dd2104`**. Bản sao ngoài Git tại `D:\projects\main projects\ByteMe-phase2-freeze-artifacts\G5-CA-CANDIDATE\778395f288bf47a2e5c1a0e6674346190cfc5afd\application.jar`; checksum nguồn và bản sao trùng khớp. [Candidate manifest](CODE_FREEZE_CANDIDATE_MANIFEST.json) ghi toàn bộ source/build/test/deployment identity.
 - Docker smoke dùng JAR do Compose build độc lập từ cùng source; chưa chứng minh checksum của JAR trong image trùng JAR ứng viên lưu ngoài repo. Khi có quyết định freeze chính thức và chuẩn bị G6-CA, phải dùng đúng JAR đã lưu với SHA-256 trên, hoặc đo/đối chiếu binary khác theo quy trình. Không dùng checksum của treatment cũ cho source mới.
 
-**Disposition:** các gate G5-CA hiện có đạt về kỹ thuật, không phát hiện regression. Ứng viên refreeze đã chuẩn bị nhưng **Code Freeze mới chưa được Hoàng nghiệm thu, chưa được công bố/merge**, và G6-CA chưa bắt đầu. Không sửa production code, harness, benchmark protocol hay raw evidence; không commit/push G5-CA.
+**Kết luận tại thời điểm lập báo cáo:** các cổng G5-CA hiện có đạt về kỹ thuật, không phát hiện lỗi hồi quy. Ứng viên đóng băng lại mã nguồn đã chuẩn bị nhưng **Code Freeze mới chưa được Hoàng nghiệm thu, chưa được công bố/merge**, và G6-CA chưa bắt đầu. Không sửa mã nguồn production, harness, giao thức benchmark hay bằng chứng thô; không commit/push G5-CA.

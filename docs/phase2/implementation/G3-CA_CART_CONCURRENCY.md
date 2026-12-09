@@ -1,6 +1,6 @@
 # G3-CA — Thiết kế bổ sung cho ADR-001: cart mutation và checkout
 
-**Ngày quyết định thiết kế:** 09/12/2026. **Trạng thái:** technical review G3-CA `PASS` sau khi chốt current read dưới `REPEATABLE READ` và CartItem stale-conflict mapping; chủ dự án cho phép chuyển tiếp G4-CA, Hoàng formal review sau. Đây không phải approval của Hoàng. **Owner toàn bộ chuỗi bổ sung G3–G6:** Bùi Công Huy. **Reviewer/người nghiệm thu:** Nguyễn Văn Huy Hoàng. Nhánh chuẩn bị: `feature/g4-a-cart-concurrency` từ `origin/main` sau PR #22. Thiết kế này bổ sung phạm vi cho ADR-001 về sau; không sửa hồi tố acceptance, source hoặc evidence của treatment cũ.
+**Ngày quyết định thiết kế:** 09/12/2026. **Trạng thái:** thẩm định kỹ thuật G3-CA `PASS` sau khi chốt cách đọc hiện thời dưới `REPEATABLE READ` và cách ánh xạ xung đột CartItem đã cũ; chủ dự án cho phép chuyển tiếp G4-CA, Hoàng thẩm định chính thức sau. Đây không phải quyết định phê duyệt của Hoàng. **Người phụ trách toàn bộ chuỗi bổ sung G3–G6:** Bùi Công Huy. **Người thẩm định/nghiệm thu:** Nguyễn Văn Huy Hoàng. Nhánh chuẩn bị: `feature/g4-a-cart-concurrency` từ `origin/main` sau PR #22. Thiết kế này bổ sung phạm vi cho ADR-001 về sau; không sửa hồi tố tiêu chí nghiệm thu, mã nguồn hoặc bằng chứng của phiên bản đánh giá cũ.
 
 ## 1. Căn cứ và phân định BEFORE/AFTER
 

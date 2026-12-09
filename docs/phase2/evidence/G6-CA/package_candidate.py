@@ -1,4 +1,4 @@
-"""Prepare a separate G6-CA candidate bundle; no build or benchmark."""
+"""Chuẩn bị bundle ứng viên G6-CA riêng; không build hoặc chạy benchmark."""
 import hashlib
 import json
 import shutil

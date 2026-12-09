@@ -1,0 +1,11 @@
+{
+  "task": "G6-CA",
+  "result": "LOCAL_SMOKE_NOTEBOOK_PREFLIGHT_PASS_RUNTIME_PENDING",
+  "notebook": "kaggle\\script\\byteme_phase2_g6ca_after_v2_smoke.ipynb",
+  "notebook_sha256": "119813be68107e6b6b00ea43344e8b53626f8779e62fc06dba8e9f51efbf3c62",
+  "code_cells_compiled": 5,
+  "run_smoke_calls": 1,
+  "run_official_calls": 0,
+  "kaggle_smoke_executed": false,
+  "official_benchmark_executed": false
+}

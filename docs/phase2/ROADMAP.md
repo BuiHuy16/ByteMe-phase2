@@ -220,10 +220,10 @@ Critical task IDs được liệt kê riêng trong [TASK_TRACKER.md](TASK_TRACKE
 
 | Cổng | Điều kiện chuyển tiếp và sản phẩm | Owner / reviewer |
 |---|---|---|
-| G3-CA | Publish/review thiết kế Cart row lock, User row lock khi first-cart, invariant và ≥45 overlap/scenario; diagnostic 12/12 là frozen-only, BEFORE chưa được đo tương đương. | Huy / Hoàng |
-| G4-CA | Regression đỏ trước fix; sửa phạm vi cart nhỏ nhất; 0 thao tác 2xx bị mất, 0 unexpected 5xx, trạng thái order/cart/stock tuần tự; kiểm lock order, rollback, deadlock và impacted G4-A gates. | Huy / Hoàng |
-| G5-CA | Regression tích hợp/smoke, đánh giá latency và deadlock; review quyết định mở lại Code Freeze, tạo SHA/JAR/manifest mới sau fix. Giữ nguyên treatment và raw evidence cũ. | Huy / Hoàng |
-| G6-CA | Bundle/comparator/smoke, tối thiểu ba official Intel AFTER run hợp lệ cùng SHA mới, minimum-run decision và evaluation riêng; không gộp treatment. Nếu thêm cart workload thì version hóa và có BEFORE tương ứng. | Huy / Hoàng |
+| G3-CA | Công bố và thẩm định thiết kế khóa dòng Cart, khóa dòng User khi tạo cart đầu tiên, các bất biến và ≥45 vòng chồng lấn cho mỗi kịch bản; diagnostic 12/12 chỉ đo trên phiên bản đã đóng băng, BEFORE chưa có phép đo tương đương. | Huy / Hoàng |
+| G4-CA | Kiểm thử hồi quy đỏ trước khi sửa; sửa phạm vi cart nhỏ nhất; 0 thao tác 2xx bị mất, 0 lỗi 5xx ngoài dự kiến, trạng thái order/cart/stock tương đương thứ tự tuần tự; kiểm thứ tự khóa, rollback, deadlock và các cổng G4-A bị ảnh hưởng. | Huy / Hoàng |
+| G5-CA | Hồi quy tích hợp và smoke, đánh giá độ trễ và deadlock; thẩm định quyết định mở lại Code Freeze, tạo SHA/JAR/manifest mới sau khi sửa. Giữ nguyên phiên bản đánh giá và bằng chứng thô cũ. | Huy / Hoàng |
+| G6-CA | Chuẩn bị bundle, comparator và smoke; tối thiểu ba run Intel AFTER chính thức hợp lệ cùng SHA mới, quyết định số run tối thiểu và đánh giá riêng; không gộp hai phiên bản đánh giá. Nếu thêm workload cart thì phải đánh phiên bản giao thức riêng và có BEFORE tương ứng. | Huy / Hoàng |
 
 Ngày hoàn thành mới phải được chốt khi G3-CA được review; không dùng deadline lịch sử 08–09/12 để coi CA đã đạt. G6-CA không chặn Hoàng tiếp tục G6-08/12 trên evidence hiện có. Không bắt đầu benchmark mới trước khi có G5-CA refreeze.
 

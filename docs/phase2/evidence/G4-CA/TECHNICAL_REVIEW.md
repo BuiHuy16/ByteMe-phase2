@@ -1,14 +1,14 @@
-# G4-CA — Technical verification trên nhánh local
+# G4-CA — Báo cáo kiểm chứng kỹ thuật trên nhánh cục bộ
 
-**Ngày:** 09/12/2026. **Owner:** Bùi Công Huy. **Formal reviewer:** Nguyễn Văn Huy Hoàng (chưa review). **Trạng thái:** targeted correctness và impacted G4-A gates `PASS`; G4-CA vẫn `IN_PROGRESS` vì chưa commit/push/PR/review, chưa có đánh giá hiệu năng hoặc root cause deadlock W2. Không triển khai G5-CA hoặc refreeze.
+**Ngày:** 09/12/2026. **Người phụ trách:** Bùi Công Huy. **Người thẩm định chính thức:** Nguyễn Văn Huy Hoàng (chưa thẩm định tại thời điểm lập báo cáo). **Trạng thái tại thời điểm lập báo cáo:** kiểm tra tính đúng đắn có mục tiêu và các cổng G4-A bị ảnh hưởng đều `PASS`; G4-CA vẫn `IN_PROGRESS` vì chưa commit/push/PR/thẩm định, chưa đánh giá hiệu năng hoặc nguyên nhân gốc của deadlock W2. Chưa triển khai G5-CA hoặc đóng băng lại mã nguồn.
 
-## Source và phạm vi
+## Mã nguồn và phạm vi
 
 - Base `origin/main` sau PR #22: `b24b03c95cdb27ee887c6a71b5ea692d54bbe576`; G3-CA local commit `9496aa9`.
 - Thay đổi G4-CA chưa commit: `CartService.addToCart/updateCartItem/removeCartItem` cùng `UserRepository.findByIdForUpdate`, và test `CartMutationConcurrencyIntegrationTest`. Không sửa `OrderService`, `FoodService`, schema, G2 harness, frozen JAR hoặc raw benchmark.
 - `add` chỉ dùng đọc thường để chọn nhánh; cart đã có thì khóa Cart trước đọc items. Cart vắng thì khóa User, kiểm lại bằng Cart locking/current read dưới `REPEATABLE READ`, rồi tạo trong cùng transaction. `update/remove` dùng Cart lock; checkout giữ Cart lock hiện có. Lock failure được GlobalErrors hiện hữu ánh xạ `409 CONCURRENT_UPDATE`; unique guard first-cart vẫn `409 CONFLICT` nếu phát sinh.
 
-## Regression và kiểm thử
+## Kiểm thử hồi quy và đồng thời
 
 Diagnostic trên frozen treatment trước sửa: 12/12 vòng HTTP update quantity 1→2 và checkout trả `200`/`201` nhưng order quantity 1, cart rỗng, stock giảm 1. Bản đầu sau sửa: **0/12** vòng còn outcome 2xx mất update. Bản final dùng MySQL 8.4 Testcontainers và MockMvc, hai worker ở transaction riêng. Test-only repository interceptor dừng cả hai ngay trước `Cart FOR UPDATE` (first-cart: `User FOR UPDATE`), xác nhận cả hai transaction đang active rồi thả barrier. Vì vậy 225 vòng dưới đây là overlap tại lock boundary, không chỉ cùng khởi động HTTP.
 

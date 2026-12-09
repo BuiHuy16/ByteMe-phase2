@@ -1,4 +1,4 @@
-"""Scoped Docker/API/OpenAPI smoke for G5-05; prints no credentials."""
+"""Kiểm tra smoke Docker/API/OpenAPI trong phạm vi G5-CA; không in thông tin đăng nhập."""
 import hashlib
 import json
 import secrets
