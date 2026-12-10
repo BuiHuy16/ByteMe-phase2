@@ -1,6 +1,6 @@
-# G6-CA — Hướng dẫn official AFTER v2 Run 01
+# G6-CA — Hướng dẫn official AFTER v2 dùng chung
 
-**Trạng thái 10/12/2026:** [notebook Run 01](../../../../kaggle/script/byteme_phase2_g6ca_after_v2_official_run1.ipynb) đã [qua preflight tĩnh](OFFICIAL_RUN1_NOTEBOOK_PREFLIGHT.json); **chưa chạy official benchmark**. [Smoke `574910d`](SMOKE_RUNTIME_REPORT_574910d.md) PASS là evidence chuẩn bị. Chủ dự án đã cho phép chạy official trên candidate `574910d` để hoàn thành AFTER v2 trước khi gửi Hoàng formal review một lần. Đây là **technical authorization để chạy**, không phải formal approval hay nghiệm thu Code Freeze. Hoàng formal review và Code Freeze mới vẫn pending; G6-CA giữ `IN_PROGRESS`.
+**Trạng thái 10/12/2026:** [notebook official dùng chung](../../../../kaggle/script/byteme_phase2_g6ca_after_v2_official.ipynb) đã [qua preflight tĩnh](OFFICIAL_NOTEBOOK_PREFLIGHT.json); **chưa chạy official benchmark**. [Smoke `574910d`](SMOKE_RUNTIME_REPORT_574910d.md) PASS là evidence chuẩn bị. Chủ dự án đã cho phép chạy official trên candidate `574910d` để hoàn thành AFTER v2 trước khi gửi Hoàng formal review một lần. Đây là **technical authorization để chạy**, không phải formal approval hay nghiệm thu Code Freeze. Hoàng formal review và Code Freeze mới vẫn pending; G6-CA giữ `IN_PROGRESS`.
 
 ## Đầu vào và khóa
 
@@ -17,9 +17,9 @@ Bundle local nằm tại `D:\projects\main projects\ByteMe-phase2-freeze-artifac
 
 ## Chạy trên Kaggle theo technical authorization
 
-1. Import notebook Run 01 ở trên vào **session Kaggle CPU mới**, Accelerator **None**, Internet **Off**. Không thay các SHA, runner, workload hoặc ngưỡng. Cell đầu kiểm bytes JAR/manifest/configuration và đúng một runtime G2.5 trong bundle; nếu sai, dừng và kiểm lại Dataset.
+1. Import cùng notebook trên vào **session Kaggle CPU mới** cho từng attempt, Accelerator **None**, Internet **Off**. Đặt `RUN_NUMBER = 1`, `2`, `3`, ... ở code cell đầu; tăng số cho run kế tiếp. Nếu cần chạy lại một số run, giữ số đó và lưu attempt mới riêng. Không thay các SHA, runner, workload hoặc ngưỡng. Cell đầu kiểm bytes JAR/manifest/configuration và đúng một runtime G2.5 trong bundle; nếu sai, dừng và kiểm lại Dataset.
 2. Chọn **Run All đúng một lần**. Cell workload duy nhất gọi `session.run_official(expected_application_sha=FROZEN_SOURCE_SHA)`. Runner G2.5 giữ profile `standard`, warm-up, W1/W2/W3, reset, telemetry, cleanup và secret scan. Không chạy lại từng cell hoặc dùng notebook smoke.
-3. Tải ZIP gốc `g6ca-after-v2-run1-<UTC>-evidence.zip` từ `/kaggle/working/byteme-g6ca-v2-run1-after/` dù runner báo `PASS` hay `FAIL`. Ghi SHA-256, run ID, status; lưu riêng trong G6-CA, không ghi đè ZIP AFTER v1 hoặc smoke.
+3. Notebook tạo `RUN_ID` dạng `g6ca-after-v2-run<RUN_NUMBER>-<UTC>-<random>`; thư mục bootstrap và output riêng theo `RUN_ID`. Tải ZIP gốc `<RUN_ID>-evidence.zip` từ `/kaggle/working/byteme-g6ca-v2-after/<RUN_ID>/` dù runner báo `PASS` hay `FAIL`. Ghi `RUN_NUMBER`, `RUN_ID`, SHA-256 và status; giữ mọi attempt riêng, không ghi đè ZIP AFTER v1 hoặc smoke.
 4. Sau khi tải ZIP, kiểm integrity và manifest, so với các Intel BEFORE bằng **comparator repository G2.5 đã nghiệm thu** (Git blob `b46b9e38481a9f4d69e1038abe7df6a889985f1c`), không dùng comparator lịch sử trong bundle. Xác minh dataset `standard`, hardware Intel/cgroup/image, toolchain/binary hash, source/JAR/configuration/workload; phân loại attempt `VALID`, `INVALID` hoặc `INCOMPATIBLE`. Giữ raw W3 và diễn giải C4 theo quy tắc đã chốt, không sửa count hay threshold.
 
-Run 01 chỉ là một attempt. Smoke PASS và runner PASS không thay cho phân loại official, minimum **≥3 Intel official run hợp lệ cùng application SHA**, hoặc đánh giá BEFORE/AFTER. Kết quả official của treatment cũ vẫn độc lập.
+Một attempt đơn lẻ không đủ minimum. Smoke PASS và runner PASS không thay cho phân loại official, minimum **≥3 Intel official run hợp lệ cùng application SHA**, hoặc đánh giá BEFORE/AFTER. Kết quả official của treatment cũ vẫn độc lập.

@@ -1,0 +1,18 @@
+{
+  "task": "G6-CA",
+  "status": "STATIC_PREFLIGHT_PASS_RUNTIME_PENDING",
+  "notebook_path": "kaggle/script/byteme_phase2_g6ca_after_v2_official.ipynb",
+  "notebook_sha256": "414fa44351e7cfa300fa485ba86060de0fd8ba28c1d80ed1441260246fb93831",
+  "code_cell_count": 5,
+  "run_official_calls": 1,
+  "run_smoke_calls": 0,
+  "python_syntax": "PASS",
+  "run_number_configurable": true,
+  "run_id_utc_random_suffix": true,
+  "unique_bootstrap_output_zip_by_run_id": true,
+  "source_sha": "574910d8f1f11c6100c225fd4fa6961e831b81e2",
+  "jar_sha256": "145de307ed6ae655a328c6872600230cb7056bae320ab6276c789b4319bd0699",
+  "bundle_manifest_sha256": "bee7310a14f728195af28d241c5330b72b2ef42395bbf32b9abe0bdedca96345",
+  "standard_dataset_sha256": "ce932b243cbfb16c34935ece3deb9f9e6479da34ab6828d93b2903f9538839b4",
+  "note": "Static inspection only; no official benchmark executed."
+}
