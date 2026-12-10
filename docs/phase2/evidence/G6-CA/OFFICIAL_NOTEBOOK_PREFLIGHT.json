@@ -2,7 +2,7 @@
   "task": "G6-CA",
   "status": "STATIC_PREFLIGHT_PASS_RUNTIME_PENDING",
   "notebook_path": "kaggle/script/byteme_phase2_g6ca_after_v2_official.ipynb",
-  "notebook_sha256": "f45304cb1409133f544a0b7713618a4d22093ffcd883d664d160eb22698b65a3",
+  "notebook_sha256": "f0ff7a4719e910b88217b55ef97eff90766f155af264bd3c34ec794723703920",
   "code_cell_count": 5,
   "run_official_calls": 1,
   "run_smoke_calls": 0,
@@ -14,5 +14,34 @@
   "jar_sha256": "145de307ed6ae655a328c6872600230cb7056bae320ab6276c789b4319bd0699",
   "bundle_manifest_sha256": "bee7310a14f728195af28d241c5330b72b2ef42395bbf32b9abe0bdedca96345",
   "standard_dataset_sha256": "ce932b243cbfb16c34935ece3deb9f9e6479da34ab6828d93b2903f9538839b4",
-  "note": "Static inspection only; no official benchmark executed."
+  "note": "Static path inspection only; failed ZIP preserved; no benchmark rerun.",
+  "socket_path_limit_bytes": 107,
+  "runtime_path_model": "KaggleSession.run_dir = working_root / run_id; evidence ZIP = working_root / (run_id + '-evidence.zip')",
+  "socket_length_guard_before_bootstrap": true,
+  "run_01_to_03_path_checks": [
+    {
+      "run_number": 1,
+      "run_id_example": "g6ca-r1-20261210T034951Z-725579ffe7194119836039a1656bdb3f",
+      "run_dir": "/kaggle/working/g6ca/g6ca-r1-20261210T034951Z-725579ffe7194119836039a1656bdb3f",
+      "socket_path": "/kaggle/working/g6ca/g6ca-r1-20261210T034951Z-725579ffe7194119836039a1656bdb3f/mysql-runtime/mysql.sock",
+      "socket_path_bytes": 103,
+      "evidence_zip_path": "/kaggle/working/g6ca/g6ca-r1-20261210T034951Z-725579ffe7194119836039a1656bdb3f-evidence.zip"
+    },
+    {
+      "run_number": 2,
+      "run_id_example": "g6ca-r2-20261210T034951Z-725579ffe7194119836039a1656bdb3f",
+      "run_dir": "/kaggle/working/g6ca/g6ca-r2-20261210T034951Z-725579ffe7194119836039a1656bdb3f",
+      "socket_path": "/kaggle/working/g6ca/g6ca-r2-20261210T034951Z-725579ffe7194119836039a1656bdb3f/mysql-runtime/mysql.sock",
+      "socket_path_bytes": 103,
+      "evidence_zip_path": "/kaggle/working/g6ca/g6ca-r2-20261210T034951Z-725579ffe7194119836039a1656bdb3f-evidence.zip"
+    },
+    {
+      "run_number": 3,
+      "run_id_example": "g6ca-r3-20261210T034951Z-725579ffe7194119836039a1656bdb3f",
+      "run_dir": "/kaggle/working/g6ca/g6ca-r3-20261210T034951Z-725579ffe7194119836039a1656bdb3f",
+      "socket_path": "/kaggle/working/g6ca/g6ca-r3-20261210T034951Z-725579ffe7194119836039a1656bdb3f/mysql-runtime/mysql.sock",
+      "socket_path_bytes": 103,
+      "evidence_zip_path": "/kaggle/working/g6ca/g6ca-r3-20261210T034951Z-725579ffe7194119836039a1656bdb3f-evidence.zip"
+    }
+  ]
 }
