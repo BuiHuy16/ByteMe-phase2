@@ -264,4 +264,3 @@ class CartMutationConcurrencyIntegrationTest {
         System.out.println("G4-CA first-cart-different-users: 45 overlapping rounds PASS");
     }
 }
-
