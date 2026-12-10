@@ -1,0 +1,15 @@
+{
+  "code_cell_count": 5,
+  "run_official_calls": 1,
+  "run_smoke_calls": 0,
+  "syntax": "PASS",
+  "source_sha": "574910d8f1f11c6100c225fd4fa6961e831b81e2",
+  "jar_sha256": "145de307ed6ae655a328c6872600230cb7056bae320ab6276c789b4319bd0699",
+  "bundle_manifest_sha256": "bee7310a14f728195af28d241c5330b72b2ef42395bbf32b9abe0bdedca96345",
+  "protocol_baseline_sha": "510f6415b6af535ceec77213f0b0c7d5082123f7",
+  "configuration_sha256": "e257ab3d71b73377d40cc85612e10f5e999ce8b55b00b3adff6075489a5fa2e1",
+  "standard_dataset_sha256": "ce932b243cbfb16c34935ece3deb9f9e6479da34ab6828d93b2903f9538839b4",
+  "notebook_sha256": "cbd6d091e0fcbcdfa4f4dcce55f44c61f30fc117c875272d7c116eea046a4d65",
+  "notebook_source": "kaggle\\script\\byteme_phase2_g604_after_official_run1.ipynb",
+  "status": "STATIC_PREFLIGHT_PASS_RUNTIME_PENDING"
+}
