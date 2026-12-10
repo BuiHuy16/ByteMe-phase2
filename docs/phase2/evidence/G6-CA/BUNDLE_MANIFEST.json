@@ -1,16 +1,16 @@
 {
   "schema_version": 2,
   "protocol_baseline_sha": "510f6415b6af535ceec77213f0b0c7d5082123f7",
-  "repository_sha": "58b88d9ec6e8fd207d2308d377d062905ba4bff9",
-  "application_sha": "778395f288bf47a2e5c1a0e6674346190cfc5afd",
-  "application_jar_sha256": "da00132eea2da780039bcdc034371b06b94a4c9e03c492c692cd899482dd2104",
+  "repository_sha": "12f4de1661b2cff6b0181b274b0b0753a9548f50",
+  "application_sha": "574910d8f1f11c6100c225fd4fa6961e831b81e2",
+  "application_jar_sha256": "145de307ed6ae655a328c6872600230cb7056bae320ab6276c789b4319bd0699",
   "build_provenance_path": "build/build-provenance.json",
-  "generated_at_utc": "2026-12-09T13:36:13.296542+00:00",
+  "generated_at_utc": "2026-12-09T17:36:37.686543+00:00",
   "files": [
     {
       "path": "application.jar",
-      "sha256": "da00132eea2da780039bcdc034371b06b94a4c9e03c492c692cd899482dd2104",
-      "bytes": 66985922
+      "sha256": "145de307ed6ae655a328c6872600230cb7056bae320ab6276c789b4319bd0699",
+      "bytes": 66985963
     },
     {
       "path": "benchmark-kit/benchmarks/phase2/kaggle/compare_manifests.py",
@@ -99,13 +99,13 @@
     },
     {
       "path": "build/build-provenance.json",
-      "sha256": "cd7656402f5bbe976be2cb25dda3fa4a865e87667199df151f039b0656be80da",
-      "bytes": 663
+      "sha256": "62d0e37b7f376d954f51ca4497c6db60afe08c716572d2648b070e2d1e5194c1",
+      "bytes": 661
     },
     {
       "path": "build/maven-build.txt",
-      "sha256": "342d4059abbe08dbc74c39caa1764bd17b405da1736633f55f24e3975a4ee56a",
-      "bytes": 4070
+      "sha256": "99888bc913cc2d9fd5d13c333583b6d844191403f34681051e9d1168f336e425",
+      "bytes": 4072
     },
     {
       "path": "schema.sql",

@@ -1,9 +1,9 @@
 {
   "task": "G6-CA",
   "result": "STATIC_COMPATIBILITY_PASS_RUNTIME_PENDING",
-  "candidate_source_sha": "778395f288bf47a2e5c1a0e6674346190cfc5afd",
-  "candidate_jar_sha256": "da00132eea2da780039bcdc034371b06b94a4c9e03c492c692cd899482dd2104",
-  "bundle_manifest_sha256": "c5d894b67266a80c2f19aa4ed25d392e3930388e37002f16cc54cda2504cfb94",
+  "candidate_source_sha": "574910d8f1f11c6100c225fd4fa6961e831b81e2",
+  "candidate_jar_sha256": "145de307ed6ae655a328c6872600230cb7056bae320ab6276c789b4319bd0699",
+  "bundle_manifest_sha256": "bee7310a14f728195af28d241c5330b72b2ef42395bbf32b9abe0bdedca96345",
   "approved_comparator_sha256": "92c9f7bbcd5dfb773a6f910f4d6a139a6c2fe0109dadd7abc115a54ca18d3bba",
   "intel_before_runs": [
     "g25-before-20261121T103301Z",

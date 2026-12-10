@@ -1,0 +1,61 @@
+{
+  "task": "G6-CA",
+  "result": "STATIC_COMPATIBILITY_PASS_RUNTIME_PENDING",
+  "candidate_source_sha": "778395f288bf47a2e5c1a0e6674346190cfc5afd",
+  "candidate_jar_sha256": "da00132eea2da780039bcdc034371b06b94a4c9e03c492c692cd899482dd2104",
+  "bundle_manifest_sha256": "c5d894b67266a80c2f19aa4ed25d392e3930388e37002f16cc54cda2504cfb94",
+  "approved_comparator_sha256": "92c9f7bbcd5dfb773a6f910f4d6a139a6c2fe0109dadd7abc115a54ca18d3bba",
+  "intel_before_runs": [
+    "g25-before-20261121T103301Z",
+    "g25-before-20261121T145826Z",
+    "g25-before-20261121T151926Z"
+  ],
+  "intel_before_comparable": true,
+  "bundle_files_verified": 21,
+  "unchanged_protocol_schema_files": 18,
+  "changed_files": [
+    "application.jar",
+    "build/build-provenance.json",
+    "build/maven-build.txt"
+  ],
+  "configuration_sha256": "e257ab3d71b73377d40cc85612e10f5e999ce8b55b00b3adff6075489a5fa2e1",
+  "workload_source_sha256": "c773850351f0cc5d337ba96a5fef5774a6871abf99aa1054a722ae528164397f",
+  "dataset_sha256_expected": "ce932b243cbfb16c34935ece3deb9f9e6479da34ab6828d93b2903f9538839b4",
+  "static_comparison_fields_verified": [
+    "locks.configuration_sha256",
+    "locks.workload_source_sha256"
+  ],
+  "runtime_comparison_fields_pending": [
+    "hardware.cpu_model",
+    "hardware.logical_cores",
+    "hardware.memory_total_bytes",
+    "hardware.os_id",
+    "hardware.os_version",
+    "hardware.kernel",
+    "hardware.runtime_image_identity",
+    "hardware.cgroup.version",
+    "hardware.cgroup.cpu_quota_raw",
+    "hardware.cgroup.cpu_period_us",
+    "hardware.cgroup.cpuset_effective",
+    "hardware.cgroup.cpuset_cpu_count",
+    "hardware.cgroup.memory_limit_raw",
+    "hardware.cgroup.resolved_cpu_limit",
+    "hardware.cgroup.resolved_memory_limit_bytes",
+    "hardware.cgroup.quota_evidence_complete",
+    "toolchain.java_version",
+    "toolchain.mysql_version",
+    "toolchain.k6_version",
+    "toolchain.java_executable_sha256",
+    "toolchain.mysqld_executable_sha256",
+    "toolchain.k6_executable_sha256",
+    "toolchain.libaio_package_version",
+    "toolchain.libaio_package_sha256",
+    "toolchain.libaio_library_sha256",
+    "toolchain.libaio_library_soname",
+    "toolchain.libaio_compatibility_soname",
+    "locks.dataset_sha256"
+  ],
+  "after_runtime_manifest_available": false,
+  "kaggle_smoke_executed": false,
+  "official_benchmark_executed": false
+}

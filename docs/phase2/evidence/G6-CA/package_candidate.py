@@ -10,8 +10,18 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[4]
 OUT = REPO.parent / "ByteMe-phase2-freeze-artifacts" / "G6-CA-CANDIDATE"
 BEFORE = REPO / "kaggle/dataset-g25-finalreset-20261121"
-G5 = REPO / "docs/phase2/evidence/G5-CA/CODE_FREEZE_CANDIDATE_MANIFEST.json"
+G5 = REPO / "docs/phase2/evidence/G5-CA/574910d8f1f11c6100c225fd4fa6961e831b81e2/CODE_FREEZE_CANDIDATE_MANIFEST.json"
 BASE = REPO / "docs/phase2/evidence/g2.5/2026-11-21/before-baseline-intel.json"
+HISTORICAL_FILES = (
+    "BUNDLE_RECORD.json",
+    "BUNDLE_MANIFEST.json",
+    "STATIC_COMPATIBILITY.json",
+    "PREPARATION_REPORT.md",
+    "AFTER_V2_SMOKE_GUIDE.md",
+    "SHA256SUMS.txt",
+    "SMOKE_NOTEBOOK_PREFLIGHT.json",
+    "SMOKE_NOTEBOOK_PREFLIGHT_AFTER_LOCALIZATION.json",
+)
 
 def sha(path):
     h = hashlib.sha256()
@@ -93,6 +103,20 @@ def main():
     if sha(output / "application.jar") != expected:
         raise RuntimeError("Copied JAR mismatch")
     evidence = Path(__file__).resolve().parent
+    old_record = evidence / "BUNDLE_RECORD.json"
+    if old_record.is_file():
+        old_source = read(old_record).get("source_sha")
+        if old_source and old_source != source:
+            history = evidence / "history" / old_source
+            history.mkdir(parents=True, exist_ok=True)
+            for name in HISTORICAL_FILES:
+                original = evidence / name
+                archived = history / name
+                if original.is_file():
+                    if archived.exists() and sha(original) != sha(archived):
+                        raise RuntimeError(f"Refusing to overwrite historical evidence: {archived}")
+                    if not archived.exists():
+                        shutil.copy2(original, archived)
     shutil.copy2(output / "bundle-manifest.json", evidence / "BUNDLE_MANIFEST.json")
     write(evidence / "BUNDLE_RECORD.json", {
         "task": "G6-CA", "status": "CANDIDATE_STATIC_PREPARATION_ONLY",

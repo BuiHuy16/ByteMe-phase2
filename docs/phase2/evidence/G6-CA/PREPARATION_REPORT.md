@@ -1,19 +1,28 @@
-# G6-CA — Chuẩn bị phiên bản đánh giá AFTER bổ sung
+# G6-CA — Chuẩn bị bundle AFTER v2 cho candidate `574910d`
 
-**09/12/2026, Asia/Saigon.** G5-CA đã có commit cục bộ `58b88d9` đúng mã task. Chủ dự án cho phép **chuẩn bị** G6-CA từ kết quả kỹ thuật `PASS`, trong khi Hoàng chưa thẩm định chính thức và Code Freeze mới chưa được nghiệm thu. Không chạy Kaggle smoke hay benchmark chính thức.
+**10/12/2026, Asia/Saigon.** Kết quả G5-CA đã được commit cục bộ tại `12f4de1`. Chủ dự án cho phép chuẩn bị G6-CA tĩnh dựa trên candidate G5-CA đã xác minh; Hoàng chưa formal review và Code Freeze mới chưa được nghiệm thu. Chỉ kiểm tra bundle/notebook tĩnh; không chạy Kaggle smoke hoặc benchmark.
 
-## Bundle và định danh
+## Bundle và định danh candidate
 
-- [Bundle ứng viên](BUNDLE_RECORD.json) nằm riêng ngoài repo dưới `ByteMe-phase2-freeze-artifacts/G6-CA-CANDIDATE/after-bundle-778395f288bf47a2e5c1a0e6674346190cfc5afd`. Script [đóng gói](package_candidate.py) từ chối ghi đè và kiểm SHA-256 JAR/log G5-CA trước khi copy; không build lại.
-- Source ứng dụng `778395f288bf47a2e5c1a0e6674346190cfc5afd`; JAR 66.985.922 bytes, SHA-256 `da00132eea2da780039bcdc034371b06b94a4c9e03c492c692cd899482dd2104`. [Manifest bundle](BUNDLE_MANIFEST.json) có SHA-256 `c5d894b67266a80c2f19aa4ed25d392e3930388e37002f16cc54cda2504cfb94`; 21 file được kiểm checksum và kích thước. [SHA256SUMS](SHA256SUMS.txt) cho ba record evidence.
-- Bộ G6-01 và frozen treatment cũ `780193d` không bị sửa hoặc trộn với bundle này. Bundle ứng viên chưa được phê duyệt làm nguồn cho official run.
+- Bundle: `D:\projects\main projects\ByteMe-phase2-freeze-artifacts\G6-CA-CANDIDATE\after-bundle-574910d8f1f11c6100c225fd4fa6961e831b81e2`.
+- Source ứng dụng: `574910d8f1f11c6100c225fd4fa6961e831b81e2`.
+- JAR ứng viên G5-CA: 66.985.963 bytes; SHA-256 `145de307ed6ae655a328c6872600230cb7056bae320ab6276c789b4319bd0699`. Bundle tái sử dụng bản JAR đã xác minh, không build lại.
+- Bundle manifest SHA-256: `bee7310a14f728195af28d241c5330b72b2ef42395bbf32b9abe0bdedca96345`.
+- Manifest có 21 file. So với Intel BEFORE, 18 file protocol/schema giữ nguyên; chỉ `application.jar`, `build/build-provenance.json` và `build/maven-build.txt` khác.
+- Gói cũ source `778395f`, record/manifest cũ và hai ZIP Kaggle smoke `FAIL` được giữ nguyên trong lịch sử; không dùng làm candidate mới và không sửa kết quả FAIL.
 
-## Kiểm tra tĩnh khả năng so sánh với Intel BEFORE
+## Kiểm tra tĩnh khả năng so sánh
 
-[Kiểm tra tĩnh](verify_static.py) và [kết quả JSON](STATIC_COMPATIBILITY.json) đạt: cả ba Intel BEFORE ZIP được xác minh checksum; comparator được dùng khi khóa baseline xác nhận nhóm BEFORE comparable. Bundle mới có cùng schema manifest và cùng 21 đường dẫn với BEFORE. Đúng **18 file protocol/schema giống bytes**; chỉ `application.jar`, `build/build-provenance.json`, `build/maven-build.txt` khác theo treatment. Khóa configuration và workload source, schema, protocol baseline và checksum JAR đều khớp. Comparator repository hiện hành là `benchmarks/phase2/kaggle/compare_manifests.py`; bản comparator lịch sử trong kit vẫn giữ nguyên bytes theo khóa baseline.
+[Kiểm tra tĩnh](verify_static.py) đạt `STATIC_COMPATIBILITY_PASS_RUNTIME_PENDING`: ba Intel BEFORE ZIP và checksum được xác minh; comparator xác nhận nhóm BEFORE comparable; schema manifest, 21 đường dẫn, protocol baseline, configuration lock, schema và workload source khớp baseline. Hai lock `configuration_sha256` và `workload_source_sha256` được xác minh tĩnh.
 
-Hai trường khóa `locks.configuration_sha256` và `locks.workload_source_sha256` được kiểm tĩnh. **28 trường so sánh runtime còn chờ** hardware, toolchain và dataset từ run manifest AFTER thực tế; chưa thể tuyên bố một run mới Intel-comparable. Không dùng kết quả benchmark treatment cũ để thay thế các trường này.
+28 trường runtime về hardware, toolchain và dataset vẫn chờ manifest của lần chạy AFTER thực tế. Chưa có cơ sở tuyên bố candidate này Intel-comparable ở runtime; không mượn số liệu từ treatment cũ. Không sửa protocol, comparator, workload, ngưỡng acceptance hoặc baseline.
 
-## Hạ tầng dùng lại cho bước sau
+## Notebook và bước tiếp theo
 
-Giữ nguyên kit/harness trong bundle, `kaggle/script/byteme_phase2_g603_after_smoke.ipynb`, các notebook official `g604/g605/g606`, comparator repository và `benchmarks/phase2/tools/aggregate_runs.py`. Chưa sửa hoặc thực thi notebook, workload, comparator, aggregator hay acceptance thresholds. Trước mọi Kaggle smoke/official run, cần quyết định formal về candidate freeze, chuyển đúng bundle/JAR đã kiểm checksum và ghi run manifest mới tách biệt. G6-CA hiện `IN_PROGRESS` ở mức chuẩn bị tĩnh; không có evidence runtime hoặc benchmark mới.
+Notebook được tái sử dụng và cập nhật các khóa source/JAR/manifest:
+[notebook AFTER v2](../../../../kaggle/script/byteme_phase2_g6ca_after_v2_smoke.ipynb).
+Preflight xác nhận năm code cell, kiểm tra candidate trước bootstrap, chỉ gọi `run_smoke()` và không gọi `run_official()`. Notebook chưa được chạy.
+
+Dataset Kaggle private mới dự kiến: **`byteme-phase2-after-v2-g6ca-574910d`**. Bundle upload riêng; chỉ gắn toolchain portable đã dùng cho G6-03 AFTER v1 cùng dataset candidate này. Dùng guide [AFTER v2 smoke](AFTER_V2_SMOKE_GUIDE.md) để import notebook và cấu hình inputs. Không thực hiện Kaggle smoke/official run cho tới khi có quyết định cho phép tiếp theo và Code Freeze được nghiệm thu.
+
+**Kết luận:** G6-CA mới đạt bước chuẩn bị tĩnh; task vẫn `IN_PROGRESS`. Không có Kaggle/runtime evidence, benchmark mới, formal approval của Hoàng hoặc quyết định Code Freeze.

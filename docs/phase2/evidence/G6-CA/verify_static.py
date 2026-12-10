@@ -63,7 +63,7 @@ def main():
             h.update(p.relative_to(root).as_posix().encode())
             h.update(bytes.fromhex(sha(p)))
     require(h.hexdigest() == locks["workload_source_sha256"], "Workload lock drift")
-    g5 = read(REPO / "docs/phase2/evidence/G5-CA/CODE_FREEZE_CANDIDATE_MANIFEST.json")
+    g5 = read(REPO / "docs/phase2/evidence/G5-CA/574910d8f1f11c6100c225fd4fa6961e831b81e2/CODE_FREEZE_CANDIDATE_MANIFEST.json")
     require(after["application_sha"] == g5["application_source_sha"], "Application SHA drift")
     require(after["application_jar_sha256"] == sha(bundle / "application.jar") == g5["candidate_jar"]["sha256"], "JAR drift")
     result = {
