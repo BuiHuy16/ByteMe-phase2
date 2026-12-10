@@ -1,6 +1,6 @@
 # G6-CA — Hướng dẫn official AFTER v2 Run 01
 
-**Trạng thái 10/12/2026:** [notebook Run 01](../../../../kaggle/script/byteme_phase2_g6ca_after_v2_official_run1.ipynb) đã [qua preflight tĩnh](OFFICIAL_RUN1_NOTEBOOK_PREFLIGHT.json); **chưa chạy official benchmark**. [Smoke `574910d`](SMOKE_RUNTIME_REPORT_574910d.md) PASS chỉ là evidence chuẩn bị. Hoàng chưa formal review; Code Freeze mới chưa được nghiệm thu. Chỉ chạy Run 01 sau khi các gate này và quyết định chuyển tiếp được ghi nhận.
+**Trạng thái 10/12/2026:** [notebook Run 01](../../../../kaggle/script/byteme_phase2_g6ca_after_v2_official_run1.ipynb) đã [qua preflight tĩnh](OFFICIAL_RUN1_NOTEBOOK_PREFLIGHT.json); **chưa chạy official benchmark**. [Smoke `574910d`](SMOKE_RUNTIME_REPORT_574910d.md) PASS là evidence chuẩn bị. Chủ dự án đã cho phép chạy official trên candidate `574910d` để hoàn thành AFTER v2 trước khi gửi Hoàng formal review một lần. Đây là **technical authorization để chạy**, không phải formal approval hay nghiệm thu Code Freeze. Hoàng formal review và Code Freeze mới vẫn pending; G6-CA giữ `IN_PROGRESS`.
 
 ## Đầu vào và khóa
 
@@ -15,7 +15,7 @@
 
 Bundle local nằm tại `D:\projects\main projects\ByteMe-phase2-freeze-artifacts\G6-CA-CANDIDATE\after-bundle-574910d8f1f11c6100c225fd4fa6961e831b81e2`. Dùng Dataset private AFTER v2 `byteme-phase2-after-v2-g6ca-574910d`, chứa đúng nội dung bundle ở root (`application.jar`, `bundle-manifest.json`, `benchmark-kit/`, `build/`, `schema.sql`). Gắn đúng Dataset bundle này và Toolchain Dataset; không gắn AFTER v1/BEFORE, JAR rời hoặc database dùng chung.
 
-## Chạy trên Kaggle sau khi đủ gate
+## Chạy trên Kaggle theo technical authorization
 
 1. Import notebook Run 01 ở trên vào **session Kaggle CPU mới**, Accelerator **None**, Internet **Off**. Không thay các SHA, runner, workload hoặc ngưỡng. Cell đầu kiểm bytes JAR/manifest/configuration và đúng một runtime G2.5 trong bundle; nếu sai, dừng và kiểm lại Dataset.
 2. Chọn **Run All đúng một lần**. Cell workload duy nhất gọi `session.run_official(expected_application_sha=FROZEN_SOURCE_SHA)`. Runner G2.5 giữ profile `standard`, warm-up, W1/W2/W3, reset, telemetry, cleanup và secret scan. Không chạy lại từng cell hoặc dùng notebook smoke.
