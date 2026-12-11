@@ -1,0 +1,8 @@
+﻿backend_container=30bfa5a2764f
+backend_image_id=sha256:b2278466022dcf09dfc8efef5efb632fbccef3d3e3595af712ad367313f5b745
+backend_nano_cpus=2000000000
+backend_memory_limit=1342177280
+mysql_container=61ea6fd7180f
+mysql_image_id=sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902
+mysql_nano_cpus=2000000000
+mysql_memory_limit=1610612736

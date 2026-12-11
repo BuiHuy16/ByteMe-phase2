@@ -1,0 +1,17 @@
+﻿captured_at_utc=2026-12-09T17:11:26.1262499Z
+git_sha=005d2323761965884d663d1336f8c0ea0b4f10bc
+git_branch=feature/g4-a-cart-concurrency
+git_status_begin
+ M docs/phase2/implementation/G3-CA_CART_CONCURRENCY.md
+ M src/main/java/org/example/service/CartService.java
+ M src/test/java/org/example/CartMutationConcurrencyIntegrationTest.java
+?? docs/phase2/evidence/G4-CA/DIFFERENT_USER_45.log
+?? docs/phase2/evidence/G4-CA/GAP_LOCK_DIAGNOSTIC_AFTER_V1.log
+?? docs/phase2/evidence/G4-CA/GAP_LOCK_DIAGNOSTIC_RC.log
+?? docs/phase2/evidence/G4-CA/GAP_LOCK_DIAGNOSTIC_RR.log
+?? docs/phase2/evidence/G4-CA/GAP_LOCK_INNODB_DEADLOCK_TRACE.txt
+?? docs/phase2/evidence/G4-CA/IMPACTED_AFTER_RC.log
+?? docs/phase2/evidence/G4-CA/LOCAL_SMOKE_RUN.log
+?? docs/phase2/evidence/G4-CA/W2_LOCAL_SMOKE_RC/
+git_status_end
+executable_diff_exit=1

@@ -1,0 +1,14 @@
+{
+  "task": "G6-CA",
+  "result": "READY_FOR_KAGGLE_SMOKE",
+  "notebook_sha256": "69307278831b94e1d56dce4468364577380592a0d71aa2c897fa6a9d5c664e41",
+  "historical_preflight_sha256": "119813be68107e6b6b00ea43344e8b53626f8779e62fc06dba8e9f51efbf3c62",
+  "historical_record": "SMOKE_NOTEBOOK_PREFLIGHT.json",
+  "code_cells_unchanged_from_derived_v2": true,
+  "code_cells": 5,
+  "candidate_bundle_manifest_sha256": "c5d894b67266a80c2f19aa4ed25d392e3930388e37002f16cc54cda2504cfb94",
+  "candidate_jar_sha256": "da00132eea2da780039bcdc034371b06b94a4c9e03c492c692cd899482dd2104",
+  "bundle_files_verified": 21,
+  "kaggle_smoke_executed": false,
+  "official_benchmark_executed": false
+}

@@ -1,0 +1,278 @@
+{
+  "started_at_utc": "2026-12-09T17:12:11.373616+00:00",
+  "rounds_per_scenario": 2,
+  "scenarios": {
+    "same_food_checkout": {
+      "rounds": [
+        {
+          "round": 1,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 2
+          },
+          "responses": [
+            {
+              "started_at_utc": "2026-12-09T17:12:12.083934+00:00",
+              "ended_at_utc": "2026-12-09T17:12:12.205798+00:00",
+              "elapsed_ms": 121.303,
+              "http_status": 409,
+              "body": {
+                "code": "CONCURRENT_UPDATE",
+                "status": 409,
+                "message": "Dữ liệu đang được cập nhật đồng thời, vui lòng thử lại."
+              },
+              "actor_index": 1
+            },
+            {
+              "started_at_utc": "2026-12-09T17:12:12.083934+00:00",
+              "ended_at_utc": "2026-12-09T17:12:12.143251+00:00",
+              "elapsed_ms": 59.192,
+              "http_status": 201,
+              "body": {
+                "id": 23,
+                "status": "PENDING"
+              },
+              "actor_index": 2
+            }
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 7,
+            "stock": 3,
+            "cart_items": 1
+          },
+          "violations": []
+        },
+        {
+          "round": 2,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 2
+          },
+          "responses": [
+            {
+              "started_at_utc": "2026-12-09T17:12:13.232919+00:00",
+              "ended_at_utc": "2026-12-09T17:12:13.273013+00:00",
+              "elapsed_ms": 40.296,
+              "http_status": 409,
+              "body": {
+                "code": "CONCURRENT_UPDATE",
+                "status": 409,
+                "message": "Dữ liệu đang được cập nhật đồng thời, vui lòng thử lại."
+              },
+              "actor_index": 1
+            },
+            {
+              "started_at_utc": "2026-12-09T17:12:13.232919+00:00",
+              "ended_at_utc": "2026-12-09T17:12:13.319403+00:00",
+              "elapsed_ms": 86.408,
+              "http_status": 201,
+              "body": {
+                "id": 24,
+                "status": "PENDING"
+              },
+              "actor_index": 2
+            }
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 7,
+            "stock": 3,
+            "cart_items": 1
+          },
+          "violations": []
+        }
+      ],
+      "violation_rounds": [],
+      "server_error_rounds": []
+    },
+    "same_cart_checkout": {
+      "rounds": [
+        {
+          "round": 1,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "responses": [
+            {
+              "started_at_utc": "2026-12-09T17:12:14.251076+00:00",
+              "ended_at_utc": "2026-12-09T17:12:14.288641+00:00",
+              "elapsed_ms": 37.719,
+              "http_status": 201,
+              "body": {
+                "id": 25,
+                "status": "PENDING"
+              },
+              "actor_index": 1
+            },
+            {
+              "started_at_utc": "2026-12-09T17:12:14.251076+00:00",
+              "ended_at_utc": "2026-12-09T17:12:14.263001+00:00",
+              "elapsed_ms": 11.945,
+              "http_status": 409,
+              "body": {
+                "code": "CONCURRENT_UPDATE",
+                "status": 409,
+                "message": "Dữ liệu đang được cập nhật đồng thời, vui lòng thử lại."
+              },
+              "actor_index": 2
+            }
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 2,
+            "stock": 8,
+            "cart_items": 0
+          },
+          "violations": []
+        },
+        {
+          "round": 2,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "responses": [
+            {
+              "started_at_utc": "2026-12-09T17:12:15.226580+00:00",
+              "ended_at_utc": "2026-12-09T17:12:15.262158+00:00",
+              "elapsed_ms": 35.66,
+              "http_status": 409,
+              "body": {
+                "code": "CONCURRENT_UPDATE",
+                "status": 409,
+                "message": "Dữ liệu đang được cập nhật đồng thời, vui lòng thử lại."
+              },
+              "actor_index": 1
+            },
+            {
+              "started_at_utc": "2026-12-09T17:12:15.225048+00:00",
+              "ended_at_utc": "2026-12-09T17:12:15.316491+00:00",
+              "elapsed_ms": 92.444,
+              "http_status": 201,
+              "body": {
+                "id": 26,
+                "status": "PENDING"
+              },
+              "actor_index": 2
+            }
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 2,
+            "stock": 8,
+            "cart_items": 0
+          },
+          "violations": []
+        }
+      ],
+      "violation_rounds": [],
+      "server_error_rounds": []
+    },
+    "admin_stock_vs_checkout": {
+      "rounds": [
+        {
+          "round": 1,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "responses": [
+            {
+              "started_at_utc": "2026-12-09T17:12:16.408609+00:00",
+              "ended_at_utc": "2026-12-09T17:12:16.455408+00:00",
+              "elapsed_ms": 46.477,
+              "http_status": 201,
+              "body": {
+                "id": 27,
+                "status": "PENDING"
+              },
+              "actor_index": 1
+            },
+            {
+              "started_at_utc": "2026-12-09T17:12:16.409269+00:00",
+              "ended_at_utc": "2026-12-09T17:12:16.503540+00:00",
+              "elapsed_ms": 94.368,
+              "http_status": 200,
+              "body": {
+                "id": 63,
+                "status": "ACTIVE"
+              },
+              "actor_index": 2
+            }
+          ],
+          "after": {
+            "orders": 1,
+            "committed_quantity": 3,
+            "stock": 20,
+            "cart_items": 0
+          },
+          "serial_final_stock": [
+            17,
+            20
+          ],
+          "violations": []
+        },
+        {
+          "round": 2,
+          "before": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 10,
+            "cart_items": 1
+          },
+          "responses": [
+            {
+              "started_at_utc": "2026-12-09T17:12:17.559596+00:00",
+              "ended_at_utc": "2026-12-09T17:12:17.583669+00:00",
+              "elapsed_ms": 23.969,
+              "http_status": 409,
+              "body": {
+                "code": "CONCURRENT_UPDATE",
+                "status": 409,
+                "message": "Dữ liệu đang được cập nhật đồng thời, vui lòng thử lại."
+              },
+              "actor_index": 1
+            },
+            {
+              "started_at_utc": "2026-12-09T17:12:17.558937+00:00",
+              "ended_at_utc": "2026-12-09T17:12:17.605491+00:00",
+              "elapsed_ms": 46.552,
+              "http_status": 200,
+              "body": {
+                "id": 63,
+                "status": "ACTIVE"
+              },
+              "actor_index": 2
+            }
+          ],
+          "after": {
+            "orders": 0,
+            "committed_quantity": 0,
+            "stock": 20,
+            "cart_items": 1
+          },
+          "serial_final_stock": [
+            20
+          ],
+          "violations": []
+        }
+      ],
+      "violation_rounds": [],
+      "server_error_rounds": []
+    }
+  },
+  "finished_at_utc": "2026-12-09T17:12:18.191601+00:00",
+  "method_limit": "Client barrier does not prove a database in-transaction barrier."
+}

@@ -1,0 +1,1 @@
+﻿artifacts=46 manifest=D:\projects\main projects\ByteMe-phase2\docs\phase2\evidence\G4-CA\W2_LOCAL_SMOKE_RC\SHA256SUMS.txt

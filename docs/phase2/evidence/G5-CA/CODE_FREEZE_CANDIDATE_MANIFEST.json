@@ -1,0 +1,69 @@
+{
+  "task": "G5-CA",
+  "status": "CANDIDATE_TECHNICAL_PASS_FORMAL_FREEZE_NOT_APPROVED",
+  "recorded_date_asia_saigon": "2026-12-09",
+  "branch": "feature/g4-a-cart-concurrency",
+  "application_source_sha": "778395f288bf47a2e5c1a0e6674346190cfc5afd",
+  "source_identities": {
+    "src/main": "4f4ba403db73ebee87e01cd23c04e77bc403fab2",
+    "src/test": "b94da04f38e4f6028d7e99de48d1c48d4b6e2421",
+    "pom.xml": "2e7469c27f2b6333c6fce9691a6a99ff0a755a0b",
+    "Dockerfile": "ab580397fb87b5e6e498deacafa82d4304e52b7b",
+    "compose.yaml": "ca9e1d331b66a8a3981e993d14125cd87ddcc7c6",
+    ".mvn": "1eb6ec9d5a3b6f58642a6685f8fcabce63c0762a",
+    "mvnw.cmd": "8366e217043bbc6236f863fea070c1da3ffa1f61"
+  },
+  "regression": {
+    "command": ".\\mvnw.cmd -B test",
+    "result": "PASS",
+    "tests": 280,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "surefire_xml_count": 22,
+    "log": "full-regression.log",
+    "log_sha256": "a9f2a478a8437dbcf1a22bac456638e4d0374b5e05a00a644d90aa806d01195c",
+    "surefire_archive": "surefire-xml.zip",
+    "surefire_archive_sha256": "aa5add3f0771cb7734fab6dbbe52702e89eded590aff96052aa76a2800df6bf6"
+  },
+  "docker_and_api": {
+    "compose_project": "byteme-g5ca-20261209",
+    "docker_version": "29.9.1",
+    "backend_port": 18086,
+    "mysql_port": 13386,
+    "mysql_health": "healthy",
+    "backend_user": "10001:10001",
+    "smoke_checks_passed": 16,
+    "smoke_checks_failed": 0,
+    "smoke_results": "smoke-results.json",
+    "smoke_results_sha256": "1b9eb1ec397acc027af409db6d7d260300fee6c94dab56e171740d9f2c4a595e",
+    "compose_down_log": "compose-down.log",
+    "compose_down_log_sha256": "c0e1bb01f64cf43f03112cba13fab41a623f2bc50bf2f984bf2cb541ff603468",
+    "teardown": "PASS; no containers, volumes or networks remain for this Compose project",
+    "binary_identity_note": "Docker Compose built its own JAR from the same source; the smoke result is not a binary checksum test of the separately preserved candidate JAR."
+  },
+  "candidate_jar": {
+    "build_command": ".\\mvnw.cmd -B '-Dmaven.test.skip=true' clean package",
+    "build_result": "BUILD SUCCESS",
+    "build_log": "build.log",
+    "build_log_sha256": "342d4059abbe08dbc74c39caa1764bd17b405da1736633f55f24e3975a4ee56a",
+    "relative_build_path": "target/application.jar",
+    "preserved_copy_path": "D:\\projects\\main projects\\ByteMe-phase2-freeze-artifacts\\G5-CA-CANDIDATE\\778395f288bf47a2e5c1a0e6674346190cfc5afd\\application.jar",
+    "preserved_copy_git_tracked": false,
+    "size_bytes": 66985922,
+    "sha256": "da00132eea2da780039bcdc034371b06b94a4c9e03c492c692cd899482dd2104",
+    "copy_sha256_verified": true
+  },
+  "previous_official_treatment": {
+    "source_sha": "780193d86361833453c771c74174de83f9b55c0b",
+    "jar_sha256": "75cb655a9fb708252adbf19ca344f8feb374648565e0088d779c1ddf36956436",
+    "manifest": "../G5-07/CODE_FREEZE_MANIFEST.json",
+    "evidence_preserved": true
+  },
+  "approval": {
+    "owner_authorized_g5_ca_technical_work": true,
+    "hoang_formal_review": "NOT_OBTAINED",
+    "new_code_freeze": "NOT_APPROVED",
+    "g6_ca": "NOT_STARTED"
+  }
+}

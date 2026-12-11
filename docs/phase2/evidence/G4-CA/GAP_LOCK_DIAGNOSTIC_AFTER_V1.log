@@ -1,0 +1,131 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24826 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] -------------------------< org.example:byteme >-------------------------
+[INFO] Building ByteMe 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ byteme ---
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] Copying 3 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ byteme ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 71 source files with javac [debug parameters release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ byteme ---
+[INFO] skip non existing resourceDirectory C:\Users\THIN BOX\AppData\Local\Temp\byteme-w2-firstcart-diagnostic-20261209\project-v1\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ byteme ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 24 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] /C:/Users/THIN BOX/AppData/Local/Temp/byteme-w2-firstcart-diagnostic-20261209/project-v1/src/test/java/org/example/OrderServiceTest.java: C:\Users\THIN BOX\AppData\Local\Temp\byteme-w2-firstcart-diagnostic-20261209\project-v1\src\test\java\org\example\OrderServiceTest.java uses unchecked or unsafe operations.
+[INFO] /C:/Users/THIN BOX/AppData/Local/Temp/byteme-w2-firstcart-diagnostic-20261209/project-v1/src/test/java/org/example/OrderServiceTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ byteme ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.example.W2FirstCartV1DiagnosticTest
+23:54:07.694 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration org.example.Application for test class org.example.W2FirstCartV1DiagnosticTest
+23:54:07.861 [main] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+23:54:07.865 [main] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+23:54:07.914 [main] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 1.21.4
+23:54:08.121 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Loaded org.testcontainers.dockerclient.NpipeSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+23:54:08.419 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with local Npipe socket (npipe:////./pipe/docker_engine)
+23:54:08.420 [main] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
+23:54:08.441 [main] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
+  Server Version: 29.9.1
+  API Version: 1.56
+  Operating System: Docker Desktop
+  Total Memory: 7793 MB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+23:54:08.627 [main] INFO tc.testcontainers/ryuk:0.12.0 -- Creating container for image: testcontainers/ryuk:0.12.0
+23:54:08.972 [main] INFO tc.testcontainers/ryuk:0.12.0 -- Container testcontainers/ryuk:0.12.0 is starting: 1dc7e62d620039ce7c7abccda3847897c2a4261c9756b0daa6af8331ede21dca
+23:54:09.440 [main] INFO tc.testcontainers/ryuk:0.12.0 -- Container testcontainers/ryuk:0.12.0 started in PT0.812438S
+23:54:09.447 [main] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+23:54:09.447 [main] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+23:54:09.447 [main] INFO org.testcontainers.DockerClientFactory -- ✔︎ Docker server version should be at least 1.6.0
+23:54:09.450 [main] INFO tc.mysql:8.4 -- Creating container for image: mysql:8.4
+23:54:09.706 [main] INFO tc.mysql:8.4 -- Container mysql:8.4 is starting: 6a7b34ddfb5b4133591a142311b7ee916623e7d378a9a84e1cbaade835420196
+23:54:10.113 [main] INFO tc.mysql:8.4 -- Waiting for database connection to become available at jdbc:mysql://localhost:53091/w2_firstcart_diag using query 'SELECT 1'
+23:54:29.557 [main] INFO tc.mysql:8.4 -- Container mysql:8.4 started in PT20.107097S
+23:54:29.557 [main] INFO tc.mysql:8.4 -- Container is started (JDBC URL: jdbc:mysql://localhost:53091/w2_firstcart_diag)
+23:54:29.606 [main] INFO org.testcontainers.ext.ScriptUtils -- Executing database script from db/schema.sql
+23:54:30.952 [main] INFO org.testcontainers.ext.ScriptUtils -- Executed database script from db/schema.sql in 1344 ms.
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-09T23:54:32.675+07:00  INFO 17736 --- [byteme] [           main] o.example.W2FirstCartV1DiagnosticTest    : Starting W2FirstCartV1DiagnosticTest using Java 21.0.12 with PID 17736 (started by THIN BOX in C:\Users\THIN BOX\AppData\Local\Temp\byteme-w2-firstcart-diagnostic-20261209\project-v1)
+2026-12-09T23:54:32.679+07:00  INFO 17736 --- [byteme] [           main] o.example.W2FirstCartV1DiagnosticTest    : The following 1 profile is active: "test"
+2026-12-09T23:54:36.831+07:00  INFO 17736 --- [byteme] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-09T23:54:37.061+07:00  INFO 17736 --- [byteme] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 203 ms. Found 5 JPA repository interfaces.
+2026-12-09T23:54:38.417+07:00  INFO 17736 --- [byteme] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-09T23:54:38.798+07:00  INFO 17736 --- [byteme] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.53.Final
+2026-12-09T23:54:38.933+07:00  INFO 17736 --- [byteme] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-09T23:54:40.405+07:00  INFO 17736 --- [byteme] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-09T23:54:40.552+07:00  INFO 17736 --- [byteme] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-09T23:54:41.090+07:00  INFO 17736 --- [byteme] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@318a81a0
+2026-12-09T23:54:41.093+07:00  INFO 17736 --- [byteme] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-09T23:54:41.270+07:00  INFO 17736 --- [byteme] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 8.4.13
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-09T23:54:44.531+07:00  INFO 17736 --- [byteme] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-09T23:54:44.537+07:00  INFO 17736 --- [byteme] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-09T23:54:45.930+07:00  INFO 17736 --- [byteme] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-09T23:54:49.125+07:00  INFO 17736 --- [byteme] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-09T23:54:50.528+07:00  INFO 17736 --- [byteme] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T23:54:50.529+07:00  INFO 17736 --- [byteme] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T23:54:50.531+07:00  INFO 17736 --- [byteme] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-12-09T23:54:50.891+07:00  INFO 17736 --- [byteme] [           main] o.example.W2FirstCartV1DiagnosticTest    : Started W2FirstCartV1DiagnosticTest in 19.834 seconds (process running for 44.102)
+2026-12-09T23:54:51.083+07:00  WARN 17736 --- [byteme] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-09T23:54:51.083+07:00  WARN 17736 --- [byteme] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (C:\Users\THIN BOX\.m2\repository\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+DIAG_MYSQL=8.4.13
+DIAG_ISOLATION=REPEATABLE-READ
+DIAG_PRINT_DEADLOCKS=1
+DIAG_INIT_CARTS=0
+DIAG_CART_CONSISTENT_READ user=4 result=Optional.empty
+DIAG_CART_CONSISTENT_READ user=5 result=Optional.empty
+DIAG_HTTP=[Result[user=4, status=200, body={"id":7,"userId":4,"items":[{"id":8,"food":{"id":1,"categoryId":1,"name":"Phở bò tái","description":"Bánh phở mềm, thịt bò tái và nước dùng ninh xương.","price":65000.00,"imageUrl":null,"stockQuantity":38,"status":"ACTIVE"},"quantity":1}]}], Result[user=5, status=200, body={"id":6,"userId":5,"items":[{"id":7,"food":{"id":2,"categoryId":1,"name":"Phở gà","description":"Phở gà ta với hành lá và lá chanh.","price":60000.00,"imageUrl":null,"stockQuantity":45,"status":"ACTIVE"},"quantity":1}]}]]
+DIAG_EMPTY_LOCKING_READS=2
+DIAG_CARTS=[{id=7, user_id=4}, {id=6, user_id=5}]
+DIAG_ITEMS=[{cart_id=6, food_id=2, quantity=1}, {cart_id=7, food_id=1, quantity=1}]
+DIAG_ROOT_STATUS_EXIT=0 STDERR=mysql: [Warning] Using a password on the command line interface can be insecure.
+
+DIAG_INNODB_DEADLOCK=NONE
+DIAG_MYSQL_LOG_DEADLOCK=NONE
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 47.17 s -- in org.example.W2FirstCartV1DiagnosticTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:11 min
+[INFO] Finished at: 2026-12-09T23:54:55+07:00
+[INFO] ------------------------------------------------------------------------
