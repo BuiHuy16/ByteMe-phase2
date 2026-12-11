@@ -126,7 +126,7 @@ For every record: frozen source/JAR are the identities above; no patch, focused 
 | Symptom / expected behavior | PR20 originally merged into the stacked branch; PR22 has now integrated those runs into main. PR21 remains draft targeting official-runs; actual Hoàng approvals are recorded, with owner reconciliation pending. Expected direct predecessors accepted under Git workflow. |
 | Root cause status / confirmed cause / hypotheses | Confirmed branch targets/statuses and owner workflow records not yet reconciled. Earlier Huy transition exceptions do not include new automatic approvals. |
 | Affected owner | Huy integration/owner; Hoàng approved prerequisite review |
-| Correctness / performance / validity / comparability impact | No benchmark metric changes; essential gate blocks REVIEW_READY/DONE. No claim that merged PR20 evidence is on main. |
+| Correctness / performance / validity / comparability impact | No benchmark metric changes; essential gate blocks REVIEW_READY/DONE. The official AFTER run evidence and minimum-run gate previously retained through PR20 were integrated into main through PR22 (G6-04/05/06/07/09). Evidence integration does not by itself establish formal workflow reconciliation or task acceptance; G6-10 integration/reconciliation and Huy acceptance of G6-08/G6-12 remain pending. |
 | Remediation / retest / freeze / rerun | Scoped Hoàng approvals are recorded; Huy reconciles statuses/publication/integration. A new runtime test is not a substitute for this action. |
 | Proposed disposition / reviewer requirement | BLOCKED_EXTERNAL_PENDING_OWNER_RECONCILIATION. |
 | Raw evidence / component | Exact PR heads/metadata, reviewed tracker and prerequisite review table. |
