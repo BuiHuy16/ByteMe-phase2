@@ -1,0 +1,1007 @@
+{
+  "task": "G6-CA",
+  "classification": "VALID",
+  "official_count_for_new_treatment": 3,
+  "minimum_intel_runs": 3,
+  "evidence_zip_path": "docs/phase2/evidence/G6-CA/g6ca-r3-20261210T045315Z-128c2420ee0b4853ae2a1282a1b3b856-evidence.zip",
+  "evidence_zip_sha256": "4deb3018ccf79eb97dab6f9ed8d8ea5598a4081bb797c3becca09d064bbfc17a",
+  "run_id": "g6ca-r3-20261210T045315Z-128c2420ee0b4853ae2a1282a1b3b856",
+  "integrity": {
+    "zip_entries": 63,
+    "checksums_verified": 62,
+    "crc_valid": true
+  },
+  "runner": {
+    "started_at_utc": "2026-12-10T04:53:20.419517+00:00",
+    "finished_at_utc": "2026-12-10T05:03:37.179351+00:00",
+    "requested_official_benchmark": true,
+    "official_benchmark": true,
+    "profile": "standard",
+    "status": "PASS",
+    "classification": "VALID_BASELINE_MEASUREMENT",
+    "error": null,
+    "application_outcome": {
+      "w1": "COMPLETED_WITHOUT_OBSERVED_ERRORS",
+      "w2": "COMPLETED_WITHOUT_OBSERVED_ERRORS",
+      "consistency_outcomes": {
+        "post_w1": "CONSISTENT",
+        "post_w2": "CONSISTENT",
+        "post_w3": "CONSISTENT"
+      },
+      "w3_violation_rounds": {
+        "same_food_checkout": [],
+        "same_cart_checkout": [],
+        "admin_stock_vs_checkout": []
+      },
+      "w3_server_error_rounds": {
+        "same_food_checkout": [],
+        "same_cart_checkout": [],
+        "admin_stock_vs_checkout": []
+      }
+    },
+    "initial_dataset_sha256": "ce932b243cbfb16c34935ece3deb9f9e6479da34ab6828d93b2903f9538839b4",
+    "reset_dataset_sha256": [
+      "ce932b243cbfb16c34935ece3deb9f9e6479da34ab6828d93b2903f9538839b4",
+      "ce932b243cbfb16c34935ece3deb9f9e6479da34ab6828d93b2903f9538839b4",
+      "ce932b243cbfb16c34935ece3deb9f9e6479da34ab6828d93b2903f9538839b4"
+    ],
+    "reset_matches_initial": true,
+    "protocol_validation": {
+      "harness_valid": true,
+      "profile": "standard",
+      "phase_order": [
+        "prepare_standard",
+        "warmup",
+        "w1",
+        "post_w1",
+        "reset_after_w1",
+        "w2",
+        "post_w2",
+        "reset_after_w2",
+        "w3",
+        "post_w3",
+        "cooldown",
+        "final_reset"
+      ],
+      "initial_dataset_sha256": "ce932b243cbfb16c34935ece3deb9f9e6479da34ab6828d93b2903f9538839b4",
+      "reset_dataset_sha256": [
+        "ce932b243cbfb16c34935ece3deb9f9e6479da34ab6828d93b2903f9538839b4",
+        "ce932b243cbfb16c34935ece3deb9f9e6479da34ab6828d93b2903f9538839b4",
+        "ce932b243cbfb16c34935ece3deb9f9e6479da34ab6828d93b2903f9538839b4"
+      ],
+      "warmup_excluded_from_official_metrics": true,
+      "performance_outcomes": {
+        "w1": "COMPLETED_WITHOUT_OBSERVED_ERRORS",
+        "w2": "COMPLETED_WITHOUT_OBSERVED_ERRORS"
+      },
+      "consistency_outcomes": {
+        "post_w1": "CONSISTENT",
+        "post_w2": "CONSISTENT",
+        "post_w3": "CONSISTENT"
+      },
+      "w3_violation_rounds": {
+        "same_food_checkout": [],
+        "same_cart_checkout": [],
+        "admin_stock_vs_checkout": []
+      },
+      "dataset_authentication": {
+        "initial": {
+          "token_strategy": "initial_login",
+          "actor_count": 26,
+          "login_requests": 26,
+          "reused_tokens": 0,
+          "live_token_validations": 0
+        },
+        "reset_after_w1": {
+          "token_strategy": "reuse_initial_tokens",
+          "actor_count": 26,
+          "login_requests": 0,
+          "reused_tokens": 26,
+          "live_token_validations": 26
+        },
+        "reset_after_w2": {
+          "token_strategy": "reuse_initial_tokens",
+          "actor_count": 26,
+          "login_requests": 0,
+          "reused_tokens": 26,
+          "live_token_validations": 26
+        },
+        "final_reset": {
+          "token_strategy": "reuse_initial_tokens",
+          "actor_count": 26,
+          "login_requests": 0,
+          "reused_tokens": 26,
+          "live_token_validations": 26
+        }
+      },
+      "note": "Application errors and W3 defects remain measured baseline outcomes."
+    },
+    "cleanup": {
+      "success": true,
+      "backend_stopped": true,
+      "mysql_stopped": true,
+      "runtime_secret_removed": true,
+      "errors": []
+    },
+    "secret_scan_violations": [],
+    "evidence_zip": "/kaggle/working/g6ca/g6ca-r3-20261210T045315Z-128c2420ee0b4853ae2a1282a1b3b856-evidence.zip"
+  },
+  "source": {
+    "protocol_baseline_sha": "510f6415b6af535ceec77213f0b0c7d5082123f7",
+    "repository_sha": "12f4de1661b2cff6b0181b274b0b0753a9548f50",
+    "application_sha": "574910d8f1f11c6100c225fd4fa6961e831b81e2",
+    "application_jar_sha256": "145de307ed6ae655a328c6872600230cb7056bae320ab6276c789b4319bd0699"
+  },
+  "bundle_manifest_sha256_in_zip": "bee7310a14f728195af28d241c5330b72b2ef42395bbf32b9abe0bdedca96345",
+  "jar_bytes_local": 66985963,
+  "jar_sha256_local": "145de307ed6ae655a328c6872600230cb7056bae320ab6276c789b4319bd0699",
+  "approved_comparator_sha256": "92c9f7bbcd5dfb773a6f910f4d6a139a6c2fe0109dadd7abc115a54ca18d3bba",
+  "before_intel_comparisons": [
+    {
+      "before_run_id": "g25-before-20261121T103301Z",
+      "comparable": true,
+      "treatment_application_shas": [
+        "510f6415b6af535ceec77213f0b0c7d5082123f7",
+        "574910d8f1f11c6100c225fd4fa6961e831b81e2"
+      ],
+      "mismatches": []
+    },
+    {
+      "before_run_id": "g25-before-20261121T145826Z",
+      "comparable": true,
+      "treatment_application_shas": [
+        "510f6415b6af535ceec77213f0b0c7d5082123f7",
+        "574910d8f1f11c6100c225fd4fa6961e831b81e2"
+      ],
+      "mismatches": []
+    },
+    {
+      "before_run_id": "g25-before-20261121T151926Z",
+      "comparable": true,
+      "treatment_application_shas": [
+        "510f6415b6af535ceec77213f0b0c7d5082123f7",
+        "574910d8f1f11c6100c225fd4fa6961e831b81e2"
+      ],
+      "mismatches": []
+    }
+  ],
+  "after_v2_run1_comparison": {
+    "comparable": true,
+    "treatment_application_shas": [
+      "574910d8f1f11c6100c225fd4fa6961e831b81e2",
+      "574910d8f1f11c6100c225fd4fa6961e831b81e2"
+    ],
+    "mismatches": []
+  },
+  "protocol": {
+    "harness_valid": true,
+    "phase_order": [
+      "prepare_standard",
+      "warmup",
+      "w1",
+      "post_w1",
+      "reset_after_w1",
+      "w2",
+      "post_w2",
+      "reset_after_w2",
+      "w3",
+      "post_w3",
+      "cooldown",
+      "final_reset"
+    ],
+    "warmup_excluded": true,
+    "initial_dataset_sha256": "ce932b243cbfb16c34935ece3deb9f9e6479da34ab6828d93b2903f9538839b4",
+    "reset_dataset_sha256": [
+      "ce932b243cbfb16c34935ece3deb9f9e6479da34ab6828d93b2903f9538839b4",
+      "ce932b243cbfb16c34935ece3deb9f9e6479da34ab6828d93b2903f9538839b4",
+      "ce932b243cbfb16c34935ece3deb9f9e6479da34ab6828d93b2903f9538839b4"
+    ],
+    "reset_matches_initial": true
+  },
+  "workloads": {
+    "w1": {
+      "validation": {
+        "harness_valid": true,
+        "workload": "W1",
+        "expected_duration_seconds": 180,
+        "actual_duration_ms": 180017.986561,
+        "expected_load": {
+          "duration_seconds": 180,
+          "food_list_rps": 10,
+          "food_search_rps": 5,
+          "order_list_rps": 5,
+          "order_page_size": 20
+        },
+        "requests": 3601,
+        "iterations": 3601,
+        "checks_passed": 3601,
+        "checks_failed": 0,
+        "http_failure_rate": 0,
+        "application_error_rate": 0,
+        "unexpected_responses": 0,
+        "server_errors": 0,
+        "business_rejections": 0,
+        "dropped_iterations": 0,
+        "outcome": "COMPLETED_WITHOUT_OBSERVED_ERRORS",
+        "note": "HTTP/performance failures are baseline outcomes; structural incompleteness is a harness failure.",
+        "resource_validation": {
+          "sample_rows": 549,
+          "labels": [
+            "backend",
+            "driver",
+            "mysql"
+          ],
+          "rows_by_label": {
+            "mysql": 183,
+            "backend": 183,
+            "driver": 183
+          },
+          "minimum_rows_per_label": 2,
+          "cpu_rss_complete": true,
+          "io_unavailable_rows": 183,
+          "lifecycle_events": []
+        },
+        "exit_code": 0
+      },
+      "operations": {
+        "food_list": {
+          "after_v2_run3": {
+            "requests": 1800,
+            "request_rate_rps": 9.99900084645187,
+            "latency_p50_ms": 35.849809,
+            "latency_p95_ms": 46.37600285,
+            "latency_p99_ms": 53.22766075999999,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "after_v2_run2": {
+            "requests": 1801,
+            "request_rate_rps": 10.003887659108482,
+            "latency_p50_ms": 31.936629,
+            "latency_p95_ms": 42.455123,
+            "latency_p99_ms": 47.439003,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "after_v2_run1": {
+            "requests": 1801,
+            "request_rate_rps": 10.00344561557954,
+            "latency_p50_ms": 37.669871,
+            "latency_p95_ms": 51.448794,
+            "latency_p99_ms": 58.621125,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "before_intel_median_p95_ms": 50.7263989,
+          "after_v1_intel_median_p95_ms": 49.5768906
+        },
+        "food_search": {
+          "after_v2_run3": {
+            "requests": 901,
+            "request_rate_rps": 5.005055423696185,
+            "latency_p50_ms": 24.282177,
+            "latency_p95_ms": 29.037982,
+            "latency_p99_ms": 35.493271,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "after_v2_run2": {
+            "requests": 900,
+            "request_rate_rps": 4.999166514823784,
+            "latency_p50_ms": 22.501402,
+            "latency_p95_ms": 27.01810115,
+            "latency_p99_ms": 31.83237776,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "after_v2_run1": {
+            "requests": 901,
+            "request_rate_rps": 5.004499999798537,
+            "latency_p50_ms": 25.744514,
+            "latency_p95_ms": 32.244777,
+            "latency_p99_ms": 39.361344,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "before_intel_median_p95_ms": 31.120773,
+          "after_v1_intel_median_p95_ms": 30.703807
+        },
+        "order_list": {
+          "after_v2_run3": {
+            "requests": 900,
+            "request_rate_rps": 4.999500423225935,
+            "latency_p50_ms": 12.7243105,
+            "latency_p95_ms": 18.97313755,
+            "latency_p99_ms": 25.563177869999993,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "after_v2_run2": {
+            "requests": 901,
+            "request_rate_rps": 5.004721144284699,
+            "latency_p50_ms": 12.060266,
+            "latency_p95_ms": 18.430813,
+            "latency_p99_ms": 25.276735,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "after_v2_run1": {
+            "requests": 901,
+            "request_rate_rps": 5.004499999798537,
+            "latency_p50_ms": 15.619235,
+            "latency_p95_ms": 24.264004,
+            "latency_p99_ms": 32.881954,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "before_intel_median_p95_ms": 27.032217,
+          "after_v1_intel_median_p95_ms": 20.48234
+        }
+      }
+    },
+    "w2": {
+      "validation": {
+        "harness_valid": true,
+        "workload": "W2",
+        "expected_duration_seconds": 180,
+        "actual_duration_ms": 180061.539002,
+        "expected_load": {
+          "duration_seconds": 180,
+          "vus": 10
+        },
+        "requests": 69256,
+        "iterations": 17314,
+        "checks_passed": 69256,
+        "checks_failed": 0,
+        "http_failure_rate": 0,
+        "application_error_rate": 0,
+        "unexpected_responses": 0,
+        "server_errors": 0,
+        "business_rejections": 0,
+        "dropped_iterations": 0,
+        "outcome": "COMPLETED_WITHOUT_OBSERVED_ERRORS",
+        "note": "HTTP/performance failures are baseline outcomes; structural incompleteness is a harness failure.",
+        "resource_validation": {
+          "sample_rows": 549,
+          "labels": [
+            "backend",
+            "driver",
+            "mysql"
+          ],
+          "rows_by_label": {
+            "mysql": 183,
+            "backend": 183,
+            "driver": 183
+          },
+          "minimum_rows_per_label": 2,
+          "cpu_rss_complete": true,
+          "io_unavailable_rows": 183,
+          "lifecycle_events": []
+        },
+        "exit_code": 0
+      },
+      "operations": {
+        "cart_add": {
+          "after_v2_run3": {
+            "requests": 17314,
+            "request_rate_rps": 96.15601474897805,
+            "latency_p50_ms": 23.7653335,
+            "latency_p95_ms": 45.01909809999998,
+            "latency_p99_ms": 65.25224986999999,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "after_v2_run2": {
+            "requests": 21492,
+            "request_rate_rps": 119.35153986003665,
+            "latency_p50_ms": 18.979015500000003,
+            "latency_p95_ms": 38.112250450000005,
+            "latency_p99_ms": 56.34191897000002,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "after_v2_run1": {
+            "requests": 15056,
+            "request_rate_rps": 83.61042691796169,
+            "latency_p50_ms": 27.845164,
+            "latency_p95_ms": 47.91918125,
+            "latency_p99_ms": 70.54040380000019,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "before_intel_median_p95_ms": 43.674226699999984,
+          "after_v1_intel_median_p95_ms": 46.12379225
+        },
+        "cart_update": {
+          "after_v2_run3": {
+            "requests": 17314,
+            "request_rate_rps": 96.15601474897805,
+            "latency_p50_ms": 21.9671205,
+            "latency_p95_ms": 38.74912249999999,
+            "latency_p99_ms": 55.17324590999994,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "after_v2_run2": {
+            "requests": 21492,
+            "request_rate_rps": 119.35153986003665,
+            "latency_p50_ms": 17.2037285,
+            "latency_p95_ms": 33.43451230000001,
+            "latency_p99_ms": 47.53094168000002,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "after_v2_run1": {
+            "requests": 15056,
+            "request_rate_rps": 83.61042691796169,
+            "latency_p50_ms": 25.964614,
+            "latency_p95_ms": 42.602658000000005,
+            "latency_p99_ms": 58.36781415,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "before_intel_median_p95_ms": 39.3038985,
+          "after_v1_intel_median_p95_ms": 41.380539899999995
+        },
+        "checkout": {
+          "after_v2_run3": {
+            "requests": 17314,
+            "request_rate_rps": 96.15601474897805,
+            "latency_p50_ms": 25.22653,
+            "latency_p95_ms": 49.02463509999999,
+            "latency_p99_ms": 74.41086033999981,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "after_v2_run2": {
+            "requests": 21492,
+            "request_rate_rps": 119.35153986003665,
+            "latency_p50_ms": 20.000405999999998,
+            "latency_p95_ms": 41.532942000000006,
+            "latency_p99_ms": 59.96720956,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "after_v2_run1": {
+            "requests": 15056,
+            "request_rate_rps": 83.61042691796169,
+            "latency_p50_ms": 29.34861,
+            "latency_p95_ms": 51.30057725,
+            "latency_p99_ms": 75.16306730000001,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "before_intel_median_p95_ms": 47.809504000000004,
+          "after_v1_intel_median_p95_ms": 50.716279749999984
+        },
+        "cancel": {
+          "after_v2_run3": {
+            "requests": 17314,
+            "request_rate_rps": 96.15601474897805,
+            "latency_p50_ms": 22.7473435,
+            "latency_p95_ms": 40.41135499999994,
+            "latency_p99_ms": 57.5892321,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "after_v2_run2": {
+            "requests": 21492,
+            "request_rate_rps": 119.35153986003665,
+            "latency_p50_ms": 17.976935,
+            "latency_p95_ms": 34.40218185000001,
+            "latency_p99_ms": 49.18730741000002,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "after_v2_run1": {
+            "requests": 15056,
+            "request_rate_rps": 83.61042691796169,
+            "latency_p50_ms": 26.789551,
+            "latency_p95_ms": 44.13060975,
+            "latency_p99_ms": 59.557323000000096,
+            "errors": 0,
+            "error_rate": 0.0,
+            "business_rejections": 0,
+            "server_errors": 0
+          },
+          "before_intel_median_p95_ms": 40.3137485,
+          "after_v1_intel_median_p95_ms": 43.55136049999999
+        }
+      }
+    }
+  },
+  "w3": {
+    "scenarios": {
+      "same_food_checkout": {
+        "rounds": 15,
+        "violation_rounds": [],
+        "invariant_violations": 0,
+        "violation_rate": 0.0,
+        "server_error_rounds": [],
+        "server_errors": 0
+      },
+      "same_cart_checkout": {
+        "rounds": 15,
+        "violation_rounds": [],
+        "invariant_violations": 0,
+        "violation_rate": 0.0,
+        "server_error_rounds": [],
+        "server_errors": 0
+      },
+      "admin_stock_vs_checkout": {
+        "rounds": 15,
+        "violation_rounds": [],
+        "invariant_violations": 0,
+        "violation_rate": 0.0,
+        "server_error_rounds": [],
+        "server_errors": 0
+      }
+    },
+    "http_outcomes": {
+      "same_food_checkout": {
+        "201/409": 8,
+        "409/201": 7
+      },
+      "same_cart_checkout": {
+        "201/409": 7,
+        "409/201": 8
+      },
+      "admin_stock_vs_checkout": {
+        "201/200": 1,
+        "409/200": 14
+      }
+    }
+  },
+  "backend_log": {
+    "mysql_1213_count": 0,
+    "deadlock_message_count": 0
+  },
+  "mysql_status_deltas": {
+    "w1": {
+      "after_v2_run3": {
+        "Queries": 23435,
+        "Com_select": 5404,
+        "Innodb_row_lock_waits": 0,
+        "Innodb_row_lock_time": 0,
+        "Created_tmp_tables": 901,
+        "Created_tmp_disk_tables": 0,
+        "Slow_queries": 0
+      },
+      "after_v2_run2": {
+        "Queries": 23443,
+        "Com_select": 5407,
+        "Innodb_row_lock_waits": 0,
+        "Innodb_row_lock_time": 0,
+        "Created_tmp_tables": 902,
+        "Created_tmp_disk_tables": 0,
+        "Slow_queries": 0
+      },
+      "after_v2_run1": {
+        "Queries": 23449,
+        "Com_select": 5408,
+        "Innodb_row_lock_waits": 0,
+        "Innodb_row_lock_time": 0,
+        "Created_tmp_tables": 902,
+        "Created_tmp_disk_tables": 0,
+        "Slow_queries": 0
+      },
+      "before_intel_median": {
+        "Queries": 40561.0,
+        "Com_select": 22526.0,
+        "Innodb_row_lock_waits": 0.0,
+        "Innodb_row_lock_time": 0.0
+      },
+      "after_v1_intel_median": {
+        "Queries": 23444,
+        "Com_select": 5407,
+        "Innodb_row_lock_waits": 0,
+        "Innodb_row_lock_time": 0
+      }
+    },
+    "w2": {
+      "after_v2_run3": {
+        "Queries": 657961,
+        "Com_select": 277027,
+        "Innodb_row_lock_waits": 99,
+        "Innodb_row_lock_time": 98,
+        "Created_tmp_tables": 1,
+        "Created_tmp_disk_tables": 0,
+        "Slow_queries": 0
+      },
+      "after_v2_run2": {
+        "Queries": 816725,
+        "Com_select": 343875,
+        "Innodb_row_lock_waits": 102,
+        "Innodb_row_lock_time": 86,
+        "Created_tmp_tables": 1,
+        "Created_tmp_disk_tables": 0,
+        "Slow_queries": 0
+      },
+      "after_v2_run1": {
+        "Queries": 572157,
+        "Com_select": 240899,
+        "Innodb_row_lock_waits": 116,
+        "Innodb_row_lock_time": 135,
+        "Created_tmp_tables": 1,
+        "Created_tmp_disk_tables": 0,
+        "Slow_queries": 0
+      },
+      "before_intel_median": {
+        "Queries": 585901.0,
+        "Com_select": 241239.0,
+        "Innodb_row_lock_waits": 1397.0,
+        "Innodb_row_lock_time": 11275.0
+      },
+      "after_v1_intel_median": {
+        "Queries": 542373,
+        "Com_select": 223317,
+        "Innodb_row_lock_waits": 1323,
+        "Innodb_row_lock_time": 11287
+      }
+    },
+    "w3": {
+      "after_v2_run3": {
+        "Queries": 2476,
+        "Com_select": 1130,
+        "Innodb_row_lock_waits": 0,
+        "Innodb_row_lock_time": 0,
+        "Created_tmp_tables": 1,
+        "Created_tmp_disk_tables": 0,
+        "Slow_queries": 0
+      },
+      "after_v2_run2": {
+        "Queries": 2475,
+        "Com_select": 1130,
+        "Innodb_row_lock_waits": 0,
+        "Innodb_row_lock_time": 0,
+        "Created_tmp_tables": 1,
+        "Created_tmp_disk_tables": 0,
+        "Slow_queries": 0
+      },
+      "after_v2_run1": {
+        "Queries": 2556,
+        "Com_select": 1130,
+        "Innodb_row_lock_waits": 0,
+        "Innodb_row_lock_time": 0,
+        "Created_tmp_tables": 1,
+        "Created_tmp_disk_tables": 0,
+        "Slow_queries": 0
+      },
+      "before_intel_median": {
+        "Queries": 2402.0,
+        "Com_select": 1024.0,
+        "Innodb_row_lock_waits": 74.0,
+        "Innodb_row_lock_time": 143.0
+      },
+      "after_v1_intel_median": {
+        "Queries": 2196,
+        "Com_select": 950,
+        "Innodb_row_lock_waits": 0,
+        "Innodb_row_lock_time": 0
+      }
+    }
+  },
+  "mysql_digest_top10": {
+    "w1": [
+      {
+        "query": "SET `autocommit` = ?",
+        "count_star": 7201.0,
+        "sum_timer_wait_ms": 1044.3,
+        "sum_rows_examined": 0.0
+      },
+      {
+        "query": "SET SESSION TRANSACTION READ WRITE",
+        "count_star": 3601.0,
+        "sum_timer_wait_ms": 573.02,
+        "sum_rows_examined": 0.0
+      },
+      {
+        "query": "COMMIT",
+        "count_star": 3601.0,
+        "sum_timer_wait_ms": 374.32699999999994,
+        "sum_rows_examined": 0.0
+      },
+      {
+        "query": "SET SESSION TRANSACTION READ ONLY",
+        "count_star": 3593.0,
+        "sum_timer_wait_ms": 425.45799999999997,
+        "sum_rows_examined": 0.0
+      },
+      {
+        "query": "SELECT `f1_0` . `id` , `f1_0` . `category_id` , `f1_0` . `description` , `f1_0` . `image_url` , `f1_0` . `name` , `f1_0` . `price` , `f1_0` . `status` , `f1_0` . `stock_quantity` FROM `foods` `f1_0` WHERE `f1_0` . `status` = ? AND ( ? IS NULL OR `f1_0` . `category_id` = ? ) ORDER BY `f1_0` . `id`",
+        "count_star": 1800.0,
+        "sum_timer_wait_ms": 22450.807999999997,
+        "sum_rows_examined": 9037800.0
+      },
+      {
+        "query": "SELECT `f1_0` . `id` , `f1_0` . `category_id` , `f1_0` . `description` , `f1_0` . `image_url` , `f1_0` . `name` , `f1_0` . `price` , `f1_0` . `status` , `f1_0` . `stock_quantity` FROM `foods` `f1_0` WHERE `f1_0` . `status` = ? AND ( ? IS NULL OR `f1_0` . `category_id` = ? ) AND ( `lower` ( `f1_0` . `name` ) LIKE `lower` ( `concat` (...) ) ESCAPE ? OR `lower` ( `f1_0` . `description` ) LIKE `lower` ( `concat` (...) ) ESCAPE ? ) ORDER BY `f1_0` . `id`",
+        "count_star": 901.0,
+        "sum_timer_wait_ms": 15622.293000000001,
+        "sum_rows_examined": 4523921.0
+      },
+      {
+        "query": "SELECT `o1_0` . `id` FROM `orders` `o1_0` WHERE ( ? IS NULL OR `o1_0` . `user_id` = ? ) AND ( ? IS NULL OR `o1_0` . `order_type` = ? ) AND `o1_0` . `status` IN (...) ORDER BY `o1_0` . `created_at` DESC , `o1_0` . `id` DESC LIMIT ?",
+        "count_star": 900.0,
+        "sum_timer_wait_ms": 1989.65,
+        "sum_rows_examined": 468000.0
+      },
+      {
+        "query": "SELECT DISTINCTROW `o1_0` . `id` , `o1_0` . `cancelled_at` , `o1_0` . `completed_at` , `o1_0` . `confirmed_at` , `o1_0` . `confirmed_by` , `o1_0` . `created_at` , `i1_0` . `order_id` , `i1_0` . `id` , `i1_0` . `food_id` , `i1_0` . `food_name` , `i1_0` . `quantity` , `i1_0` . `unit_price` , `o1_0` . `note` , `o1_0` . `order_type` , `o1_0` . `payment_method` , `o1_0` . `recipient_name` , `o1_0` . `shipping_address` , `o1_0` . `shipping_phone` , `o1_0` . `status` , `o1_0` . `table_number` , `o1_0` ",
+        "count_star": 900.0,
+        "sum_timer_wait_ms": 1304.349,
+        "sum_rows_examined": 90000.0
+      },
+      {
+        "query": "SELECT COUNT ( `o1_0` . `id` ) FROM `orders` `o1_0` WHERE ( ? IS NULL OR `o1_0` . `user_id` = ? ) AND ( ? IS NULL OR `o1_0` . `order_type` = ? ) AND `o1_0` . `status` IN (...)",
+        "count_star": 900.0,
+        "sum_timer_wait_ms": 1383.493,
+        "sum_rows_examined": 450000.0
+      },
+      {
+        "query": "SELECT UTC_TIMESTAMP (?) `captured_at_utc` , `VERSION` ( ) `mysql_version` , SCHEMA ( ) `database_name`",
+        "count_star": 1.0,
+        "sum_timer_wait_ms": 0.154,
+        "sum_rows_examined": 1.0
+      }
+    ],
+    "w2": [
+      {
+        "query": "SET `autocommit` = ?",
+        "count_star": 138390.0,
+        "sum_timer_wait_ms": 16483.822,
+        "sum_rows_examined": 0.0
+      },
+      {
+        "query": "COMMIT",
+        "count_star": 69022.0,
+        "sum_timer_wait_ms": 1076312.789,
+        "sum_rows_examined": 0.0
+      },
+      {
+        "query": "SELECT `c1_0` . `id` , `c1_0` . `user_id` FROM `carts` `c1_0` WHERE `c1_0` . `user_id` = ?",
+        "count_star": 34618.0,
+        "sum_timer_wait_ms": 6300.918,
+        "sum_rows_examined": 34603.0
+      },
+      {
+        "query": "SELECT @@SESSION . `transaction_isolation`",
+        "count_star": 17306.0,
+        "sum_timer_wait_ms": 1891.464,
+        "sum_rows_examined": 17286.0
+      },
+      {
+        "query": "SELECT `DIGEST` , LEFT ( `DIGEST_TEXT` , ? ) , `COUNT_STAR` , `ROUND` ( `SUM_TIMER_WAIT` / ?, ... ) , `SUM_ROWS_AFFECTED` , `SUM_ROWS_SENT` , `SUM_ROWS_EXAMINED` , `SUM_CREATED_TMP_DISK_TABLES` , `SUM_NO_INDEX_USED` FROM `performance_schema` . `events_statements_summary_by_digest` WHERE SCHEMA_NAME = SCHEMA ( ) AND `DIGEST` IS NOT NULL ORDER BY `COUNT_STAR` DESC , `DIGEST` LIMIT ?",
+        "count_star": 1.0,
+        "sum_timer_wait_ms": 1.6070000000000002,
+        "sum_rows_examined": 130.0
+      },
+      {
+        "query": "SELECT UTC_TIMESTAMP (?) `captured_at_utc` , `VERSION` ( ) `mysql_version` , SCHEMA ( ) `database_name`",
+        "count_star": 1.0,
+        "sum_timer_wait_ms": 0.15499999999999997,
+        "sum_rows_examined": 1.0
+      },
+      {
+        "query": "SELECT @@`version_comment` LIMIT ?",
+        "count_star": 1.0,
+        "sum_timer_wait_ms": 0.16600000000000037,
+        "sum_rows_examined": 1.0
+      },
+      {
+        "query": "SHOW GLOBAL STATUS WHERE `Variable_name` IN (...)",
+        "count_star": 1.0,
+        "sum_timer_wait_ms": 0.9470000000000001,
+        "sum_rows_examined": 17.0
+      },
+      {
+        "query": "SELECT `id` FROM `users` WHERE `email` = ?",
+        "count_star": 0.0,
+        "sum_timer_wait_ms": 0.0,
+        "sum_rows_examined": 0.0
+      },
+      {
+        "query": "INSERT INTO `categories` ( `id` , NAME , DESCRIPTION ) VALUES (...)",
+        "count_star": 0.0,
+        "sum_timer_wait_ms": 0.0,
+        "sum_rows_examined": 0.0
+      }
+    ],
+    "w3": [
+      {
+        "query": "SET `autocommit` = ?",
+        "count_star": 300.0,
+        "sum_timer_wait_ms": 37.39600000000064,
+        "sum_rows_examined": 0.0
+      },
+      {
+        "query": "SELECT @@`version_comment` LIMIT ?",
+        "count_star": 137.0,
+        "sum_timer_wait_ms": 17.93,
+        "sum_rows_examined": 137.0
+      },
+      {
+        "query": "SELECT `c1_0` . `id` , `c1_0` . `user_id` FROM `carts` `c1_0` WHERE `c1_0` . `user_id` = ? FOR UPDATE NOWAIT",
+        "count_star": 135.0,
+        "sum_timer_wait_ms": 31.014999999999418,
+        "sum_rows_examined": 60.0
+      },
+      {
+        "query": "COMMIT",
+        "count_star": 106.0,
+        "sum_timer_wait_ms": 763.2079999998678,
+        "sum_rows_examined": 0.0
+      },
+      {
+        "query": "SELECT `c1_0` . `id` , `c1_0` . `user_id` FROM `carts` `c1_0` WHERE `c1_0` . `user_id` = ?",
+        "count_star": 91.0,
+        "sum_timer_wait_ms": 18.056000000000495,
+        "sum_rows_examined": 31.0
+      },
+      {
+        "query": "SELECT `f1_0` . `id` , `f1_0` . `category_id` , `f1_0` . `description` , `f1_0` . `image_url` , `f1_0` . `name` , `f1_0` . `price` , `f1_0` . `status` , `f1_0` . `stock_quantity` FROM `foods` `f1_0` WHERE `f1_0` . `id` IN (...) ORDER BY `f1_0` . `id` FOR UPDATE NOWAIT",
+        "count_star": 75.0,
+        "sum_timer_wait_ms": 18.83100000000013,
+        "sum_rows_examined": 46.0
+      },
+      {
+        "query": "SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED",
+        "count_star": 60.0,
+        "sum_timer_wait_ms": 4.004000000000133,
+        "sum_rows_examined": 0.0
+      },
+      {
+        "query": "INSERT INTO `carts` ( `user_id` ) VALUES (?)",
+        "count_star": 60.0,
+        "sum_timer_wait_ms": 10.886,
+        "sum_rows_examined": 0.0
+      },
+      {
+        "query": "INSERT INTO `cart_items` ( `cart_id` , `food_id` , `quantity` ) VALUES (...)",
+        "count_star": 60.0,
+        "sum_timer_wait_ms": 12.215000000000146,
+        "sum_rows_examined": 0.0
+      },
+      {
+        "query": "SET SESSION TRANSACTION ISOLATION LEVEL REPEATABLE READ",
+        "count_star": 60.0,
+        "sum_timer_wait_ms": 4.298000000000229,
+        "sum_rows_examined": 0.0
+      }
+    ]
+  },
+  "resources": {
+    "w1": {
+      "row_counts": {
+        "mysql": 183,
+        "backend": 183,
+        "driver": 183
+      },
+      "io_unavailable_rows": 183,
+      "labels": {
+        "backend": {
+          "cpu_mean_percent": 45.67213114754098,
+          "cpu_max_percent": 121.0,
+          "rss_median_bytes": 767168512.0,
+          "rss_max_bytes": 774795264.0
+        },
+        "driver": {
+          "cpu_mean_percent": 8.40983606557377,
+          "cpu_max_percent": 21.0,
+          "rss_median_bytes": 57548800.0,
+          "rss_max_bytes": 59912192.0
+        },
+        "mysql": {
+          "cpu_mean_percent": 24.120218579234972,
+          "cpu_max_percent": 28.0,
+          "rss_median_bytes": 533598208.0,
+          "rss_max_bytes": 533598208.0
+        }
+      }
+    },
+    "w2": {
+      "row_counts": {
+        "mysql": 183,
+        "backend": 183,
+        "driver": 183
+      },
+      "io_unavailable_rows": 183,
+      "labels": {
+        "backend": {
+          "cpu_mean_percent": 169.01092896174865,
+          "cpu_max_percent": 333.0,
+          "rss_median_bytes": 855699456.0,
+          "rss_max_bytes": 859516928.0
+        },
+        "driver": {
+          "cpu_mean_percent": 30.6448087431694,
+          "cpu_max_percent": 125.0,
+          "rss_median_bytes": 243912704.0,
+          "rss_max_bytes": 494977024.0
+        },
+        "mysql": {
+          "cpu_mean_percent": 74.4153005464481,
+          "cpu_max_percent": 87.0,
+          "rss_median_bytes": 556699648.0,
+          "rss_max_bytes": 560525312.0
+        }
+      }
+    },
+    "w3": {
+      "row_counts": {
+        "mysql": 6,
+        "backend": 6,
+        "driver": 6
+      },
+      "io_unavailable_rows": 6,
+      "labels": {
+        "backend": {
+          "cpu_mean_percent": 45.666666666666664,
+          "cpu_max_percent": 83.0,
+          "rss_median_bytes": 863043584.0,
+          "rss_max_bytes": 863547392.0
+        },
+        "driver": {
+          "cpu_mean_percent": 7.666666666666667,
+          "cpu_max_percent": 22.0,
+          "rss_median_bytes": 29849600.0,
+          "rss_max_bytes": 29921280.0
+        },
+        "mysql": {
+          "cpu_mean_percent": 17.833333333333332,
+          "cpu_max_percent": 23.0,
+          "rss_median_bytes": 599001088.0,
+          "rss_max_bytes": 599080960.0
+        }
+      }
+    }
+  },
+  "note": "Third official Intel run for corrected treatment; three comparable VALID attempts available. Aggregation and evaluation remain separate and have not been performed.",
+  "after_v2_run2_comparison": {
+    "comparable": true,
+    "treatment_application_shas": [
+      "574910d8f1f11c6100c225fd4fa6961e831b81e2",
+      "574910d8f1f11c6100c225fd4fa6961e831b81e2"
+    ],
+    "mismatches": []
+  }
+}

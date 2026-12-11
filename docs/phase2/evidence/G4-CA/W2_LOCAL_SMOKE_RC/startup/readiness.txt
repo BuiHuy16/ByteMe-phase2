@@ -1,0 +1,6 @@
+﻿2026-12-09T17:11:00.2142854Z	1	curl: (52) Empty reply from server |000
+2026-12-09T17:11:02.4226806Z	2	curl: (52) Empty reply from server |000
+2026-12-09T17:11:04.4718304Z	3	curl: (52) Empty reply from server |000
+2026-12-09T17:11:06.5606524Z	4	curl: (52) Empty reply from server |000
+2026-12-09T17:11:08.6375961Z	5	curl: (52) Empty reply from server |000
+2026-12-09T17:11:10.9451282Z	6	{"status":"UP"}|200

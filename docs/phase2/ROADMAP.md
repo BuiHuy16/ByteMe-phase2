@@ -214,6 +214,19 @@ Critical task IDs được liệt kê riêng trong [TASK_TRACKER.md](TASK_TRACKE
 3. Bảo vệ required reports/demo/submission; bỏ target 5 runs hoặc visual polish trước khi bỏ acceptance work.
 4. Nếu không đủ ba comparable runs, báo cáo limitation và phần evidence hợp lệ; không đổi tiêu chí hoặc pool CPU/SHA khác nhau.
 
+### Kế hoạch bổ sung ADR-001: cart concurrency (09/12/2026)
+
+[Thiết kế G3-CA](implementation/G3-CA_CART_CONCURRENCY.md) và [task tracker](TASK_TRACKER.md) mở chuỗi **G3-CA → G4-CA → G5-CA → G6-CA** trên nhánh `feature/g4-a-cart-concurrency`. Huy triển khai toàn bộ chuỗi bổ sung G3–G6; Hoàng chỉ review/nghiệm thu. G6-08/12 và các công việc hiện hữu của Hoàng tiếp tục độc lập. Các mốc lịch sử M4/M5, ngưỡng ADR-001…004, G2 protocol và evidence frozen `780193d` không được viết lại.
+
+| Cổng | Điều kiện chuyển tiếp và sản phẩm | Owner / reviewer |
+|---|---|---|
+| G3-CA | Công bố và thẩm định thiết kế khóa dòng Cart, khóa dòng User khi tạo cart đầu tiên, các bất biến và ≥45 vòng chồng lấn cho mỗi kịch bản; diagnostic 12/12 chỉ đo trên phiên bản đã đóng băng, BEFORE chưa có phép đo tương đương. | Huy / Hoàng |
+| G4-CA | Kiểm thử hồi quy đỏ trước khi sửa; sửa phạm vi cart nhỏ nhất; 0 thao tác 2xx bị mất, 0 lỗi 5xx ngoài dự kiến, trạng thái order/cart/stock tương đương thứ tự tuần tự; kiểm thứ tự khóa, rollback, deadlock và các cổng G4-A bị ảnh hưởng. | Huy / Hoàng |
+| G5-CA | Hồi quy tích hợp và smoke, đánh giá độ trễ và deadlock; thẩm định quyết định mở lại Code Freeze, tạo SHA/JAR/manifest mới sau khi sửa. Giữ nguyên phiên bản đánh giá và bằng chứng thô cũ. | Huy / Hoàng |
+| G6-CA | Chuẩn bị bundle, comparator và smoke; tối thiểu ba run Intel AFTER chính thức hợp lệ cùng SHA mới, quyết định số run tối thiểu và đánh giá riêng; không gộp hai phiên bản đánh giá. Nếu thêm workload cart thì phải đánh phiên bản giao thức riêng và có BEFORE tương ứng. | Huy / Hoàng |
+
+Ngày hoàn thành mới phải được chốt khi G3-CA được review; không dùng deadline lịch sử 08–09/12 để coi CA đã đạt. G6-CA không chặn Hoàng tiếp tục G6-08/12 trên evidence hiện có. Không bắt đầu benchmark mới trước khi có G5-CA refreeze.
+
 ## 11. Định nghĩa hoàn thành — ByteMe Phase 2
 
 Phase 2 chỉ `DONE` khi toàn bộ điều kiện sau đạt:

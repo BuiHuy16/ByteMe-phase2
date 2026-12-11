@@ -1,3 +1,100 @@
+<!-- G6-CURRENT-20261209 -->
+# Current Hoàng responsibility matrix — 2026-12-09
+
+This current table supersedes historical rows below. It is recalculated from the actual official main tracker at `b24b03c95cdb27ee887c6a71b5ea692d54bbe576`, owner stacked tracker at `7f8571106825d72d71e02e975380afe538b12362`, and [nine actual Hoàng approvals](Evidence/g6-review-20261209/human-approvals.json). No official tracker is edited and no eleven-task completion increment is assumed. G6-08/G6-12 remain **PUBLISHED_PENDING_WORKFLOW_RECONCILIATION**; their analytical package and Huy acceptance are separate dimensions.
+
+| Class | Meaning | Total | Primary | Reviewer |
+|---|---|---:|---:|---:|
+| A | Officially accepted under existing recorded authority/workflow | 43 | 21 | 22 |
+| B | Completed/approved Hoàng review published in this package; owner task reconciliation pending | 9 | 0 | 9 |
+| D | Existing permitted pre-draft; final task incomplete | 2 | 2 | 0 |
+| F | Final execution/acceptance blocked by external gate, including prepared candidates | 15 | 7 | 8 |
+| Total | Distinct Hoàng responsibilities | 69 | 30 | 39 |
+
+Official completion remains **43/69 (62.32%)**: primary21/30, reviewer22/39. Nine newly approved review obligations are not nine new official owner-task completions. Two primary G6 candidates contain 20/20 criterion results but are not counted as officially complete or REVIEW_READY. Technically fulfilled accepted/review obligations:52 (primary21/reviewer31); final-task preparation is reported separately, not added as final completion. Formal tasks still open:26.
+
+| Task | Hoàng role | Exact official title | Official main | Owner stacked | Hoàng technical scope | Actual review/acceptance | Publication dimension | Class |
+|---|---|---|---|---|---|---|---|---|
+| G3-01 | REVIEWER | Review ADR-001/002/003/004 | DONE | DONE | ACCEPTED_EXISTING_EVIDENCE | Official accepted decision basis | EXISTING_PUBLICATION | A |
+| G3-02 | PRIMARY | Review các kế hoạch triển khai | DONE | DONE | ACCEPTED_EXISTING_EVIDENCE | Official accepted decision basis | EXISTING_PUBLICATION | A |
+| G3-03 | REVIEWER | Phê duyệt quy ước phối hợp | DONE | DONE | ACCEPTED_EXISTING_EVIDENCE | Official accepted decision basis | EXISTING_PUBLICATION | A |
+| G3-04 | PRIMARY | Công bố tài liệu G3 đã phê duyệt | DONE | DONE | ACCEPTED_EXISTING_EVIDENCE | Official accepted decision basis | EXISTING_PUBLICATION | A |
+| G4-A-01 | PRIMARY | Khung kiểm thử đồng thời có mục tiêu | DONE | DONE | ACCEPTED_EXISTING_EVIDENCE | Official accepted decision basis | EXISTING_PUBLICATION | A |
+| G4-A-02 | PRIMARY | Các phương thức khóa tại repository | DONE | DONE | ACCEPTED_EXISTING_EVIDENCE | Official accepted decision basis | EXISTING_PUBLICATION | A |
+| G4-A-03 | PRIMARY | Xác minh NO_WAIT trên MySQL | DONE | DONE | ACCEPTED_EXISTING_EVIDENCE | Official accepted decision basis | EXISTING_PUBLICATION | A |
+| G4-A-04 | PRIMARY | Snapshot giỏ hàng có khóa | DONE | DONE | ACCEPTED_EXISTING_EVIDENCE | Official accepted decision basis | EXISTING_PUBLICATION | A |
+| G4-A-05 | PRIMARY | Đặt trước/hoàn trả tồn kho theo batch | DONE | DONE | ACCEPTED_EXISTING_EVIDENCE | Official accepted decision basis | EXISTING_PUBLICATION | A |
+| G4-A-06 | PRIMARY | Tích hợp các giao dịch thay đổi dữ liệu | DONE | DONE | ACCEPTED_EXISTING_EVIDENCE | Official accepted decision basis | EXISTING_PUBLICATION | A |
+| G4-A-07 | PRIMARY | Xử lý xung đột và tài liệu API | DONE | DONE | ACCEPTED_EXISTING_EVIDENCE | Official accepted decision basis | EXISTING_PUBLICATION | A |
+| G4-A-08 | PRIMARY | Gate kiểm thử có mục tiêu và hồi quy | DONE | DONE | ACCEPTED_EXISTING_EVIDENCE | Official accepted decision basis | EXISTING_PUBLICATION | A |
+| G4-A-09 | PRIMARY | Review PR và merge | DONE | DONE | ACCEPTED_EXISTING_EVIDENCE | Official accepted decision basis | EXISTING_PUBLICATION | A |
+| G4-B-01 | REVIEWER | Khung kiểm thử số truy vấn và phân trang | DONE | DONE | ACCEPTED_EXISTING_EVIDENCE | Official accepted decision basis | EXISTING_PUBLICATION | A |
+| G4-B-02 | REVIEWER | Truy vấn ID theo trang | DONE | DONE | ACCEPTED_EXISTING_EVIDENCE | Official accepted decision basis | EXISTING_PUBLICATION | A |
+| G4-B-03 | REVIEWER | Truy xuất hàng loạt đơn hàng và các mục | DONE | DONE | ACCEPTED_EXISTING_EVIDENCE | Official accepted decision basis | EXISTING_PUBLICATION | A |
+| G4-B-04 | REVIEWER | Lắp ghép kết quả xác định | DONE | DONE | ACCEPTED_EXISTING_EVIDENCE | Official accepted decision basis | EXISTING_PUBLICATION | A |
+| G4-B-05 | REVIEWER | Kiểm thử phân trang và hợp đồng | DONE | DONE | ACCEPTED_EXISTING_EVIDENCE | Official accepted decision basis | EXISTING_PUBLICATION | A |
+| G4-B-06 | REVIEWER | Nghiệm thu số truy vấn | DONE | DONE | ACCEPTED_EXISTING_EVIDENCE | Official accepted decision basis | EXISTING_PUBLICATION | A |
+| G4-B-07 | REVIEWER | Review chéo G4-A | DONE | DONE | ACCEPTED_EXISTING_EVIDENCE | Official accepted decision basis | EXISTING_PUBLICATION | A |
+| G4-B-08 | REVIEWER | Rebase và kiểm thử tích hợp | DONE | DONE | ACCEPTED_EXISTING_EVIDENCE | Official accepted decision basis | EXISTING_PUBLICATION | A |
+| G4-B-09 | REVIEWER | Review PR và merge | DONE | DONE | ACCEPTED_EXISTING_EVIDENCE | Official accepted decision basis | EXISTING_PUBLICATION | A |
+| G4-C-01 | REVIEWER | Baseline kiến trúc và các quy tắc kiểm thử ban đầu chưa đạt | DONE | DONE | ACCEPTED_EXISTING_EVIDENCE | Official accepted decision basis | EXISTING_PUBLICATION | A |
+| G4-C-02 | REVIEWER | Hợp đồng exception của repository | DONE | DONE | ACCEPTED_EXISTING_EVIDENCE | Official accepted decision basis | EXISTING_PUBLICATION | A |
+| G4-C-03 | REVIEWER | Loại bỏ phụ thuộc ngược của adapter | DONE | DONE | ACCEPTED_EXISTING_EVIDENCE | Official accepted decision basis | EXISTING_PUBLICATION | A |
+| G4-C-04 | REVIEWER | Ánh xạ lỗi repository tại service | DONE | DONE | ACCEPTED_EXISTING_EVIDENCE | Official accepted decision basis | EXISTING_PUBLICATION | A |
+| G4-C-05 | REVIEWER | Hồi quy Auth và hành vi API | DONE | DONE | ACCEPTED_EXISTING_EVIDENCE | Official accepted decision basis | EXISTING_PUBLICATION | A |
+| G4-C-06 | REVIEWER | Gate kiến trúc và gate kết hợp | DONE | DONE | ACCEPTED_EXISTING_EVIDENCE | Official accepted decision basis | EXISTING_PUBLICATION | A |
+| G4-C-07 | REVIEWER | Rebase, review PR và merge | DONE | DONE | ACCEPTED_EXISTING_EVIDENCE | Official accepted decision basis | EXISTING_PUBLICATION | A |
+| G4-D-01 | PRIMARY | Baseline phân quyền và kiểm thử ranh giới ban đầu chưa đạt | DONE | DONE | ACCEPTED_EXISTING_EVIDENCE | Official accepted decision basis | EXISTING_PUBLICATION | A |
+| G4-D-02 | PRIMARY | Triển khai fallback từ chối mặc định | DONE | DONE | ACCEPTED_EXISTING_EVIDENCE | Official accepted decision basis | EXISTING_PUBLICATION | A |
+| G4-D-03 | PRIMARY | Hoàn thiện ma trận vai trò cho 18 endpoint | DONE | DONE | ACCEPTED_EXISTING_EVIDENCE | Official accepted decision basis | EXISTING_PUBLICATION | A |
+| G4-D-04 | PRIMARY | Route chưa khai báo tạo cho kiểm thử và hợp đồng lỗi | DONE | DONE | ACCEPTED_EXISTING_EVIDENCE | Official accepted decision basis | EXISTING_PUBLICATION | A |
+| G4-D-05 | PRIMARY | Tích hợp trách nhiệm kiểm thử Auth dùng chung | DONE | DONE | ACCEPTED_EXISTING_EVIDENCE | Official accepted decision basis | EXISTING_PUBLICATION | A |
+| G4-D-06 | PRIMARY | Gate phân quyền có mục tiêu và kết hợp | DONE | DONE | ACCEPTED_EXISTING_EVIDENCE | Official accepted decision basis | EXISTING_PUBLICATION | A |
+| G4-D-07 | PRIMARY | Rebase, review PR và merge | DONE | DONE | ACCEPTED_EXISTING_EVIDENCE | Official accepted decision basis | EXISTING_PUBLICATION | A |
+| G5-01 | PRIMARY | Hồi quy toàn bộ trên source tích hợp | DONE | DONE | ACCEPTED_EXISTING_EVIDENCE | Official accepted decision basis | EXISTING_PUBLICATION | A |
+| G5-02 | REVIEWER | Xác minh API black-box và phân quyền | DONE | DONE | ACCEPTED_EXISTING_EVIDENCE | Official accepted decision basis | EXISTING_PUBLICATION | A |
+| G5-03 | PRIMARY | Xác minh bất biến đồng thời | DONE | DONE | ACCEPTED_EXISTING_EVIDENCE | Official accepted decision basis | EXISTING_PUBLICATION | A |
+| G5-04 | REVIEWER | Xác minh truy vấn và phân trang | DONE | DONE | ACCEPTED_EXISTING_EVIDENCE | Official accepted decision basis | EXISTING_PUBLICATION | A |
+| G5-05 | REVIEWER | Xác minh Docker và hợp đồng | DONE | DONE | ACCEPTED_EXISTING_EVIDENCE | Official accepted decision basis | EXISTING_PUBLICATION | A |
+| G5-06 | PRIMARY | Sửa lỗi và kiểm thử lại đúng phạm vi | DONE | DONE | ACCEPTED_EXISTING_EVIDENCE | Official accepted decision basis | EXISTING_PUBLICATION | A |
+| G5-07 | REVIEWER | Review nghiệm thu và Code Freeze | DONE | DONE | ACCEPTED_EXISTING_EVIDENCE | Official accepted decision basis | EXISTING_PUBLICATION | A |
+| G6-01 | REVIEWER | Tạo bundle AFTER | IN_PROGRESS | IN_PROGRESS | REVIEW_COMPLETE | ACTUAL_HOANG_APPROVE 2026-12-09 | THIS_APPROVAL_PUBLICATION; transport receipt in PR | B |
+| G6-02 | REVIEWER | Xác minh các khóa và tính tương thích | IN_PROGRESS | IN_PROGRESS | REVIEW_COMPLETE | ACTUAL_HOANG_APPROVE 2026-12-09 | THIS_APPROVAL_PUBLICATION; transport receipt in PR | B |
+| G6-03 | REVIEWER | Chạy smoke AFTER | IN_PROGRESS | IN_PROGRESS | REVIEW_COMPLETE | ACTUAL_HOANG_APPROVE 2026-12-09 | THIS_APPROVAL_PUBLICATION; transport receipt in PR | B |
+| G6-04 | REVIEWER | Lần chạy AFTER chính thức thứ 1 | IN_PROGRESS | IN_PROGRESS | REVIEW_COMPLETE | ACTUAL_HOANG_APPROVE 2026-12-09 | THIS_APPROVAL_PUBLICATION; transport receipt in PR | B |
+| G6-05 | REVIEWER | Lần chạy AFTER chính thức thứ 2 | IN_PROGRESS | IN_PROGRESS | REVIEW_COMPLETE | ACTUAL_HOANG_APPROVE 2026-12-09 | THIS_APPROVAL_PUBLICATION; transport receipt in PR | B |
+| G6-06 | REVIEWER | Lần chạy AFTER chính thức thứ 3 | IN_PROGRESS | IN_PROGRESS | REVIEW_COMPLETE | ACTUAL_HOANG_APPROVE 2026-12-09 | THIS_APPROVAL_PUBLICATION; transport receipt in PR | B |
+| G6-07 | REVIEWER | Xác minh run trước giai đoạn chạy bù | IN_PROGRESS | IN_PROGRESS | REVIEW_COMPLETE | ACTUAL_HOANG_APPROVE 2026-12-09 | THIS_APPROVAL_PUBLICATION; transport receipt in PR | B |
+| G6-08 | PRIMARY | Hỗ trợ sự cố benchmark | TODO | TODO | CANDIDATE_ANALYSIS_COMPLETE_GATE_PENDING | HUY_ACCEPTANCE_PENDING | THIS_REVIEW_PACKAGE | F |
+| G6-09 | REVIEWER | Chạy bù và quyết định cuối cùng về số run tối thiểu | IN_PROGRESS | IN_PROGRESS | REVIEW_COMPLETE | ACTUAL_HOANG_APPROVE 2026-12-09 | THIS_APPROVAL_PUBLICATION; transport receipt in PR | B |
+| G6-10 | REVIEWER | Tổng hợp kết quả hoặc ghi rõ phần evidence còn thiếu | TODO | IN_PROGRESS | REVIEW_COMPLETE | ACTUAL_HOANG_APPROVE 2026-12-09 | THIS_APPROVAL_PUBLICATION; transport receipt in PR | B |
+| G6-11 | REVIEWER | Đánh giá định lượng BEFORE/AFTER | TODO | IN_PROGRESS | FINAL_EXECUTION_GATE_PENDING | NOT_COMPLETED_BY_THIS_PACKAGE | EXISTING_SCOPE_UNCHANGED | F |
+| G6-12 | PRIMARY | Đánh giá tính đúng đắn và ADR | TODO | TODO | CANDIDATE_ANALYSIS_COMPLETE_GATE_PENDING | HUY_ACCEPTANCE_PENDING | THIS_REVIEW_PACKAGE | F |
+| G6-13 | REVIEWER | Công bố evidence đánh giá | TODO | TODO | FINAL_EXECUTION_GATE_PENDING | NOT_COMPLETED_BY_THIS_PACKAGE | EXISTING_SCOPE_UNCHANGED | F |
+| G7-01 | PRIMARY | Pre-draft architecture improvement report | TODO | TODO | EXISTING_PERMITTED_PRE_DRAFT | Final acceptance pending | EXISTING_DRAFT | D |
+| G7-02 | PRIMARY | Prepare ADR/diagram/evidence traceability | TODO | TODO | FINAL_EXECUTION_GATE_PENDING | NOT_COMPLETED_BY_THIS_PACKAGE | EXISTING_SCOPE_UNCHANGED | F |
+| G7-03 | PRIMARY | Finalize architecture report | TODO | TODO | FINAL_EXECUTION_GATE_PENDING | NOT_COMPLETED_BY_THIS_PACKAGE | EXISTING_SCOPE_UNCHANGED | F |
+| G7-04 | REVIEWER | Finalize experiment report and charts | TODO | TODO | FINAL_EXECUTION_GATE_PENDING | NOT_COMPLETED_BY_THIS_PACKAGE | EXISTING_SCOPE_UNCHANGED | F |
+| G7-05 | PRIMARY | Quality attribute conclusions | TODO | TODO | FINAL_EXECUTION_GATE_PENDING | NOT_COMPLETED_BY_THIS_PACKAGE | EXISTING_SCOPE_UNCHANGED | F |
+| G7-06 | REVIEWER | Finalize README and architecture docs | TODO | TODO | FINAL_EXECUTION_GATE_PENDING | NOT_COMPLETED_BY_THIS_PACKAGE | EXISTING_SCOPE_UNCHANGED | F |
+| G7-07 | REVIEWER | Reproduction and deployment guide | TODO | TODO | FINAL_EXECUTION_GATE_PENDING | NOT_COMPLETED_BY_THIS_PACKAGE | EXISTING_SCOPE_UNCHANGED | F |
+| G7-08 | PRIMARY | Prepare demo and Q&A | TODO | TODO | EXISTING_PERMITTED_PRE_DRAFT | Final acceptance pending | EXISTING_DRAFT | D |
+| G7-09 | PRIMARY | Final acceptance and requirements audit | TODO | TODO | FINAL_EXECUTION_GATE_PENDING | NOT_COMPLETED_BY_THIS_PACKAGE | EXISTING_SCOPE_UNCHANGED | F |
+| G7-10 | REVIEWER | Demo/Q&A rehearsal and corrections | TODO | TODO | FINAL_EXECUTION_GATE_PENDING | NOT_COMPLETED_BY_THIS_PACKAGE | EXISTING_SCOPE_UNCHANGED | F |
+| G7-11 | REVIEWER | Build final release/submission package | TODO | TODO | FINAL_EXECUTION_GATE_PENDING | NOT_COMPLETED_BY_THIS_PACKAGE | EXISTING_SCOPE_UNCHANGED | F |
+| G7-12 | REVIEWER | Official submission | TODO | TODO | FINAL_EXECUTION_GATE_PENDING | NOT_COMPLETED_BY_THIS_PACKAGE | EXISTING_SCOPE_UNCHANGED | F |
+| G7-13 | PRIMARY | Emergency submission support | TODO | TODO | FINAL_EXECUTION_GATE_PENDING | NOT_COMPLETED_BY_THIS_PACKAGE | EXISTING_SCOPE_UNCHANGED | F |
+
+G3/G4/G5 accepted rows retain their actual existing decision bases, including explicitly recorded project/reviewer exceptions; this table does not invent personal Hoàng approvals for those exceptions. Only the nine G6 decisions were newly supplied in this session. Unrelated G7 final work is not executed or finalized here. A remote receipt, not a prospective label in this matrix, establishes successful transport of this package.
+
+
+## Post-publication upstream refresh — 09/12/2026
+
+Observed 2026-12-09T10:24:04.206297+00:00: PR22 merged the retained official-run evidence into remote main `b24b03c95cdb27ee887c6a71b5ea692d54bbe576`. PR21 head advanced to `eaaa8145de6c0ffc6a22462b0d62679c5542e9aa`, but its entire Git tree `81d5f98a12f27c4e894f49e4b306ffa95663507d` equals the explicitly approved S21 tree. No source, archive, aggregate, report or acceptance criterion changed; no new approval is required, and the actual decisions remain pinned to S19/S20/S21. This is a metadata refresh, not another technical review. G6-03 remains IN_PROGRESS on main; G6-10 remains TODO on main / IN_PROGRESS on its owner branch, so both mandatory workflow gates still require Huy reconciliation. Official completion remains43/69. The PR description/remote receipt carries actual transport and CI state; no self-referential receipt commit is created.
+
+<details>
+<summary>Historical snapshots preserved verbatim</summary>
+
 > **Current publication verified — 2026-12-08T05:46:55.308742+00:00:** [PR #15](https://github.com/BuiHuy16/ByteMe-phase2/pull/15) from `docs/hoang-g5-finalization`, exact prepared51-path payload commit `11413c539015755c2127ec88af34f9540829d31f`. Fresh GitHub clone verified **51/51 raw blob bytes**, all manifests final17/review19/G5 337/CP2 23/CP45 404/owner05 9 unchanged. G5-05 actual Hoàng **APPROVE08/12/2026** published; G5-06 final **NO_FIX_NEEDED / REVIEW_READY** published, actual Huy acceptance pending. Requested GitHub review from `BuiHuy16`; no separate handoff message sent, no merge or tracker edit. Current **A40/B2/C0/D2/F25=69**, primary A20/B1/D2/F7=30, reviewer A20/B1/F18=39; official40, technical42,29 formal open, pending publication0. B05 awaits official reconciliation, B06 awaits Huy acceptance/reconciliation. No new G5-07/G6/G7 gate opened; no new independent technical task available. Freeze and G6-10 remain unavailable; pre-drafts/tests/benchmark not repeated. Original sealed inventories/manifests below describe their original snapshots; new status text stays within the same51 authorized paths.
 
 > **Current final post-G5-05 result — 08/12/2026 (2026-12-07T19:35:16.983345+00:00):** Nguyễn Văn Huy Hoàng explicitly **APPROVE**d G5-05 for PR14 head67698f5/owner4571318/merge `2363c38aac01cd872966d2a620250c34b6aa75c3`; findings and all CRLF/cached-build/owner-JAR/freeze-attestation limits retained. [Actual decision](Evidence/g506-final-20261207T193326Z/g505-human-approval.json). Owner deliverable already published/merged plus actual approval opens technical final G5-06; no extra tracker-DONE prerequisite was invented. Official tracker remains05 IN_PROGRESS/06 TODO, publication/reconciliation pending. **G5-06 final NO_FIX_NEEDED / REVIEW_READY**, now covering all applicable G5-01…05 and CI, zero unresolved G5-06 remediation targets; Huy acceptance pending. [Final disposition](Evidence/g506-final-20261207T193326Z/g506-final-disposition.json), [consolidated findings](Evidence/g506-final-20261207T193326Z/consolidated-defect-register.json), [applicability](Evidence/g506-final-20261207T193326Z/evidence-applicability.json). No source/test/config fix or new test/build/runtime/benchmark execution. **A40/C2/D2/F25=69** (primary A20/C1/D2/F7=30; reviewer A20/C1/F18=39), official40, technical42 (21/21);29 formally open. Current G5-07 **NOT_FREEZE_READY**: final06 Huy acceptance, publication/official reconciliation, selected source/JAR binding remain. Earlier pending05/final06-gated summaries below are historical.
@@ -1714,5 +1811,7 @@ Current human reviewer/disposition coverage20: prior18 plus actual Hoàng G5-02/
 | Remaining action | Refresh existing demo/Q&A to current integrated G5 evidence and fallback; remove obsolete D/C/OD01/B-R01 claims. Do not run rehearsal in a documentation-only continuation. |
 | Responsible person / effort | Hoàng for assigned role; Huy retains his owner/reviewer inputs / 1–2 h |
 | Audit verdict / remaining group | **D** / Group2 |
+
+</details>
 
 </details>

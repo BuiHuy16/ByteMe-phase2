@@ -1,0 +1,14 @@
+{
+  "task": "G6-CA",
+  "status": "CANDIDATE_STATIC_PREPARATION_ONLY",
+  "bundle_path": "D:\\projects\\main projects\\ByteMe-phase2-freeze-artifacts\\G6-CA-CANDIDATE\\after-bundle-778395f288bf47a2e5c1a0e6674346190cfc5afd",
+  "bundle_manifest_sha256": "c5d894b67266a80c2f19aa4ed25d392e3930388e37002f16cc54cda2504cfb94",
+  "file_count": 21,
+  "locked_protocol_schema_files": 18,
+  "source_sha": "778395f288bf47a2e5c1a0e6674346190cfc5afd",
+  "jar_sha256": "da00132eea2da780039bcdc034371b06b94a4c9e03c492c692cd899482dd2104",
+  "before_reference_run": "g25-before-20261121T103301Z",
+  "before_evidence_sha256": "7a2eec7738c972f4fba2706be5daa4c49781a59d04e6670362d2558e455f6a17",
+  "kaggle_smoke_executed": false,
+  "official_benchmark_executed": false
+}
