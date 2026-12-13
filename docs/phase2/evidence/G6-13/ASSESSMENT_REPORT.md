@@ -8,6 +8,16 @@ Nhóm đánh giá G6 hiện hữu là treatment AFTER v1: source `780193d8636183
 
 [Aggregate G6-10](../G6-10/AFTER_AGGREGATE.md) và [JSON](../G6-10/AFTER_AGGREGATE.json) giữ mỗi run là một đơn vị thống kê, percentile tính trong run rồi tóm tắt giữa ba run; telemetry thiếu giữ là thiếu. [Báo cáo G6-11](../G6-11/BEFORE_AFTER_EVALUATION.md) đã đạt kỹ thuật: W1 `order_list` median p95/p99 giảm 24,23%/23,62%; W2 checkout median p95/p99 tăng 6,08%/8,23% nhưng dưới guard +10%; W3 C4 raw violation từ 37/45 BEFORE xuống 0/45 AFTER theo cùng protocol. Đây vẫn là **kết luận kỹ thuật chờ formal review G6-11**, chưa phải nghiệm thu G6-11.
 
+| Kết quả chính AFTER v1 so với Intel BEFORE | Quan sát và mức kết luận |
+|---|---|
+| W1 `order_list` p95/p99 median giữa run | Giảm 24,23%/23,62%; đạt điều kiện cải thiện response time của ADR-002 trong nhóm official. |
+| W2 checkout p95/p99 median giữa run | Tăng 6,08%/8,23%; vẫn dưới guard +10% theo median nhóm. Run 3 riêng lẻ vượt guard, nên không coi guard là SLO của mọi session. |
+| W2 `cart_add` 409/deadlock | 8/5/11 lần theo ba run AFTER v1; là finding còn lại, không loại run hoặc suy diễn tính ổn định đã được cải thiện. |
+| W3 C4 raw invariant violation | 37/45 BEFORE → 0/45 AFTER theo cùng official protocol; C4 sau quy tắc outcome/DB cũng 0/45 AFTER. |
+| W3 C1 | 0/45 ở cả BEFORE và AFTER official; chỉ kết luận không thấy regression trong protocol này. |
+
+**Kết luận kỹ thuật của gói G6 hiện hữu:** minimum-run gate `PASS`, aggregate và đánh giá định lượng/correctness đã có; W1 `order_list` và C4 có cải thiện quan sát được, còn W2 latency, 409/deadlock và biến động giữa run là đánh đổi/giới hạn phải công bố. Gói kỹ thuật này không đóng formal G6-11, G6-13 hoặc M5.
+
 [G6-12](../../../huyhoang/G6/02_CORRECTNESS_EVALUATION.md) và [ma trận 20 tiêu chí ADR](../../../huyhoang/G6/03_ADR_ACCEPTANCE_MATRIX.md) được tracker ghi `DONE` trong phạm vi AFTER v1. G6-12 đánh giá tính đúng đắn, truy vấn/phân trang, ranh giới phụ thuộc và phân quyền; không dùng bản tóm tắt này để thay kết quả chi tiết hoặc nới ngưỡng ADR. [G6-08](../../../huyhoang/G6/01_BENCHMARK_INCIDENT_PROCEDURE.md) ghi disposition sự cố, nhưng chưa xác định lock cycle của các 409 AFTER v1.
 
 Các giới hạn phải đi cùng kết luận: ba run mỗi treatment; Run 3 Intel AFTER v1 có checkout p95/p99 `68,685/99,404 ms` vượt guard **riêng run** dù median nhóm qua guard; W2 `cart_add` có 8/5/11 HTTP 409/deadlock; C1 official BEFORE đã 0/45 nên không thể định lượng mức cải thiện C1 từ diagnostic khác protocol; I/O không khả dụng không được coi là 0. Không quy nguyên nhân chính xác cho biến động Run 3 hoặc các deadlock chưa có trace. Chi tiết và biến động nằm trong G6-10/G6-11, không chép lại bảng metric tại đây.
