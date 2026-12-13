@@ -1,8 +1,8 @@
-# G6-13 — Bản chuẩn bị báo cáo đánh giá và chỉ mục evidence G6
+# G6-13 — Báo cáo đánh giá và chỉ mục evidence G6
 
-**Lập ngày 12/12/2026 (Asia/Saigon). Trạng thái: DỰ THẢO, chưa mở nghiệm thu G6-13.** [Tracker](../../TASK_TRACKER.md) yêu cầu G6-11 và G6-12 hoàn tất trước G6-13. G6-12 đã `DONE`, còn G6-11 `IN_REVIEW` và chưa có approval đúng task của Hoàng. Bản này chỉ chuẩn bị phần có thể đối chiếu từ evidence hiện hành; không ghi `DONE`, không thay báo cáo G6-11/G6-12 hoặc quyết định nghiệm thu M5.
+**Công bố kỹ thuật ngày 13/12/2026 (Asia/Saigon); formal review còn chờ.** Chủ dự án [cho phép chuyển tiếp theo diện kỹ thuật](../G6_TECHNICAL_CONTINUATION_DECISION.md) để hoàn thành G6-13 trước khi Hoàng review G6-11. [Tracker](../../TASK_TRACKER.md) vẫn giữ G6-11 và G6-13 `IN_REVIEW`: G6-12 đã `DONE`, còn approval đúng task của Hoàng cho G6-11/13 chưa có. Báo cáo này là deliverable kỹ thuật G6-13, không thay quyết định nghiệm thu cuối M5. Tiêu chí hạn 08/12 đã trễ; không ghi hoàn thành đúng hạn.
 
-## Phạm vi và kết luận có thể công bố sau khi mở gate
+## Phạm vi và kết luận đánh giá kỹ thuật
 
 Nhóm đánh giá G6 hiện hữu là treatment AFTER v1: source `780193d86361833453c771c74174de83f9b55c0b`, JAR SHA-256 `75cb655a9fb708252adbf19ca344f8feb374648565e0088d779c1ddf36956436`. [Quyết định G6-09](../G6-09/MINIMUM_RUN_DECISION.md) xác nhận minimum-run gate **`PASS`** với 3/3 official Intel run `VALID`, cùng SHA và comparator khớp ba Intel BEFORE. Attempt AMD `INCOMPATIBLE` được lưu nhưng không tính vào nhóm. `PASS` ở đây là gate số lượng/khả năng so sánh, không tự động là approval cho G6-11, G6-13 hoặc M5.
 
@@ -14,7 +14,7 @@ Các giới hạn phải đi cùng kết luận: ba run mỗi treatment; Run 3 I
 
 Treatment AFTER v2 `574910d8f1f11c6100c225fd4fa6961e831b81e2` thuộc [chuỗi CA và hồ sơ review riêng](../CA_FORMAL_REVIEW_DOSSIER.md). [G6-CA aggregate/evaluation](../G6-CA/AGGREGATION_EVALUATION_REPORT.md) có minimum gate kỹ thuật `PASS` 3/3 Intel; Code Freeze v2 và bốn task CA chưa có formal approval. Không gộp v1/v2, không thay quyết định G6-09 hoặc dùng v2 để đóng G6-13 của chuỗi hiện hữu.
 
-## Chỉ mục evidence cần công bố cùng báo cáo
+## Chỉ mục evidence công bố cùng báo cáo
 
 | Mục | Evidence hiện hành | Tình trạng dùng trong G6-13 |
 |---|---|---|
@@ -24,13 +24,14 @@ Treatment AFTER v2 `574910d8f1f11c6100c225fd4fa6961e831b81e2` thuộc [chuỗi C
 | Đánh giá và incident | [G6-11](../G6-11/BEFORE_AFTER_EVALUATION.md), [G6-12](../../../huyhoang/G6/02_CORRECTNESS_EVALUATION.md), [ADR matrix](../../../huyhoang/G6/03_ADR_ACCEPTANCE_MATRIX.md), [G6-08](../../../huyhoang/G6/01_BENCHMARK_INCIDENT_PROCEDURE.md) | G6-11 `IN_REVIEW`; G6-12/G6-08 `DONE`; giữ nguyên finding |
 | Lịch sử approval có phạm vi | [Record quyết định Hoàng](../../../huyhoang/Evidence/g6-review-20261209/human-approvals.json), [tracker hiện hành](../../TASK_TRACKER.md) | Record bao phủ G6-01…07/09/10 theo SHA ghi trong đó, **không** bao phủ G6-11/13 |
 
-## Checklist chốt G6-13 và M5 — chưa nghiệm thu
+## Đối soát kỹ thuật và formal acceptance
 
 - [x] G6-09 có minimum-run gate `PASS` cho AFTER v1; G6-01…10 và G6-12 được tracker ghi `DONE` (G6-08 là task hỗ trợ sự cố đã `DONE`).
-- [x] Báo cáo định lượng G6-11 và đánh giá ADR G6-12 đã có; chỉ mục evidence, giới hạn và phạm vi treatment đã được chuẩn bị ở trên.
+- [x] [Hồ sơ đối soát kỹ thuật G6-11](../G6-11/TECHNICAL_ACCEPTANCE_RECORD.md), báo cáo định lượng và đánh giá ADR G6-12 đã có; báo cáo G6-13 này công bố chỉ mục evidence, giới hạn và phạm vi treatment.
+- [x] Chủ dự án cho phép tiếp tục kỹ thuật dù G6-11 còn `IN_REVIEW`; M5 có [hồ sơ kỹ thuật riêng](../M5_TECHNICAL_ACCEPTANCE_RECORD.md), không coi đây là formal acceptance.
 - [ ] Hoàng review và có quyết định approval rõ **cho G6-11** trên phạm vi evidence hiện hành; đối soát/ghi nhận theo Git workflow rồi mới chuyển G6-11 `DONE`.
-- [ ] Khi dependency G6-11 `DONE`, rà lại bản này với head đã review, hoàn thiện và công bố deliverable G6-13 qua nhánh/PR đúng workflow; Hoàng review/approve G6-13, sau đó mới xét `DONE`.
-- [ ] Xử lý minh bạch tiêu chí **“báo cáo hoàn thành đúng hạn”** của G6-13: hạn tracker là 08/12/2026, hiện đã qua; không backdate hoặc tự xác nhận đạt. Cần quyết định rõ của người có thẩm quyền về ngoại lệ/thay đổi lịch nếu muốn nghiệm thu tiêu chí này.
-- [ ] Chỉ sau các điều kiện trên mới đối soát toàn bộ G6-01…13, ghi quyết định cuối M5 và cập nhật tracker. M5 cũng có hạn lịch sử 08/12/2026; không tự đánh dấu hoàn thành đúng hạn. Minimum-run `PASS` và M5 acceptance là hai quyết định khác nhau.
+- [ ] Hoàng review/approve G6-13 trên báo cáo và chỉ mục này sau khi đối soát G6-11; tuân thủ merge/review của Git workflow trước khi xét `DONE`.
+- [x] Ghi nhận rõ tiêu chí **“báo cáo hoàn thành đúng hạn”** của G6-13 không đạt: hạn 08/12/2026, công bố kỹ thuật 13/12/2026. [Quyết định chuyển tiếp](../G6_TECHNICAL_CONTINUATION_DECISION.md) không sửa hạn hoặc xóa sự trễ.
+- [ ] Sau formal review và disposition tiêu chí trễ hạn, ghi quyết định nghiệm thu M5. Minimum-run `PASS` và M5 acceptance là hai quyết định khác nhau.
 
-**Blocker hiện tại:** approval/closure G6-11; sau đó là review/công bố G6-13 và disposition hạn 08/12. Formal review chuỗi CA/Code Freeze v2 là hồ sơ độc lập, không được tracker liệt kê như dependency của M5 hiện hữu.
+**Còn chờ:** approval/closure G6-11 và G6-13, review/merge PR theo Git workflow và disposition tiêu chí trễ hạn cho formal M5. Formal review chuỗi CA/Code Freeze v2 là hồ sơ độc lập, không phải dependency của M5 hiện hữu.
