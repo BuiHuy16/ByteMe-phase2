@@ -8,7 +8,7 @@ Ngày lập: 2026-11-22; cập nhật G4-C/G4-D ngày 2026-11-23; chốt G3 ngà
 
 ### 1. Cơ sở quyết định
 
-Nguồn chính là [System Assessment](01_SYSTEM_ASSESSMENT.md), [Baseline & Benchmark](02_BASELINE_BENCHMARK.md) và official [BEFORE Intel aggregation](evidence/g2.5/2026-11-21/before-baseline-intel.md)/[JSON](evidence/g2.5/2026-11-21/before-baseline-intel.json). Source chỉ được dùng ở G1–G2 để giải thích transaction/query path; G3 không audit lại source.
+Nguồn chính là [System Assessment](https://github.com/BuiHuy16/ByteMe-phase2/blob/1c2fedc4f1a29df194f57752d4920dae5ecbfe55/docs/phase2/01_SYSTEM_ASSESSMENT.md), [Baseline & Benchmark](https://github.com/BuiHuy16/ByteMe-phase2/blob/1c2fedc4f1a29df194f57752d4920dae5ecbfe55/docs/phase2/02_BASELINE_BENCHMARK.md) và official [BEFORE Intel aggregation](evidence/g2.5/2026-11-21/before-baseline-intel.md)/[JSON](evidence/g2.5/2026-11-21/before-baseline-intel.json). Source chỉ được dùng ở G1–G2 để giải thích transaction/query path; G3 không audit lại source.
 
 Quy ước trong G3:
 
@@ -239,7 +239,7 @@ Trade-offs và mitigation:
 
 ### Bổ sung G3-CA cho ADR-001 — cart mutation ↔ checkout (09/12/2026)
 
-Chủ dự án chấp nhận hướng **Cart row lock cho add/update/remove/checkout và User row lock khi tạo cart đầu tiên** để tiếp tục thiết kế bổ sung. [Bản thiết kế, invariant, conflict semantics, định lượng acceptance và kế hoạch refreeze](implementation/G3-CA_CART_CONCURRENCY.md) là phụ lục có phạm vi riêng. Diagnostic trên frozen treatment ghi 12/12 cặp HTTP update/checkout đều 2xx nhưng update quantity bị mất; nguyên nhân đường cart mutation không khóa đã tồn tại ở source BEFORE, song BEFORE chưa có phép đo tương đương. Phụ lục không thay đổi hồi tố lựa chọn, ngưỡng, protocol hoặc evidence của bốn ADR và treatment `780193d` hiện hữu. Huy triển khai chuỗi G3-CA…G6-CA; Hoàng review/nghiệm thu. G4-CA chưa bắt đầu tại thời điểm ghi thiết kế.
+Chủ dự án chấp nhận hướng **Cart row lock cho add/update/remove/checkout và User row lock khi tạo cart đầu tiên** để tiếp tục thiết kế bổ sung. [Bản thiết kế, invariant, conflict semantics, định lượng acceptance và kế hoạch refreeze](https://github.com/BuiHuy16/ByteMe-phase2/blob/1c2fedc4f1a29df194f57752d4920dae5ecbfe55/docs/phase2/implementation/G3-CA_CART_CONCURRENCY.md) là phụ lục có phạm vi riêng. Diagnostic trên frozen treatment ghi 12/12 cặp HTTP update/checkout đều 2xx nhưng update quantity bị mất; nguyên nhân đường cart mutation không khóa đã tồn tại ở source BEFORE, song BEFORE chưa có phép đo tương đương. Phụ lục không thay đổi hồi tố lựa chọn, ngưỡng, protocol hoặc evidence của bốn ADR và treatment `780193d` hiện hữu. Huy triển khai chuỗi G3-CA…G6-CA; Hoàng review/nghiệm thu. G4-CA chưa bắt đầu tại thời điểm ghi thiết kế.
 
 ### 2. G4-B — So sánh chiến lược loại N+1
 
@@ -558,10 +558,10 @@ Public/role matchers của 18 endpoint giữ nguyên. Terminal default deny ch�
 
 Bốn plan độc lập:
 
-- [G4-A — Pessimistic Locking](implementation/G4-A_CONCURRENCY.md)
-- [G4-B — Two-Step Fetching](implementation/G4-B_DATA_ACCESS.md)
-- [G4-C — Dependency Boundaries](implementation/G4-C_DEPENDENCY_BOUNDARIES.md)
-- [G4-D — Fail-Closed Authorization Boundary](implementation/G4-D_FAIL_CLOSED_AUTHORIZATION.md)
+- [G4-A — Pessimistic Locking](https://github.com/BuiHuy16/ByteMe-phase2/blob/1c2fedc4f1a29df194f57752d4920dae5ecbfe55/docs/phase2/implementation/G4-A_CONCURRENCY.md)
+- [G4-B — Two-Step Fetching](https://github.com/BuiHuy16/ByteMe-phase2/blob/1c2fedc4f1a29df194f57752d4920dae5ecbfe55/docs/phase2/implementation/G4-B_DATA_ACCESS.md)
+- [G4-C — Dependency Boundaries](https://github.com/BuiHuy16/ByteMe-phase2/blob/1c2fedc4f1a29df194f57752d4920dae5ecbfe55/docs/phase2/implementation/G4-C_DEPENDENCY_BOUNDARIES.md)
+- [G4-D — Fail-Closed Authorization Boundary](https://github.com/BuiHuy16/ByteMe-phase2/blob/1c2fedc4f1a29df194f57752d4920dae5ecbfe55/docs/phase2/implementation/G4-D_FAIL_CLOSED_AUTHORIZATION.md)
 
 ### 1. Các chi tiết implementation đã chốt để review
 
@@ -611,10 +611,10 @@ Hoàng sở hữu riêng Cart/Food locking paths, concurrency tests và D author
 
 ### 4. Gate phê duyệt
 
-- [x] [`G4-A_CONCURRENCY.md`](implementation/G4-A_CONCURRENCY.md) được duyệt, gồm no-wait, lock graph, 409 và out-of-scope.
-- [x] [`G4-B_DATA_ACCESS.md`](implementation/G4-B_DATA_ACCESS.md) được duyệt, gồm query shapes, snapshot, reorder và query budget.
-- [x] [`G4-C_DEPENDENCY_BOUNDARIES.md`](implementation/G4-C_DEPENDENCY_BOUNDARIES.md) được duyệt, gồm repository exceptions, service mapping, ArchUnit gates và out-of-scope.
-- [x] [`G4-D_FAIL_CLOSED_AUTHORIZATION.md`](implementation/G4-D_FAIL_CLOSED_AUTHORIZATION.md) được duyệt, gồm default deny, 18-route matrix, synthetic route, C/D ownership và out-of-scope.
+- [x] [`G4-A_CONCURRENCY.md`](https://github.com/BuiHuy16/ByteMe-phase2/blob/1c2fedc4f1a29df194f57752d4920dae5ecbfe55/docs/phase2/implementation/G4-A_CONCURRENCY.md) được duyệt, gồm no-wait, lock graph, 409 và out-of-scope.
+- [x] [`G4-B_DATA_ACCESS.md`](https://github.com/BuiHuy16/ByteMe-phase2/blob/1c2fedc4f1a29df194f57752d4920dae5ecbfe55/docs/phase2/implementation/G4-B_DATA_ACCESS.md) được duyệt, gồm query shapes, snapshot, reorder và query budget.
+- [x] [`G4-C_DEPENDENCY_BOUNDARIES.md`](https://github.com/BuiHuy16/ByteMe-phase2/blob/1c2fedc4f1a29df194f57752d4920dae5ecbfe55/docs/phase2/implementation/G4-C_DEPENDENCY_BOUNDARIES.md) được duyệt, gồm repository exceptions, service mapping, ArchUnit gates và out-of-scope.
+- [x] [`G4-D_FAIL_CLOSED_AUTHORIZATION.md`](https://github.com/BuiHuy16/ByteMe-phase2/blob/1c2fedc4f1a29df194f57752d4920dae5ecbfe55/docs/phase2/implementation/G4-D_FAIL_CLOSED_AUTHORIZATION.md) được duyệt, gồm default deny, 18-route matrix, synthetic route, C/D ownership và out-of-scope.
 - [x] Bốn ADR đã chuyển từ `PROPOSED` sang `ACCEPTED` theo quyết định dự án ngày 28/11/2026.
 - [x] Ownership A/B/C/D và merge order A → B → C → D được giữ nguyên.
 - [ ] G3-04/M1 chuyển `DONE` sau khi bản approved được merge/publish; đây là điều kiện còn lại để bắt đầu G4.

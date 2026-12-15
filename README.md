@@ -8,6 +8,8 @@ Backend REST API đặt món cho nhà hàng phục vụ một cơ sở duy nhấ
   - Đặc tả OpenAPI 3.0: http://localhost:8080/openapi.yaml
 - **Tài liệu thiết kế chi tiết:** Xem thư mục [docs/](docs/).
 
+**Phase 2** cải tiến tính nhất quán khi thanh toán và sửa giỏ, truy xuất danh sách đơn, ranh giới phụ thuộc giữa các tầng và chính sách phân quyền từ chối theo mặc định. Trên ba phiên Kaggle Intel hợp lệ cho mỗi cấu hình, trung vị p95 của danh sách đơn giảm từ 27,032 xuống 18,973 ms; kịch bản quản trị viên cập nhật tồn kho đồng thời với thanh toán giảm từ 37/45 xuống 0/45 vòng vi phạm. [Tài liệu Phase 2](docs/phase2/README.md) và [đánh giá trước và sau](docs/phase2/experiments/before-after-evaluation.md) trình bày phương pháp cùng giới hạn so sánh.
+
 ---
 
 ## 1. Tính năng chính
@@ -26,13 +28,13 @@ Backend REST API đặt món cho nhà hàng phục vụ một cơ sở duy nhấ
 
 Mã nguồn được tổ chức theo **kiến trúc phân tầng kỹ thuật (Package-by-Layer)** với ranh giới trách nhiệm rõ ràng (API → Nghiệp vụ → Truy cập dữ liệu):
 
-- [**`controller`**](file:///src/main/java/org/example/controller): Tiếp nhận HTTP/JSON, kiểm tra ràng buộc đầu vào (`@Valid`), bóc tách `CurrentUser`.
-- [**`service`**](file:///src/main/java/org/example/service): Xử lý quy tắc nghiệp vụ, quản lý giao dịch (`@Transactional`). Tầng nghiệp vụ **độc lập hoàn toàn với web framework và thư viện DB** (được kiểm tra tự động bởi ArchUnit).
-- [**`repository`**](file:///src/main/java/org/example/repository): Truy cập dữ liệu thông qua Spring Data JPA.
-- [**`entity`**](file:///src/main/java/org/example/entity): Các JPA entity (`User`, `Food`, `Cart`, `Order`...) và enums nghiệp vụ (`OrderStatus`, `OrderType`, `PaymentMethod`).
-- [**`dto`**](file:///src/main/java/org/example/dto): Request / Response DTOs.
-- [**`config`** & **`platform`**](file:///src/main/java/org/example/platform): Cấu hình Spring Security, JWT RS256, BCrypt, bộ lọc IP rate limiter.
-- [**`common`** & **`shared`**](file:///src/main/java/org/example/common): Xử lý ngoại lệ tập trung (`GlobalErrors`, `BusinessException`), tiện ích xác thực người dùng.
+- [**`controller`**](src/main/java/org/example/controller): Tiếp nhận HTTP/JSON, kiểm tra ràng buộc đầu vào (`@Valid`), bóc tách `CurrentUser`.
+- [**`service`**](src/main/java/org/example/service): Xử lý quy tắc nghiệp vụ, quản lý giao dịch (`@Transactional`). Tầng nghiệp vụ **độc lập hoàn toàn với web framework và thư viện DB** (được kiểm tra tự động bởi ArchUnit).
+- [**`repository`**](src/main/java/org/example/repository): Truy cập dữ liệu thông qua Spring Data JPA.
+- [**`entity`**](src/main/java/org/example/entity): Các JPA entity (`User`, `Food`, `Cart`, `Order`...) và enums nghiệp vụ (`OrderStatus`, `OrderType`, `PaymentMethod`).
+- [**`dto`**](src/main/java/org/example/dto): Request / Response DTOs.
+- [**`config`** & **`platform`**](src/main/java/org/example/platform): Cấu hình Spring Security, JWT RS256, BCrypt, bộ lọc IP rate limiter.
+- [**`common`** & **`shared`**](src/main/java/org/example/common): Xử lý ngoại lệ tập trung (`GlobalErrors`, `BusinessException`), tiện ích xác thực người dùng.
 
 ```text
 src/main/java/org/example/
@@ -184,7 +186,7 @@ Client không gửi danh sách món hay đơn giá; hệ thống tự đọc t�
   ```sh
   ./mvnw test -Dtest="!*IntegrationTest,!DatabaseDesignTests"
   ```
-  *Kiểm tra nghiệp vụ, bảo mật MockMvc và kiểm tra quy tắc phân tầng bằng ArchUnit ([`ArchitectureTest.java`](file:///src/test/java/org/example/ArchitectureTest.java)).*
+  *Kiểm tra nghiệp vụ, bảo mật MockMvc và kiểm tra quy tắc phân tầng bằng ArchUnit ([`ArchitectureTest.java`](src/test/java/org/example/ArchitectureTest.java)).*
 
 - **Toàn bộ Test Suites (yêu cầu Docker daemon cho Testcontainers):**
   ```sh
@@ -210,3 +212,9 @@ Client không gửi danh sách món hay đơn giá; hệ thống tự đọc t�
 | **Thiết kế CSDL** | [docs/database-design.md](docs/database-design.md) | Schema 7 bảng MySQL, khóa ngoại, chỉ mục, snapshot giá và múi giờ UTC |
 | **Đặc tả Use Cases** | [docs/Project KTPM.md](<docs/Project KTPM.md>) | Đặc tả chi tiết 18 use cases (UC01–UC18), actors, điều kiện tiên quyết và mã lỗi |
 | **Báo cáo Bảo mật** | [docs/security-report.md](docs/security-report.md) | Kết quả quét lỗ hổng OWASP ZAP và kiểm thử phân quyền BOLA |
+
+---
+
+## Phase 2: đánh giá và cải tiến ứng dụng
+
+Phần tài liệu này trình bày khảo sát hệ thống ban đầu, bốn thay đổi kiến trúc và kết quả kiểm chứng bằng kiểm thử có mục tiêu cùng phép đo tải trên Kaggle. Xem [mục lục Phase 2](docs/phase2/README.md), [kiến trúc](docs/phase2/architecture/system-assessment.md), [thực nghiệm](docs/phase2/experiments/README.md), [hướng dẫn tái lập](docs/phase2/guides/benchmark-reproduction.md), [chỉ mục bằng chứng](docs/phase2/evidence/index.md) và [kết luận](docs/phase2/conclusion.md). Tài liệu Phase 1 ở các mục trên giữ nguyên đường dẫn.

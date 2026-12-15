@@ -1,0 +1,252 @@
+{
+  "charts": {
+    "order-list-p95": {
+      "title": "Danh sách đơn: p95 theo cấu hình",
+      "unit": "ms",
+      "labels": [
+        "Ban đầu",
+        "Trung gian",
+        "Hoàn thiện"
+      ],
+      "values": [
+        27.032217,
+        20.48234,
+        18.97313755
+      ],
+      "source": "G6-CA/AGGREGATION_EVALUATION.json",
+      "note": "Trung vị của ba percentile theo từng phiên Intel; không gộp request.",
+      "per_run": [
+        [
+          25.02763995,
+          28.397822,
+          27.032217
+        ],
+        [
+          20.48234,
+          20.004297,
+          21.019140049999997
+        ],
+        [
+          24.264004,
+          18.430813,
+          18.97313755
+        ]
+      ]
+    },
+    "order-list-p99": {
+      "title": "Danh sách đơn: p99 theo cấu hình",
+      "unit": "ms",
+      "labels": [
+        "Ban đầu",
+        "Trung gian",
+        "Hoàn thiện"
+      ],
+      "values": [
+        33.971056,
+        25.948725,
+        25.563177869999993
+      ],
+      "source": "G6-CA/AGGREGATION_EVALUATION.json",
+      "note": "Trung vị của ba percentile theo từng phiên Intel; không gộp request.",
+      "per_run": [
+        [
+          35.18193608,
+          33.971056,
+          32.125794
+        ],
+        [
+          25.608032,
+          25.948725,
+          31.32542673999998
+        ],
+        [
+          32.881954,
+          25.276735,
+          25.563177869999993
+        ]
+      ]
+    },
+    "checkout-p95": {
+      "title": "Thanh toán: p95 theo cấu hình",
+      "unit": "ms",
+      "labels": [
+        "Ban đầu",
+        "Trung gian",
+        "Hoàn thiện"
+      ],
+      "values": [
+        47.809504000000004,
+        50.716279749999984,
+        49.02463509999999
+      ],
+      "source": "G6-CA/AGGREGATION_EVALUATION.json",
+      "note": "Trung vị của ba percentile theo từng phiên Intel; không gộp request.",
+      "per_run": [
+        [
+          41.99557499999997,
+          51.515739299999986,
+          47.809504000000004
+        ],
+        [
+          50.716279749999984,
+          50.29683,
+          68.68498029999999
+        ],
+        [
+          51.30057725,
+          41.532942000000006,
+          49.02463509999999
+        ]
+      ],
+      "guard": 52.591
+    },
+    "checkout-p99": {
+      "title": "Thanh toán: p99 theo cấu hình",
+      "unit": "ms",
+      "labels": [
+        "Ban đầu",
+        "Trung gian",
+        "Hoàn thiện"
+      ],
+      "values": [
+        69.85787740000013,
+        75.60763310000002,
+        74.41086033999981
+      ],
+      "source": "G6-CA/AGGREGATION_EVALUATION.json",
+      "note": "Trung vị của ba percentile theo từng phiên Intel; không gộp request.",
+      "per_run": [
+        [
+          60.579221060000094,
+          73.40735136,
+          69.85787740000013
+        ],
+        [
+          71.73962786000001,
+          75.60763310000002,
+          99.40413023999984
+        ],
+        [
+          75.16306730000001,
+          59.96720956,
+          74.41086033999981
+        ]
+      ],
+      "guard": 76.844
+    },
+    "order-list-throughput": {
+      "title": "Danh sách đơn: tốc độ yêu cầu",
+      "unit": "request/giây",
+      "labels": [
+        "Ban đầu",
+        "Trung gian",
+        "Hoàn thiện"
+      ],
+      "values": [
+        5.004303601538897,
+        5.004372912696122,
+        5.004499999798537
+      ],
+      "source": "G6-CA/AGGREGATION_EVALUATION.json",
+      "note": "Trung vị ba phiên; workload đọc khóa tốc độ khoảng 5 request/giây."
+    },
+    "checkout-throughput": {
+      "title": "Thanh toán: tốc độ yêu cầu",
+      "unit": "request/giây",
+      "labels": [
+        "Ban đầu",
+        "Trung gian",
+        "Hoàn thiện"
+      ],
+      "values": [
+        95.67748634383807,
+        88.56924226821731,
+        96.15601474897805
+      ],
+      "source": "G6-CA/AGGREGATION_EVALUATION.json",
+      "note": "Trung vị ba phiên; workload ghi không khóa tốc độ."
+    },
+    "concurrency-violations": {
+      "title": "Vi phạm tồn kho khi quản trị viên và thanh toán",
+      "unit": "vòng / 45",
+      "labels": [
+        "Ban đầu",
+        "Trung gian",
+        "Hoàn thiện"
+      ],
+      "values": [
+        37,
+        0,
+        0
+      ],
+      "source": "G6-CA/AGGREGATION_EVALUATION.json",
+      "note": "Cùng giao thức chính thức; 15 vòng mỗi phiên, ba phiên mỗi nhóm."
+    },
+    "cart-add-409": {
+      "title": "Phản hồi 409 khi thêm giỏ",
+      "unit": "lần / 3 phiên",
+      "labels": [
+        "Ban đầu",
+        "Trung gian",
+        "Hoàn thiện"
+      ],
+      "values": [
+        29,
+        24,
+        0
+      ],
+      "source": "G6-CA/AGGREGATION_EVALUATION.json",
+      "note": "Tổng ba phiên; mẫu số request khác nhau giữa nhóm."
+    },
+    "queries-per-request-read": {
+      "title": "MySQL Queries trên mỗi request đọc",
+      "unit": "Queries/request",
+      "labels": [
+        "Ban đầu",
+        "Trung gian",
+        "Hoàn thiện"
+      ],
+      "values": [
+        11.259783513738551,
+        6.508465167915626,
+        6.508187621426589
+      ],
+      "source": "G6-CA/AGGREGATION_EVALUATION.json",
+      "note": "Trung vị ba phiên; status counter, không phải SELECT của endpoint."
+    },
+    "queries-per-request-write": {
+      "title": "MySQL Queries trên mỗi request ghi",
+      "unit": "Queries/request",
+      "labels": [
+        "Ban đầu",
+        "Trung gian",
+        "Hoàn thiện"
+      ],
+      "values": [
+        8.500048352392234,
+        8.500078360080241,
+        9.500418736282777
+      ],
+      "source": "G6-CA/AGGREGATION_EVALUATION.json",
+      "note": "Trung vị ba phiên; status counter, không phải SELECT của endpoint."
+    },
+    "sql-query-count": {
+      "title": "SELECT danh sách đơn trước cải tiến",
+      "unit": "captured SELECT",
+      "labels": [
+        "Trang 1",
+        "Trang 5",
+        "Trang 20",
+        "Trang 50"
+      ],
+      "values": [
+        4,
+        8,
+        23,
+        53
+      ],
+      "source": "g2.3/2026-11-19/query/q1-order-listing.json",
+      "note": "Mỗi cột gồm một SELECT version; ứng dụng tương ứng 3/7/22/52."
+    }
+  }
+}

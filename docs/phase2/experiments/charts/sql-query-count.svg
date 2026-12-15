@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" role="img" aria-label="SELECT danh sách đơn trước cải tiến">
+<rect width="100%" height="100%" fill="white"/>
+<text x="70" y="30" font-size="18" font-family="sans-serif" font-weight="bold">SELECT danh sách đơn trước cải tiến</text>
+<line x1="70" x2="730" y1="276.0" y2="276.0" stroke="#e2e8f0"/>
+<text x="62" y="280.0" text-anchor="end" font-size="11" font-family="sans-serif">0.0</text>
+<line x1="70" x2="730" y1="221.0" y2="221.0" stroke="#e2e8f0"/>
+<text x="62" y="225.0" text-anchor="end" font-size="11" font-family="sans-serif">15.2</text>
+<line x1="70" x2="730" y1="166.0" y2="166.0" stroke="#e2e8f0"/>
+<text x="62" y="170.0" text-anchor="end" font-size="11" font-family="sans-serif">30.5</text>
+<line x1="70" x2="730" y1="111.0" y2="111.0" stroke="#e2e8f0"/>
+<text x="62" y="115.0" text-anchor="end" font-size="11" font-family="sans-serif">45.7</text>
+<line x1="70" x2="730" y1="56.0" y2="56.0" stroke="#e2e8f0"/>
+<text x="62" y="60.0" text-anchor="end" font-size="11" font-family="sans-serif">60.9</text>
+<rect x="103.0" y="261.6" width="99.0" height="14.4" fill="#64748b"/>
+<text x="152.5" y="254.6" text-anchor="middle" font-size="11" font-family="sans-serif">4.00</text>
+<text x="152.5" y="296" text-anchor="middle" font-size="11" font-family="sans-serif">Trang 1</text>
+<rect x="268.0" y="247.1" width="99.0" height="28.9" fill="#2563eb"/>
+<text x="317.5" y="240.1" text-anchor="middle" font-size="11" font-family="sans-serif">8.00</text>
+<text x="317.5" y="296" text-anchor="middle" font-size="11" font-family="sans-serif">Trang 5</text>
+<rect x="433.0" y="193.0" width="99.0" height="83.0" fill="#059669"/>
+<text x="482.5" y="186.0" text-anchor="middle" font-size="11" font-family="sans-serif">23.00</text>
+<text x="482.5" y="296" text-anchor="middle" font-size="11" font-family="sans-serif">Trang 20</text>
+<rect x="598.0" y="84.7" width="99.0" height="191.3" fill="#64748b"/>
+<text x="647.5" y="77.7" text-anchor="middle" font-size="11" font-family="sans-serif">53.00</text>
+<text x="647.5" y="296" text-anchor="middle" font-size="11" font-family="sans-serif">Trang 50</text>
+<text x="70" y="332" font-size="11" font-family="sans-serif">Đơn vị: captured SELECT</text>
+<text x="70" y="352" font-size="11" font-family="sans-serif">Mỗi cột gồm một SELECT version; ứng dụng tương ứng 3/7/22/52.</text>
+</svg>
