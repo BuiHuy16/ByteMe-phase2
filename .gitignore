@@ -27,5 +27,12 @@ kaggle/dataset/*
 !kaggle/dataset/seed.sql
 kaggle/dataset-g25-*/
 kaggle/byteme-g25-*.zip
+# Bundle Kaggle Phase 2 lịch sử đã lưu ngoài repository
+kaggle/dataset-g24k*/
+kaggle/byteme-g24k-*.zip
 __pycache__/
+
+# Tài liệu chuẩn bị vấn đáp Phase 2 chỉ lưu ở máy cá nhân
+/docs/phase2/defense/
+/chore/
 

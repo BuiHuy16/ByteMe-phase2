@@ -1,0 +1,677 @@
+{
+  "source_commit": "1c2fedc4f1a29df194f57752d4920dae5ecbfe55",
+  "file_count": 134,
+  "total_bytes": 770445061,
+  "files": [
+    {
+      "path": "kaggle/byteme-g24k-nonroot-20261121.zip",
+      "bytes": 60003357,
+      "sha256": "c214301c8a04cc2cd9f92969e7041baf2315cb9e2edbcd03f1ebf82704aba9e3"
+    },
+    {
+      "path": "kaggle/byteme-g24k-nonroot-acceptance-20261121.zip",
+      "bytes": 60003699,
+      "sha256": "bd47c1670f6162911e23165a95668f772e93ccfbcb12fdc6d886421b0b5857ab"
+    },
+    {
+      "path": "kaggle/byteme-g24k-pathfix-20261121.zip",
+      "bytes": 60003942,
+      "sha256": "cd8aa01004e919b3daf3f69b8b4e326df8ddb7aefff8ba4528413ad184e924b4"
+    },
+    {
+      "path": "kaggle/byteme-g24k-proc-io-20261121.zip",
+      "bytes": 60010420,
+      "sha256": "3b737c8d1d16ad79b4f60d2d69414d2b7cf34f61727b6700dc66d83bc15c2831"
+    },
+    {
+      "path": "kaggle/byteme-g24k-sampler-lifecycle-20261121.zip",
+      "bytes": 60006853,
+      "sha256": "faa85ba1af9f78994f8a97f9670e5d68b661914e67a7fdb4406d9b9135f50d9c"
+    },
+    {
+      "path": "kaggle/dataset-g24k/application.jar",
+      "bytes": 66980148,
+      "sha256": "e78b394dfe118cd6a8ce33797842ad1fbd09bfe23a169fb3e71662dfc55c3ee3"
+    },
+    {
+      "path": "kaggle/dataset-g24k/bundle-manifest.json",
+      "bytes": 4087,
+      "sha256": "ffe76ee59d3ba4c343acc23bf50375e8f5b60d11278b9c1e3b9e61ac22e0e0af"
+    },
+    {
+      "path": "kaggle/dataset-g24k/schema.sql",
+      "bytes": 6636,
+      "sha256": "287a0b47c078386182ff1ccc691c7ab2d908e30fb0c578531d9e56f4ee7aa870"
+    },
+    {
+      "path": "kaggle/dataset-g24k/benchmark-kit/benchmarks/phase2/prepare_dataset.py",
+      "bytes": 17308,
+      "sha256": "30967949780519a60f6cccf1089a088ddb3e85d1e06e7bf5dea55b603aaad372"
+    },
+    {
+      "path": "kaggle/dataset-g24k/benchmark-kit/benchmarks/phase2/profiles.json",
+      "bytes": 454,
+      "sha256": "b57400137b915465909bbe47f960efa0cf49bde530fae17301683b80cfb099e7"
+    },
+    {
+      "path": "kaggle/dataset-g24k/benchmark-kit/benchmarks/phase2/README.md",
+      "bytes": 7159,
+      "sha256": "2acf2da2b3c70e4d4de4f57a1de7db44ffd9f104e813817cc84de634c9b62ecf"
+    },
+    {
+      "path": "kaggle/dataset-g24k/benchmark-kit/benchmarks/phase2/kaggle/compare_manifests.py",
+      "bytes": 3627,
+      "sha256": "21291acbcd0a49378a59f9d9ea20fafad52a4a7bef47f0d62de4b70d35f43752"
+    },
+    {
+      "path": "kaggle/dataset-g24k/benchmark-kit/benchmarks/phase2/kaggle/configuration-lock.json",
+      "bytes": 2588,
+      "sha256": "441363c5de99afa140c9d213cece9c1d3a13d0eb7f8a46257606d1d117321b05"
+    },
+    {
+      "path": "kaggle/dataset-g24k/benchmark-kit/benchmarks/phase2/kaggle/generate_notebook.py",
+      "bytes": 5503,
+      "sha256": "ffdbbe387507dbad7e3000bbab89cd916c2b96082c254eafc1bcc20959d81bac"
+    },
+    {
+      "path": "kaggle/dataset-g24k/benchmark-kit/benchmarks/phase2/kaggle/kaggle_runtime.py",
+      "bytes": 77040,
+      "sha256": "c8a2322655be63c65b752d376706e55503f023e7008d4e42d90e084e1fa2f7c0"
+    },
+    {
+      "path": "kaggle/dataset-g24k/benchmark-kit/benchmarks/phase2/kaggle/prepare_bundle.ps1",
+      "bytes": 5720,
+      "sha256": "9cb17c6d83d044ada7634b84c5fd1a912bce428a43fdb37de734fdab9a6b9068"
+    },
+    {
+      "path": "kaggle/dataset-g24k/benchmark-kit/benchmarks/phase2/kaggle/README.md",
+      "bytes": 6158,
+      "sha256": "652594f8688dacc8f089b99823ef4e4717e838e7e9bc6f9afbb03cef0e43c9fc"
+    },
+    {
+      "path": "kaggle/dataset-g24k/benchmark-kit/benchmarks/phase2/kaggle/tests/test_remediation.py",
+      "bytes": 47767,
+      "sha256": "b0358e5e9eff188853eb719f14b550cdb45c071fd32be88c1b20768571097985"
+    },
+    {
+      "path": "kaggle/dataset-g24k/benchmark-kit/benchmarks/phase2/workloads/w1_read.js",
+      "bytes": 3352,
+      "sha256": "36392a23ec64b184c90d997483173719d8d870fe26e0cda729fb29f8664c2c62"
+    },
+    {
+      "path": "kaggle/dataset-g24k/benchmark-kit/benchmarks/phase2/workloads/w2_write.js",
+      "bytes": 4451,
+      "sha256": "469ce6f3bac77e393e95a8f28da85b83789a233e76893fe964f9c02031c5a628"
+    },
+    {
+      "path": "kaggle/dataset-g24k/benchmark-kit/benchmarks/phase2/workloads/w3_contention.py",
+      "bytes": 11048,
+      "sha256": "1e994fa5798c144c376f2f86c91b0ced950c37ff590286733d1a324b78291d28"
+    },
+    {
+      "path": "kaggle/dataset-g24k/build/build-provenance.json",
+      "bytes": 1898,
+      "sha256": "0caacf1be7cfe2d00793ca676ff1f8fac0d0359e1f4aa4ff526a2959b00824c2"
+    },
+    {
+      "path": "kaggle/dataset-g24k/build/maven-build.txt",
+      "bytes": 4458,
+      "sha256": "b940076cd84fb30abe92d1a1c4145530e20b42a47e0dab23fad8472b24b6bd37"
+    },
+    {
+      "path": "kaggle/dataset-g24k-final/application.jar",
+      "bytes": 66980148,
+      "sha256": "da0ebce78382b0f9c4e6d5eaf042d8850297dcb9b1085eda6c15f19ea43af804"
+    },
+    {
+      "path": "kaggle/dataset-g24k-final/bundle-manifest.json",
+      "bytes": 5008,
+      "sha256": "42e5570b35a7eb988d87a494746750d9cd79b45ed8af15833a2f47498a35e492"
+    },
+    {
+      "path": "kaggle/dataset-g24k-final/schema.sql",
+      "bytes": 6636,
+      "sha256": "287a0b47c078386182ff1ccc691c7ab2d908e30fb0c578531d9e56f4ee7aa870"
+    },
+    {
+      "path": "kaggle/dataset-g24k-final/benchmark-kit/benchmarks/phase2/prepare_dataset.py",
+      "bytes": 17308,
+      "sha256": "30967949780519a60f6cccf1089a088ddb3e85d1e06e7bf5dea55b603aaad372"
+    },
+    {
+      "path": "kaggle/dataset-g24k-final/benchmark-kit/benchmarks/phase2/profiles.json",
+      "bytes": 454,
+      "sha256": "b57400137b915465909bbe47f960efa0cf49bde530fae17301683b80cfb099e7"
+    },
+    {
+      "path": "kaggle/dataset-g24k-final/benchmark-kit/benchmarks/phase2/README.md",
+      "bytes": 7159,
+      "sha256": "2acf2da2b3c70e4d4de4f57a1de7db44ffd9f104e813817cc84de634c9b62ecf"
+    },
+    {
+      "path": "kaggle/dataset-g24k-final/benchmark-kit/benchmarks/phase2/kaggle/compare_manifests.py",
+      "bytes": 3627,
+      "sha256": "21291acbcd0a49378a59f9d9ea20fafad52a4a7bef47f0d62de4b70d35f43752"
+    },
+    {
+      "path": "kaggle/dataset-g24k-final/benchmark-kit/benchmarks/phase2/kaggle/configuration-lock.json",
+      "bytes": 2588,
+      "sha256": "441363c5de99afa140c9d213cece9c1d3a13d0eb7f8a46257606d1d117321b05"
+    },
+    {
+      "path": "kaggle/dataset-g24k-final/benchmark-kit/benchmarks/phase2/kaggle/generate_notebook.py",
+      "bytes": 5503,
+      "sha256": "ffdbbe387507dbad7e3000bbab89cd916c2b96082c254eafc1bcc20959d81bac"
+    },
+    {
+      "path": "kaggle/dataset-g24k-final/benchmark-kit/benchmarks/phase2/kaggle/kaggle_runtime.py",
+      "bytes": 77040,
+      "sha256": "c8a2322655be63c65b752d376706e55503f023e7008d4e42d90e084e1fa2f7c0"
+    },
+    {
+      "path": "kaggle/dataset-g24k-final/benchmark-kit/benchmarks/phase2/kaggle/prepare_bundle.ps1",
+      "bytes": 5720,
+      "sha256": "9cb17c6d83d044ada7634b84c5fd1a912bce428a43fdb37de734fdab9a6b9068"
+    },
+    {
+      "path": "kaggle/dataset-g24k-final/benchmark-kit/benchmarks/phase2/kaggle/README.md",
+      "bytes": 6158,
+      "sha256": "652594f8688dacc8f089b99823ef4e4717e838e7e9bc6f9afbb03cef0e43c9fc"
+    },
+    {
+      "path": "kaggle/dataset-g24k-final/benchmark-kit/benchmarks/phase2/kaggle/tests/test_remediation.py",
+      "bytes": 47767,
+      "sha256": "b0358e5e9eff188853eb719f14b550cdb45c071fd32be88c1b20768571097985"
+    },
+    {
+      "path": "kaggle/dataset-g24k-final/benchmark-kit/benchmarks/phase2/workloads/w1_read.js",
+      "bytes": 3352,
+      "sha256": "36392a23ec64b184c90d997483173719d8d870fe26e0cda729fb29f8664c2c62"
+    },
+    {
+      "path": "kaggle/dataset-g24k-final/benchmark-kit/benchmarks/phase2/workloads/w2_write.js",
+      "bytes": 4451,
+      "sha256": "469ce6f3bac77e393e95a8f28da85b83789a233e76893fe964f9c02031c5a628"
+    },
+    {
+      "path": "kaggle/dataset-g24k-final/benchmark-kit/benchmarks/phase2/workloads/w3_contention.py",
+      "bytes": 11048,
+      "sha256": "1e994fa5798c144c376f2f86c91b0ced950c37ff590286733d1a324b78291d28"
+    },
+    {
+      "path": "kaggle/dataset-g24k-final/build/build-provenance.json",
+      "bytes": 1898,
+      "sha256": "714fc644e149de159be5057f0f025513a1a362c2d7bfdea800ca06e8a71267c8"
+    },
+    {
+      "path": "kaggle/dataset-g24k-final/build/maven-build.txt",
+      "bytes": 4456,
+      "sha256": "bfe7001eec2e8f4b60b2b56dfef424ebb47ca2a246962b6c7ab754c84dba42bc"
+    },
+    {
+      "path": "kaggle/dataset-g24k-nonroot-20261121-c/application.jar",
+      "bytes": 66980148,
+      "sha256": "b4c6ee4cd7840b40b8496d9af390fec765b89fc63554b967527dc370f58c0a8a"
+    },
+    {
+      "path": "kaggle/dataset-g24k-nonroot-20261121-c/bundle-manifest.json",
+      "bytes": 5008,
+      "sha256": "c33b0a6da7d69d4c6dc337a6319a0e312c0ca49f8c7dd618cc2d1c16effda54c"
+    },
+    {
+      "path": "kaggle/dataset-g24k-nonroot-20261121-c/schema.sql",
+      "bytes": 6636,
+      "sha256": "287a0b47c078386182ff1ccc691c7ab2d908e30fb0c578531d9e56f4ee7aa870"
+    },
+    {
+      "path": "kaggle/dataset-g24k-nonroot-20261121-c/benchmark-kit/benchmarks/phase2/prepare_dataset.py",
+      "bytes": 17308,
+      "sha256": "30967949780519a60f6cccf1089a088ddb3e85d1e06e7bf5dea55b603aaad372"
+    },
+    {
+      "path": "kaggle/dataset-g24k-nonroot-20261121-c/benchmark-kit/benchmarks/phase2/profiles.json",
+      "bytes": 454,
+      "sha256": "b57400137b915465909bbe47f960efa0cf49bde530fae17301683b80cfb099e7"
+    },
+    {
+      "path": "kaggle/dataset-g24k-nonroot-20261121-c/benchmark-kit/benchmarks/phase2/README.md",
+      "bytes": 7159,
+      "sha256": "2acf2da2b3c70e4d4de4f57a1de7db44ffd9f104e813817cc84de634c9b62ecf"
+    },
+    {
+      "path": "kaggle/dataset-g24k-nonroot-20261121-c/benchmark-kit/benchmarks/phase2/kaggle/compare_manifests.py",
+      "bytes": 3627,
+      "sha256": "21291acbcd0a49378a59f9d9ea20fafad52a4a7bef47f0d62de4b70d35f43752"
+    },
+    {
+      "path": "kaggle/dataset-g24k-nonroot-20261121-c/benchmark-kit/benchmarks/phase2/kaggle/configuration-lock.json",
+      "bytes": 2588,
+      "sha256": "441363c5de99afa140c9d213cece9c1d3a13d0eb7f8a46257606d1d117321b05"
+    },
+    {
+      "path": "kaggle/dataset-g24k-nonroot-20261121-c/benchmark-kit/benchmarks/phase2/kaggle/generate_notebook.py",
+      "bytes": 5503,
+      "sha256": "ffdbbe387507dbad7e3000bbab89cd916c2b96082c254eafc1bcc20959d81bac"
+    },
+    {
+      "path": "kaggle/dataset-g24k-nonroot-20261121-c/benchmark-kit/benchmarks/phase2/kaggle/kaggle_runtime.py",
+      "bytes": 80056,
+      "sha256": "e9444eebc196da7f758ffe737faed7af11b49bd86564c75e43bd7bb98b36341d"
+    },
+    {
+      "path": "kaggle/dataset-g24k-nonroot-20261121-c/benchmark-kit/benchmarks/phase2/kaggle/prepare_bundle.ps1",
+      "bytes": 5720,
+      "sha256": "9cb17c6d83d044ada7634b84c5fd1a912bce428a43fdb37de734fdab9a6b9068"
+    },
+    {
+      "path": "kaggle/dataset-g24k-nonroot-20261121-c/benchmark-kit/benchmarks/phase2/kaggle/README.md",
+      "bytes": 6158,
+      "sha256": "652594f8688dacc8f089b99823ef4e4717e838e7e9bc6f9afbb03cef0e43c9fc"
+    },
+    {
+      "path": "kaggle/dataset-g24k-nonroot-20261121-c/benchmark-kit/benchmarks/phase2/kaggle/tests/test_remediation.py",
+      "bytes": 51898,
+      "sha256": "167f1e2ca2c4bb4ee8c37f265223243238503dbf70a3b6596361927efea29c8c"
+    },
+    {
+      "path": "kaggle/dataset-g24k-nonroot-20261121-c/benchmark-kit/benchmarks/phase2/workloads/w1_read.js",
+      "bytes": 3352,
+      "sha256": "36392a23ec64b184c90d997483173719d8d870fe26e0cda729fb29f8664c2c62"
+    },
+    {
+      "path": "kaggle/dataset-g24k-nonroot-20261121-c/benchmark-kit/benchmarks/phase2/workloads/w2_write.js",
+      "bytes": 4451,
+      "sha256": "469ce6f3bac77e393e95a8f28da85b83789a233e76893fe964f9c02031c5a628"
+    },
+    {
+      "path": "kaggle/dataset-g24k-nonroot-20261121-c/benchmark-kit/benchmarks/phase2/workloads/w3_contention.py",
+      "bytes": 11048,
+      "sha256": "1e994fa5798c144c376f2f86c91b0ced950c37ff590286733d1a324b78291d28"
+    },
+    {
+      "path": "kaggle/dataset-g24k-nonroot-20261121-c/build/build-provenance.json",
+      "bytes": 1898,
+      "sha256": "2be111454f67827f24ba729d4dc53221cef2c4cf4d5f4219744ae8895110cf23"
+    },
+    {
+      "path": "kaggle/dataset-g24k-nonroot-20261121-c/build/maven-build.txt",
+      "bytes": 4458,
+      "sha256": "dc79eecc62ca0b3f0acfc8d10296036d11f5b602196c422a2d93f6adfa397513"
+    },
+    {
+      "path": "kaggle/dataset-g24k-nonroot-acceptance-20261121/application.jar",
+      "bytes": 66980148,
+      "sha256": "5ee7fd396f2ffa40075087962dd6ea2a79ca00272bd1cc68869ab0479d24c49e"
+    },
+    {
+      "path": "kaggle/dataset-g24k-nonroot-acceptance-20261121/bundle-manifest.json",
+      "bytes": 5008,
+      "sha256": "166eab9cae95fd8f3d9b58e6bd2b6dd847f084a0d51b7e4c4a44d46fbe280c22"
+    },
+    {
+      "path": "kaggle/dataset-g24k-nonroot-acceptance-20261121/schema.sql",
+      "bytes": 6636,
+      "sha256": "287a0b47c078386182ff1ccc691c7ab2d908e30fb0c578531d9e56f4ee7aa870"
+    },
+    {
+      "path": "kaggle/dataset-g24k-nonroot-acceptance-20261121/benchmark-kit/benchmarks/phase2/prepare_dataset.py",
+      "bytes": 17308,
+      "sha256": "30967949780519a60f6cccf1089a088ddb3e85d1e06e7bf5dea55b603aaad372"
+    },
+    {
+      "path": "kaggle/dataset-g24k-nonroot-acceptance-20261121/benchmark-kit/benchmarks/phase2/profiles.json",
+      "bytes": 454,
+      "sha256": "b57400137b915465909bbe47f960efa0cf49bde530fae17301683b80cfb099e7"
+    },
+    {
+      "path": "kaggle/dataset-g24k-nonroot-acceptance-20261121/benchmark-kit/benchmarks/phase2/README.md",
+      "bytes": 7159,
+      "sha256": "2acf2da2b3c70e4d4de4f57a1de7db44ffd9f104e813817cc84de634c9b62ecf"
+    },
+    {
+      "path": "kaggle/dataset-g24k-nonroot-acceptance-20261121/benchmark-kit/benchmarks/phase2/kaggle/compare_manifests.py",
+      "bytes": 3627,
+      "sha256": "21291acbcd0a49378a59f9d9ea20fafad52a4a7bef47f0d62de4b70d35f43752"
+    },
+    {
+      "path": "kaggle/dataset-g24k-nonroot-acceptance-20261121/benchmark-kit/benchmarks/phase2/kaggle/configuration-lock.json",
+      "bytes": 2588,
+      "sha256": "441363c5de99afa140c9d213cece9c1d3a13d0eb7f8a46257606d1d117321b05"
+    },
+    {
+      "path": "kaggle/dataset-g24k-nonroot-acceptance-20261121/benchmark-kit/benchmarks/phase2/kaggle/generate_notebook.py",
+      "bytes": 5503,
+      "sha256": "ffdbbe387507dbad7e3000bbab89cd916c2b96082c254eafc1bcc20959d81bac"
+    },
+    {
+      "path": "kaggle/dataset-g24k-nonroot-acceptance-20261121/benchmark-kit/benchmarks/phase2/kaggle/kaggle_runtime.py",
+      "bytes": 80056,
+      "sha256": "e9444eebc196da7f758ffe737faed7af11b49bd86564c75e43bd7bb98b36341d"
+    },
+    {
+      "path": "kaggle/dataset-g24k-nonroot-acceptance-20261121/benchmark-kit/benchmarks/phase2/kaggle/prepare_bundle.ps1",
+      "bytes": 5720,
+      "sha256": "9cb17c6d83d044ada7634b84c5fd1a912bce428a43fdb37de734fdab9a6b9068"
+    },
+    {
+      "path": "kaggle/dataset-g24k-nonroot-acceptance-20261121/benchmark-kit/benchmarks/phase2/kaggle/README.md",
+      "bytes": 6158,
+      "sha256": "652594f8688dacc8f089b99823ef4e4717e838e7e9bc6f9afbb03cef0e43c9fc"
+    },
+    {
+      "path": "kaggle/dataset-g24k-nonroot-acceptance-20261121/benchmark-kit/benchmarks/phase2/kaggle/tests/test_remediation.py",
+      "bytes": 54473,
+      "sha256": "565792efe00ba8807bc5508661bf376ff983c6d98dc5f779254a2ea386595f26"
+    },
+    {
+      "path": "kaggle/dataset-g24k-nonroot-acceptance-20261121/benchmark-kit/benchmarks/phase2/workloads/w1_read.js",
+      "bytes": 3352,
+      "sha256": "36392a23ec64b184c90d997483173719d8d870fe26e0cda729fb29f8664c2c62"
+    },
+    {
+      "path": "kaggle/dataset-g24k-nonroot-acceptance-20261121/benchmark-kit/benchmarks/phase2/workloads/w2_write.js",
+      "bytes": 4451,
+      "sha256": "469ce6f3bac77e393e95a8f28da85b83789a233e76893fe964f9c02031c5a628"
+    },
+    {
+      "path": "kaggle/dataset-g24k-nonroot-acceptance-20261121/benchmark-kit/benchmarks/phase2/workloads/w3_contention.py",
+      "bytes": 11048,
+      "sha256": "1e994fa5798c144c376f2f86c91b0ced950c37ff590286733d1a324b78291d28"
+    },
+    {
+      "path": "kaggle/dataset-g24k-nonroot-acceptance-20261121/build/build-provenance.json",
+      "bytes": 1898,
+      "sha256": "2b8646d5a424a108ec237599600f94d0bf504c42029c08a829464d33000332ca"
+    },
+    {
+      "path": "kaggle/dataset-g24k-nonroot-acceptance-20261121/build/maven-build.txt",
+      "bytes": 4458,
+      "sha256": "231dc68120e23c8d7eff477b477fa4c8efe66da6cd9a3974d1f50ba27d788b47"
+    },
+    {
+      "path": "kaggle/dataset-g24k-pathfix-20261121/application.jar",
+      "bytes": 66980148,
+      "sha256": "e17392daa34cb55dfc9646e8c2578f462582a0ff69d636bf6c638f211f0e3ca5"
+    },
+    {
+      "path": "kaggle/dataset-g24k-pathfix-20261121/bundle-manifest.json",
+      "bytes": 5008,
+      "sha256": "7a0a5997d965c84083a8060c6922b1f2ab8a7e18f873449d23884215579d3565"
+    },
+    {
+      "path": "kaggle/dataset-g24k-pathfix-20261121/schema.sql",
+      "bytes": 6636,
+      "sha256": "287a0b47c078386182ff1ccc691c7ab2d908e30fb0c578531d9e56f4ee7aa870"
+    },
+    {
+      "path": "kaggle/dataset-g24k-pathfix-20261121/benchmark-kit/benchmarks/phase2/prepare_dataset.py",
+      "bytes": 17308,
+      "sha256": "30967949780519a60f6cccf1089a088ddb3e85d1e06e7bf5dea55b603aaad372"
+    },
+    {
+      "path": "kaggle/dataset-g24k-pathfix-20261121/benchmark-kit/benchmarks/phase2/profiles.json",
+      "bytes": 454,
+      "sha256": "b57400137b915465909bbe47f960efa0cf49bde530fae17301683b80cfb099e7"
+    },
+    {
+      "path": "kaggle/dataset-g24k-pathfix-20261121/benchmark-kit/benchmarks/phase2/README.md",
+      "bytes": 7159,
+      "sha256": "2acf2da2b3c70e4d4de4f57a1de7db44ffd9f104e813817cc84de634c9b62ecf"
+    },
+    {
+      "path": "kaggle/dataset-g24k-pathfix-20261121/benchmark-kit/benchmarks/phase2/kaggle/compare_manifests.py",
+      "bytes": 3627,
+      "sha256": "21291acbcd0a49378a59f9d9ea20fafad52a4a7bef47f0d62de4b70d35f43752"
+    },
+    {
+      "path": "kaggle/dataset-g24k-pathfix-20261121/benchmark-kit/benchmarks/phase2/kaggle/configuration-lock.json",
+      "bytes": 2588,
+      "sha256": "441363c5de99afa140c9d213cece9c1d3a13d0eb7f8a46257606d1d117321b05"
+    },
+    {
+      "path": "kaggle/dataset-g24k-pathfix-20261121/benchmark-kit/benchmarks/phase2/kaggle/generate_notebook.py",
+      "bytes": 5503,
+      "sha256": "ffdbbe387507dbad7e3000bbab89cd916c2b96082c254eafc1bcc20959d81bac"
+    },
+    {
+      "path": "kaggle/dataset-g24k-pathfix-20261121/benchmark-kit/benchmarks/phase2/kaggle/kaggle_runtime.py",
+      "bytes": 80853,
+      "sha256": "125b8bb0b0576c06dcf5585dd3fb5b1b4aa9462fb578f57eea13387cd74e9fee"
+    },
+    {
+      "path": "kaggle/dataset-g24k-pathfix-20261121/benchmark-kit/benchmarks/phase2/kaggle/prepare_bundle.ps1",
+      "bytes": 5720,
+      "sha256": "9cb17c6d83d044ada7634b84c5fd1a912bce428a43fdb37de734fdab9a6b9068"
+    },
+    {
+      "path": "kaggle/dataset-g24k-pathfix-20261121/benchmark-kit/benchmarks/phase2/kaggle/README.md",
+      "bytes": 6158,
+      "sha256": "652594f8688dacc8f089b99823ef4e4717e838e7e9bc6f9afbb03cef0e43c9fc"
+    },
+    {
+      "path": "kaggle/dataset-g24k-pathfix-20261121/benchmark-kit/benchmarks/phase2/kaggle/tests/test_remediation.py",
+      "bytes": 55546,
+      "sha256": "a9d48e4b4b339839fa45117059dcebae51d0a170a5f79f301d6139c157d74327"
+    },
+    {
+      "path": "kaggle/dataset-g24k-pathfix-20261121/benchmark-kit/benchmarks/phase2/workloads/w1_read.js",
+      "bytes": 3352,
+      "sha256": "36392a23ec64b184c90d997483173719d8d870fe26e0cda729fb29f8664c2c62"
+    },
+    {
+      "path": "kaggle/dataset-g24k-pathfix-20261121/benchmark-kit/benchmarks/phase2/workloads/w2_write.js",
+      "bytes": 4451,
+      "sha256": "469ce6f3bac77e393e95a8f28da85b83789a233e76893fe964f9c02031c5a628"
+    },
+    {
+      "path": "kaggle/dataset-g24k-pathfix-20261121/benchmark-kit/benchmarks/phase2/workloads/w3_contention.py",
+      "bytes": 11048,
+      "sha256": "1e994fa5798c144c376f2f86c91b0ced950c37ff590286733d1a324b78291d28"
+    },
+    {
+      "path": "kaggle/dataset-g24k-pathfix-20261121/build/build-provenance.json",
+      "bytes": 1898,
+      "sha256": "b087819d7852da5f18d9bfc136e26c6ab2ce02fdb1cdeaf7668ecd45e66eb913"
+    },
+    {
+      "path": "kaggle/dataset-g24k-pathfix-20261121/build/maven-build.txt",
+      "bytes": 4456,
+      "sha256": "1fd8f236d92df237f33785530e34e777537452cd1b6b9e53813eebd0b52384b6"
+    },
+    {
+      "path": "kaggle/dataset-g24k-proc-io-20261121/application.jar",
+      "bytes": 66980148,
+      "sha256": "eed3d70045a6884f36f1fc398ccc1de6f6fc8c661f170df08905c0bf76195311"
+    },
+    {
+      "path": "kaggle/dataset-g24k-proc-io-20261121/bundle-manifest.json",
+      "bytes": 5576,
+      "sha256": "58bbeb3805f6fdbe2adf75908186e69cd4b002c4d491ed7bbf12c8b324d7f0b5"
+    },
+    {
+      "path": "kaggle/dataset-g24k-proc-io-20261121/schema.sql",
+      "bytes": 6636,
+      "sha256": "287a0b47c078386182ff1ccc691c7ab2d908e30fb0c578531d9e56f4ee7aa870"
+    },
+    {
+      "path": "kaggle/dataset-g24k-proc-io-20261121/benchmark-kit/benchmarks/phase2/prepare_dataset.py",
+      "bytes": 17308,
+      "sha256": "30967949780519a60f6cccf1089a088ddb3e85d1e06e7bf5dea55b603aaad372"
+    },
+    {
+      "path": "kaggle/dataset-g24k-proc-io-20261121/benchmark-kit/benchmarks/phase2/profiles.json",
+      "bytes": 454,
+      "sha256": "b57400137b915465909bbe47f960efa0cf49bde530fae17301683b80cfb099e7"
+    },
+    {
+      "path": "kaggle/dataset-g24k-proc-io-20261121/benchmark-kit/benchmarks/phase2/README.md",
+      "bytes": 7159,
+      "sha256": "2acf2da2b3c70e4d4de4f57a1de7db44ffd9f104e813817cc84de634c9b62ecf"
+    },
+    {
+      "path": "kaggle/dataset-g24k-proc-io-20261121/benchmark-kit/benchmarks/phase2/kaggle/compare_manifests.py",
+      "bytes": 3627,
+      "sha256": "21291acbcd0a49378a59f9d9ea20fafad52a4a7bef47f0d62de4b70d35f43752"
+    },
+    {
+      "path": "kaggle/dataset-g24k-proc-io-20261121/benchmark-kit/benchmarks/phase2/kaggle/configuration-lock.json",
+      "bytes": 2588,
+      "sha256": "441363c5de99afa140c9d213cece9c1d3a13d0eb7f8a46257606d1d117321b05"
+    },
+    {
+      "path": "kaggle/dataset-g24k-proc-io-20261121/benchmark-kit/benchmarks/phase2/kaggle/generate_notebook.py",
+      "bytes": 5503,
+      "sha256": "ffdbbe387507dbad7e3000bbab89cd916c2b96082c254eafc1bcc20959d81bac"
+    },
+    {
+      "path": "kaggle/dataset-g24k-proc-io-20261121/benchmark-kit/benchmarks/phase2/kaggle/kaggle_runtime.py",
+      "bytes": 87915,
+      "sha256": "a5a141c0999b5de5d6918f7cfa28cce11350785751a3a7cbeee9eda3074124fd"
+    },
+    {
+      "path": "kaggle/dataset-g24k-proc-io-20261121/benchmark-kit/benchmarks/phase2/kaggle/prepare_bundle.ps1",
+      "bytes": 5720,
+      "sha256": "9cb17c6d83d044ada7634b84c5fd1a912bce428a43fdb37de734fdab9a6b9068"
+    },
+    {
+      "path": "kaggle/dataset-g24k-proc-io-20261121/benchmark-kit/benchmarks/phase2/kaggle/README.md",
+      "bytes": 6848,
+      "sha256": "d403fb009a1b2ff74201df9759027e877c41fd24dd77694ada74968317a562e8"
+    },
+    {
+      "path": "kaggle/dataset-g24k-proc-io-20261121/benchmark-kit/benchmarks/phase2/kaggle/tests/test_proc_io.py",
+      "bytes": 6867,
+      "sha256": "1ca15437c8b8f8e558d9d48c3533365f274969d45786188eab1da0761ad30806"
+    },
+    {
+      "path": "kaggle/dataset-g24k-proc-io-20261121/benchmark-kit/benchmarks/phase2/kaggle/tests/test_remediation.py",
+      "bytes": 55546,
+      "sha256": "a9d48e4b4b339839fa45117059dcebae51d0a170a5f79f301d6139c157d74327"
+    },
+    {
+      "path": "kaggle/dataset-g24k-proc-io-20261121/benchmark-kit/benchmarks/phase2/kaggle/tests/test_sampler_lifecycle.py",
+      "bytes": 6964,
+      "sha256": "d2835b5f80dfbf306247a5e068223e703de1b9cb22a767b6a2127ddf37507969"
+    },
+    {
+      "path": "kaggle/dataset-g24k-proc-io-20261121/benchmark-kit/benchmarks/phase2/workloads/w1_read.js",
+      "bytes": 3352,
+      "sha256": "36392a23ec64b184c90d997483173719d8d870fe26e0cda729fb29f8664c2c62"
+    },
+    {
+      "path": "kaggle/dataset-g24k-proc-io-20261121/benchmark-kit/benchmarks/phase2/workloads/w2_write.js",
+      "bytes": 4451,
+      "sha256": "469ce6f3bac77e393e95a8f28da85b83789a233e76893fe964f9c02031c5a628"
+    },
+    {
+      "path": "kaggle/dataset-g24k-proc-io-20261121/benchmark-kit/benchmarks/phase2/workloads/w3_contention.py",
+      "bytes": 11048,
+      "sha256": "1e994fa5798c144c376f2f86c91b0ced950c37ff590286733d1a324b78291d28"
+    },
+    {
+      "path": "kaggle/dataset-g24k-proc-io-20261121/build/build-provenance.json",
+      "bytes": 1898,
+      "sha256": "ac32f6a01c00e4a2f269a67083ece32725342384314bac2971856a6402ef3f05"
+    },
+    {
+      "path": "kaggle/dataset-g24k-proc-io-20261121/build/maven-build.txt",
+      "bytes": 4458,
+      "sha256": "97379eda3b27f8e3a30d452bb555f47c9ad55a6a763e72a01d1391dfdb61c234"
+    },
+    {
+      "path": "kaggle/dataset-g24k-sampler-lifecycle-20261121/application.jar",
+      "bytes": 66980148,
+      "sha256": "a02701aceac1ccf8f040feaf51b088e8f3f70b98fa54498df94b89a807ce95c5"
+    },
+    {
+      "path": "kaggle/dataset-g24k-sampler-lifecycle-20261121/bundle-manifest.json",
+      "bytes": 5297,
+      "sha256": "72df4b7fa6672a6b3ef9e341986f6f284200af6d63bc43d6a3478c55b31e3a23"
+    },
+    {
+      "path": "kaggle/dataset-g24k-sampler-lifecycle-20261121/schema.sql",
+      "bytes": 6636,
+      "sha256": "287a0b47c078386182ff1ccc691c7ab2d908e30fb0c578531d9e56f4ee7aa870"
+    },
+    {
+      "path": "kaggle/dataset-g24k-sampler-lifecycle-20261121/benchmark-kit/benchmarks/phase2/prepare_dataset.py",
+      "bytes": 17308,
+      "sha256": "30967949780519a60f6cccf1089a088ddb3e85d1e06e7bf5dea55b603aaad372"
+    },
+    {
+      "path": "kaggle/dataset-g24k-sampler-lifecycle-20261121/benchmark-kit/benchmarks/phase2/profiles.json",
+      "bytes": 454,
+      "sha256": "b57400137b915465909bbe47f960efa0cf49bde530fae17301683b80cfb099e7"
+    },
+    {
+      "path": "kaggle/dataset-g24k-sampler-lifecycle-20261121/benchmark-kit/benchmarks/phase2/README.md",
+      "bytes": 7159,
+      "sha256": "2acf2da2b3c70e4d4de4f57a1de7db44ffd9f104e813817cc84de634c9b62ecf"
+    },
+    {
+      "path": "kaggle/dataset-g24k-sampler-lifecycle-20261121/benchmark-kit/benchmarks/phase2/kaggle/compare_manifests.py",
+      "bytes": 3627,
+      "sha256": "21291acbcd0a49378a59f9d9ea20fafad52a4a7bef47f0d62de4b70d35f43752"
+    },
+    {
+      "path": "kaggle/dataset-g24k-sampler-lifecycle-20261121/benchmark-kit/benchmarks/phase2/kaggle/configuration-lock.json",
+      "bytes": 2588,
+      "sha256": "441363c5de99afa140c9d213cece9c1d3a13d0eb7f8a46257606d1d117321b05"
+    },
+    {
+      "path": "kaggle/dataset-g24k-sampler-lifecycle-20261121/benchmark-kit/benchmarks/phase2/kaggle/generate_notebook.py",
+      "bytes": 5503,
+      "sha256": "ffdbbe387507dbad7e3000bbab89cd916c2b96082c254eafc1bcc20959d81bac"
+    },
+    {
+      "path": "kaggle/dataset-g24k-sampler-lifecycle-20261121/benchmark-kit/benchmarks/phase2/kaggle/kaggle_runtime.py",
+      "bytes": 85260,
+      "sha256": "af4655f2d5809d88c1bf9d9dfb8309ec6e0d2b3ecbe639377edc4e862ccaa50e"
+    },
+    {
+      "path": "kaggle/dataset-g24k-sampler-lifecycle-20261121/benchmark-kit/benchmarks/phase2/kaggle/prepare_bundle.ps1",
+      "bytes": 5720,
+      "sha256": "9cb17c6d83d044ada7634b84c5fd1a912bce428a43fdb37de734fdab9a6b9068"
+    },
+    {
+      "path": "kaggle/dataset-g24k-sampler-lifecycle-20261121/benchmark-kit/benchmarks/phase2/kaggle/README.md",
+      "bytes": 6158,
+      "sha256": "652594f8688dacc8f089b99823ef4e4717e838e7e9bc6f9afbb03cef0e43c9fc"
+    },
+    {
+      "path": "kaggle/dataset-g24k-sampler-lifecycle-20261121/benchmark-kit/benchmarks/phase2/kaggle/tests/test_remediation.py",
+      "bytes": 55546,
+      "sha256": "a9d48e4b4b339839fa45117059dcebae51d0a170a5f79f301d6139c157d74327"
+    },
+    {
+      "path": "kaggle/dataset-g24k-sampler-lifecycle-20261121/benchmark-kit/benchmarks/phase2/kaggle/tests/test_sampler_lifecycle.py",
+      "bytes": 6964,
+      "sha256": "d2835b5f80dfbf306247a5e068223e703de1b9cb22a767b6a2127ddf37507969"
+    },
+    {
+      "path": "kaggle/dataset-g24k-sampler-lifecycle-20261121/benchmark-kit/benchmarks/phase2/workloads/w1_read.js",
+      "bytes": 3352,
+      "sha256": "36392a23ec64b184c90d997483173719d8d870fe26e0cda729fb29f8664c2c62"
+    },
+    {
+      "path": "kaggle/dataset-g24k-sampler-lifecycle-20261121/benchmark-kit/benchmarks/phase2/workloads/w2_write.js",
+      "bytes": 4451,
+      "sha256": "469ce6f3bac77e393e95a8f28da85b83789a233e76893fe964f9c02031c5a628"
+    },
+    {
+      "path": "kaggle/dataset-g24k-sampler-lifecycle-20261121/benchmark-kit/benchmarks/phase2/workloads/w3_contention.py",
+      "bytes": 11048,
+      "sha256": "1e994fa5798c144c376f2f86c91b0ced950c37ff590286733d1a324b78291d28"
+    },
+    {
+      "path": "kaggle/dataset-g24k-sampler-lifecycle-20261121/build/build-provenance.json",
+      "bytes": 1898,
+      "sha256": "616bb8cffa3483e553c5f3626aa2ca94afb43782b1ea3d310859f2a81ac3e427"
+    },
+    {
+      "path": "kaggle/dataset-g24k-sampler-lifecycle-20261121/build/maven-build.txt",
+      "bytes": 4456,
+      "sha256": "f14ad8e7c4f858ddb7105d697676cc77d66540c77162d14d3b6522a2fc1f05a0"
+    }
+  ]
+}

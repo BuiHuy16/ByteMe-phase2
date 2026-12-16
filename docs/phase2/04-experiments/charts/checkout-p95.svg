@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" role="img" aria-label="Thanh toán: p95 theo cấu hình">
+<rect width="100%" height="100%" fill="white"/>
+<text x="70" y="30" font-size="18" font-family="sans-serif" font-weight="bold">Thanh toán: p95 theo cấu hình</text>
+<line x1="70" x2="730" y1="276.0" y2="276.0" stroke="#e2e8f0"/>
+<text x="62" y="280.0" text-anchor="end" font-size="11" font-family="sans-serif">0.0</text>
+<line x1="70" x2="730" y1="221.0" y2="221.0" stroke="#e2e8f0"/>
+<text x="62" y="225.0" text-anchor="end" font-size="11" font-family="sans-serif">19.7</text>
+<line x1="70" x2="730" y1="166.0" y2="166.0" stroke="#e2e8f0"/>
+<text x="62" y="170.0" text-anchor="end" font-size="11" font-family="sans-serif">39.5</text>
+<line x1="70" x2="730" y1="111.0" y2="111.0" stroke="#e2e8f0"/>
+<text x="62" y="115.0" text-anchor="end" font-size="11" font-family="sans-serif">59.2</text>
+<line x1="70" x2="730" y1="56.0" y2="56.0" stroke="#e2e8f0"/>
+<text x="62" y="60.0" text-anchor="end" font-size="11" font-family="sans-serif">79.0</text>
+<line x1="70" x2="730" y1="129.5" y2="129.5" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="725" y="124.5" text-anchor="end" font-size="11" font-family="sans-serif" fill="#b91c1c">Ngưỡng 52.591 ms</text>
+<rect x="114.0" y="142.8" width="132.0" height="133.2" fill="#64748b"/>
+<text x="180.0" y="135.8" text-anchor="middle" font-size="11" font-family="sans-serif">47.81</text>
+<text x="180.0" y="296" text-anchor="middle" font-size="11" font-family="sans-serif">Ban đầu</text>
+<circle cx="147.0" cy="159.0" r="4" fill="white" stroke="#111827" stroke-width="1.5"><title>Phiên 1: 41.996 ms</title></circle>
+<circle cx="180.0" cy="132.5" r="4" fill="white" stroke="#111827" stroke-width="1.5"><title>Phiên 2: 51.516 ms</title></circle>
+<circle cx="213.0" cy="142.8" r="4" fill="white" stroke="#111827" stroke-width="1.5"><title>Phiên 3: 47.810 ms</title></circle>
+<rect x="334.0" y="134.7" width="132.0" height="141.3" fill="#2563eb"/>
+<text x="400.0" y="127.7" text-anchor="middle" font-size="11" font-family="sans-serif">50.72</text>
+<text x="400.0" y="296" text-anchor="middle" font-size="11" font-family="sans-serif">Trung gian</text>
+<circle cx="367.0" cy="134.7" r="4" fill="white" stroke="#111827" stroke-width="1.5"><title>Phiên 1: 50.716 ms</title></circle>
+<circle cx="400.0" cy="135.9" r="4" fill="white" stroke="#111827" stroke-width="1.5"><title>Phiên 2: 50.297 ms</title></circle>
+<circle cx="433.0" cy="84.7" r="4" fill="white" stroke="#111827" stroke-width="1.5"><title>Phiên 3: 68.685 ms</title></circle>
+<rect x="554.0" y="139.5" width="132.0" height="136.5" fill="#059669"/>
+<text x="620.0" y="132.5" text-anchor="middle" font-size="11" font-family="sans-serif">49.02</text>
+<text x="620.0" y="296" text-anchor="middle" font-size="11" font-family="sans-serif">Hoàn thiện</text>
+<circle cx="587.0" cy="133.1" r="4" fill="white" stroke="#111827" stroke-width="1.5"><title>Phiên 1: 51.301 ms</title></circle>
+<circle cx="620.0" cy="160.3" r="4" fill="white" stroke="#111827" stroke-width="1.5"><title>Phiên 2: 41.533 ms</title></circle>
+<circle cx="653.0" cy="139.5" r="4" fill="white" stroke="#111827" stroke-width="1.5"><title>Phiên 3: 49.025 ms</title></circle>
+<text x="70" y="332" font-size="11" font-family="sans-serif">Đơn vị: ms</text>
+<text x="70" y="352" font-size="11" font-family="sans-serif">Trung vị của ba percentile theo từng phiên Intel; không gộp request.</text>
+</svg>

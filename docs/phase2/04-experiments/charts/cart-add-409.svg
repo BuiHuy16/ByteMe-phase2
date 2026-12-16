@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" role="img" aria-label="Phản hồi 409 khi thêm giỏ">
+<rect width="100%" height="100%" fill="white"/>
+<text x="70" y="30" font-size="18" font-family="sans-serif" font-weight="bold">Phản hồi 409 khi thêm giỏ</text>
+<line x1="70" x2="730" y1="276.0" y2="276.0" stroke="#e2e8f0"/>
+<text x="62" y="280.0" text-anchor="end" font-size="11" font-family="sans-serif">0.0</text>
+<line x1="70" x2="730" y1="221.0" y2="221.0" stroke="#e2e8f0"/>
+<text x="62" y="225.0" text-anchor="end" font-size="11" font-family="sans-serif">8.3</text>
+<line x1="70" x2="730" y1="166.0" y2="166.0" stroke="#e2e8f0"/>
+<text x="62" y="170.0" text-anchor="end" font-size="11" font-family="sans-serif">16.7</text>
+<line x1="70" x2="730" y1="111.0" y2="111.0" stroke="#e2e8f0"/>
+<text x="62" y="115.0" text-anchor="end" font-size="11" font-family="sans-serif">25.0</text>
+<line x1="70" x2="730" y1="56.0" y2="56.0" stroke="#e2e8f0"/>
+<text x="62" y="60.0" text-anchor="end" font-size="11" font-family="sans-serif">33.3</text>
+<rect x="114.0" y="84.7" width="132.0" height="191.3" fill="#64748b"/>
+<text x="180.0" y="77.7" text-anchor="middle" font-size="11" font-family="sans-serif">29.00</text>
+<text x="180.0" y="296" text-anchor="middle" font-size="11" font-family="sans-serif">Ban đầu</text>
+<rect x="334.0" y="117.7" width="132.0" height="158.3" fill="#2563eb"/>
+<text x="400.0" y="110.7" text-anchor="middle" font-size="11" font-family="sans-serif">24.00</text>
+<text x="400.0" y="296" text-anchor="middle" font-size="11" font-family="sans-serif">Trung gian</text>
+<rect x="554.0" y="276.0" width="132.0" height="0.0" fill="#059669"/>
+<text x="620.0" y="269.0" text-anchor="middle" font-size="11" font-family="sans-serif">0.00</text>
+<text x="620.0" y="296" text-anchor="middle" font-size="11" font-family="sans-serif">Hoàn thiện</text>
+<text x="70" y="332" font-size="11" font-family="sans-serif">Đơn vị: lần / 3 phiên</text>
+<text x="70" y="352" font-size="11" font-family="sans-serif">Tổng ba phiên; mẫu số request khác nhau giữa nhóm.</text>
+</svg>
