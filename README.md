@@ -1,4 +1,11 @@
-# ByteMe — Backend đặt món cho nhà hàng
+# ByteMe — Hệ thống Đặt đồ ăn (Restaurant Ordering Backend)
+
+> Bài tập lớn Kiến trúc phần mềm – Phase 2: Khảo sát, cải tiến kiến trúc
+> và đánh giá các thuộc tính chất lượng của hệ thống ByteMe.
+>
+> Đề bài: [Phase 1](docs/2026.md#phase-1---thiết-kế-ban-đầu) · [Phase 2](docs/2026.md#phase-2---cải-tiến-kiến-trúc)
+>
+> Repository gốc: [ByteMe – Phase 1](https://github.com/maaL6/ByteMe)
 
 ## 1. Tổng quan
 
