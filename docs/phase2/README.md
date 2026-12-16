@@ -1,16 +1,20 @@
 # Tài liệu ByteMe Phase 2
 
-Báo cáo đánh giá hệ thống đặt món ByteMe theo bốn nội dung: tính nhất quán khi ghi đồng thời, hiệu năng truy xuất đơn, chiều phụ thuộc giữa các tầng và phân quyền từ chối theo mặc định.
+Phase 2 khảo sát hệ thống đặt món ByteMe, giải thích các quyết định kiến trúc và đánh giá trước và sau cải tiến. Báo cáo tập trung vào bốn nội dung: tính nhất quán khi ghi đồng thời, hiệu năng truy xuất danh sách đơn, ranh giới phụ thuộc giữa các tầng và phân quyền từ chối theo mặc định.
 
-| Nội dung | Tài liệu |
-|---|---|
-| Tổng quan, yêu cầu và cơ sở đối chiếu | [Tổng quan dự án](01-project-overview.md), [yêu cầu và cơ sở đối chiếu](02-requirements-and-baseline.md) |
-| Hệ thống ban đầu, thiết kế cải tiến và sơ đồ | [Kiến trúc](03-architecture/03-system-assessment.md), [thiết kế cải tiến](03-architecture/05-improved-architecture.md), [sơ đồ](03-architecture/06-diagrams.md) |
-| [So sánh phương án và tiêu chí kiến trúc](architecture-decisions.md) | [Đồng thời và giao dịch](03-architecture/04-decisions/01-concurrency-and-transactions.md), [truy xuất danh sách đơn](03-architecture/04-decisions/02-efficient-order-reading.md), [ranh giới phụ thuộc](03-architecture/04-decisions/03-dependency-boundaries.md), [phân quyền từ chối theo mặc định](03-architecture/04-decisions/04-fail-closed-authorization.md) |
-| Vấn đề, quyết định, mã nguồn và phép kiểm | [Ma trận truy vết](03-architecture/07-traceability.md) |
-| Phương pháp, kết quả từng lần chạy, phân tích trước và sau | [Thực nghiệm](04-experiments/README.md), [đánh giá trước và sau](04-experiments/11-before-after-evaluation.md) |
-| Kết quả, đánh đổi và hướng đánh giá tiếp theo | [Kết luận](05-conclusion.md) |
-| Triển khai, API, kiểm thử và tái lập phép đo | [Triển khai](06-guides/01-deployment.md), [API](06-guides/02-api.md), [kiểm thử](06-guides/03-testing.md), [tái lập phép đo tải](06-guides/04-benchmark-reproduction.md) |
-| Dữ liệu gốc, nguồn mã và giới hạn truy vết | [Chỉ mục bằng chứng](evidence/index.md), [nguồn gốc mã và tệp đo](evidence/provenance.md) |
+## Mục lục
 
-[Chỉ mục lưu trữ](archive/README.md) dẫn tới bản khảo sát, bản quyết định gốc và hồ sơ nghiệm thu theo mốc thời gian.
+| Thứ tự | Nội dung | Tài liệu |
+|---|---|---|
+| 01 | Tổng quan | [Bài toán và câu hỏi đánh giá](01-project-overview.md) |
+| 02 | Yêu cầu và cơ sở đối chiếu | [Phạm vi, thuộc tính chất lượng và mốc so sánh](02-requirements-and-baseline.md) |
+| 03 | Kiến trúc | [Khảo sát hệ thống](03-architecture/03-system-assessment.md), [quyết định kiến trúc](architecture-decisions.md), [thiết kế sau cải tiến](03-architecture/05-improved-architecture.md), [sơ đồ](03-architecture/06-diagrams.md), [ma trận truy vết](03-architecture/07-traceability.md) |
+| 04 | Thực nghiệm | [Chỉ mục thực nghiệm](04-experiments/README.md), [phương pháp](04-experiments/02-methodology.md), [kết quả từng phiên](04-experiments/10-run-results.md), [đánh giá trước và sau](04-experiments/11-before-after-evaluation.md) |
+| 05 | Kết luận | [Kết quả, đánh đổi và hướng đánh giá tiếp theo](05-conclusion.md) |
+| 06 | Hướng dẫn | [Triển khai](06-guides/01-deployment.md), [API](06-guides/02-api.md), [kiểm thử](06-guides/03-testing.md), [tái lập phép đo](06-guides/04-benchmark-reproduction.md) |
+
+## Tài liệu tham khảo và bằng chứng
+
+- [Đề bài đồ án](../2026.md) và [đặc tả ca sử dụng Phase 1](../Project%20KTPM.md).
+- [Chỉ mục bằng chứng](evidence/index.md) và [nguồn gốc mã nguồn, JAR và phép đo](evidence/provenance.md).
+- [Chỉ mục lưu trữ](archive/README.md) dẫn đến bản khảo sát, quyết định gốc và hồ sơ nghiệm thu theo thời điểm.
