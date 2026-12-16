@@ -84,7 +84,8 @@ sequenceDiagram
   participant C as OrderController
   participant S as OrderService.list
   participant R as OrderRepository
-  C->>S: owner, filter, page, size
+  C->>S: ID người gọi, vai trò, bộ lọc, trang và cỡ trang
+  S->>S: xác định phạm vi sở hữu theo vai trò
   S->>R: trang ID theo createdAt DESC, id DESC
   R-->>S: ID có thứ tự
   opt trang không rỗng
@@ -95,7 +96,7 @@ sequenceDiagram
   S-->>C: content + total
 ```
 
-Truy vấn fetch collection không mang `LIMIT/OFFSET`; trang rỗng không phát sinh fetch. [Source truy vấn](../../../src/main/java/org/example/repository/OrderRepository.java).
+Truy vấn tải các mục không có `LIMIT/OFFSET`. Service bỏ truy vấn này khi trang rỗng nhưng vẫn đếm số đơn khớp bộ lọc. Khi đọc danh sách, service giới hạn `CUSTOMER` vào đơn của chính họ, còn `EMPLOYEE` xem theo bộ lọc và hàng đợi mặc định. Khi đọc chi tiết, service kiểm tra chủ sở hữu nếu người gọi là khách hàng. [Source truy vấn](../../../src/main/java/org/example/repository/OrderRepository.java).
 
 ```mermaid
 flowchart TD
@@ -108,7 +109,8 @@ flowchart TD
   Food -->|không| Other{Tài liệu API, health hoặc /error?}
   Other -->|có| Allowed[Cho phép truy cập công khai]
   Other -->|không| Role{Khớp quy tắc vai trò?}
-  Role -->|có| C[Controller, kiểm quyền sở hữu khi cần]
+  Role -->|có| C[Controller nhận yêu cầu và chuyển ID người gọi, vai trò]
+  C --> S[Service áp dụng phạm vi sở hữu khi đọc đơn]
   Role -->|chưa xác thực| E401
   Role -->|sai vai trò hoặc chưa khai báo, đã xác thực| E403[403 trước controller]
 ```

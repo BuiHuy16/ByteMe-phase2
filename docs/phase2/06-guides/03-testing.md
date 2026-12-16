@@ -2,6 +2,10 @@
 
 Hướng dẫn này nêu cách chạy lại các bộ kiểm; số liệu báo cáo được lấy từ bằng chứng đã lưu. Maven Wrapper dùng Java 21. `./mvnw test` (Windows: `.\mvnw.cmd test`) chạy bộ mặc định; các bài dùng MySQL Testcontainers cần Docker. [README gốc](../../../README.md#6-kiểm-thử) ghi lệnh chạy bộ nhẹ và kiểm thử hộp đen.
 
+**Đếm câu SQL.** Tại thư mục gốc, chạy `./mvnw -Dtest=OrderQueryCountIntegrationTest test` hoặc `./mvnw.cmd "-Dtest=OrderQueryCountIntegrationTest" test` trên PowerShell. Cần Docker đang chạy để Testcontainers tạo MySQL cho lớp kiểm thử. [Hồ sơ truy vấn](../evidence/G5-04/SUMMARY.md).
+
+**Kiểm thử HTTP hộp đen.** Cần Python 3 và Docker Compose đang chạy cả backend lẫn dịch vụ `mysql`. Sau khi `/actuator/health` trả HTTP 200, chạy `python -X utf8 scripts/test-endpoints.py` từ thư mục gốc. Mặc định script dùng `http://127.0.0.1:8080`. Nếu đổi địa chỉ, đặt `BYTEME_BASE_URL` tương ứng. Script tự chuẩn bị và dọn dữ liệu thử, đồng thời dùng dịch vụ `mysql` của Compose cho các bước xác minh dữ liệu. [Mã kiểm thử](../../../scripts/test-endpoints.py).
+
 | Lớp kiểm | Nguồn và mục đích |
 |---|---|
 | Đơn vị, tích hợp, ArchUnit và phân quyền | `src/test/java/`; [hồ sơ tích hợp](../evidence/G5-07/ACCEPTANCE_REVIEW.md) ghi 275/275 ca kiểm, gồm bảy kiểm tra ArchUnit và 82 phép kiểm bảo mật. 45 vòng tranh chấp là vòng lặp trong ca kiểm, không cộng thành 45 ca riêng. |

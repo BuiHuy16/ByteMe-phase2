@@ -4,6 +4,12 @@ Benchmark Phase 2 dùng [bộ chạy](../../../benchmarks/phase2/kaggle/), [khó
 
 Các gói **đầu vào** của smoke test lịch sử được lưu riêng ngoài Git. [Chỉ mục lưu trữ](../archive/README.md) ghi đường dẫn, mã SHA-256 và cách lấy lại. Ba nhóm đo chính thức dùng các gói trong bảng bên dưới. ZIP **kết quả** của các smoke test vẫn ở `docs/phase2/evidence/` và được dẫn từ [dòng thời gian smoke](../04-experiments/08-smoke-testing.md).
 
+## Đối soát kết quả và tái lập phép đo
+
+Đối soát từ repository có thể thực hiện bằng cách lần từ bảng từng phiên đến ZIP gốc, đối chiếu SHA-256, kiểm danh mục tệp và so kết quả với bản tổng hợp. Việc này kiểm tra nguồn và cách tổng hợp của các số liệu đã công bố.
+
+Để chạy lại với đúng artifact lịch sử, cần có bản gốc của JAR, gói đầu vào và bộ công cụ khớp mã băm, cùng môi trường đáp ứng điều kiện so sánh. ZIP kết quả ghi nhận danh tính các đầu vào này. Quyền lấy các bộ dữ liệu Kaggle hoặc bản lưu ngoài Git cần được xác nhận riêng. Nếu không lấy được đúng tệp, vẫn có thể đối soát kết quả cũ từ ZIP. Phép đo dùng gói dựng lại khác mã băm cần được ghi là phép đo mới.
+
 ## Chọn đúng nguồn và nơi lấy artifact
 
 | Cấu hình | Commit mã nguồn / SHA-256 của JAR | Notebook và nơi lấy gói |

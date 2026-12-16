@@ -13,6 +13,8 @@ Thực nghiệm kiểm cả tính đúng đắn lẫn chi phí. Phép chẩn đo
 | Hạ tầng | Kaggle CPU Intel Xeon 2,20 GHz, quota 4 core; Ubuntu 24.04; Java 21.0.13, MySQL 8.4.13, k6 0.55.2; heap 512–768 MiB, Hikari 10, Tomcat tối đa 200, InnoDB buffer pool 512 MiB. Manifest lưu kernel/image/cgroup, checksum toolchain. |
 | Đo bổ trợ | CPU/RSS backend, MySQL, driver; GC/JVM; status và Performance Schema digest MySQL; lỗi, reset và dọn môi trường. I/O không khả dụng được giữ `null`, không đổi thành 0. |
 
+Trong pha ghi, mỗi người dùng ảo lặp chuỗi thêm món → sửa số lượng → thanh toán → hủy đơn. Bộ chạy dừng vòng hiện tại khi một bước trước bước hủy không đạt kết quả mong đợi hoặc không tìm được dữ liệu cần cho bước tiếp theo. Vì vậy, số yêu cầu ở các bước sau phụ thuộc số vòng đi qua được các bước trước. Pha ghi giữ số người dùng ảo, còn pha đọc giữ tốc độ phát yêu cầu theo từng thao tác. RPS của pha ghi là kết quả quan sát, không phải tốc độ được ấn định. [Mã tải ghi](../../../benchmarks/phase2/workloads/w2_write.js).
+
 ## Khóa so sánh và phân loại
 
 [Nhóm Intel ban đầu](../evidence/g2.5/2026-11-21/before-baseline-intel.md) chọn ba phiên cùng CPU; hai phiên AMD được giữ riêng. [Công cụ đối chiếu](../../../benchmarks/phase2/kaggle/compare_manifests.py) kiểm phần cứng, hệ điều hành, Java/MySQL/k6, cấu hình, tải, lược đồ và dữ liệu. Mã nguồn và JAR khác nhau giữa các phiên bản ứng dụng nhưng phải giống nhau **trong** mỗi nhóm. ZIP nguyên vẹn trên CPU khác không tương thích với nhóm Intel; ZIP dừng trước khi chạy tải không cung cấp mẫu hiệu năng. Cấu hình `smoke` có checksum dữ liệu khác `standard`, nên CPU giống nhau cũng chưa đủ để ghép kết quả.

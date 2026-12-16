@@ -2,6 +2,8 @@
 
 `render.py` đọc [JSON tổng hợp](../../evidence/G6-CA/AGGREGATION_EVALUATION.json) và tạo `chart-data.json` cùng các SVG. Chỉ hình SELECT dùng [JSON chẩn đoán ban đầu](../../evidence/g2.3/2026-11-19/query/q1-order-listing.json). Script không chạy lại workload. Mỗi nhóm benchmark gồm ba phiên Intel hợp lệ; phiên bản cải tiến lần đầu được giữ riêng.
 
+Nhãn **Ban đầu**, **Trung gian** và **Hoàn thiện** lần lượt chỉ hệ thống ban đầu, phiên bản cải tiến lần đầu và phiên bản cải tiến cuối cùng trong bảng so sánh.
+
 | Hình | Đơn vị và phép tổng hợp | Giới hạn |
 |---|---|---|
 | [Danh sách đơn p95](order-list-p95.svg), [p99](order-list-p99.svg) | ms; trung vị của ba percentile theo phiên | Workload đọc khóa tốc độ khoảng 5 request/giây; không đo tải cực đại. |

@@ -42,7 +42,18 @@ Các cột độ trễ và tốc độ là **trung vị của ba giá trị theo
 
 **Truy xuất đơn.** Phiên bản cải tiến lần đầu giảm p95/p99 24,23%/23,62% so với hệ thống ban đầu và có mã nguồn, JAR riêng. Lần chạy đầu của phiên bản cải tiến cuối cùng chậm hơn hai lần còn lại; vì vậy bảng giữ cả khoảng dao động bên cạnh trung vị. [Phép ghi SQL và kiểm truy vấn](04-sql-performance.md) giải thích cơ chế, song không dùng chung một bộ đếm trước/sau.
 
-**Ghi và tranh chấp.** Trung vị độ trễ thanh toán của cả hai phiên bản cải tiến đều dưới ngưỡng p95/p99 **52,591/76,844 ms**. Lần chạy Intel thứ ba của phiên bản cải tiến lần đầu vượt cả hai ngưỡng khi xét riêng, nhưng vẫn hợp lệ và được giữ trong mẫu. Phiên bản cải tiến cuối cùng có `Queries/request` ghi cao hơn khoảng một; trung vị p99 của `cart_add` là 65,25 ms, so với 61,35 ms ở hệ thống ban đầu. Thời gian chờ khóa giảm trong tổng hợp, nhưng chưa có phép đo cô lập để quy toàn bộ chênh lệch cho thay đổi mức cô lập giao dịch.
+**Ghi và tranh chấp.** Trung vị độ trễ thanh toán của cả hai phiên bản cải tiến đều dưới ngưỡng p95/p99 **52,591/76,844 ms**. Lần chạy Intel thứ ba của phiên bản cải tiến lần đầu vượt cả hai ngưỡng khi xét riêng, nhưng vẫn hợp lệ và được giữ trong mẫu. Phiên bản cải tiến cuối cùng có `Queries/request` ghi cao hơn khoảng một; trung vị p99 của `cart_add` là 65,25 ms, so với 61,35 ms ở hệ thống ban đầu. Bảng dưới đây đối chiếu các chỉ số tài nguyên trong pha tải ghi.
+
+| Chỉ số của pha tải ghi | Hệ thống ban đầu | Phiên bản cải tiến cuối cùng |
+|---|---:|---:|
+| Lượt chờ khóa hàng, tổng phát sinh trong pha | 1.397 | 102 |
+| Thời gian chờ khóa hàng, tổng phát sinh trong pha (ms) | 11.275 | 98 |
+| CPU trung bình của backend trong pha (%) | 163,7 | 169,0 |
+| RSS tối đa của backend trong pha (MiB) | 784,9 | 807,1 |
+
+Mỗi cột số liệu là trung vị của ba giá trị theo phiên. Hai chỉ số chờ khóa lấy chênh lệch bộ đếm toàn MySQL trong pha ghi, chưa chuẩn hóa theo yêu cầu hay API. CPU của tiến trình có thể vượt 100% khi dùng nhiều lõi. RSS là dung lượng bộ nhớ vật lý tiến trình đang dùng. [Báo cáo tổng hợp](../evidence/G6-CA/AGGREGATION_EVALUATION_REPORT.md) có khoảng dao động và số liệu riêng cho MySQL và bộ sinh tải.
+
+Bản cuối ghi nhận tổng thời gian chờ khóa hàng thấp hơn, trong khi số truy vấn mỗi yêu cầu, p95/p99 thanh toán, CPU trung bình và RSS tối đa của backend đều cao hơn ở trung vị quan sát. Chờ khóa chỉ là một phần thời gian đáp ứng. Pha ghi giữ số người dùng ảo và các phiên có số yêu cầu khác nhau, nên tổng chờ khóa cũng chịu ảnh hưởng của lượng công việc. Phép chẩn đoán giải thích cơ chế khóa trong từng kịch bản. Phép đo tải chưa tách được chi phí của từng thay đổi để quy chênh lệch cho riêng việc khóa giỏ hay dùng `READ_COMMITTED`.
 
 **Tính đúng đắn.** Kịch bản hai checkout cùng món đã là 0/45 ở bản đầu theo giao thức chính thức, nên không lấy 6/15 ở diagnostic khác giao thức làm mẫu trước cho phép tính cải thiện. Phép kiểm có barrier tại ranh giới khóa cung cấp bằng chứng riêng về giao dịch giao nhau và lỗi sửa giỏ. [Phân tích cạnh tranh](03-concurrency.md) ghi phạm vi này.
 
