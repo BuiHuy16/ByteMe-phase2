@@ -1,6 +1,6 @@
 # Sơ đồ kiến trúc và đường xử lý
 
-Các sơ đồ thể hiện lời gọi và ranh giới phụ thuộc quan trọng; chi tiết các lớp nằm trong [mã ứng dụng hiện tại](../../../src/main/java/org/example/). Đường xử lý giỏ hàng được đối chiếu riêng với [CartService](../../../src/main/java/org/example/service/CartService.java). [Bản thảo sơ đồ trước đó](https://github.com/BuiHuy16/ByteMe-phase2/blob/2fc83c8d2455bc3e82b93430abff9e2e223bc5a1/docs/huyhoang/G7/02_ARCHITECTURE_DIAGRAMS.md) chỉ mô tả phiên bản cải tiến lần đầu; thay đổi sang `READ_COMMITTED` thuộc phiên bản cải tiến cuối cùng.
+Các sơ đồ thể hiện lời gọi và ranh giới phụ thuộc quan trọng; chi tiết các lớp nằm trong [mã ứng dụng hiện tại](../../../src/main/java/org/example/). Đường xử lý giỏ hàng được đối chiếu riêng với [CartService](../../../src/main/java/org/example/service/CartService.java).
 
 ## Triển khai và phụ thuộc
 
@@ -13,7 +13,7 @@ flowchart LR
   Jar --> Portable[(MySQL portable)]
 ```
 
-Docker Compose build ứng dụng từ source với MySQL container; benchmark Kaggle dùng JAR đã bảo quản và MySQL/k6 portable trong một phiên riêng. Image Compose không tự chứng minh byte identity với JAR benchmark. [Dockerfile](../../../Dockerfile), [Compose](../../../compose.yaml), [bundle record](../evidence/G6-CA/BUNDLE_RECORD.json).
+Docker Compose dựng ứng dụng từ mã nguồn và chạy MySQL trong container. Phép đo trên Kaggle dùng bản JAR đã lưu cùng MySQL và k6 trong một môi trường riêng. Hai môi trường có hồ sơ JAR riêng để đối chiếu SHA-256. [Dockerfile](../../../Dockerfile), [Compose](../../../compose.yaml), [bundle record](../evidence/G6-CA/BUNDLE_RECORD.json).
 
 ```mermaid
 flowchart TB
@@ -26,7 +26,7 @@ flowchart TB
   R -. lỗi dữ liệu .-> S
 ```
 
-Mũi tên lỗi repository → service là **luồng exception lúc chạy**, không là import phụ thuộc repository vào service. Type lỗi được khai báo ở repository; service là bên bắt/chuyển. [ArchUnit](../../../src/test/java/org/example/ArchitectureTest.java) kiểm chiều import tĩnh.
+Mũi tên từ repository về service biểu diễn ngoại lệ khi chương trình chạy. Repository khai báo kiểu lỗi, còn service bắt và chuyển đổi lỗi. [ArchUnit](../../../src/test/java/org/example/ArchitectureTest.java) kiểm chiều import tĩnh.
 
 ## Checkout có khóa và rollback
 

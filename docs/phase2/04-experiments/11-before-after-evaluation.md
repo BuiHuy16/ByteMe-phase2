@@ -4,7 +4,7 @@
 
 Ba nhóm Intel được tổng hợp **riêng**: hệ thống ban đầu, phiên bản cải tiến lần đầu và phiên bản cải tiến cuối cùng. Mỗi nhóm có ba lần chạy hợp lệ, dùng cùng mã nguồn và JAR trong nhóm; công cụ đối chiếu kiểm tra phần cứng, bộ công cụ, cấu hình, tải và dữ liệu giữa các nhóm. Hai phiên AMD của hệ thống ban đầu, một lần chạy AMD sau cải tiến, các phép smoke test và ZIP lỗi khởi động MySQL không vào mẫu. [Bảng từng lần](10-run-results.md) ghi lý do phân loại; [dữ liệu tổng hợp JSON](../evidence/G6-CA/AGGREGATION_EVALUATION.json) giữ mã phiên, mã băm và các chỉ số đo.
 
-Mỗi ô latency dưới đây là **trung vị [nhỏ nhất–lớn nhất] của ba percentile tính riêng từng run**, đơn vị ms. Khoảng là biến động quan sát, không là khoảng tin cậy. RPS là median request/giây theo từng operation; workload đọc được khóa rate, không đo throughput cực đại.
+Mỗi ô độ trễ ghi **trung vị [nhỏ nhất–lớn nhất] của ba phân vị tính riêng theo phiên**, đơn vị ms. Khoảng này mô tả độ dao động quan sát được. Tốc độ yêu cầu (RPS) là trung vị theo từng thao tác. Tải đọc dùng tốc độ cố định, vì vậy phép đo chưa xác định thông lượng cực đại.
 
 | Quan sát | Hệ thống ban đầu | Phiên bản cải tiến lần đầu | Phiên bản cải tiến cuối cùng |
 |---|---:|---:|---:|

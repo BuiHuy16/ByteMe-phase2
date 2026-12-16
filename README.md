@@ -134,7 +134,7 @@ bash scripts/issue-local-tokens.sh
 | **UC15** | DELETE | `/api/orders/{orderId}` | CUSTOMER | Khách hủy đơn hàng của mình (khi ở PENDING) |
 | **UC16** | POST | `/api/orders/{orderId}/confirm` | EMPLOYEE | Tiếp nhận và xác nhận đơn hàng |
 | **UC17** | PUT | `/api/orders/{orderId}/status` | EMPLOYEE | Cập nhật trạng thái đơn (chế biến, giao hàng, hoàn thành, hủy) |
-| **UC18** | GET | `/api/orders?status=&orderType=&page=&size=` | EMPLOYEE | Tra cứu danh sách đơn hàng cần xử lý có phân trang |
+| **UC18** | GET | `/api/orders?status=&orderType=&page=&size=` | CUSTOMER / EMPLOYEE | Liệt kê đơn có phân trang. CUSTOMER chỉ xem đơn của mình, mặc định ở mọi trạng thái. EMPLOYEE xem đơn của mọi khách, mặc định ở `PENDING`, `CONFIRMED`, `PROCESSING` hoặc `SHIPPING`. Khi truyền `status`, kết quả lọc theo trạng thái đó trong phạm vi được phép. |
 
 ---
 

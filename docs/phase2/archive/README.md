@@ -1,5 +1,11 @@
 # Chỉ mục tài liệu và artifact lịch sử
 
+## Nguồn hồ sơ yêu cầu, quyết định và nghiệm thu
+
+- [Khảo sát yêu cầu ban đầu](https://github.com/BuiHuy16/ByteMe-phase2/blob/174310518405a426555cc99d34724da5f235cbbb/docs/phase2/00_REQUIREMENTS_AND_BASELINE.md) ghi căn cứ trích xuất yêu cầu và giới hạn của phép đo Phase 1.
+- [Quyết định kiến trúc gốc](https://github.com/BuiHuy16/ByteMe-phase2/blob/174310518405a426555cc99d34724da5f235cbbb/docs/phase2/03_ARCHITECTURE_DECISIONS.md) giữ nguyên bốn ADR, ngưỡng đánh giá, phụ lục khóa giỏ và các chi tiết triển khai đã ghi tại thời điểm quyết định. Commit này còn giữ đường dẫn cũ được hai báo cáo bằng chứng tham chiếu.
+- [Trạng thái nghiệm thu ngày 13/12/2026](../evidence/acceptance-status.md) dẫn các hồ sơ quyết định theo thời điểm. Bảng ghi việc xem xét còn mở, riêng kết quả kỹ thuật được trình bày trong [báo cáo thực nghiệm](../04-experiments/README.md).
+
 ## Bản nháp kiến trúc và vấn đáp đã rời cây hiện hành
 
 Năm bản nháp Phase 2 dưới đây đã có nội dung chính được tiếp nhận vào [kiến trúc](../03-architecture/05-improved-architecture.md), [thực nghiệm](../04-experiments/README.md) và kịch bản vấn đáp local trong `chore/defense/` (được Git ignore). Các đường dẫn cũ được truy xuất tại commit `c75371012edc51282ef03512fb2184808457b497`; SHA-256 là của **Git blob** ở commit này, không phải bản checkout có thể đổi dòng LF/CRLF. Ma trận truy vết và các hồ sơ nghiệm thu cũ nằm trong archive ngoài repository, có thể khôi phục theo đường dẫn gốc để xem toàn văn.

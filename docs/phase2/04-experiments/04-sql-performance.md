@@ -2,9 +2,9 @@
 
 ## Định nghĩa hai bộ số SELECT
 
-[JSON SQL trước cải tiến](../evidence/g2.3/2026-11-19/query/q1-order-listing.json) lưu **mọi statement do MySQL general log bắt quanh một request API đơn lẻ**. Mỗi cỡ trang có một SELECT `@@version_comment` do kết nối/driver, ngoài page, count và các SELECT `order_items`. Vì vậy có hai cách đọc **cùng một raw capture**, không phải hai phép benchmark:
+[JSON SQL trước cải tiến](../evidence/g2.3/2026-11-19/query/q1-order-listing.json) lưu các câu lệnh mà nhật ký truy vấn chung của MySQL ghi quanh một yêu cầu API. Ở mỗi cỡ trang, trình điều khiển kết nối phát sinh một câu SELECT `@@version_comment` bên cạnh các truy vấn lấy trang, đếm tổng số đơn và đọc `order_items`. Bảng phân biệt tổng SELECT ghi nhận và SELECT của ứng dụng trong cùng lần thu nhật ký.
 
-| Số đơn trong trang | Captured SELECT trong general log | `@@version_comment` | SELECT ứng dụng sau khi loại đúng query version | SELECT `order_items` |
+| Số đơn trong trang | SELECT ghi trong nhật ký | `@@version_comment` | SELECT ứng dụng sau khi bỏ câu kiểm tra phiên bản | SELECT `order_items` |
 |---:|---:|---:|---:|---:|
 | 1 | 4 | 1 | 3 | 1 |
 | 5 | 8 | 1 | 7 | 5 |

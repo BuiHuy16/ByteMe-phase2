@@ -4,12 +4,12 @@
 
 Thực nghiệm kiểm cả tính đúng đắn lẫn chi phí. Phép chẩn đoán dùng dữ liệu thử nhỏ để tạo thứ tự thực thi xen kẽ hoặc ghi trực tiếp SQL; kết quả giải thích cơ chế nhưng không phải phép đo hiệu năng. Smoke test dùng cấu hình ngắn để kiểm khả năng triển khai, tính toàn vẹn bundle, đặt lại dữ liệu, thu số liệu, dọn môi trường và phát hiện bí mật bị lộ; phân vị từ vài yêu cầu không dùng làm mốc so sánh. Benchmark chính thức dùng cấu hình chuẩn, mỗi lần chạy có cơ sở dữ liệu và phiên Kaggle mới; chỉ các lần chạy hợp lệ, cùng mã nguồn trong nhóm và đủ điều kiện đối chiếu mới được tổng hợp. Xem [cấu hình giao thức](../../../benchmarks/phase2/kaggle/configuration-lock.json), [bộ dữ liệu](../../../benchmarks/phase2/profiles.json) và [hướng dẫn bộ chạy](../../../benchmarks/phase2/kaggle/README.md).
 
-| Thành phần | Profile chuẩn / điều kiện |
+| Thành phần | Cấu hình chuẩn và điều kiện đo |
 |---|---|
-| Dataset | 10 category, 5.000 food, 500 order đọc (2 item/order), 20 actor ghi; seed/reset có logical checksum. Profile smoke chỉ 3 category, 60 food, 20 order, 2 actor ghi. |
-| Đọc | 60 giây warm-up, 180 giây đo, 30 giây cooldown; food list/search/order list lần lượt 10/5/5 RPS; danh sách đơn size 20. |
-| Ghi | 10 virtual users chạy thêm/sửa giỏ, checkout và hủy; ghi request/giây, latency p50/p95/p99, lỗi HTTP và business rejection theo thao tác. |
-| Cạnh tranh | Ba tình huống: cùng món, cùng giỏ, quản trị viên gán tồn kho cùng checkout; 15 vòng/tình huống/phiên chính thức, 2 vòng ở smoke. Đọc cả HTTP outcome lẫn order/cart/stock cuối. |
+| Bộ dữ liệu | 10 danh mục, 5.000 món, 500 đơn phục vụ tải đọc (2 mục mỗi đơn) và 20 tài khoản dành cho tải ghi. Dữ liệu nạp và đặt lại được kiểm bằng mã băm nội dung. Cấu hình smoke có 3 danh mục, 60 món, 20 đơn và 2 tài khoản dành cho tải ghi. |
+| Đọc | 60 giây làm nóng, 180 giây đo và 30 giây giảm tải. Liệt kê món, tìm món và liệt kê đơn lần lượt ở 10/5/5 yêu cầu mỗi giây. Danh sách đơn dùng cỡ trang 20. |
+| Ghi | 10 người dùng ảo thực hiện thêm hoặc sửa giỏ, thanh toán và hủy đơn. Ghi tốc độ yêu cầu, độ trễ p50/p95/p99, lỗi HTTP và phản hồi từ chối nghiệp vụ theo từng thao tác. |
+| Cạnh tranh | Ba tình huống: cùng món, cùng giỏ, quản trị viên gán tồn kho cùng checkout; 15 vòng/tình huống/phiên chính thức, 2 vòng ở smoke. Đối chiếu phản hồi HTTP với trạng thái cuối của đơn, giỏ và tồn kho. |
 | Hạ tầng | Kaggle CPU Intel Xeon 2,20 GHz, quota 4 core; Ubuntu 24.04; Java 21.0.13, MySQL 8.4.13, k6 0.55.2; heap 512–768 MiB, Hikari 10, Tomcat tối đa 200, InnoDB buffer pool 512 MiB. Manifest lưu kernel/image/cgroup, checksum toolchain. |
 | Đo bổ trợ | CPU/RSS backend, MySQL, driver; GC/JVM; status và Performance Schema digest MySQL; lỗi, reset và dọn môi trường. I/O không khả dụng được giữ `null`, không đổi thành 0. |
 
@@ -21,4 +21,4 @@ Mỗi nhóm cần ít nhất ba phiên Intel chính thức có trạng thái `VA
 
 ## Tiêu chí và giới hạn
 
-[Quyết định kiến trúc đã duyệt](../architecture-decisions.md) định ngưỡng: không có vi phạm quản trị viên/thanh toán hay lỗi máy chủ trong 45 vòng chính thức; checkout trung vị p95 ≤52,591 ms, p99 ≤76,844 ms (cao nhất +10% so với trước); danh sách đơn ≤4 captured SELECT/request trong test có mục tiêu, giữ hợp đồng API/quyền, và trung vị độ trễ chính thức không vượt ngưỡng +5%. Một nhóm đạt ngưỡng không có nghĩa mọi phiên hay mọi môi trường đều đạt. Ba phiên mỗi cấu hình là cỡ mẫu tối thiểu, không phải khoảng tin cậy cho tải sản xuất; tốc độ ghi thay đổi giữa phiên, client barrier không chứng minh giao dịch giao nhau tại DB và digest top-N không gán chính xác mọi query cho endpoint.
+[Quyết định kiến trúc đã duyệt](../architecture-decisions.md) định ngưỡng: không có vi phạm quản trị viên/thanh toán hay lỗi máy chủ trong 45 vòng chính thức; checkout trung vị p95 ≤52,591 ms, p99 ≤76,844 ms (cao nhất +10% so với trước); danh sách đơn có tối đa 4 câu SELECT được ghi trên mỗi yêu cầu trong kiểm thử có mục tiêu, giữ hợp đồng API/quyền, và trung vị độ trễ chính thức không vượt ngưỡng +5%. Một nhóm đạt ngưỡng không có nghĩa mọi phiên hay mọi môi trường đều đạt. Ba phiên mỗi cấu hình là cỡ mẫu tối thiểu, không phải khoảng tin cậy cho tải sản xuất; tốc độ ghi thay đổi giữa phiên, client barrier không chứng minh giao dịch giao nhau tại DB và digest top-N không gán chính xác mọi query cho endpoint.
