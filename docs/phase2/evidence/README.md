@@ -1,6 +1,6 @@
 # Cách đọc bằng chứng Phase 2
 
-Thư mục này giữ record gốc của các phép kiểm, không phải một bộ dữ liệu đã được viết lại theo báo cáo. [Chỉ mục](index.md) nối từng kết quả với file nguồn; [provenance](provenance.md) nối source commit, JAR, bundle, manifest và checksum. Đọc [phương pháp](../experiments/methodology.md) trước khi đối chiếu các nhóm benchmark.
+Thư mục này giữ record gốc của các phép kiểm, không phải một bộ dữ liệu đã được viết lại theo báo cáo. [Chỉ mục](index.md) nối từng kết quả với file nguồn; [provenance](provenance.md) nối source commit, JAR, bundle, manifest và checksum. Đọc [phương pháp](../04-experiments/02-methodology.md) trước khi đối chiếu các nhóm benchmark.
 
 Một chuỗi kiểm chứng đầy đủ đi từ **source/JAR → bundle manifest → notebook và runtime → ZIP gốc → validation record → aggregate → bảng/biểu đồ trong báo cáo**. ZIP chứa manifest phiên và `SHA256SUMS.txt`; record kiểm CRC, checksum, profile và điều kiện so sánh. Aggregate chỉ tổng hợp các phiên hợp lệ, còn ZIP lỗi, smoke và phiên khác phần cứng vẫn được giữ để giải thích việc chọn mẫu.
 

@@ -4,7 +4,7 @@ Khi làm việc với ByteMe Phase 2:
 
 1. Đọc [README](README.md) và [tài liệu Phase 2](docs/phase2/README.md) để xác định phạm vi. Chỉ đọc source, test và evidence trực tiếp liên quan đến việc được giao.
 2. Bảo toàn tài liệu và notebook Phase 1. Không sửa raw evidence, manifest hoặc checksum để làm khớp lời văn báo cáo.
-3. Khi thay đổi kiến trúc, đối chiếu [các quyết định đã duyệt](docs/phase2/03_ARCHITECTURE_DECISIONS.md) và source hiện tại. Hồ sơ công việc cũ nằm trong lịch sử Git hoặc archive; `chore/` chỉ là nơi làm việc local, bị Git ignore và không phải dependency của ứng dụng hay báo cáo.
+3. Khi thay đổi kiến trúc, đối chiếu [các quyết định đã duyệt](docs/phase2/architecture-decisions.md) và source hiện tại. Hồ sơ công việc cũ nằm trong lịch sử Git hoặc archive; `chore/` chỉ là nơi làm việc local, bị Git ignore và không phải dependency của ứng dụng hay báo cáo.
 4. Chỉ chạy test hoặc benchmark khi nhiệm vụ yêu cầu. Chỉ commit hoặc push khi người dùng yêu cầu rõ ràng. Không suy kết quả kiểm tra kỹ thuật thành quyết định nghiệm thu.
 5. Báo cáo ngắn gọn file đã đổi, kết quả kiểm tra và giới hạn còn lại.
 

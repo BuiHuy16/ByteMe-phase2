@@ -8,7 +8,7 @@ Backend REST API đặt món cho nhà hàng phục vụ một cơ sở duy nhấ
   - Đặc tả OpenAPI 3.0: http://localhost:8080/openapi.yaml
 - **Tài liệu thiết kế chi tiết:** Xem thư mục [docs/](docs/).
 
-**Phase 2** cải tiến tính nhất quán khi thanh toán và sửa giỏ, truy xuất danh sách đơn, ranh giới phụ thuộc giữa các tầng và chính sách phân quyền từ chối theo mặc định. Trên ba phiên Kaggle Intel hợp lệ cho mỗi cấu hình, trung vị p95 của danh sách đơn giảm từ 27,032 xuống 18,973 ms; kịch bản quản trị viên cập nhật tồn kho đồng thời với thanh toán giảm từ 37/45 xuống 0/45 vòng vi phạm. [Tài liệu Phase 2](docs/phase2/README.md) và [đánh giá trước và sau](docs/phase2/experiments/before-after-evaluation.md) trình bày phương pháp cùng giới hạn so sánh.
+**Phase 2** cải tiến tính nhất quán khi thanh toán và sửa giỏ, truy xuất danh sách đơn, ranh giới phụ thuộc giữa các tầng và chính sách phân quyền từ chối theo mặc định. Trên ba phiên Kaggle Intel hợp lệ cho mỗi cấu hình, trung vị p95 của danh sách đơn giảm từ 27,032 xuống 18,973 ms; kịch bản quản trị viên cập nhật tồn kho đồng thời với thanh toán giảm từ 37/45 xuống 0/45 vòng vi phạm. [Tài liệu Phase 2](docs/phase2/README.md) và [đánh giá trước và sau](docs/phase2/04-experiments/11-before-after-evaluation.md) trình bày phương pháp cùng giới hạn so sánh.
 
 ---
 
@@ -212,9 +212,3 @@ Client không gửi danh sách món hay đơn giá; hệ thống tự đọc t�
 | **Thiết kế CSDL** | [docs/database-design.md](docs/database-design.md) | Schema 7 bảng MySQL, khóa ngoại, chỉ mục, snapshot giá và múi giờ UTC |
 | **Đặc tả Use Cases** | [docs/Project KTPM.md](<docs/Project KTPM.md>) | Đặc tả chi tiết 18 use cases (UC01–UC18), actors, điều kiện tiên quyết và mã lỗi |
 | **Báo cáo Bảo mật** | [docs/security-report.md](docs/security-report.md) | Kết quả quét lỗ hổng OWASP ZAP và kiểm thử phân quyền BOLA |
-
----
-
-## Phase 2: đánh giá và cải tiến ứng dụng
-
-Phần tài liệu này trình bày khảo sát hệ thống ban đầu, bốn thay đổi kiến trúc và kết quả kiểm chứng bằng kiểm thử có mục tiêu cùng phép đo tải trên Kaggle. Xem [mục lục Phase 2](docs/phase2/README.md), [kiến trúc](docs/phase2/architecture/system-assessment.md), [thực nghiệm](docs/phase2/experiments/README.md), [hướng dẫn tái lập](docs/phase2/guides/benchmark-reproduction.md), [chỉ mục bằng chứng](docs/phase2/evidence/index.md) và [kết luận](docs/phase2/conclusion.md). Tài liệu Phase 1 ở các mục trên giữ nguyên đường dẫn.
