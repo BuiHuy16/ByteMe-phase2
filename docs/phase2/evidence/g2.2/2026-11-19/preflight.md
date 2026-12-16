@@ -1,35 +1,35 @@
-# Docker Environment Preflight
+# Kiểm tra điều kiện môi trường Docker
 
-## Git and toolchain
+## Git và chuỗi công cụ
 
-- HEAD `510f6415b6af535ceec77213f0b0c7d5082123f7`, branch `main`; baseline content diff exit `0`.
-- Docker client/server `29.9.1`, API `1.56`, context `desktop-linux`, Linux/amd64.
-- Docker Compose `v5.6.0`.
-- Docker VM: 12 CPUs, 8,171,769,856 bytes memory, overlayfs at `/var/lib/docker`.
-- Host physical memory: 16,473,776 KiB total; 2,720,852 KiB free at preflight.
-- Drive `D:` free: 34,908,233,728 bytes (~32.51 GiB).
+- HEAD `510f6415b6af535ceec77213f0b0c7d5082123f7`, nhánh `main`; nội dung cơ bản thoát ra khác nhau `0`.
+- Máy khách/máy chủ Docker `29.9.1`, API `1.56`, ngữ cảnh `desktop-linux`, Linux/amd64.
+- Docker Soạn `v5.6.0`.
+- Docker VM: CPU 12, bộ nhớ byte 8,171,769,856, lớp phủ tại `/var/lib/docker`.
+- Bộ nhớ vật lý của máy chủ: tổng số 16,473,776 KiB; 2,720,852 KiB miễn phí khi chiếu trước.
+- Ổ đĩa `D:` trống: 34,908,233,728 byte (~32.51 GiB).
 
-## Isolation and ownership precheck
+## Kiểm tra trước sự cô lập và quyền sở hữu
 
-- Ports `13306` and `18080` had no listening process.
-- No container, network or volume carried `com.docker.compose.project=byteme-g22` before deployment.
-- Existing shared resources were inventoried and left untouched.
-- Resolved bindings: MySQL `127.0.0.1:13306→3306`, backend `127.0.0.1:18080→8080`.
-- Unique named volume: `byteme-g22_mysql_data`.
-- Unique default network: `byteme-g22_default`.
+- Cổng `13306` và `18080` không có quá trình nghe.
+- Không có container, mạng hoặc khối lượng nào mang theo `com.docker.compose.project=byteme-g22` trước khi triển khai.
+- Các tài nguyên chia sẻ hiện có đã được kiểm kê và không bị ảnh hưởng.
+- Đã giải quyết các ràng buộc: MySQL `127.0.0.1:13306→3306`, backend `127.0.0.1:18080→8080`.
+- Tập được đặt tên duy nhất: `byteme-g22_mysql_data`.
+- Mạng mặc định duy nhất: `byteme-g22_default`.
 
-## Environment and key requirements
+## Môi trường và những yêu cầu chính
 
-- Required DB variables were supplied through a generated ignored runtime env file; values were never added to evidence.
-- A dedicated 3072-bit RSA pair was generated under ignored `.local/g22/keys`; private/public numbers matched.
-- Compose override replaced only backend `/run/auth` with the dedicated read-only bind.
-- Container UID/GID `10001` successfully read both key files without exposing contents.
+- Các biến DB bắt buộc được cung cấp thông qua tệp env thời gian chạy bị bỏ qua được tạo; các giá trị không bao giờ được thêm vào bằng chứng.
+- Một cặp RSA 3072-bit chuyên dụng đã được tạo trong `.local/g22/keys` bị bỏ qua; số riêng tư/công khai trùng khớp.
+- Ghi đè soạn thảo chỉ thay thế backend `/run/auth` bằng liên kết chỉ đọc chuyên dụng.
+- Vùng chứa UID/GID `10001` đọc thành công cả hai tệp chính mà không làm lộ nội dung.
 
-## Black-box script safety review
+## Đánh giá an toàn cho tập lệnh hộp đen
 
-- HTTP target is configurable through `BYTEME_BASE_URL`; set to `http://127.0.0.1:18080`.
-- SQL selects `docker compose exec mysql`; `COMPOSE_PROJECT_NAME=byteme-g22` binds it to the isolated MySQL service.
-- Fixtures use a random `api_test_<hex>` prefix.
-- Cleanup discovers only user/category IDs for that prefix, deletes dependent rows in a transaction and compares row counts plus total stock to its baseline.
-- Output is `.local/endpoint-test-results.json`; it did not exist before the run, was copied into evidence and then removed with other temporary secrets.
+- Mục tiêu HTTP có thể được cấu hình thông qua `BYTEME_BASE_URL`; được đặt thành `http://127.0.0.1:18080`.
+- SQL chọn `docker compose exec mysql`; `COMPOSE_PROJECT_NAME=byteme-g22` liên kết nó với dịch vụ MySQL bị cô lập.
+- Đồ đạc sử dụng tiền tố `api_test_<hex>` ngẫu nhiên.
+- Dọn dẹp chỉ phát hiện ID người dùng/danh mục cho tiền tố đó, xóa các hàng phụ thuộc trong một giao dịch và so sánh số lượng hàng cộng với tổng hàng tồn kho với đường cơ sở của nó.
+- Đầu ra là `.local/endpoint-test-results.json`; nó không tồn tại trước khi chạy, được sao chép thành bằng chứng và sau đó bị loại bỏ cùng với các bí mật tạm thời khác.
 

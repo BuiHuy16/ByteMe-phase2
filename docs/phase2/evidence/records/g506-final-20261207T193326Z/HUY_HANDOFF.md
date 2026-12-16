@@ -1,18 +1,18 @@
-# Huy reviewer handoff — prepared, NOT_SENT
+# Huy reviewer bàn giao — đã chuẩn bị sẵn, NOT_SENT
 
-G5-05: Nguyễn Văn Huy Hoàng actual APPROVE08/12/2026 for PR14 head67698f5/owner4571318/merge2363c38aac01cd872966d2a620250c34b6aa75c3, retaining both P2 findings. Review+actual decision record local; owner deliverable merged. Final G5-06 is now **NO_FIX_NEEDED / REVIEW_READY**: reconciled01…05, accepted limitations, current same-tree CI;0 unresolved defects requiring06 fix. No artificial fix or untargeted test rerun.
+G5-05: Nguyễn Văn Huy Hoàng thực sự xác nhận APPROVE08/12/2026 cho PR14 head67698f5/owner4571318/merge2363c38aac01cd872966d2a620250c34b6aa75c3, giữ lại cả hai phát hiện P2. Hồ sơ review và quyết định thực tế được lưu cục bộ; phần bàn giao của chủ nhiệm đã merge. G5-06 cuối cùng hiện là **NO_FIX_NEEDED / REVIEW_READY**: đã đối chiếu01…05, chấp nhận các giới hạn và CI hiện hành trên cùng cây mã; 0 lỗi chưa giải quyết bắt buộc phải sửa trong06. Không tạo bản sửa giả hoặc chạy lại các kiểm thử không liên quan.
 
-Review files: g505-human-approval.json,acceptance-gate.json,consolidated-defect-register.json,evidence-applicability.json,g506-final-disposition.json,integrity.json and freeze-readiness.json in this directory. G5 historical337,CP2 23,CP45 404,owner05 9 and priorreview19 hashes verified. Current source `2363c38aac01cd872966d2a620250c34b6aa75c3`;historical backend2e1d54b,unchanged app/test/build/config trees.
+Xem lại các tệp: g505-human-approval.json,acceptance-gate.json,consolidated-defect-register.json,evidence-applicability.json,g506-final-disposition.json,integrity.json vàfreeze-readiness.json trong thư mục này. G5 lịch sử337,CP2 23,CP45 404,owner05 9 và các hàm băm trước19 đã được xác minh. Nguồn hiện tại `2363c38aac01cd872966d2a620250c34b6aa75c3`; backend2e1d54b lịch sử, cây ứng dụng/kiểm tra/xây dựng/cấu hình không thay đổi.
 
-Reviewer checklist:
+Danh sách kiểm tra của người đánh giá:
 
-- Confirm all01…05 scope and actual05 approval, original source/runtime scopes retained.
-- Confirm10 findings/scope/incident records; accepted P2/P3 not marked fixed,0 active mandatory defect target.
-- Confirm no missing retest trigger: no executable/config/fix change; CI275 and original275/45 not summed or mislabeled as fresh runs.
-- Record actual Huy G5-06 decision with exact scope/source/date; no agent self-acceptance.
-- Publish/link05/06 records and reconcile official statuses only through authorized workflow.
-- Provide actual G5-07 selected source/JAR/build binding and immutable Docker identity if used; preserve CRLF and cached artifact limits until genuinely resolved.
+- Xác nhận tất cả01…Phạm vi 05 và phê duyệt thực tế05, phạm vi nguồn/thời gian chạy ban đầu được giữ lại.
+- Xác nhận10 phát hiện/phạm vi/hồ sơ sự cố; chấp nhận P2/P3 không được đánh dấu là cố định, mục tiêu lỗi bắt buộc hoạt động 0.
+- Xác nhận không thiếu trình kích hoạt kiểm tra lại: không có thay đổi về khả năng thực thi/cấu hình/sửa lỗi; CI275 và original275/45 không được tổng hợp hoặc gắn nhãn sai là các lần chạy mới.
+- Ghi lại quyết định thực tế của Huy G5-06 với phạm vi/nguồn/ngày tháng chính xác; không có đại lý tự chấp nhận.
+- Chỉ xuất bản/link05/06 hồ sơ và đối chiếu các trạng thái chính thức thông qua quy trình làm việc được ủy quyền.
+- Cung cấp liên kết nguồn đã chọn G5-07/JAR/bản dựng thực tế và danh tính Docker bất biến nếu được sử dụng; duy trì CRLF và giới hạn tạo phẩm được lưu trong bộ nhớ đệm cho đến khi được giải quyết thực sự.
 
-Freeze artifact preparation (Huy ownership; commands are suggestions, NOT_EXECUTED): record selected full SHA/tree/clean status, exact build command+exit+log and sha256sum output of chosen JAR. If validating an existing selected immutable image, `docker image inspect` for precise identity type, `docker create` a uniquely named stopped container, `docker cp <id>:/app/application.jar <isolated-temp-dir>/application.jar`, then `sha256sum` and cleanup only that stopped container. Capture source/build-to-image relation separately; extracting a JAR alone cannot prove source identity. No separate independent reviewer execution is expressly mandatory; reproducible measured source/JAR binding is necessary. Do not choose the old owner checksum as frozen without measurement.
+Chuẩn bị đóng băng tạo phẩm (Huy owner; các lệnh là gợi ý, NOT_EXECUTED): ghi lại trạng thái SHA/cây/sạch đầy đủ đã chọn, lệnh xây dựng chính xác+exit+log và đầu ra sha256sum của JAR đã chọn. Nếu xác thực một hình ảnh bất biến đã chọn hiện có, `docker image inspect` cho loại nhận dạng chính xác, `docker create` là vùng chứa đã dừng có tên duy nhất, `docker cp <id>:/app/application.jar <isolated-temp-dir>/application.jar`, sau đó là `sha256sum` và chỉ dọn dẹp vùng chứa đã dừng đó. Ghi lại mối quan hệ nguồn/xây dựng với hình ảnh một cách riêng biệt; chỉ trích xuất JAR không thể chứng minh được danh tính nguồn. Không có việc thực hiện đánh giá độc lập riêng biệt nào là bắt buộc; Cần có nguồn đo có thể tái tạo/liên kết JAR. Không chọn tổng kiểm tra của chủ sở hữu cũ là bị đóng băng mà không đo lường.
 
-Remaining gates: Huy06 decision; new publication permission; official reconciliation; actual07/M4 freeze manifest/review before AFTER/G6/G7 finalization. Current17–34.25h prior remaining estimate is historical; no refreshed whole-project effort audit performed in this scoped session. Delivery08/12/submission09/12 remain the official schedule; do not backdate freeze.
+Các cổng còn lại: Quyết định Huy06; phép xuất bản mới; hòa giải chính thức; Bản kê khai/xem xét đóng băng thực tế07/M4 trước khi hoàn tất SAU/G6/G7. Ước tính còn lại trước đây17–34.25h chỉ mang tính lịch sử; không có cuộc kiểm tra nỗ lực toàn bộ dự án được làm mới nào được thực hiện trong phiên có phạm vi này. Delivery08/12/submission09/12 vẫn là lịch chính thức; không lùi ngày đóng băng.

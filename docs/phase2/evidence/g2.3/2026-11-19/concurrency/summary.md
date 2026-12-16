@@ -1,27 +1,27 @@
-# Concurrency verification summary
+# Tóm tắt xác minh đồng thời
 
-## Method
+## Phương pháp
 
-The harness used the real backend HTTP endpoints and the dedicated MySQL 8.4 database. Each scenario ran 15 independent rounds with concurrency level two. A `threading.Barrier` released both client workers together; HTTP start/end timestamps and DB state before/after each round are in the raw JSON.
+Bộ công cụ chạy thử dùng API HTTP của backend thực và cơ sở dữ liệu MySQL 8.4 riêng. Mỗi kịch bản gồm 15 vòng độc lập, mỗi vòng có hai yêu cầu đồng thời. `threading.Barrier` cho hai luồng khách đồng thời bắt đầu; dấu thời gian bắt đầu/kết thúc HTTP và trạng thái DB trước/sau mỗi vòng được lưu trong JSON gốc.
 
-Across all five scenarios, client request intervals overlapped in 15/15 rounds. Median request-start delta was 0 ms for C1/C2/C3/C5 and 0.628 ms for C4; maximum delta was 6.870 ms. This establishes near-simultaneous HTTP attempts, not an in-transaction database barrier. No artificial application hook, mock database, source edit, or retry-to-green was used.
+Trong cả năm kịch bản, khoảng thời gian xử lý hai yêu cầu HTTP giao nhau ở 15/15 vòng. Chênh lệch thời điểm bắt đầu trung vị là 0 ms ở C1/C2/C3/C5 và 0.628 ms ở C4; chênh lệch lớn nhất là 6.870 ms. Kết quả này chứng minh hai yêu cầu HTTP được gửi gần như đồng thời, nhưng không chứng minh chúng giao nhau trong giao dịch DB. Phép thử không dùng hook nhân tạo trong ứng dụng, DB giả lập, sửa mã nguồn hoặc chỉ giữ lại lần chạy thành công.
 
-## Reviewed results
+## Kết quả đã được đánh giá
 
-| Scenario | Rounds | HTTP/data outcome | Reviewed classification |
+| Kịch bản | Vòng | HTTP/kết quả dữ liệu | Phân loại |
 |---|---:|---|---|
-| C1 — same food checkout | 15 | 6 rounds returned 201+201 and committed 14 units from initial stock 10 while final stock was 3. Remaining 9 rounds committed one order and left loser cart intact. | **CONFIRMED DEFECT** — overselling and lost stock update in 6/15. |
-| C2 — same cart checkout | 15 | Every round ended with exactly one order, quantity 2, stock 8 and empty cart. Loser outcomes: 11×409, 2×400 `EMPTY_CART`, 2×500 `INTERNAL_ERROR`. | **INCONCLUSIVE** — data invariants held, but loser semantics include two unhandled stale-row failures. |
-| C3 — same order cancellation | 15 | Every round ended `CANCELLED`, stock restored exactly once from 8 to 10. 13 rounds returned 200+200; 2 returned 200+409. | **OBSERVED CORRECT** for final data invariants; no claim beyond these attempts. |
-| C4 — admin stock set vs checkout | 15 | Both requests succeeded in every round. Final stock distribution: 7 in 12 rounds, 20 in 2, 17 in 1. | **CONFIRMED DEFECT** — final 7 is outside serial outcomes 17/20 and loses the successful absolute stock update. |
-| C5 — first cart creation | 15 | Each round returned one 200 and one 409 `CONFLICT`; exactly one cart and one item with quantity 1 remained. | **OBSERVED CORRECT** in tested conflict semantics; unique constraint rollback preserved data. |
+| C1 — hai khách thanh toán cùng món | 15 | 6 vòng trả về 201+201 và ghi nhận tổng cộng 14 đơn vị từ tồn kho ban đầu 10, trong khi tồn kho cuối là 3. 9 vòng còn lại chỉ ghi nhận một đơn và giữ nguyên giỏ của yêu cầu thua. | **CONFIRMED DEFECT** — bán quá tồn kho và mất cập nhật tồn kho ở 6/15 vòng. |
+| C2 — thanh toán cùng giỏ hàng | 15 | Mỗi vòng kết thúc với đúng một đơn, số lượng 2, tồn kho 8 và giỏ rỗng. Yêu cầu thua nhận 11×409, 2×400 `EMPTY_CART`, 2×500 `INTERNAL_ERROR`. | **INCONCLUSIVE** — các bất biến dữ liệu vẫn đúng, nhưng có hai lỗi do hàng dữ liệu cũ không được xử lý. |
+| C3 — hai yêu cầu hủy cùng đơn | 15 | Mỗi vòng kết thúc ở `CANCELLED`, tồn kho được hoàn đúng một lần từ 8 lên 10. 13 vòng trả về 200+200; 2 vòng trả về 200+409. | Chỉ **quan sát thấy các bất biến dữ liệu cuối đúng**; không kết luận về những trường hợp chưa thử. |
+| C4 — quản trị viên đặt tồn kho đồng thời với thanh toán | 15 | Cả hai yêu cầu đều thành công ở mọi vòng. Tồn kho cuối là 7 ở 12 vòng, 20 ở 2 vòng và 17 ở 1 vòng. | **CONFIRMED DEFECT** — tồn kho cuối 7 nằm ngoài hai kết quả tuần tự hợp lệ 17/20 và làm mất cập nhật tồn kho tuyệt đối đã thành công. |
+| C5 — hai yêu cầu tạo giỏ đầu tiên | 15 | Mỗi vòng trả về một 200 và một 409 `CONFLICT`; chỉ còn một giỏ và một mục giỏ có số lượng 1. | Quan sát thấy **xử lý xung đột đúng** trong phạm vi thử nghiệm; rollback bảo toàn dữ liệu. |
 
-## Invariants and interpretation
+## Bất biến và diễn giải
 
-- C1 initial stock was 10; each of two customers requested 7. Six rounds committed two orders totaling 14 while persisting stock 3, proving both overselling and a lost update. There were no partial orders and both successful carts were cleared.
-- C2 expected at most one order and stock `10 - committed quantity`. All rounds met this. The two HTTP 500 rounds are preserved, not hidden: backend log identifies `ObjectOptimisticLockingFailureException` / `StaleObjectStateException` while deleting the same `CartItem`; this exception fell through to the generic 500 handler.
-- C3 restored stock once even when both stale transactions returned 200. Because API idempotency/loser-response policy is not explicitly defined, the classification is limited to data correctness.
-- C4 contract is sufficiently specific for this check: `FoodService.updateFood` assigns the request's non-null `stockQuantity` (20), and checkout subtracts 3. A serial execution must end at 17 (update then checkout) or 20 (checkout then update). Final 7 with both HTTP calls successful is a reproducible non-serializable/lost-update outcome.
-- C5's `uq_carts_user` constraint rejected one creator with 409 in all rounds; no cart/item was lost after rollback.
+- Tồn kho ban đầu của C1 là 10; mỗi khách đặt 7. Ở sáu vòng, cả hai đơn với tổng số lượng 14 đều được ghi nhận nhưng tồn kho cuối vẫn là 3. Đây là bằng chứng của bán quá tồn kho và mất cập nhật. Không có đơn nào được ghi một phần; cả hai giỏ của yêu cầu thành công đều bị xóa.
+- C2 yêu cầu tối đa một đơn và tồn kho bằng `10 - committed quantity`. Cả 15 vòng đều thỏa điều kiện này. Hai phản hồi HTTP 500 vẫn được ghi nhận: log backend cho thấy `ObjectOptimisticLockingFailureException` / `StaleObjectStateException` khi xóa cùng một `CartItem`; ngoại lệ rơi vào bộ xử lý 500 chung.
+- C3 hoàn tồn kho đúng một lần, kể cả khi cả hai yêu cầu đều trả về 200. Do hợp đồng API chưa quy định rõ phản hồi cho yêu cầu thua, kết luận chỉ giới hạn ở tính đúng đắn của dữ liệu.
+- Hợp đồng C4 đủ rõ để đánh giá: `FoodService.updateFood` đặt `stockQuantity` bằng 20 theo yêu cầu quản trị, còn checkout trừ 3. Nếu thực thi tuần tự, tồn kho cuối phải là 17 (cập nhật rồi checkout) hoặc 20 (checkout rồi cập nhật). Giá trị cuối 7 khi cả hai yêu cầu HTTP đều thành công là kết quả không thể tuần tự hóa và cho thấy mất cập nhật.
+- Ràng buộc `uq_carts_user` của C5 từ chối một yêu cầu tạo giỏ với 409 ở mọi vòng; rollback không làm mất giỏ hoặc mục giỏ đã được ghi.
 
-The executed harness emitted a deliberately conservative `INCONCLUSIVE` label for C4 in its raw summary. This review upgrades C4 to **CONFIRMED DEFECT** based on the recorded absolute-update contract and the 12 non-serializable final states; raw output remains unchanged for auditability.
+Bản tổng hợp gốc của bộ công cụ chạy thử gắn nhãn `INCONCLUSIVE` một cách thận trọng cho C4. Đánh giá này xác định C4 là **CONFIRMED DEFECT** dựa trên hợp đồng cập nhật tuyệt đối và 12 trạng thái cuối không thể tuần tự hóa đã ghi nhận; đầu ra gốc vẫn được giữ để đối chiếu.

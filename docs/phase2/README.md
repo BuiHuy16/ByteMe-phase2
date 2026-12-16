@@ -15,6 +15,6 @@ Phase 2 khảo sát hệ thống đặt món ByteMe, giải thích các quyết 
 
 ## Tài liệu tham khảo và bằng chứng
 
-- [Đề bài đồ án](../2026.md) và [đặc tả ca sử dụng Phase 1](../Project%20KTPM.md).
+- [Đề bài](../2026.md) và [đặc tả ca sử dụng Phase 1](../Project%20KTPM.md).
 - [Chỉ mục bằng chứng](evidence/index.md) và [nguồn gốc mã nguồn, JAR và phép đo](evidence/provenance.md).
 - [Chỉ mục lưu trữ](archive/README.md) dẫn đến bản khảo sát, quyết định gốc và hồ sơ nghiệm thu theo thời điểm.

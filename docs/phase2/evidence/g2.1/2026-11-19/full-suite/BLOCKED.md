@@ -1,14 +1,14 @@
-# Official Run C — BLOCKED
+# Lượt chạy C chính thức — BLOCKED
 
-Intended command:
+Lệnh dự định:
 
 ```powershell
 .\mvnw.cmd test
 ```
 
-Expected: 90 JUnit methods.
+Dự kiến: các phương thức JUnit 90.
 
-The command was **not executed** because the full suite includes 32 Testcontainers/MySQL methods and the Docker daemon was unavailable. The successful 58-test non-Docker run is preserved separately and is not presented as a full-suite result.
+Lệnh **không được thực thi** vì bộ đầy đủ bao gồm các phương thức 32 Testcontainers/MySQL và daemon Docker không khả dụng. Lần chạy 58-test thành công không phải Docker được giữ riêng và không được trình bày dưới dạng kết quả đầy đủ.
 
-Classification: **Environment/configuration blocker**. Official 90-test status remains BLOCKED.
+Phân loại: **Trình chặn môi trường/cấu hình**. Trạng thái 90-test chính thức vẫn là BLOCKED.
 

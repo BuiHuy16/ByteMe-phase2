@@ -1,31 +1,31 @@
-# Static validation
+# Xác thực tĩnh
 
-## Provenance
+## Xuất xứ
 
-- Protocol/application baseline: `510f6415b6af535ceec77213f0b0c7d5082123f7`.
-- Repository/tooling HEAD observed during adaptation: `24b3ace314365bc2b727928fae2243c605b4c87c`.
-- Baseline is an ancestor of tooling HEAD.
-- Diff from baseline to tooling HEAD and worktree over application source, POM, Compose, Dockerfile and runtime script paths: exit `0`.
-- Bundle manifests keep `repository_sha` and `application_sha` separate.
+- Đường cơ sở của giao thức/ứng dụng: `510f6415b6af535ceec77213f0b0c7d5082123f7`.
+- HEAD repository/bộ công cụ được quan sát trong quá trình thích ứng: `24b3ace314365bc2b727928fae2243c605b4c87c`.
+- Baseline là tổ tiên của công cụ HEAD.
+- Khác biệt từ đường cơ sở đến công cụ HEAD và cây làm việc qua nguồn ứng dụng, POM, Compose, Dockerfile và các đường dẫn tập lệnh thời gian chạy: thoát `0`.
+- Tệp kê khai gói tách biệt `repository_sha` và `application_sha`.
 
-## Parser and packaging checks
+## Kiểm tra trình phân tích cú pháp và đóng gói
 
-| Check | Result |
+| Kiểm tra | Kết quả |
 |---|---|
-| Shared `prepare_dataset.py` AST | PASS |
-| Shared W3 AST | PASS |
-| Kaggle runtime/comparator/generator AST | PASS |
-| Bundle-builder PowerShell parser | PASS |
-| Configuration lock JSON | PASS |
-| Notebook JSON | PASS |
-| Every notebook code cell AST | PASS |
-| Bundle-builder dry-run | PASS — 14 files, 0 missing/hash errors |
-| Runtime local fail-closed test | PASS — status FAIL, explicit non-Kaggle reason, runtime secret removed |
-| Manifest comparator treatment-pair test | PASS — different application SHA allowed |
-| Manifest comparator hardware test | PASS — different CPU model rejected |
+| Chia sẻ `prepare_dataset.py` AST | PASS |
+| Chia sẻ W3 AST | PASS |
+| Kaggle thời gian chạy/bộ so sánh/bộ tạo AST | PASS |
+| Trình phân tích cú pháp PowerShell của trình tạo gói | PASS |
+| Khóa cấu hình JSON | PASS |
+| Máy tính xách tay JSON | PASS |
+| Mỗi ô mã sổ tay AST | PASS |
+| Bundle-builder chạy khô | PASS — Tệp 14, lỗi thiếu/băm 0 |
+| Kiểm tra đóng thất bại cục bộ trong thời gian chạy | PASS — trạng thái FAIL, lý do rõ ràng không phải Kaggle, bí mật thời gian chạy đã bị xóa |
+| Thử nghiệm cặp điều trị so sánh Manifest | PASS — cho phép SHA ứng dụng khác nhau |
+| Kiểm tra phần cứng của bộ so sánh Manifest | PASS — mẫu CPU khác bị từ chối |
 
-The bundle dry-run used a dummy file in place of the JAR and only proves manifest/copy logic. Java, MySQL, k6, backend API calls, standard dataset generation and reset have not run on Kaggle.
+Gói chạy thử đã sử dụng tệp giả thay cho JAR và chỉ chứng minh logic kê khai/sao chép. Các cuộc gọi Java, MySQL, k6, API backend, tạo và đặt lại tập dữ liệu tiêu chuẩn chưa chạy trên Kaggle.
 
-## Compatibility design
+## Thiết kế tương thích
 
-The shared generator and W3 default to the original `compose` mode. Kaggle passes `--db-mode direct` plus loopback connection settings and an environment-variable name for the password. W1/W2 are unchanged. The new notebook refuses non-Kaggle runtime, ambiguous inputs, baseline/provenance mismatch, bundle checksum mismatch, non-exact tool versions or failed reset.
+Trình tạo dùng chung và W3 mặc định ở chế độ `compose` ban đầu. Kaggle chuyển `--db-mode direct` cùng với cài đặt kết nối vòng lặp và tên biến môi trường cho mật khẩu. W1/W2 không thay đổi. Sổ tay mới từ chối thời gian chạy không phải Kaggle, đầu vào không rõ ràng, đường cơ sở/xuất xứ không khớp, tổng kiểm tra gói không khớp, phiên bản công cụ không chính xác hoặc đặt lại không thành công.

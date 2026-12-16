@@ -1,12 +1,12 @@
-# Platform decision
+﻿# Quyết định chọn nền tảng
 
-| Factor | Local Windows + Docker Desktop | Kaggle CPU |
+| Yếu tố | Windows local + Docker Desktop | Kaggle CPU |
 |---|---|---|
-| CPU/RAM control | Docker reports 12 CPUs and 8,171,761,664 bytes; benchmark limits backend and MySQL explicitly | Historical note says 4 vCPU/30 GB, but CPU model/image/noisy-neighbor state was not captured |
-| Toolchain | MySQL digest, k6 tag/digest, Java runtime and Compose controls are captured | Notebook installs generic JDK/MySQL/k6 from moving apt repositories |
-| Reset/isolation | Unique Compose project, dedicated volume, safety-checked destructive reset, logical checksum | Existing notebook has no deterministic reset/checksum protocol |
-| Telemetry | Raw k6 JSON, Docker CPU/RAM, GC logs, DB status/query digests, application/MySQL logs | Historical artifacts omitted raw CSV/server log and resource/DB/pool telemetry |
-| Noise | Load generator shares the Docker VM; collect and report it as a confounder | Session/noisy-neighbor variance is outside repository control |
-| Repetition/artifacts | Unique run directories, hashes and min 3/target 5 repetitions | Notebook output/version retention was not demonstrated |
+| Kiểm soát CPU/RAM | Docker báo 12 CPU và 8,171,761,664 byte; benchmark đặt giới hạn riêng cho backend và MySQL | Ghi chú lịch sử nêu 4 vCPU/30 GB, nhưng chưa lưu kiểu CPU, image và mức nhiễu từ tải cùng máy |
+| Chuỗi công cụ | Có lưu digest MySQL, tag/digest k6, phiên bản Java và cấu hình Compose | Notebook cũ cài JDK/MySQL/k6 từ các kho apt có thể thay đổi |
+| Đặt lại và cách ly | Dự án Compose riêng, volume riêng, thao tác đặt lại có kiểm tra an toàn và checksum logic | Notebook cũ chưa có quy trình đặt lại và kiểm checksum xác định |
+| Dữ liệu giám sát | JSON k6 gốc, CPU/RAM Docker, log GC, trạng thái DB/digest truy vấn, log ứng dụng/MySQL | Artifact lịch sử thiếu CSV và log máy chủ gốc, cũng như dữ liệu tài nguyên/DB/pool |
+| Nhiễu môi trường | Bộ tạo tải dùng chung máy ảo Docker; thu thập và ghi nhận yếu tố gây nhiễu này | Biến thiên giữa phiên và tải khác dùng chung máy nằm ngoài khả năng kiểm soát của repository |
+| Số lần lặp và artifact | Mỗi phiên có thư mục và mã băm riêng; tối thiểu 3 lần, mục tiêu 5 lần lặp | Chưa chứng minh việc giữ phiên bản và đầu ra notebook |
 
-Decision: use local Docker as the only primary comparison platform for G2.5. Use Kaggle only as a fallback with a newly frozen Kaggle-specific protocol, and compare only Kaggle-before with Kaggle-after. Historical Kaggle numbers are context, not a compatible baseline.
+Quyết định tại thời điểm này: dùng Docker local làm nền tảng chính duy nhất để so sánh G2.5. Chỉ dùng Kaggle làm phương án dự phòng nếu có giao thức riêng được cố định, và chỉ so sánh Kaggle trước với Kaggle sau. Số liệu Kaggle lịch sử chỉ cung cấp bối cảnh, không phải mốc cơ sở tương thích.

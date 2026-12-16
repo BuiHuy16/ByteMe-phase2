@@ -1,6 +1,6 @@
 # Hồ sơ kiểm chứng được công bố
 
-Các thư mục dưới đây giữ **371 Git blob nguyên byte** từ đường dẫn gốc `docs/huyhoang/Evidence/` tại commit `1c2fedc4f1a29df194f57752d4920dae5ecbfe55`, để tài liệu Phase 2 dẫn tới bằng chứng trong cây bàn giao. Thư mục có thêm `README.md` này nên gồm **372 file**. Bốn JSON có đường dẫn Windows dài hơn 260 ký tự đã được bổ sung sau lần sao chép đầu. Đã đối chiếu **365/365 mục** trong năm file `SHA256SUMS`; năm file checksum và `final-inventory.json` không tự liệt kê trong các checksum đó nhưng khớp Git blob nguồn. Nội dung, manifest, checksum và trạng thái ghi trong từng hồ sơ không bị sửa hồi tố.
+Các thư mục dưới đây ban đầu được sao chép với **371 Git blob nguyên byte** từ đường dẫn gốc `docs/huyhoang/Evidence/` tại commit `1c2fedc4f1a29df194f57752d4920dae5ecbfe55`, để tài liệu Phase 2 dẫn tới bằng chứng trong cây bàn giao. Thư mục có thêm `README.md` này nên gồm **372 file**. Bốn JSON có đường dẫn Windows dài hơn 260 ký tự đã được bổ sung sau lần sao chép đầu. Tại thời điểm sao chép, **365/365 mục** trong năm file `SHA256SUMS` đã khớp; năm file checksum và `final-inventory.json` không tự liệt kê trong các checksum đó nhưng khớp Git blob nguồn. Một số Markdown thuyết minh hiện được dịch sang tiếng Việt; bản gốc nguyên byte vẫn truy xuất được tại commit nêu trên hoặc commit `59f58e312bf7e98e4bd3d7c39e12d56b40cae3b0`. Checksum lịch sử không áp dụng cho bản dịch. Manifest, checksum, trạng thái kỹ thuật và các file dữ liệu không bị sửa hồi tố.
 
 | Thư mục | Vai trò |
 |---|---|

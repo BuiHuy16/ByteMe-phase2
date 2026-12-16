@@ -1,6 +1,6 @@
 # Yêu cầu và cơ sở đối chiếu
 
-## Yêu cầu của đồ án
+## Yêu cầu của đề bài Phase 2
 
 Phase 2 kế thừa dịch vụ đặt món của Phase 1 và đánh giá các thuộc tính chất lượng của hệ thống. [Đề bài](../2026.md) yêu cầu khảo sát hệ thống, giải thích lựa chọn kiến trúc, hiện thực phương án phù hợp và đánh giá trước và sau trên cùng một cấu hình phần cứng. Báo cáo dùng các phiên Kaggle CPU tương thích để đối chiếu hiệu năng và bổ sung các phép kiểm có mục tiêu để xác nhận tính đúng đắn.
 
