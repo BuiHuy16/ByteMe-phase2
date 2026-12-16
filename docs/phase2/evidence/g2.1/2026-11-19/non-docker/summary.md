@@ -1,22 +1,22 @@
-# Official Run A — Non-Docker Tests
+# Lượt chạy A chính thức — kiểm thử không dùng Docker
 
-Command:
+Lệnh:
 
 ```powershell
 .\mvnw.cmd test "-Dtest=!*IntegrationTest,!DatabaseDesignTests"
 ```
 
-- Exit code: `0`
-- Maven/Surefire: Maven `3.9.11`; Surefire `3.5.6`; JUnit Platform provider auto-detected
-- Executed: 58
-- Passed: 58
-- Failures: 0
-- Errors: 0
-- Skipped: 0
-- Maven total duration: 14.020 seconds
-- Aggregate Surefire suite duration: 7.339 seconds
+- Mã thoát: `0`
+- Maven/Surefire: Maven `3.9.11`; Surefire `3.5.6`; Nhà cung cấp nền tảng JUnit được tự động phát hiện
+- Đã thực hiện: 58
+- Đạt: 58
+- Lỗi: 0
+- Lỗi: 0
+- Đã bỏ qua: 0
+- Tổng thời lượng Maven: 14.020 giây
+- Tổng thời lượng bộ Surefire: 7.339 giây
 
-| Suite | Tests | Failures | Errors | Skipped | Seconds |
+| Suite | Kiểm tra | Thất bại | Lỗi | Đã bỏ qua | Giây |
 |---|---:|---:|---:|---:|---:|
 | `AdaptersTest` | 2 | 0 | 0 | 0 | 0.615 |
 | `ArchitectureTest` | 5 | 0 | 0 | 0 | 1.458 |
@@ -28,10 +28,10 @@ Command:
 | `OrderWebTest` | 10 | 0 | 0 | 0 | 0.619 |
 | `RateLimiterTest` | 2 | 0 | 0 | 0 | 0.011 |
 
-Warnings observed but non-failing:
+Cảnh báo được quan sát nhưng không thất bại:
 
-- Mockito/Byte Buddy dynamic agent warning on Java 21.
-- Surefire dumpstream absolute-classpath/different-root warning.
+- Cảnh báo tác nhân động Mockito/Byte Buddy trên Java 21.
+- Surefire cảnh báo đường dẫn lớp tuyệt đối/gốc khác nhau trong luồng kết xuất.
 
-No test failure or error required root-cause classification.
+Không có lỗi kiểm tra hoặc lỗi yêu cầu phân loại nguyên nhân gốc rễ.
 

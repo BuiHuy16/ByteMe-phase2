@@ -1,19 +1,19 @@
-# Final smoke summary
+# Kết quả smoke test cuối cùng
 
-`smoke-attempt-6` ran from 2026-11-19 18:37:59Z to 18:39:59Z and completed with exit code 0. It validates orchestration, not performance.
+`smoke-attempt-6` chạy từ 2026-11-19 18:37:59Z đến 18:39:59Z và hoàn thành với mã thoát 0. Nó xác nhận sự phối hợp chứ không phải hiệu suất.
 
-| Check | Result |
+| Kiểm tra | Kết quả |
 |---|---|
-| Dataset preparation | PASS; 8 users, 3 categories, 63 foods, 20 orders, 40 order items |
-| W1 read paths | PASS; 6/6 k6 checks; HTTP failure rate 0 |
-| W2 write flow | PASS; 8/8 k6 checks; HTTP failure rate 0 |
-| W3 correctness harness | PASS as a harness; it preserved same-food/admin-stock violations and same-cart HTTP 500 evidence |
-| CPU/RAM capture | PASS; 7 W1, 9 W2 and 13 W3 timestamped samples including header |
-| DB/SQL capture | PASS; four snapshots with MySQL status and up to 200 normalized query digests |
-| JVM/GC/config capture | PASS; Java/G1/heap plus Hikari/Tomcat controls captured |
-| Reset | PASS; post-reset logical checksum exactly matched initial checksum |
-| Cleanup | PASS; no project container/network/volume/listener/backend image remained |
+| Chuẩn bị bộ dữ liệu | PASS; Người dùng 8, danh mục 3, món ăn 63, đơn hàng 20, mặt hàng đặt hàng 40 |
+| Đường dẫn đọc W1 | PASS; kiểm tra 6/6 k6; Tỷ lệ hỏng hóc HTTP 0 |
+| Luồng ghi W2 | PASS; kiểm tra 8/8 k6; Tỷ lệ hỏng hóc HTTP 0 |
+| Bộ công cụ chạy thử chính xác W3 | PASS làm bộ công cụ chạy thử; nó bảo vệ các vi phạm về hàng hóa/quản trị viên giống nhau và bằng chứng HTTP 500 cùng giỏ hàng |
+| Chụp CPU/RAM | PASS; Các mẫu được gắn dấu thời gian 7 W1, 9 W2 và 13 W3 bao gồm tiêu đề |
+| Chụp DB/SQL | PASS; bốn ảnh chụp nhanh với trạng thái MySQL và tối đa các bản tổng hợp truy vấn chuẩn hóa 200 |
+| Chụp JVM/GC/config | PASS; Các điều khiển Java/G1/heap cộng với Hikari/Tomcat đã được ghi lại |
+| Đặt lại | PASS; tổng kiểm tra logic sau khi thiết lập lại khớp chính xác với tổng kiểm tra ban đầu |
+| Dọn dẹp | PASS; không còn hình ảnh vùng chứa/mạng/khối lượng/người nghe/backend dự án |
 
-The one-run aggregation files only exercise the aggregator. Their p50/p95/p99/RPS values are not a baseline, have no statistical power and must not appear in a Phase 2 performance claim.
+Các tệp tổng hợp chạy một lần chỉ thực hiện trình tổng hợp. Các giá trị p50/p95/p99/RPS của chúng không phải là đường cơ sở, không có sức mạnh thống kê và không được xuất hiện trong tuyên bố hiệu suất Giai đoạn 2.
 
-Known limitation: current actuator exposure does not provide live Hikari gauges. The kit captures Hikari configuration, DB connections/threads/query digests, container resources and logs, but it must label pool saturation as unavailable rather than infer it. The local load generator also shares the Docker VM, so its container CPU/RAM is part of the run evidence.
+Hạn chế đã biết: mức tiếp xúc với bộ truyền động hiện tại không cung cấp đồng hồ đo Hikari trực tiếp. Bộ công cụ này ghi lại cấu hình Hikari, kết nối DB/luồng/thông báo truy vấn, tài nguyên vùng chứa và nhật ký, nhưng nó phải gắn nhãn trạng thái bão hòa nhóm là không khả dụng thay vì suy ra nó. Trình tạo tải cục bộ cũng dùng chung máy ảo Docker, do đó vùng chứa CPU/RAM của nó là một phần của bằng chứng chạy.

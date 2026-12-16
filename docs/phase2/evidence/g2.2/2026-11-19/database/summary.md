@@ -1,20 +1,20 @@
-# Database Initialization Summary
+# Tóm tắt khởi tạo cơ sở dữ liệu
 
-- Fresh project volume had seven expected tables and MySQL version `8.4.13`.
-- Primary, unique, foreign-key and user CHECK constraints are listed in `schema-and-constraints.txt`.
-- Before seed: every business table contained 0 rows; `stock_total=0`.
-- Seed command ran exactly once, exit `0`.
+- Khối lượng dự án mới có bảy bảng dự kiến và phiên bản MySQL `8.4.13`.
+- Các ràng buộc CHECK chính, duy nhất, khóa ngoại và người dùng được liệt kê trong `schema-and-constraints.txt`.
+- Trước khi khởi tạo: mỗi bảng nghiệp vụ chứa các hàng 0; `stock_total=0`.
+- Lệnh Seed chạy đúng 1 lần, thoát `0`.
 
-| Table/metric | After seed |
+| Bảng/số liệu | Sau hạt giống |
 |---|---:|
-| users | 8 |
-| categories | 6 |
-| foods | 18 |
-| carts | 5 |
-| cart_items | 6 |
-| orders | 8 |
-| order_items | 16 |
-| stock_total | 846 |
+| người dùng | 8 |
+| chuyên mục | 6 |
+| món ăn | 18 |
+| xe đẩy | 5 |
+| giỏ hàng_items | 6 |
+| đơn hàng | 8 |
+| đơn hàng_items | 16 |
+| kho_total | 846 |
 
-Sample grouping confirmed expected roles/statuses, 17 ACTIVE + 1 INACTIVE food, and the six order statuses represented by seed data.
+Nhóm mẫu đã xác nhận các vai trò/trạng thái dự kiến, món ăn 17 ACTIVE + 1 INACTIVE và sáu trạng thái đơn hàng được biểu thị bằng dữ liệu hạt giống.
 

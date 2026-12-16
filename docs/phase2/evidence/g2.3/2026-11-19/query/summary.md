@@ -1,32 +1,32 @@
-# Query diagnostics summary
+# Tóm tắt chẩn đoán truy vấn
 
-## Q1 — order listing N+1
+## Q1 — danh sách đơn hàng N+1
 
-MySQL `general_log` was enabled only around each isolated API request, stored in the MySQL table, then disabled. SQL statements are preserved verbatim in `q1-order-listing.json`.
+MySQL `general_log` chỉ được bật trong thời gian xử lý từng yêu cầu API riêng lẻ, ghi vào bảng MySQL rồi tắt. Các câu lệnh SQL nguyên bản nằm trong `q1-order-listing.json`.
 
-| Page content | Captured SELECTs | Order queries | `order_items` queries | API diagnostic latency |
+| Số đơn trong trang | SELECT ghi nhận | Truy vấn đơn hàng | Truy vấn `order_items` | Độ trễ API chẩn đoán |
 |---:|---:|---:|---:|---:|
 | 1 | 4 | 2 | 1 | 68.048 ms |
 | 5 | 8 | 2 | 5 | 34.723 ms |
 | 20 | 23 | 2 | 20 | 62.575 ms |
 | 50 | 53 | 2 | 50 | 50.642 ms |
 
-The stable non-item statements are the page SELECT, count SELECT, and a connection/version SELECT. One additional `order_items` SELECT occurred per mapped order. This is a runtime-observed N+1 pattern, not an inference from mapping alone: **CONFIRMED DEFECT / DB-07 confirmed**. A detail request used one order SELECT plus one item SELECT (and the stable version SELECT), so the growth defect is the list mapping.
+Ba câu lệnh không tải mục đơn hàng xuất hiện ổn định là SELECT trang, SELECT đếm và SELECT phiên bản kết nối. Mỗi đơn được ánh xạ phát sinh thêm một SELECT `order_items`. Đây là N+1 quan sát được khi chạy, không chỉ suy ra từ ánh xạ: **CONFIRMED DEFECT / DB-07 đã được xác nhận**. Yêu cầu xem chi tiết dùng một SELECT đơn hàng và một SELECT mục đơn hàng, cùng SELECT phiên bản ổn định; vấn đề tăng số truy vấn nằm ở thao tác liệt kê.
 
-## Q2 — food search
+## Q2 — tìm kiếm món ăn
 
-Synthetic levels were 100, 1,000 and 5,000 food rows, with 10% matches. `EXPLAIN ANALYZE` showed a primary-index scan visiting 100/1,000/5,000 rows for both keyword-only and category-filtered search. At 5,000 rows, filter execution was about 4.29–4.32 ms; single diagnostic API latency was 53.742 ms without category and 44.223 ms with category. The leading wildcard plus `LOWER()` did not use the unique name index. A foreign-key category index exists, but the optimizer chose the primary scan for this single-category synthetic distribution and `ORDER BY id`.
+Dữ liệu giả lập gồm 100, 1,000 và 5,000 món, với 10% bản ghi khớp điều kiện. `EXPLAIN ANALYZE` cho thấy quét chỉ mục chính và đọc tương ứng 100/1,000/5,000 hàng, cả khi chỉ tìm từ khóa lẫn khi lọc thêm danh mục. Ở mức 5,000 hàng, bộ lọc chạy khoảng 4.29–4.32 ms; một yêu cầu API chẩn đoán mất 53.742 ms khi không lọc danh mục và 44.223 ms khi có lọc. Mẫu tìm kiếm bắt đầu bằng ký tự đại diện kết hợp `LOWER()` không dùng chỉ mục tên duy nhất. Dù có chỉ mục khóa ngoại cho danh mục, bộ tối ưu vẫn chọn quét chỉ mục chính với phân bố dữ liệu giả lập một danh mục và `ORDER BY id` này.
 
-The access-plan fact is **confirmed**. End-user performance severity remains **INCONCLUSIVE / DB-06 risk retained** because the data is synthetic, cardinality is modest, the response returns 500 records, and G2.3 has no representative workload/SLO threshold.
+Kế hoạch truy cập trên đã được **xác nhận**. Mức độ ảnh hưởng tới người dùng cuối vẫn **INCONCLUSIVE / giữ lại rủi ro DB-06**: dữ liệu giả lập có quy mô vừa phải, phản hồi trả về 500 bản ghi và G2.3 chưa có tải thử hay ngưỡng SLO đại diện.
 
-## Q3 — order filter, pagination and sort
+## Q3 — lọc đơn hàng, phân trang và sắp xếp
 
-Synthetic total order levels were 100, 1,000 and 5,000 across 21 users; the measured customer owned 5, 48 and 239 orders. Plans used the implicit `fk_orders_user(user_id)` index, then filtered status/type and sorted `created_at DESC, id DESC`. There is no composite status/type/sort index. At total 5,000 rows the customer plan examined 239 owner rows, sorted them, and returned 20 in about 0.459 ms in `EXPLAIN ANALYZE`; the count plan also scanned 239 owner-index rows in about 0.311 ms. Offset 100 sorted/limited 120 of the 239 owner rows.
+Dữ liệu giả lập gồm 100, 1,000 và 5,000 đơn của 21 người dùng; khách hàng được đo sở hữu lần lượt 5, 48 và 239 đơn. Kế hoạch truy vấn dùng chỉ mục ngầm `fk_orders_user(user_id)`, sau đó lọc trạng thái/loại và sắp xếp theo `created_at DESC, id DESC`. Không có chỉ mục kết hợp cho trạng thái/loại/thứ tự sắp xếp. Ở mức tổng 5,000 hàng, truy vấn của khách đọc 239 hàng thuộc sở hữu, sắp xếp rồi trả 20 hàng trong khoảng 0.459 ms theo `EXPLAIN ANALYZE`; truy vấn đếm cũng quét 239 hàng chỉ mục trong khoảng 0.311 ms. Với offset 100, kế hoạch sắp xếp/giới hạn 120 trong số 239 hàng của khách.
 
-API list SQL count at the two larger levels was 23 SELECTs for 20 content rows, dominated by the same N+1 item loading. Diagnostic API latency was 22.091, 28.855 and 33.573 ms at the three levels; these are single measurements, not benchmark numbers.
+Ở hai mức dữ liệu lớn hơn, API liệt kê 20 đơn tạo 23 SELECT, chủ yếu do N+1 khi tải mục đơn hàng. Độ trễ API chẩn đoán ở ba mức lần lượt là 22.091, 28.855 và 33.573 ms; đây là các phép đo đơn lẻ, không phải kết quả benchmark.
 
-Index and plan behavior are **confirmed**; a production bottleneck conclusion is **INCONCLUSIVE / DB-06 risk retained** because workload mix, SLO, warm-up/repetitions and representative cardinality are intentionally deferred to later benchmark work. No index was created or changed.
+Hành vi của chỉ mục và kế hoạch truy vấn đã được **xác nhận**; kết luận về nút thắt trong môi trường vận hành vẫn **INCONCLUSIVE / giữ lại rủi ro DB-06**. Cơ cấu tải, SLO, bước làm nóng, số lần lặp và quy mô dữ liệu đại diện được dành cho phép đo tải sau đó. Không tạo hoặc sửa chỉ mục.
 
-## Q4 — scaling controls
+## Q4 — kiểm soát quy mô dữ liệu
 
-All synthetic rows were inserted only into the dedicated G2.3 database and removed after each investigation. Maximum business cardinality was 5,000 food rows or 5,000 orders plus one item per order. `ANALYZE TABLE` refreshed optimizer statistics; it did not alter schema or indexes. `general_log` was confirmed OFF at harness exit.
+Toàn bộ dữ liệu giả lập chỉ được chèn vào cơ sở dữ liệu riêng cho G2.3 và xóa sau từng lượt. Quy mô nghiệp vụ lớn nhất là 5,000 món hoặc 5,000 đơn với một mục cho mỗi đơn. `ANALYZE TABLE` cập nhật thống kê cho bộ tối ưu truy vấn, không đổi lược đồ hay chỉ mục. Khi bộ công cụ chạy thử kết thúc, `general_log` đã được xác nhận ở trạng thái OFF.

@@ -1,42 +1,42 @@
-# G2.5 Official BEFORE Baseline — Intel Multi-run Aggregation
+# G2.5 — tổng hợp các phiên Intel của hệ thống ban đầu
 
-**Baseline status: `LOCKED`**
+**Trạng thái nhóm cơ sở: `LOCKED`**
 
-Selected group: `kaggle-intel-xeon`. Valid runs: **3**; minimum 3 met: **true**; target 5 met: **false**.
+Nhóm đã chọn: `kaggle-intel-xeon`. Các lần chạy hợp lệ: **3**; đáp ứng 3 tối thiểu: **true**; mục tiêu 5 đã đáp ứng: **false**.
 
-Percentiles are calculated per run and then summarized across runs. Request samples are not pooled.
+Các phân vị được tính trên mỗi lần chạy và sau đó được tóm tắt qua các lần chạy. Mẫu yêu cầu không được gộp lại.
 
-## Run traceability
+## Chạy truy xuất nguồn gốc
 
-| Run ID | CPU | MemTotal bytes | Evidence SHA-256 | ZIP checksums |
+| Mã phiên chạy | CPU | MemTotal byte | Bằng chứng SHA-256 | Tổng kiểm tra ZIP |
 |---|---|---:|---|---:|
-| `g25-before-20261121T103301Z` | `Intel(R) Xeon(R) CPU @ 2.20GHz` | 33658155008 | `7a2eec7738c972f4fba2706be5daa4c49781a59d04e6670362d2558e455f6a17` | 62 verified |
-| `g25-before-20261121T145826Z` | `Intel(R) Xeon(R) CPU @ 2.20GHz` | 33658159104 | `9379e5661e7fd292230f4abec109b8f29b5034fbb0c1e092b8f7e9d0b0a7a51f` | 62 verified |
-| `g25-before-20261121T151926Z` | `Intel(R) Xeon(R) CPU @ 2.20GHz` | 33658155008 | `c2925ebc19f8d23dd242cdc12d8f2922631739dacf569b23b859ae1c9c0222cf` | 62 verified |
+| `g25-before-20261121T103301Z` | `Intel(R) Xeon(R) CPU @ 2.20GHz` | 33658155008 | `7a2eec7738c972f4fba2706be5daa4c49781a59d04e6670362d2558e455f6a17` | 62 đã được xác minh |
+| `g25-before-20261121T145826Z` | `Intel(R) Xeon(R) CPU @ 2.20GHz` | 33658159104 | `9379e5661e7fd292230f4abec109b8f29b5034fbb0c1e092b8f7e9d0b0a7a51f` | 62 đã được xác minh |
+| `g25-before-20261121T151926Z` | `Intel(R) Xeon(R) CPU @ 2.20GHz` | 33658155008 | `c2925ebc19f8d23dd242cdc12d8f2922631739dacf569b23b859ae1c9c0222cf` | 62 đã được xác minh |
 
-## Hardware, toolchain and benchmark locks
+## Khóa phần cứng, chuỗi công cụ và benchmark
 
-| Fingerprint | Locked value |
+| Dấu vân tay | Giá trị cố định |
 |---|---|
-| CPU model | `Intel(R) Xeon(R) CPU @ 2.20GHz` |
-| CPU quota | `400000 100000` |
-| cpuset | `0-3` |
-| cgroup memory limit | `32212254720` |
-| MemTotal bytes (reference) | `33658155008` |
-| OS / kernel | `ubuntu 24.04 / 6.18.55+` |
-| runtime image identity | `73b7688c6b0298bb811a52b1b22d66eac3bb3fdc7f0da53b3ac4b46db031c2ec` |
+| Mẫu CPU | `Intel(R) Xeon(R) CPU @ 2.20GHz` |
+| Hạn ngạch CPU | `400000 100000` |
+| bộ xử lý | `0-3` |
+| giới hạn bộ nhớ cgroup | `32212254720` |
+| MemTotal byte (tham khảo) | `33658155008` |
+| Hệ điều hành / hạt nhân | `ubuntu 24.04 / 6.18.55+` |
+| định danh ảnh môi trường chạy | `73b7688c6b0298bb811a52b1b22d66eac3bb3fdc7f0da53b3ac4b46db031c2ec` |
 | Java | `openjdk version "21.0.13" 2026-10-20 LTS` |
 | MySQL | `8.4.13 for Linux on x86_64 (MySQL Community Server - GPL)` |
 | k6 | `k6 v0.55.2 (commit/9b848870aa, go1.23.4, linux/amd64)` |
-| application SHA | `510f6415b6af535ceec77213f0b0c7d5082123f7` |
+| ứng dụng SHA | `510f6415b6af535ceec77213f0b0c7d5082123f7` |
 | JAR SHA-256 | `f802904a9a47cc14e8745dd7c39a1fb24b6219ef8be60be3805be4cf9af8cd98` |
-| configuration SHA-256 | `e257ab3d71b73377d40cc85612e10f5e999ce8b55b00b3adff6075489a5fa2e1` |
-| workload SHA-256 | `c773850351f0cc5d337ba96a5fef5774a6871abf99aa1054a722ae528164397f` |
-| dataset SHA-256 | `ce932b243cbfb16c34935ece3deb9f9e6479da34ab6828d93b2903f9538839b4` |
+| cấu hình SHA-256 | `e257ab3d71b73377d40cc85612e10f5e999ce8b55b00b3adff6075489a5fa2e1` |
+| tải thử SHA-256 | `c773850351f0cc5d337ba96a5fef5774a6871abf99aa1054a722ae528164397f` |
+| tập dữ liệu SHA-256 | `ce932b243cbfb16c34935ece3deb9f9e6479da34ab6828d93b2903f9538839b4` |
 
-## Per-run W1/W2 metrics
+## Số liệu W1/W2 mỗi lần chạy
 
-| Run ID | Workload | Operation | Requests | RPS | P50 ms | P95 ms | P99 ms | Errors | Business rejections |
+| Mã phiên chạy | Tải thử | Hoạt động | Yêu cầu | RPS | P50 ms | P95 ms | P99 ms | Lỗi | Từ chối kinh doanh |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|
 | `g25-before-20261121T103301Z` | W1 | `food_list` | 1801 | 10.004 | 34.146 | 45.269 | 51.439 | 0 | 0 |
 | `g25-before-20261121T145826Z` | W1 | `food_list` | 1801 | 10.003 | 40.390 | 52.317 | 59.638 | 0 | 0 |
@@ -60,9 +60,9 @@ Percentiles are calculated per run and then summarized across runs. Request samp
 | `g25-before-20261121T145826Z` | W2 | `checkout` | 15607 | 86.658 | 28.235 | 51.516 | 73.407 | 0 | 0 |
 | `g25-before-20261121T151926Z` | W2 | `checkout` | 17231 | 95.677 | 25.485 | 47.810 | 69.858 | 0 | 0 |
 
-## W1/W2 operation aggregates
+## Tổng hợp hoạt động W1/W2
 
-| Workload | Operation | Metric | Median | Min | Max | CV |
+| Tải thử | Hoạt động | Số liệu | Trung vị | Tối thiểu | Tối đa | CV |
 |---|---|---|---:|---:|---:|---:|
 | W1 | `food_list` | `requests` | 1801.000 | 1800.000 | 1801.000 | 0.0003 |
 | W1 | `food_list` | `request_rate_rps` | 10.003 | 9.999 | 10.004 | 0.0002 |
@@ -128,17 +128,17 @@ Percentiles are calculated per run and then summarized across runs. Request samp
 | W2 | `checkout` | `business_rejections` | 0.000 | 0.000 | 0.000 | NA |
 | W2 | `checkout` | `server_errors` | 0.000 | 0.000 | 0.000 | NA |
 
-## W3 scenario aggregates
+## Tổng hợp kịch bản W3
 
-| Scenario | Rounds | Violations | Violation rate | Server-error rounds | Runs with violations | Runs with server errors |
+| Kịch bản | Vòng | Vi phạm | Tỷ lệ vi phạm | Vòng lỗi máy chủ | Chạy có vi phạm | Chạy có lỗi máy chủ |
 |---|---:|---:|---:|---:|---:|---:|
 | `admin_stock_vs_checkout` | 45 | 37 | 0.8222 | 0 | 3 | 0 |
 | `same_cart_checkout` | 45 | 0 | 0.0000 | 1 | 0 | 1 |
 | `same_food_checkout` | 45 | 0 | 0.0000 | 0 | 0 | 0 |
 
-## W3 per-run findings
+## Kết quả W3 mỗi lần chạy
 
-| Run ID | Scenario | Rounds | Invariant violations | Violation rate | Server-error rounds |
+| Mã phiên chạy | Kịch bản | Vòng | Vi phạm bất biến | Tỷ lệ vi phạm | Vòng lỗi máy chủ |
 |---|---|---:|---:|---:|---:|
 | `g25-before-20261121T103301Z` | `admin_stock_vs_checkout` | 15 | 12 | 0.8000 | 0 |
 | `g25-before-20261121T145826Z` | `admin_stock_vs_checkout` | 15 | 12 | 0.8000 | 0 |
@@ -150,17 +150,17 @@ Percentiles are calculated per run and then summarized across runs. Request samp
 | `g25-before-20261121T145826Z` | `same_food_checkout` | 15 | 0 | 0.0000 | 0 |
 | `g25-before-20261121T151926Z` | `same_food_checkout` | 15 | 0 | 0.0000 | 0 |
 
-## Telemetry coverage
+## Vùng phủ sóng từ xa
 
-CPU/RSS, JVM/GC and MySQL per-run values and across-run summaries are preserved in the JSON report. Missing telemetry remains `null` with availability counts; it is not represented as zero.
+Các giá trị CPU/RSS, JVM/GC và MySQL mỗi lần chạy và các bản tổng hợp trong nhiều lần chạy được giữ nguyên trong báo cáo JSON. Thiếu phép đo từ xa vẫn là `null` với số lượng sẵn có; nó không được biểu diễn bằng 0.
 
-## Excluded runs
+## Lượt chạy bị loại trừ
 
-| Run ID | Evidence SHA-256 | Official evidence | Comparator mismatch |
+| Mã phiên chạy | Bằng chứng SHA-256 | Bằng chứng chính thức | Bộ so sánh không khớp |
 |---|---|---|---|
 | `g25-before-20261121T081712Z` | `f38404aa04d631a8312a0570cb1a9584288ecbf1f6a0e0c26130125c444ad38d` | `PASS` / `VALID_BASELINE_MEASUREMENT` | `hardware.cpu_model` |
 | `g25-before-20261121T144102Z` | `ed49c58fe9585661d1187385550db18292d5f1e69363194dec9b043f177fad77` | `PASS` / `VALID_BASELINE_MEASUREMENT` | `hardware.cpu_model` |
 
-## Baseline lock
+## Khóa đường cơ sở
 
-The official BEFORE baseline is locked to Runs 02, 04 and 05 in the Intel Xeon comparison group. Runs 01 and 03 remain preserved AMD evidence and are not aggregated. AFTER must use an Intel-compatible manifest and pass the same comparator. The minimum run count is met; the five-run target is not met.
+Đường cơ sở chính thức TRƯỚC được khóa để Chạy 02, 04 và 05 trong nhóm so sánh Intel Xeon. Chạy 01 và 03 vẫn giữ nguyên bằng chứng AMD và không được tổng hợp. SAU phải sử dụng bảng kê khai tương thích với Intel và chuyển cùng một bộ so sánh. Số lần chạy tối thiểu được đáp ứng; mục tiêu năm lần không được đáp ứng.
