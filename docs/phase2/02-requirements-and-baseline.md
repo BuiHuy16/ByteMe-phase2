@@ -6,7 +6,7 @@ Phase 2 kế thừa dịch vụ đặt món của Phase 1 và đánh giá các t
 
 ## Phạm vi hệ thống và cải tiến
 
-ByteMe là backend REST/JSON cho một nhà hàng, hỗ trợ đặt món tại chỗ và giao hàng. Khách hàng quản lý giỏ và đặt món, nhân viên xử lý đơn, quản trị viên quản lý thực đơn và tồn kho. Phase 2 giữ nghiệp vụ và hợp đồng API của 18 ca sử dụng trong [đặc tả Phase 1](../Project%20KTPM.md). Kiến trúc vẫn là một ứng dụng Spring Boot phân lớp với MySQL/InnoDB. Phạm vi không gồm quản lý nhiều nhà hàng, đặt bàn hoặc tích hợp cổng thanh toán.
+ByteMe là backend REST/JSON cho một nhà hàng, hỗ trợ đặt món tại chỗ và giao hàng. Khách hàng quản lý giỏ và đặt món, nhân viên xử lý đơn, quản trị viên quản lý thực đơn và tồn kho. Phase 2 giữ nghiệp vụ và hợp đồng API của 18 ca sử dụng trong [đặc tả Phase 1](../phase1-archive/Project%20KTPM.md). Kiến trúc vẫn là một ứng dụng Spring Boot phân lớp với MySQL/InnoDB. Phạm vi không gồm quản lý nhiều nhà hàng, đặt bàn hoặc tích hợp cổng thanh toán.
 
 | Thuộc tính chất lượng | Câu hỏi đánh giá | Bằng chứng cần đối chiếu |
 |---|---|---|

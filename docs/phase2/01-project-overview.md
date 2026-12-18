@@ -1,6 +1,6 @@
 # Tổng quan dự án và câu hỏi đánh giá
 
-ByteMe là ứng dụng cung cấp API REST cho một nhà hàng, dùng Java 21, Spring Boot, Spring Security/JWT và MySQL/InnoDB. Người dùng có thể xem món, thao tác giỏ hàng và tạo đơn; nhân viên xử lý trạng thái đơn; quản trị viên quản lý món. Nghiệp vụ và API ban đầu được mô tả trong [đặc tả ca sử dụng](../Project%20KTPM.md) và [README gốc](../../README.md). Giai đoạn cải tiến giữ phạm vi sản phẩm ấy, tập trung vào chất lượng kiến trúc và tính đúng đắn khi có nhiều thao tác đồng thời.
+ByteMe là ứng dụng cung cấp API REST cho một nhà hàng, dùng Java 21, Spring Boot, Spring Security/JWT và MySQL/InnoDB. Người dùng có thể xem món, thao tác giỏ hàng và tạo đơn; nhân viên xử lý trạng thái đơn; quản trị viên quản lý món. Nghiệp vụ và API ban đầu được mô tả trong [đặc tả ca sử dụng](../phase1-archive/Project%20KTPM.md) và [README gốc](../../README.md). Giai đoạn cải tiến giữ phạm vi sản phẩm ấy, tập trung vào chất lượng kiến trúc và tính đúng đắn khi có nhiều thao tác đồng thời.
 
 Báo cáo tập trung vào bốn câu hỏi.
 

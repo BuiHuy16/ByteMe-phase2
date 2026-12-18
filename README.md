@@ -171,5 +171,5 @@ Trên PowerShell, dùng `.\mvnw.cmd` thay cho `./mvnw` và đặt đối số Ma
 
 | Giai đoạn | Tài liệu |
 |---|---|
-| Phase 1 · Hệ thống ban đầu | [Đặc tả 18 ca sử dụng](docs/Project%20KTPM.md), [kiến trúc](docs/architecture-single-restaurant.md), [thiết kế cơ sở dữ liệu](docs/database-design.md), [báo cáo bảo mật](docs/security-report.md), [kết quả đo tải Phase 1](kaggle/results/phase1-baseline/README.md). |
+| Phase 1 · Hệ thống ban đầu | [Đặc tả 18 ca sử dụng](docs/phase1-archive/Project%20KTPM.md), [kiến trúc](docs/phase1-archive/architecture-single-restaurant.md), [thiết kế cơ sở dữ liệu](docs/phase1-archive/database-design.md), [báo cáo bảo mật](docs/phase1-archive/security-report.md), [kết quả đo tải Phase 1](kaggle/results/phase1-baseline/README.md). |
 | Phase 2 · Khảo sát và cải tiến | [Mục lục báo cáo](docs/phase2/README.md), [đánh giá thực nghiệm](docs/phase2/04-experiments/11-before-after-evaluation.md), [chỉ mục bằng chứng](docs/phase2/evidence/index.md), [hướng dẫn tái lập](docs/phase2/06-guides/04-benchmark-reproduction.md). |

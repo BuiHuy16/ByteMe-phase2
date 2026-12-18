@@ -35,7 +35,7 @@ FK cho phép tạo header đơn trước chi tiết. Một đơn hợp lệ ph�
 | `orders` | FK chủ đơn/người xác nhận; loại đơn, thông tin bàn/giao hàng, phương thức, trạng thái và thời gian |
 | `order_items` | FK đơn/món; snapshot tên, đơn giá, số lượng; unique `(order_id, food_id)` |
 
-Định nghĩa đầy đủ: [schema.sql](../src/main/resources/db/schema.sql).
+Định nghĩa đầy đủ: [schema.sql](../../src/main/resources/db/schema.sql).
 
 ## Quy tắc dữ liệu
 
@@ -126,7 +126,7 @@ Các điểm này để dành cho phase 2 và là mục tiêu đo trước/sau c
 
 ## Khởi tạo và dữ liệu mẫu
 
-[seed.sql](../src/main/resources/db/seed.sql) nạp 8 tài khoản, 6 danh mục, 18 món, 5 giỏ, 6 dòng giỏ,
+[seed.sql](../../src/main/resources/db/seed.sql) nạp 8 tài khoản, 6 danh mục, 18 món, 5 giỏ, 6 dòng giỏ,
 8 đơn và 16 chi tiết. Có cả hai loại đơn và đủ sáu trạng thái.
 Mật khẩu mẫu `ByteMeDemo!2026`, lưu BCrypt. Các đơn lịch sử có snapshot giá cũ.
 
@@ -134,6 +134,6 @@ Docker khởi tạo schema khi MySQL tạo volume mới. Với database có sẵ
 chạy `schema.sql` bằng MySQL client: script tạo bảng còn thiếu, không tự
 thay đổi cấu trúc bảng đã tồn tại (database tạo từ schema cũ cần tạo lại volume). Thay đổi cấu trúc sau này dùng SQL thủ công.
 Seed chạy trong một giao dịch, chỉ dùng cho database rỗng: chạy lại sẽ lỗi trùng khóa
-chính và không nạp thêm gì. Seed không tự nạp khi backend khởi động. Xem lệnh nạp seed trong [README](../README.md).
+chính và không nạp thêm gì. Seed không tự nạp khi backend khởi động. Xem lệnh nạp seed trong [README](../../README.md).
 
 Chạy `./mvnw test` (cần Docker) để kiểm tra trên MySQL riêng qua Testcontainers.

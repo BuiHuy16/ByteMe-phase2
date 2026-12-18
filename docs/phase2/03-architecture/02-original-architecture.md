@@ -1,6 +1,6 @@
 # Kiến trúc ban đầu
 
-Hệ thống ban đầu là một ứng dụng Spring Boot đơn khối, chia thành các package `controller`, `service`, `repository`, `entity`, `dto` và `config`, kết nối với MySQL/InnoDB. [Sơ đồ hệ thống ban đầu](../../architecture-single-restaurant.md) mô tả luồng yêu cầu và giao dịch nghiệp vụ; [khảo sát kiến trúc](https://github.com/BuiHuy16/ByteMe-phase2/blob/1c2fedc4f1a29df194f57752d4920dae5ecbfe55/docs/phase2/System%20Assessment/02_ARCHITECTURE_ASSESSMENT.md) đánh giá chiều phụ thuộc trong mã nguồn tại thời điểm khảo sát.
+Hệ thống ban đầu là một ứng dụng Spring Boot đơn khối, chia thành các package `controller`, `service`, `repository`, `entity`, `dto` và `config`, kết nối với MySQL/InnoDB. [Sơ đồ hệ thống ban đầu](../../phase1-archive/architecture-single-restaurant.md) mô tả luồng yêu cầu và giao dịch nghiệp vụ; [khảo sát kiến trúc](https://github.com/BuiHuy16/ByteMe-phase2/blob/1c2fedc4f1a29df194f57752d4920dae5ecbfe55/docs/phase2/System%20Assessment/02_ARCHITECTURE_ASSESSMENT.md) đánh giá chiều phụ thuộc trong mã nguồn tại thời điểm khảo sát.
 
 ```mermaid
 flowchart LR

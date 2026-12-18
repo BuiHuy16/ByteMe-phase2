@@ -24,7 +24,7 @@ Nhóm giữ kiến trúc ứng dụng đơn khối phân lớp (`Controller → 
 - Loại bỏ phụ thuộc ngược từ tầng dữ liệu vào tầng nghiệp vụ.
 - Từ chối yêu cầu không khớp quy tắc phân quyền nào, đồng thời giữ quyền của các API hiện hữu.
 
-Xem [đề bài](../2026.md), [đặc tả 18 ca sử dụng](../Project%20KTPM.md) và [kiến trúc ban đầu](03-architecture/02-original-architecture.md).
+Xem [đề bài](../2026.md), [đặc tả 18 ca sử dụng](../phase1-archive/Project%20KTPM.md) và [kiến trúc ban đầu](03-architecture/02-original-architecture.md).
 
 ## 2. Các vấn đề phát hiện trong hệ thống ban đầu
 
@@ -161,6 +161,6 @@ Việc đồng bộ giỏ hàng và xử lý gap lock là hai điều chỉnh th
 
 ## Tài liệu tham khảo và bằng chứng
 
-- [Đề bài](../2026.md) và [đặc tả ca sử dụng Phase 1](../Project%20KTPM.md).
+- [Đề bài](../2026.md) và [đặc tả ca sử dụng Phase 1](../phase1-archive/Project%20KTPM.md).
 - [Chỉ mục bằng chứng](evidence/index.md) và [nguồn gốc mã nguồn, JAR và phép đo](evidence/provenance.md).
 - [Chỉ mục lưu trữ](archive/README.md) dẫn đến bản khảo sát, quyết định gốc và hồ sơ nghiệm thu theo thời điểm.
