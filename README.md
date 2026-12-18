@@ -3,9 +3,11 @@
 > Bài tập lớn Kiến trúc phần mềm – Phase 2: Khảo sát, cải tiến kiến trúc
 > và đánh giá các thuộc tính chất lượng của hệ thống ByteMe.
 >
-> Đề bài: [Phase 1](docs/2026.md#yêu-cầu-pha-1) · [Phase 2](docs/2026.md#gợi-ý-pha-2)
+> Đề bài: [Phase 1 & Phase 2](docs/2026.md#yêu-cầu-pha-1)
 >
 > Repository gốc: [ByteMe – Phase 1](https://github.com/maaL6/ByteMe)
+>
+> Báo cáo tổng hợp phase 2: [Summary report](docs/phase2/README.md)
 
 ## 1. Tổng quan
 
