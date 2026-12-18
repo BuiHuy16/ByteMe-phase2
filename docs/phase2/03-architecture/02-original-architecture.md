@@ -1,6 +1,6 @@
 # Kiến trúc ban đầu
 
-Hệ thống ban đầu là một ứng dụng Spring Boot đơn khối, chia thành các package `controller`, `service`, `repository`, `entity`, `dto` và `config`, kết nối với MySQL/InnoDB. [Sơ đồ hệ thống ban đầu](../../architecture-single-restaurant.md) mô tả luồng yêu cầu và giao dịch nghiệp vụ; [khảo sát kiến trúc](https://github.com/BuiHuy16/ByteMe-phase2/blob/1c2fedc4f1a29df194f57752d4920dae5ecbfe55/docs/phase2/System%20Assessment/02_ARCHITECTURE_ASSESSMENT.md) đánh giá chiều phụ thuộc trong mã nguồn tại thời điểm khảo sát.
+Hệ thống ban đầu là một ứng dụng Spring Boot đơn khối, chia thành các package `controller`, `service`, `repository`, `entity`, `dto` và `config`, kết nối với MySQL/InnoDB. [Sơ đồ hệ thống ban đầu](../../phase1-archive/architecture-single-restaurant.md) mô tả luồng yêu cầu và giao dịch nghiệp vụ; [khảo sát kiến trúc](https://github.com/BuiHuy16/ByteMe-phase2/blob/1c2fedc4f1a29df194f57752d4920dae5ecbfe55/docs/phase2/System%20Assessment/02_ARCHITECTURE_ASSESSMENT.md) đánh giá chiều phụ thuộc trong mã nguồn tại thời điểm khảo sát.
 
 ```mermaid
 flowchart LR
@@ -16,4 +16,4 @@ flowchart LR
 
 **Đọc dữ liệu.** Khi trả danh sách `Order`, việc duyệt `items` làm phát sinh một câu SELECT riêng cho từng đơn. [Nhật ký SQL](../evidence/g2.3/2026-11-19/query/q1-order-listing.json) ghi trực tiếp mẫu truy vấn này, thay vì chỉ suy đoán từ chú thích JPA.
 
-**Ranh giới và phân quyền.** Lớp truy cập MySQL cho tài khoản từng tham chiếu ngoại lệ của tầng nghiệp vụ, tạo phụ thuộc ngược và chu trình giữa các package. Cấu hình bảo mật đã liệt kê các thao tác được phép, nhưng quy tắc dự phòng cho người dùng đã xác thực có thể cho đường dẫn mới đi qua bộ lọc và để controller xử lý. Điều đó không có nghĩa mọi đường dẫn hiện tại đều mở. [Phân tích kiến trúc gốc](../architecture-decisions.md) mô tả hai rủi ro này.
+**Ranh giới và phân quyền.** Lớp truy cập MySQL cho tài khoản từng tham chiếu ngoại lệ của tầng nghiệp vụ, tạo phụ thuộc ngược và chu trình giữa các package. Cấu hình bảo mật đã có các mẫu đường dẫn công khai và theo vai trò, nhưng quy tắc dự phòng từng cho người dùng đã xác thực đi qua bộ lọc khi yêu cầu không khớp bất kỳ mẫu nào. [Phân tích kiến trúc gốc](../architecture-decisions.md) mô tả hai rủi ro này.

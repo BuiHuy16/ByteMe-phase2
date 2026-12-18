@@ -195,8 +195,8 @@ Khi xử lý một mục, cập nhật tại chính mục đó: người phụ t
 
 Mỗi cặp file có vai trò khác nhau: **ALERTS** chứa cảnh báo và diễn giải; **RUN** chứa phạm vi, thao tác, đối soát và giới hạn.
 
-- Anonymous: [ALERTS.json](../zap/be-anonymous/ALERTS.json), [RUN.json](../zap/be-anonymous/RUN.json).
-- Authenticated: [ALERTS.json](../zap/be-authenticated/ALERTS.json), [RUN.json](../zap/be-authenticated/RUN.json).
-- BOLA ownership: [ALERTS.json](../zap/bola-ownership/ALERTS.json), [RUN.json](../zap/bola-ownership/RUN.json).
+- Anonymous: [ALERTS.json](../../zap/be-anonymous/ALERTS.json), [RUN.json](../../zap/be-anonymous/RUN.json).
+- Authenticated: [ALERTS.json](../../zap/be-authenticated/ALERTS.json), [RUN.json](../../zap/be-authenticated/RUN.json).
+- BOLA ownership: [ALERTS.json](../../zap/bola-ownership/ALERTS.json), [RUN.json](../../zap/bola-ownership/RUN.json).
 
 Trong ALERTS, tìm theo `pluginId` của từng mục SEC. Trong RUN, xem `scope`, `coverage`, `operations`, `limitations` và `taskCompletion`. File RUN lớn có thể cần mở bằng Raw/Download trên GitHub.

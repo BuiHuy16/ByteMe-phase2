@@ -3,9 +3,11 @@
 > Bài tập lớn Kiến trúc phần mềm – Phase 2: Khảo sát, cải tiến kiến trúc
 > và đánh giá các thuộc tính chất lượng của hệ thống ByteMe.
 >
-> Đề bài: [Phase 1](docs/2026.md#phase-1---thiết-kế-ban-đầu) · [Phase 2](docs/2026.md#phase-2---cải-tiến-kiến-trúc)
+> Đề bài: [Phase 1 & Phase 2](docs/2026.md#yêu-cầu-pha-1)
 >
 > Repository gốc: [ByteMe – Phase 1](https://github.com/maaL6/ByteMe)
+>
+> Báo cáo tổng hợp phase 2: [Summary report](docs/phase2/README.md)
 
 ## 1. Tổng quan
 
@@ -35,7 +37,7 @@ Các hình thức thanh toán được ghi trên đơn. [Hợp đồng API](src/
 | Hai thao tác ghi có thể cùng đọc tồn kho hoặc giỏ rồi cập nhật theo dữ liệu cũ. | Khóa bi quan các hàng liên quan trong giao dịch, áp dụng thứ tự khóa nhất quán và đồng bộ thao tác sửa giỏ với checkout. Riêng thao tác thêm giỏ dùng `READ_COMMITTED` để xử lý kiểu tranh chấp khóa đã tái hiện khi tạo giỏ lần đầu. | Bảo vệ tính nhất quán của đơn, giỏ và tồn kho trong các kịch bản đã kiểm. |
 | Liệt kê đơn phát sinh thêm một truy vấn mục đơn cho mỗi đơn trong trang. | Phân trang ID trước, tải đơn và các mục theo tập ID, đếm theo cùng bộ lọc và khôi phục thứ tự trang. | Giới hạn số truy vấn trong kiểm thử có mục tiêu, giữ hợp đồng phân trang và dữ liệu trả về. |
 | Lớp truy cập tài khoản dùng ngoại lệ của tầng nghiệp vụ, tạo phụ thuộc ngược và chu trình. | Repository phát ngoại lệ của tầng dữ liệu. Service chuyển đổi sang lỗi nghiệp vụ hoặc lỗi lưu trữ phù hợp. ArchUnit kiểm chiều phụ thuộc và chu trình. | Ranh giới dễ kiểm tra hơn, giữ hợp đồng lỗi đăng ký và đăng nhập. |
-| Quy tắc dự phòng có thể cho người đã xác thực đi qua đường dẫn chưa khai báo quyền. | Giữ các quy tắc công khai và theo vai trò, kết thúc chuỗi bảo vệ bằng `denyAll`. | Đường dẫn chưa khai báo bị chặn trước controller trong phép kiểm, đồng thời quyền của các API hiện hữu được kiểm hồi quy. |
+| Quy tắc dự phòng từng cho người đã xác thực đi qua đường dẫn nằm ngoài các mẫu phân quyền. | Giữ các quy tắc công khai và theo vai trò, kết thúc chuỗi bảo vệ bằng `denyAll`. | Yêu cầu không khớp quy tắc nào bị chặn trước controller. Các đường dẫn khớp wildcard vẫn kế thừa quyền tương ứng và 18 API hiện hữu được kiểm hồi quy. |
 
 [Khảo sát hệ thống](docs/phase2/03-architecture/03-system-assessment.md) · [Quyết định kiến trúc](docs/phase2/architecture-decisions.md) · [Ma trận truy vết tới mã và bằng chứng](docs/phase2/03-architecture/07-traceability.md)
 
@@ -50,9 +52,10 @@ So sánh hệ thống ban đầu với phiên bản hoàn thiện trên **ba phi
 | Thanh toán, p95 (ms) | 47,810 | 49,025 |
 | Thanh toán, p99 (ms) | 69,858 | 74,411 |
 | Vòng vi phạm khi quản trị viên cập nhật tồn kho đồng thời với thanh toán | 37/45 | 0/45 |
+| Vòng checkout bị từ chối hợp lệ trong cùng kịch bản tranh chấp | 0/45 | 42/45 |
 | MySQL `Queries` trên mỗi yêu cầu trong tải ghi, trung vị | 8,500 | 9,500 |
 
-Danh sách đơn phản hồi nhanh hơn. Đổi lại, độ trễ thanh toán và số truy vấn trên mỗi yêu cầu ghi tăng trong phép đo. Bộ đếm `Queries` bao trùm toàn pha tải ghi, nên chưa thể quy mức tăng cho riêng thao tác khóa giỏ. Tải đọc dùng tốc độ cố định, vì vậy kết quả chưa xác định thông lượng cực đại. Ba phiên và số vòng tranh chấp hữu hạn cũng chưa đủ để kết luận hệ thống hết deadlock ở mọi tải.
+Danh sách đơn phản hồi nhanh hơn. Đổi lại, độ trễ thanh toán và số truy vấn trên mỗi yêu cầu ghi tăng trong phép đo. Trong kịch bản tranh chấp tồn kho có chủ đích, khóa NOWAIT bảo toàn dữ liệu nhưng 42/45 checkout bị từ chối hợp lệ và có thể cần thực hiện lại. Tỷ lệ này chỉ áp dụng cho kịch bản đã kiểm. Bộ đếm `Queries` bao trùm toàn pha tải ghi, nên chưa thể quy mức tăng cho riêng thao tác khóa giỏ. Tải đọc dùng tốc độ cố định, vì vậy kết quả chưa xác định thông lượng cực đại. Ba phiên và số vòng tranh chấp hữu hạn cũng chưa đủ để kết luận hệ thống hết deadlock ở mọi tải.
 
 [Đánh giá trước và sau](docs/phase2/04-experiments/11-before-after-evaluation.md) · [Phương pháp](docs/phase2/04-experiments/02-methodology.md) · [Kết quả và bằng chứng từng phiên](docs/phase2/04-experiments/10-run-results.md)
 
@@ -170,5 +173,5 @@ Trên PowerShell, dùng `.\mvnw.cmd` thay cho `./mvnw` và đặt đối số Ma
 
 | Giai đoạn | Tài liệu |
 |---|---|
-| Phase 1 · Hệ thống ban đầu | [Đặc tả 18 ca sử dụng](docs/Project%20KTPM.md), [kiến trúc](docs/architecture-single-restaurant.md), [thiết kế cơ sở dữ liệu](docs/database-design.md), [báo cáo bảo mật](docs/security-report.md), [kết quả đo tải Phase 1](kaggle/results/phase1-baseline/README.md). |
+| Phase 1 · Hệ thống ban đầu | [Đặc tả 18 ca sử dụng](docs/phase1-archive/Project%20KTPM.md), [kiến trúc](docs/phase1-archive/architecture-single-restaurant.md), [thiết kế cơ sở dữ liệu](docs/phase1-archive/database-design.md), [báo cáo bảo mật](docs/phase1-archive/security-report.md), [kết quả đo tải Phase 1](kaggle/results/phase1-baseline/README.md). |
 | Phase 2 · Khảo sát và cải tiến | [Mục lục báo cáo](docs/phase2/README.md), [đánh giá thực nghiệm](docs/phase2/04-experiments/11-before-after-evaluation.md), [chỉ mục bằng chứng](docs/phase2/evidence/index.md), [hướng dẫn tái lập](docs/phase2/06-guides/04-benchmark-reproduction.md). |

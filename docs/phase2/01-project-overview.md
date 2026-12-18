@@ -1,15 +1,15 @@
 # Tổng quan dự án và câu hỏi đánh giá
 
-ByteMe là ứng dụng cung cấp API REST cho một nhà hàng, dùng Java 21, Spring Boot, Spring Security/JWT và MySQL/InnoDB. Người dùng có thể xem món, thao tác giỏ hàng và tạo đơn; nhân viên xử lý trạng thái đơn; quản trị viên quản lý món. Nghiệp vụ và API ban đầu được mô tả trong [đặc tả ca sử dụng](../Project%20KTPM.md) và [README gốc](../../README.md). Giai đoạn cải tiến giữ phạm vi sản phẩm ấy, tập trung vào chất lượng kiến trúc và tính đúng đắn khi có nhiều thao tác đồng thời.
+ByteMe là ứng dụng cung cấp API REST cho một nhà hàng, dùng Java 21, Spring Boot, Spring Security/JWT và MySQL/InnoDB. Người dùng có thể xem món, thao tác giỏ hàng và tạo đơn; nhân viên xử lý trạng thái đơn; quản trị viên quản lý món. Nghiệp vụ và API ban đầu được mô tả trong [đặc tả ca sử dụng](../phase1-archive/Project%20KTPM.md) và [README gốc](../../README.md). Giai đoạn cải tiến giữ phạm vi sản phẩm ấy, tập trung vào chất lượng kiến trúc và tính đúng đắn khi có nhiều thao tác đồng thời.
 
 Báo cáo tập trung vào bốn câu hỏi.
 
 1. Khi thanh toán, sửa giỏ và cập nhật tồn kho diễn ra đồng thời, trạng thái đơn, giỏ và tồn kho có phù hợp một thứ tự thực thi hợp lệ không?
 2. Khi danh sách đơn tăng, số câu lệnh SQL và độ trễ có tăng theo số đơn trong trang do tải từng tập `order_items` không?
 3. Tầng truy cập dữ liệu có phụ thuộc ngược vào tầng nghiệp vụ và để lộ lỗi lưu trữ dữ liệu không?
-4. Một đường dẫn API mới hoặc chưa khai báo có bị từ chối theo mặc định, trong khi 18 thao tác đã có vẫn đúng quyền không?
+4. Yêu cầu không khớp quy tắc phân quyền nào có bị từ chối theo mặc định, trong khi 18 thao tác đã có vẫn đúng quyền không?
 
-Các vấn đề được xác định bằng [khảo sát hệ thống ban đầu](03-architecture/03-system-assessment.md), nhật ký truy vấn SQL, thử nghiệm đồng thời có đối chiếu trạng thái cơ sở dữ liệu cuối cùng và rà soát cấu hình phân quyền. Các quyết định được ghi trong [quyết định kiến trúc](architecture-decisions.md). Ứng dụng vẫn là một khối phân lớp: thao tác ghi dùng khóa bi quan trong giao dịch; danh sách đơn được truy xuất qua hai bước; lỗi được chuyển đổi tại ranh giới tầng; đường dẫn chưa khai báo bị từ chối. Kết quả đo đầu tiên dẫn tới bổ sung đồng bộ giỏ hàng, tạo ra một cấu hình mã nguồn và JAR riêng để đánh giá lại. [Thiết kế cải tiến](03-architecture/05-improved-architecture.md) giải thích thay đổi này.
+Các vấn đề được xác định bằng [khảo sát hệ thống ban đầu](03-architecture/03-system-assessment.md), nhật ký truy vấn SQL, thử nghiệm đồng thời có đối chiếu trạng thái cơ sở dữ liệu cuối cùng và rà soát cấu hình phân quyền. Các quyết định được ghi trong [quyết định kiến trúc](architecture-decisions.md). Ứng dụng vẫn là một khối phân lớp với các thao tác ghi dùng khóa bi quan trong giao dịch, danh sách đơn được truy xuất qua hai bước, lỗi được chuyển đổi tại ranh giới tầng và yêu cầu không khớp quy tắc phân quyền bị từ chối. Kết quả đo đầu tiên dẫn tới bổ sung đồng bộ giỏ hàng, tạo ra một cấu hình mã nguồn và JAR riêng để đánh giá lại. [Thiết kế cải tiến](03-architecture/05-improved-architecture.md) giải thích thay đổi này.
 
 ## Cách đánh giá
 

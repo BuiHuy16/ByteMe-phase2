@@ -182,6 +182,130 @@
       "source": "G6-CA/AGGREGATION_EVALUATION.json",
       "note": "Cùng giao thức chính thức; 15 vòng mỗi phiên, ba phiên mỗi nhóm."
     },
+    "c4-outcomes": {
+      "title": "Kết quả khi quản trị viên cập nhật tồn kho đồng thời với checkout (C4)",
+      "unit": "vòng",
+      "labels": [
+        "Ban đầu",
+        "Trung gian",
+        "Hoàn thiện"
+      ],
+      "total_rounds": 45,
+      "series": [
+        {
+          "label": "Cả hai thao tác thành công, dữ liệu đúng",
+          "color": "#047857",
+          "text_color": "white",
+          "values": [
+            8,
+            3,
+            3
+          ]
+        },
+        {
+          "label": "Cả hai thao tác thành công, dữ liệu sai",
+          "color": "#b91c1c",
+          "text_color": "white",
+          "values": [
+            37,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Checkout bị từ chối hợp lệ",
+          "color": "#eab308",
+          "text_color": "#1e293b",
+          "values": [
+            0,
+            42,
+            42
+          ]
+        }
+      ],
+      "source": "w3/result.json trong các ZIP được liệt kê theo từng phiên",
+      "per_run": [
+        [
+          {
+            "zip": "g2.5/2026-11-21/g25-before-20261121T103301Z-evidence.zip",
+            "counts": [
+              3,
+              12,
+              0
+            ]
+          },
+          {
+            "zip": "g2.5/2026-11-21/g25-before-20261121T145826Z-evidence.zip",
+            "counts": [
+              3,
+              12,
+              0
+            ]
+          },
+          {
+            "zip": "g2.5/2026-11-21/g25-before-20261121T151926Z-evidence.zip",
+            "counts": [
+              2,
+              13,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "zip": "G6-04/g604-after-run1-20261208T145307Z-evidence.zip",
+            "counts": [
+              1,
+              0,
+              14
+            ]
+          },
+          {
+            "zip": "G6-05/g605-after-run2-20261208T155303Z-evidence.zip",
+            "counts": [
+              1,
+              0,
+              14
+            ]
+          },
+          {
+            "zip": "G6-06/g606-after-run3-20261208T164511Z-evidence.zip",
+            "counts": [
+              1,
+              0,
+              14
+            ]
+          }
+        ],
+        [
+          {
+            "zip": "G6-CA/g6ca-r1-20261210T040200Z-575ccb74bd524062a098564e49db942b-evidence.zip",
+            "counts": [
+              1,
+              0,
+              14
+            ]
+          },
+          {
+            "zip": "G6-CA/g6ca-r2-20261210T042749Z-ce23567764d040d69d829e7f4b684393-evidence.zip",
+            "counts": [
+              1,
+              0,
+              14
+            ]
+          },
+          {
+            "zip": "G6-CA/g6ca-r3-20261210T045315Z-128c2420ee0b4853ae2a1282a1b3b856-evidence.zip",
+            "counts": [
+              1,
+              0,
+              14
+            ]
+          }
+        ]
+      ],
+      "note": "Ba phiên Intel × 15 vòng mỗi cấu hình. Tỷ lệ thuộc kịch bản chủ động gây tranh chấp, chưa đại diện cho tải thông thường."
+    },
     "cart-add-409": {
       "title": "Phản hồi 409 khi thêm giỏ",
       "unit": "lần / 3 phiên",

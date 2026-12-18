@@ -6,16 +6,16 @@ Phase 2 kế thừa dịch vụ đặt món của Phase 1 và đánh giá các t
 
 ## Phạm vi hệ thống và cải tiến
 
-ByteMe là backend REST/JSON cho một nhà hàng, hỗ trợ đặt món tại chỗ và giao hàng. Khách hàng quản lý giỏ và đặt món, nhân viên xử lý đơn, quản trị viên quản lý thực đơn và tồn kho. Phase 2 giữ nghiệp vụ và hợp đồng API của 18 ca sử dụng trong [đặc tả Phase 1](../Project%20KTPM.md). Kiến trúc vẫn là một ứng dụng Spring Boot phân lớp với MySQL/InnoDB. Phạm vi không gồm quản lý nhiều nhà hàng, đặt bàn hoặc tích hợp cổng thanh toán.
+ByteMe là backend REST/JSON cho một nhà hàng, hỗ trợ đặt món tại chỗ và giao hàng. Khách hàng quản lý giỏ và đặt món, nhân viên xử lý đơn, quản trị viên quản lý thực đơn và tồn kho. Phase 2 giữ nghiệp vụ và hợp đồng API của 18 ca sử dụng trong [đặc tả Phase 1](../phase1-archive/Project%20KTPM.md). Kiến trúc vẫn là một ứng dụng Spring Boot phân lớp với MySQL/InnoDB. Phạm vi không gồm quản lý nhiều nhà hàng, đặt bàn hoặc tích hợp cổng thanh toán.
 
 | Thuộc tính chất lượng | Câu hỏi đánh giá | Bằng chứng cần đối chiếu |
 |---|---|---|
 | Tính nhất quán dữ liệu | Khi các thao tác ghi giao nhau, đơn, giỏ và tồn kho có phản ánh một thứ tự thực thi hợp lệ không? | Phản hồi HTTP và trạng thái cuối của cơ sở dữ liệu trong [phép kiểm đồng thời](04-experiments/03-concurrency.md). |
 | Hiệu năng truy xuất | Có thể giới hạn số câu SELECT theo yêu cầu và giảm độ trễ danh sách đơn trên cùng tải, đồng thời giữ đúng phân trang, bộ lọc và quyền sở hữu không? | [Nhật ký SQL, kiểm thử truy vấn và kết quả đo tải](04-experiments/04-sql-performance.md). |
 | Khả năng bảo trì | Có thể bỏ phụ thuộc ngược từ tầng dữ liệu sang tầng nghiệp vụ mà vẫn giữ hợp đồng lỗi đăng ký và đăng nhập không? | [Quy tắc ArchUnit và kết quả hồi quy](04-experiments/05-dependency-boundaries.md). |
-| Phân quyền | Đường dẫn chưa khai báo có bị chặn trước controller, đồng thời quyền của 18 thao tác hiện có vẫn được giữ không? | [Ma trận quyền và phép kiểm đường dẫn chưa khai báo](04-experiments/06-authorization.md). |
+| Phân quyền | Yêu cầu không khớp quy tắc phân quyền nào có bị chặn trước controller, đồng thời quyền của 18 thao tác hiện có vẫn được giữ không? | [Ma trận quyền và phép kiểm đường dẫn nằm ngoài các matcher](04-experiments/06-authorization.md). |
 
-[Khảo sát hệ thống](03-architecture/03-system-assessment.md) giải thích căn cứ chọn bốn vấn đề. [Quyết định kiến trúc](architecture-decisions.md) ghi các ngưỡng kỹ thuật và đánh đổi dùng để đánh giá.
+[Khảo sát hệ thống](03-architecture/03-system-assessment.md) giải thích căn cứ chọn bốn vấn đề, bao gồm lý do hoãn tối ưu chỉ mục tìm kiếm/lọc liên quan đến UC05 sau khi đã phân tích kế hoạch truy vấn. [Quyết định kiến trúc](architecture-decisions.md) ghi các ngưỡng kỹ thuật và đánh đổi dùng để đánh giá.
 
 ## Hệ thống ban đầu và cơ sở so sánh
 

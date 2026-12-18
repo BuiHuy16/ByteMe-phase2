@@ -1,6 +1,6 @@
 # Nghiệp vụ, dữ liệu và bất biến
 
-ByteMe phục vụ một nhà hàng, với ba vai trò `CUSTOMER`, `EMPLOYEE`, `ADMIN`. Khách hàng tạo và hủy đơn trong phạm vi cho phép; nhân viên xác nhận và chuyển trạng thái; quản trị viên thay đổi món/tồn kho. [Đặc tả 18 use case gốc](../../Project%20KTPM.md), [thiết kế cơ sở dữ liệu](../../database-design.md) và [OpenAPI đang đi cùng mã nguồn](../../../src/main/resources/static/openapi.yaml) cung cấp chi tiết endpoint. Tài liệu này chỉ ghi những ràng buộc tác động trực tiếp đến Phase 2.
+ByteMe phục vụ một nhà hàng, với ba vai trò `CUSTOMER`, `EMPLOYEE`, `ADMIN`. Khách hàng tạo và hủy đơn trong phạm vi cho phép; nhân viên xác nhận và chuyển trạng thái; quản trị viên thay đổi món/tồn kho. [Đặc tả 18 use case gốc](../../phase1-archive/Project%20KTPM.md), [thiết kế cơ sở dữ liệu](../../phase1-archive/database-design.md) và [OpenAPI đang đi cùng mã nguồn](../../../src/main/resources/static/openapi.yaml) cung cấp chi tiết endpoint. Tài liệu này chỉ ghi những ràng buộc tác động trực tiếp đến Phase 2.
 
 | Dữ liệu | Quan hệ và ràng buộc liên quan |
 |---|---|
