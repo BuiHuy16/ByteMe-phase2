@@ -23,6 +23,23 @@ Nếu cả hai thất bại, phản hồi ngoài hợp đồng hoặc dữ liệ
 
 [Bản tổng hợp ba nhóm](../evidence/G6-CA/AGGREGATION_EVALUATION_REPORT.md) và [báo cáo đánh giá lần đầu](../evidence/G6-11/BEFORE_AFTER_EVALUATION.md) là nguồn của số liệu chính thức. Mức giảm 37→0 được quan sát trên cùng giao thức. Không tính tỷ lệ giảm quá bán bằng cách ghép 6/15 vòng chẩn đoán với 0/45 vòng chính thức: đồng bộ ở phía khách không chứng minh hai giao dịch đã giao nhau trong cơ sở dữ liệu; nhóm ban đầu cũng đã có 0/45 ở kịch bản cùng món theo giao thức chính thức.
 
+### Phân loại kết quả quản trị viên cập nhật tồn kho đồng thời với checkout (C4)
+
+Đối chiếu từng cặp phản hồi HTTP với trạng thái đơn, số lượng đã đặt, giỏ và tồn kho cuối vòng trong `w3/result.json` của chín [ZIP benchmark Intel chính thức](10-run-results.md). Mỗi cấu hình có 45 vòng, chia đều cho ba phiên. Kết quả gồm ba nhóm dưới đây.
+
+| Kết quả | Hệ thống ban đầu | Phiên bản cải tiến lần đầu | Phiên bản cải tiến cuối cùng |
+|---|---:|---:|---:|
+| Cả hai thao tác thành công, dữ liệu đúng | 8 | 3 | 3 |
+| Cả hai thao tác thành công, dữ liệu sai | 37 | 0 | 0 |
+| Checkout bị từ chối hợp lệ (`409 CONCURRENT_UPDATE`), quản trị viên thành công | 0 | 42 | 42 |
+| **Tổng số vòng** | **45** | **45** | **45** |
+
+![Phân loại 45 vòng C4 theo kết quả HTTP và trạng thái dữ liệu cuối](charts/c4-outcomes.svg)
+
+Ở hệ thống ban đầu, cả hai yêu cầu đều thành công trong 45 vòng nhưng 37 vòng có tồn kho cuối bằng 7, cho thấy phép cập nhật của quản trị viên bị mất. Ở mỗi phiên bản cải tiến, ba vòng có cả hai yêu cầu thành công và tồn kho đúng. Trong 42/45 vòng còn lại (93,33%), checkout nhận `409 CONCURRENT_UPDATE`, giỏ vẫn còn món, đơn chưa được tạo và tồn kho bằng 20 theo phép cập nhật của quản trị viên.
+
+Khóa NOWAIT bảo vệ tính nhất quán bằng cách hoàn tác checkout khi xảy ra tranh chấp. Đổi lại, khách hàng có thể phải gửi lại yêu cầu để hoàn tất đặt món. Ở mỗi cấu hình sau cải tiến, cả 45 vòng có trạng thái dữ liệu hợp lệ và không có lỗi máy chủ, trong đó ba vòng hoàn tất cả hai thao tác ngay lần đầu. Tỷ lệ từ chối 93,33% thuộc tình huống chủ động cho hai yêu cầu tranh chấp cùng một món, không đại diện cho tỷ lệ checkout bị từ chối trong tải thông thường. Dữ liệu theo từng phiên được ghi trong [JSON biểu đồ](charts/chart-data.json), dựa trên [quy tắc phân loại](../evidence/G6-03/C4_OUTCOME_EVALUATION_RULE.md).
+
 ## Tranh chấp khi sửa giỏ và gap lock
 
 [Hồ sơ chẩn đoán giỏ hàng](../evidence/G4-CA/TECHNICAL_REVIEW.md) đặt điểm đồng bộ ngay trước khi khóa Cart hoặc User, xác nhận các giao dịch thực sự giao nhau tại vị trí tranh chấp. Năm tình huống × 45 vòng bao gồm thêm món vào giỏ đã có, tạo giỏ mới, xóa hoặc sửa giỏ đồng thời với thanh toán, và hai yêu cầu cùng tạo giỏ đầu tiên; 225/225 vòng đủ điều kiện, không có trạng thái cuối sai hoặc lỗi 5xx. Các cặp phản hồi trong hồ sơ 225 vòng có một thao tác nhận `409` do tranh chấp khóa. Phép kiểm xác nhận trạng thái cuối ứng với thao tác thực sự ghi dữ liệu. Hai smoke test trên mã ứng viên sau đó mỗi lần ghi một phản hồi `cart_add` 409 cùng lỗi MySQL 1213. Khi tái hiện trên MySQL local, [dấu vết InnoDB](../evidence/G4-CA/GAP_LOCK_INNODB_DEADLOCK_TRACE.txt) cho thấy hai lệnh thêm Cart của hai người dùng tranh chấp `supremum` trên chỉ mục duy nhất sau lệnh đọc có khóa ở `REPEATABLE_READ`. [Phép đối chứng](../evidence/G4-CA/TECHNICAL_REVIEW.md) với `READ_COMMITTED` không tạo chu trình chờ đó; 45 vòng với hai người dùng khác nhau cho 90/90 thao tác thêm giỏ trả 200, không ghi nhận deadlock. Phiên bản cải tiến cuối cùng chỉ đặt `READ_COMMITTED` cho `CartService.addToCart`.

@@ -1,6 +1,6 @@
 """Tạo biểu đồ báo cáo từ evidence đã lưu; không chạy benchmark."""
 from __future__ import annotations
-import json, html, statistics
+import json, html, statistics, zipfile
 from pathlib import Path
 H=Path(__file__).resolve().parent
 E=H.parent.parent/'evidence'
@@ -41,6 +41,91 @@ def draw(d):
     parts += [f'<text x="{left}" y="{h-48}" font-size="11" font-family="sans-serif">Đơn vị: {html.escape(d["unit"])}</text>',f'<text x="{left}" y="{h-28}" font-size="11" font-family="sans-serif">{html.escape(d["note"])}</text>','</svg>']
     return '\n'.join(parts)+'\n'
 
+def c4_outcomes(groups, names):
+    categories = [
+        ('Cả hai thao tác thành công, dữ liệu đúng', '#047857', 'white'),
+        ('Cả hai thao tác thành công, dữ liệu sai', '#b91c1c', 'white'),
+        ('Checkout bị từ chối hợp lệ', '#eab308', '#1e293b'),
+    ]
+    per_run = []
+    totals = []
+    for group in groups:
+        runs = []
+        for trace in group['traceability']:
+            relative = Path(trace['evidence_path'].replace('\\', '/')).relative_to('docs/phase2/evidence')
+            with zipfile.ZipFile(E / relative) as archive:
+                raw = json.loads(archive.read('w3/result.json'))
+            rounds = raw['scenarios']['admin_stock_vs_checkout']['rounds']
+            assert len(rounds) == 15
+            counts = [0, 0, 0]
+            for result in rounds:
+                assert result['before'] == {'orders': 0, 'committed_quantity': 0, 'stock': 10, 'cart_items': 1}
+                checkout, admin = result['responses']
+                assert (checkout['actor_index'], admin['actor_index']) == (1, 2)
+                state = result['after']
+                if (checkout['http_status'], admin['http_status']) == (201, 200):
+                    assert (state['orders'], state['committed_quantity'], state['cart_items']) == (1, 3, 0)
+                    assert state['stock'] in (7, 17, 20)
+                    counts[0 if state['stock'] in (17, 20) else 1] += 1
+                elif (checkout['http_status'], admin['http_status']) == (409, 200):
+                    assert checkout['body']['code'] == 'CONCURRENT_UPDATE'
+                    assert state == {'orders': 0, 'committed_quantity': 0, 'stock': 20, 'cart_items': 1}
+                    counts[2] += 1
+                else:
+                    raise ValueError(f'Kết quả C4 ngoài ba nhóm phân loại: {relative}, vòng {result["round"]}')
+            runs.append({'zip': relative.as_posix(), 'counts': counts})
+        assert len(runs) == 3
+        totals.append([sum(run['counts'][i] for run in runs) for i in range(len(categories))])
+        assert sum(totals[-1]) == 45
+        assert totals[-1][1] == group['w3_scenarios']['admin_stock_vs_checkout']['total_invariant_violations']
+        per_run.append(runs)
+    return {
+        'title': 'Kết quả khi quản trị viên cập nhật tồn kho đồng thời với checkout (C4)',
+        'unit': 'vòng', 'labels': names, 'total_rounds': 45,
+        'series': [
+            {'label': label, 'color': color, 'text_color': text_color,
+             'values': [total[i] for total in totals]}
+            for i, (label, color, text_color) in enumerate(categories)
+        ],
+        'source': 'w3/result.json trong các ZIP được liệt kê theo từng phiên',
+        'per_run': per_run,
+        'note': 'Ba phiên Intel × 15 vòng mỗi cấu hình. Tỷ lệ thuộc kịch bản chủ động gây tranh chấp, chưa đại diện cho tải thông thường.',
+    }
+
+def draw_stacked(d):
+    w, h = 900, 420
+    left, right, top, bottom = 60, 30, 100, 80
+    plot_height = h - top - bottom
+    step = (w - left - right) / len(d['labels'])
+    scale = plot_height / d['total_rounds']
+    parts = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-label="{html.escape(d["title"])}">',
+        '<rect width="100%" height="100%" fill="white"/>',
+        f'<text x="{left}" y="30" font-size="17" font-family="sans-serif" font-weight="bold">{html.escape(d["title"])}</text>',
+    ]
+    for x, series in zip((60, 345, 630), d['series']):
+        parts += [f'<rect x="{x}" y="53" width="14" height="14" rx="2" fill="{series["color"]}"/>',
+                  f'<text x="{x+20}" y="64" font-size="12" font-family="sans-serif">{html.escape(series["label"])}</text>']
+    for tick in range(0, d['total_rounds'] + 1, 15):
+        y = h - bottom - tick * scale
+        parts += [f'<line x1="{left}" x2="{w-right}" y1="{y:.1f}" y2="{y:.1f}" stroke="#e2e8f0"/>',
+                  f'<text x="{left-8}" y="{y+4:.1f}" text-anchor="end" font-size="12" font-family="sans-serif">{tick}</text>']
+    for i, label in enumerate(d['labels']):
+        x = left + (i + .5) * step
+        y = h - bottom
+        for series in d['series']:
+            count = series['values'][i]
+            if count == 0:
+                continue
+            height = count * scale
+            y -= height
+            parts += [f'<rect x="{x-65:.1f}" y="{y:.1f}" width="130" height="{height:.1f}" fill="{series["color"]}"><title>{html.escape(series["label"])}: {count}/45 vòng</title></rect>',
+                      f'<text x="{x:.1f}" y="{y+height/2+4:.1f}" text-anchor="middle" font-size="12" font-weight="bold" font-family="sans-serif" fill="{series["text_color"]}">{count}</text>']
+        parts.append(f'<text x="{x:.1f}" y="{h-bottom+22}" text-anchor="middle" font-size="13" font-family="sans-serif">{html.escape(label)}</text>')
+    parts += [f'<text x="{left}" y="86" font-size="11" font-family="sans-serif">Số vòng</text>',
+              f'<text x="{left}" y="{h-22}" font-size="11" font-family="sans-serif">{html.escape(d["note"])}</text>', '</svg>']
+    return '\n'.join(parts)+'\n'
+
 def main():
     g=[D['groups'][key] for key,_,_ in GROUPS]; names=[label for _,label,_ in GROUPS]
     specs={}
@@ -54,6 +139,7 @@ def main():
     specs['order-list-throughput']=chart('','Danh sách đơn: tốc độ yêu cầu','request/giây',names,[median_run(x,'w1','order_list','request_rate_rps') for x in g],'G6-CA/AGGREGATION_EVALUATION.json','Trung vị ba phiên; workload đọc khóa tốc độ khoảng 5 request/giây.')
     specs['checkout-throughput']=chart('','Thanh toán: tốc độ yêu cầu','request/giây',names,[median_run(x,'w2','checkout','request_rate_rps') for x in g],'G6-CA/AGGREGATION_EVALUATION.json','Trung vị ba phiên; workload ghi không khóa tốc độ.')
     specs['concurrency-violations']=chart('','Vi phạm tồn kho khi quản trị viên và thanh toán','vòng / 45',names,[x['w3_scenarios']['admin_stock_vs_checkout']['total_invariant_violations'] for x in g],'G6-CA/AGGREGATION_EVALUATION.json','Cùng giao thức chính thức; 15 vòng mỗi phiên, ba phiên mỗi nhóm.')
+    specs['c4-outcomes'] = c4_outcomes(g, names)
     specs['cart-add-409']=chart('','Phản hồi 409 khi thêm giỏ','lần / 3 phiên',names,[x['w2_cart_add_conflicts_and_log_mentions']['total_409'] for x in g],'G6-CA/AGGREGATION_EVALUATION.json','Tổng ba phiên; mẫu số request khác nhau giữa nhóm.')
     for work,label in [('w1','read'),('w2','write')]:
         specs[f'queries-per-request-{label}']=chart('','MySQL Queries trên mỗi request '+('đọc' if work=='w1' else 'ghi'),'Queries/request',names,[x['sql_queries_per_request'][work]['across_runs']['median'] for x in g],'G6-CA/AGGREGATION_EVALUATION.json','Trung vị ba phiên; status counter, không phải SELECT của endpoint.')
@@ -61,5 +147,5 @@ def main():
     measures=sql['measurements']
     specs['sql-query-count']=chart('','SELECT danh sách đơn trước cải tiến','captured SELECT', [f"Trang {m['page_size']}" for m in measures],[m['sql_statement_count'] for m in measures],'g2.3/2026-11-19/query/q1-order-listing.json','Mỗi cột gồm một SELECT version; ứng dụng tương ứng 3/7/22/52.')
     (H/'chart-data.json').write_text(json.dumps({'charts':specs},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    for name,d in specs.items(): (H/(name+'.svg')).write_text(draw(d),encoding='utf-8')
+    for name,d in specs.items(): (H/(name+'.svg')).write_text(draw_stacked(d) if 'series' in d else draw(d),encoding='utf-8')
 if __name__=='__main__': main()

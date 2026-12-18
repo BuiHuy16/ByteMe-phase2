@@ -6,14 +6,20 @@ Thực nghiệm kiểm cả tính đúng đắn lẫn chi phí. Phép chẩn đo
 
 | Thành phần | Cấu hình chuẩn và điều kiện đo |
 |---|---|
-| Bộ dữ liệu | 10 danh mục, 5.000 món, 500 đơn phục vụ tải đọc (2 mục mỗi đơn) và 20 tài khoản dành cho tải ghi. Dữ liệu nạp và đặt lại được kiểm bằng mã băm nội dung. Cấu hình smoke có 3 danh mục, 60 món, 20 đơn và 2 tài khoản dành cho tải ghi. |
-| Đọc | 60 giây làm nóng, 180 giây đo và 30 giây giảm tải. Liệt kê món, tìm món và liệt kê đơn lần lượt ở 10/5/5 yêu cầu mỗi giây. Danh sách đơn dùng cỡ trang 20. |
+| Bộ dữ liệu | 10 danh mục, 5.000 món phục vụ tải đọc, 500 đơn của một khách hàng (2 mục mỗi đơn), 20 tài khoản dành cho tải ghi với món riêng và một món dùng chung cho thử nghiệm tranh chấp. Dữ liệu nạp và đặt lại được kiểm bằng mã băm nội dung. Cấu hình smoke có 3 danh mục, 60 món, 20 đơn và 2 tài khoản dành cho tải ghi. |
+| Đọc | 60 giây làm nóng, 180 giây đo. Liệt kê món, tìm món và liệt kê đơn lần lượt ở 10/5/5 yêu cầu mỗi giây. Danh sách đơn dùng trang đầu, cỡ trang 20. |
 | Ghi | 10 người dùng ảo thực hiện thêm hoặc sửa giỏ, thanh toán và hủy đơn. Ghi tốc độ yêu cầu, độ trễ p50/p95/p99, lỗi HTTP và phản hồi từ chối nghiệp vụ theo từng thao tác. |
 | Cạnh tranh | Ba tình huống: cùng món, cùng giỏ, quản trị viên gán tồn kho cùng checkout; 15 vòng/tình huống/phiên chính thức, 2 vòng ở smoke. Đối chiếu phản hồi HTTP với trạng thái cuối của đơn, giỏ và tồn kho. |
 | Hạ tầng | Kaggle CPU Intel Xeon 2,20 GHz, quota 4 core; Ubuntu 24.04; Java 21.0.13, MySQL 8.4.13, k6 0.55.2; heap 512–768 MiB, Hikari 10, Tomcat tối đa 200, InnoDB buffer pool 512 MiB. Manifest lưu kernel/image/cgroup, checksum toolchain. |
 | Đo bổ trợ | CPU/RSS backend, MySQL, driver; GC/JVM; status và Performance Schema digest MySQL; lỗi, reset và dọn môi trường. I/O không khả dụng được giữ `null`, không đổi thành 0. |
 
 Trong pha ghi, mỗi người dùng ảo lặp chuỗi thêm món → sửa số lượng → thanh toán → hủy đơn. Bộ chạy dừng vòng hiện tại khi một bước trước bước hủy không đạt kết quả mong đợi hoặc không tìm được dữ liệu cần cho bước tiếp theo. Vì vậy, số yêu cầu ở các bước sau phụ thuộc số vòng đi qua được các bước trước. Pha ghi giữ số người dùng ảo, còn pha đọc giữ tốc độ phát yêu cầu theo từng thao tác. RPS của pha ghi là kết quả quan sát, không phải tốc độ được ấn định. [Mã tải ghi](../../../benchmarks/phase2/workloads/w2_write.js).
+
+Toàn phiên có 30 giây làm nguội sau pha tranh chấp. Phạm vi tải thử có các giới hạn sau.
+
+- Tải đọc dùng từ khóa tìm kiếm cố định và một khách hàng liệt kê trang đầu, với 500 đơn và hai mục mỗi đơn. Kết quả chưa bao phủ trang sâu, đơn có nhiều mục, hàng đợi của nhân viên hay các mức tốc độ khác. [Mã tải đọc](../../../benchmarks/phase2/workloads/w1_read.js).
+- Tải ghi sử dụng 10 người dùng ảo, mỗi người dùng một món riêng và lặp luồng thanh toán rồi hủy đơn. Các thao tác thường ít tranh chấp tồn kho với nhau, chưa mô phỏng nhiều khách cùng đặt món phổ biến. [Mã chuẩn bị dữ liệu](../../../benchmarks/phase2/prepare_dataset.py).
+- Pha đọc, ghi và tranh chấp chạy riêng. Các vòng tranh chấp chủ động ghép hai yêu cầu trên cùng dữ liệu để kiểm tính nhất quán. Tỷ lệ từ chối trong các vòng này chỉ mô tả tình huống đã tạo, còn tải hỗn hợp đọc/ghi của nhà hàng và thông lượng cực đại chưa được đo. [Mã tải tranh chấp](../../../benchmarks/phase2/workloads/w3_contention.py).
 
 ## Khóa so sánh và phân loại
 

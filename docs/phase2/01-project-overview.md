@@ -7,9 +7,9 @@ Báo cáo tập trung vào bốn câu hỏi.
 1. Khi thanh toán, sửa giỏ và cập nhật tồn kho diễn ra đồng thời, trạng thái đơn, giỏ và tồn kho có phù hợp một thứ tự thực thi hợp lệ không?
 2. Khi danh sách đơn tăng, số câu lệnh SQL và độ trễ có tăng theo số đơn trong trang do tải từng tập `order_items` không?
 3. Tầng truy cập dữ liệu có phụ thuộc ngược vào tầng nghiệp vụ và để lộ lỗi lưu trữ dữ liệu không?
-4. Một đường dẫn API mới hoặc chưa khai báo có bị từ chối theo mặc định, trong khi 18 thao tác đã có vẫn đúng quyền không?
+4. Yêu cầu không khớp quy tắc phân quyền nào có bị từ chối theo mặc định, trong khi 18 thao tác đã có vẫn đúng quyền không?
 
-Các vấn đề được xác định bằng [khảo sát hệ thống ban đầu](03-architecture/03-system-assessment.md), nhật ký truy vấn SQL, thử nghiệm đồng thời có đối chiếu trạng thái cơ sở dữ liệu cuối cùng và rà soát cấu hình phân quyền. Các quyết định được ghi trong [quyết định kiến trúc](architecture-decisions.md). Ứng dụng vẫn là một khối phân lớp: thao tác ghi dùng khóa bi quan trong giao dịch; danh sách đơn được truy xuất qua hai bước; lỗi được chuyển đổi tại ranh giới tầng; đường dẫn chưa khai báo bị từ chối. Kết quả đo đầu tiên dẫn tới bổ sung đồng bộ giỏ hàng, tạo ra một cấu hình mã nguồn và JAR riêng để đánh giá lại. [Thiết kế cải tiến](03-architecture/05-improved-architecture.md) giải thích thay đổi này.
+Các vấn đề được xác định bằng [khảo sát hệ thống ban đầu](03-architecture/03-system-assessment.md), nhật ký truy vấn SQL, thử nghiệm đồng thời có đối chiếu trạng thái cơ sở dữ liệu cuối cùng và rà soát cấu hình phân quyền. Các quyết định được ghi trong [quyết định kiến trúc](architecture-decisions.md). Ứng dụng vẫn là một khối phân lớp với các thao tác ghi dùng khóa bi quan trong giao dịch, danh sách đơn được truy xuất qua hai bước, lỗi được chuyển đổi tại ranh giới tầng và yêu cầu không khớp quy tắc phân quyền bị từ chối. Kết quả đo đầu tiên dẫn tới bổ sung đồng bộ giỏ hàng, tạo ra một cấu hình mã nguồn và JAR riêng để đánh giá lại. [Thiết kế cải tiến](03-architecture/05-improved-architecture.md) giải thích thay đổi này.
 
 ## Cách đánh giá
 

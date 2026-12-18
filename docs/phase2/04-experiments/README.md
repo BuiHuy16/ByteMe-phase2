@@ -8,7 +8,7 @@ Các trang phân biệt **phép chẩn đoán** (kiểm cơ chế bằng dữ li
 | Cạnh tranh ghi, rollback, deadlock và sửa giỏ | [Đồng thời](03-concurrency.md) |
 | Số SELECT và độ trễ danh sách đơn | [Hiệu năng SQL](04-sql-performance.md) |
 | Cấu trúc package và hợp đồng lỗi | [Ranh giới phụ thuộc](05-dependency-boundaries.md) |
-| Ma trận role và route chưa khai báo | [Phân quyền](06-authorization.md) |
+| Ma trận vai trò và đường dẫn nằm ngoài các matcher | [Phân quyền](06-authorization.md) |
 | Hồi quy ứng dụng/Docker | [Hồi quy](07-regression.md) |
 | Mọi smoke PASS/FAIL | [Smoke](08-smoke-testing.md) |
 | Kaggle, điều kiện so sánh và các lần chạy ngoài mẫu | [Tải Kaggle](09-kaggle-load-testing.md), [kết quả từng lần](10-run-results.md) |

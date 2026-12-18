@@ -105,14 +105,15 @@ flowchart TD
   P -->|không| JWT{Có Bearer token không hợp lệ?}
   JWT -->|có| E401[401 trước controller]
   JWT -->|không| Food{"GET /api/foods hoặc /api/foods/**?"}
-  Food -->|có| Read[Đọc món công khai, kể cả khi không gửi token]
+  Food -->|có| Read[Cho phép theo mẫu GET món công khai]
   Food -->|không| Other{Tài liệu API, health hoặc /error?}
   Other -->|có| Allowed[Cho phép truy cập công khai]
-  Other -->|không| Role{Khớp quy tắc vai trò?}
+  Other -->|không| Role{Khớp matcher vai trò và có đúng quyền?}
   Role -->|có| C[Controller nhận yêu cầu và chuyển ID người gọi, vai trò]
   C --> S[Service áp dụng phạm vi sở hữu khi đọc đơn]
-  Role -->|chưa xác thực| E401
-  Role -->|sai vai trò hoặc chưa khai báo, đã xác thực| E403[403 trước controller]
+  Role -->|không| Auth{Đã xác thực?}
+  Auth -->|không| E401
+  Auth -->|có| E403[403 trước controller]
 ```
 
-Trong chuỗi `protectedApi`, quy tắc công khai cho món ăn chỉ áp dụng với `GET`. Các yêu cầu tạo, cập nhật và ngừng bán món cần quyền `ADMIN`. Bài test route đã đăng ký dùng counter để chứng minh request bị chặn trước controller. [Cấu hình](../../../src/main/java/org/example/config/SecurityConfiguration.java), [bằng chứng test](../../../src/test/java/org/example/FailClosedAuthorizationTest.java).
+Trong chuỗi `protectedApi`, quy tắc công khai cho món ăn chỉ áp dụng với `GET`. Các yêu cầu tạo, cập nhật và ngừng bán món cần quyền `ADMIN`. Endpoint mới khớp wildcard sẽ được xét theo quyền của mẫu đó, còn yêu cầu không khớp matcher nào bị từ chối theo quy tắc cuối chuỗi. Bộ đếm trong phép kiểm đường dẫn đã đăng ký ngoài các matcher chứng minh yêu cầu bị chặn trước controller. [Cấu hình](../../../src/main/java/org/example/config/SecurityConfiguration.java), [bằng chứng trước/sau](../04-experiments/06-authorization.md).
